@@ -1,5 +1,5 @@
-import type { FunctionSpec } from "../../../../shared/types";
-import type { Agent, Plugin, PluginFunction } from "../../../../shared/types";
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
+import type { FunctionSpec, Agent, Plugin, PluginFunction } from "../../../../shared/types";
 import { getPasswordVariableNames } from "../../../plugins/Toolbox.ts";
 import { hasRequiredPluginSettings } from "../../../plugins/pluginDefinitions.ts";
 import { tryParseJson } from "../../../../shared/utils/data.ts";
@@ -12,6 +12,8 @@ import {
   PluginMCPConnectionError,
   AuthenticationRequiredError,
 } from "../ModelResponse.ts";
+import { processAuthorizedResourcesBeforeExposing } from "./processAuthorizedResourcesBeforeExposing.ts";
+import { resolveAttachmentParamsForPlugin } from "./resolveAttachmentParamsForPlugin.ts";
 
 function parseToolParams(params: any) {
   try {
@@ -23,7 +25,7 @@ function parseToolParams(params: any) {
 
 /** The plugin is a web request. */
 async function runHTTPPlugin(
-  toolRunner: any,
+  generator: ModelResponseGenerator,
   {
     plugin,
     targetPluginFunction,
@@ -79,7 +81,7 @@ async function runHTTPPlugin(
 
 /** The plugin is an MCP server reached through the user's connector. */
 async function runConnectorMCPPlugin(
-  toolRunner: any,
+  generator: ModelResponseGenerator,
   {
     callID,
     plugin,
@@ -91,7 +93,7 @@ async function runConnectorMCPPlugin(
   }: {
     callID: string;
     plugin: Plugin;
-    targetPluginFunction: { mcpDetails: any };
+    targetPluginFunction: PluginFunction;
     name: string;
     params: Record<string, any>;
     contextVariables: Record<string, any>;
@@ -100,12 +102,12 @@ async function runConnectorMCPPlugin(
 ) {
   const { mcpDetails } = targetPluginFunction;
   let mcpResponse;
-  const connectorClient = await toolRunner._getPluginMCPConnectorClient(plugin);
+  const connectorClient = await generator._getPluginMCPConnectorClient(plugin);
   const parsedParams = parseToolParams(params);
   try {
     mcpResponse = await connectorClient.callTool({
       serverID: mcpDetails?.staticServerID || `${plugin.uuid}_${mcpDetails?.id}`,
-      serverConfig: await toolRunner._getPluginFunctionMCPServerConfigWithVariables({
+      serverConfig: await generator._getPluginFunctionMCPServerConfigWithVariables({
         plugin,
         pluginFunction: targetPluginFunction,
         contextVariables,
@@ -120,7 +122,7 @@ async function runConnectorMCPPlugin(
   }
   return {
     response: {
-      content: await toolRunner._processMCPResponse({
+      content: await generator._processMCPResponse({
         mcpResponse,
         callID,
         pluginItem: plugin,
@@ -131,7 +133,7 @@ async function runConnectorMCPPlugin(
 
 /** The plugin is an MCP server on the internet. */
 async function runRemoteMCPPlugin(
-  toolRunner: any,
+  generator: ModelResponseGenerator,
   {
     callID,
     plugin,
@@ -148,10 +150,10 @@ async function runRemoteMCPPlugin(
 ) {
   let mcpResponse;
   const parsedParams = parseToolParams(params);
-  if (!toolRunner.getMCPClientWithLock)
+  if (!generator.getMCPClientWithLock)
     throw new PluginMCPConnectionError("Remote MCP connection is not supported for this session");
   try {
-    mcpResponse = await toolRunner.getMCPClientWithLock(
+    mcpResponse = await generator.getMCPClientWithLock(
       targetPluginFunction.mcpConnectionID,
       async (mcpClient: any) =>
         await mcpClient.runTool({
@@ -168,7 +170,7 @@ async function runRemoteMCPPlugin(
   }
   return {
     response: {
-      content: await toolRunner._processMCPResponse({
+      content: await generator._processMCPResponse({
         mcpResponse,
         callID,
         pluginItem: plugin,
@@ -179,7 +181,7 @@ async function runRemoteMCPPlugin(
 
 /** The plugin is JavaScript that runs in the sandbox. */
 async function runCodePlugin(
-  toolRunner: any,
+  generator: ModelResponseGenerator,
   {
     callID,
     plugin,
@@ -201,9 +203,9 @@ async function runCodePlugin(
   const { openaiSpec, code, networkAccess = true } = targetPluginFunction;
   const { lastUserMessage, previousRunOutput } = resources;
   const permissions = plugin.permissions || [];
-  if (!toolRunner.pluginRunner) throw Error("pluginRunner is not provided");
+  if (!generator.pluginRunner) throw Error("pluginRunner is not provided");
   if (typeof networkAccess != "boolean") throw Error("networkAccess must be a boolean.");
-  const authorizedResources = await toolRunner._processAuthorizedResourcesBeforeExposing({
+  const authorizedResources = await processAuthorizedResourcesBeforeExposing(generator, {
     ...(permissions.includes("read_user_message")
       ? {
           userMessage: lastUserMessage,
@@ -220,13 +222,13 @@ async function runCodePlugin(
       : {}),
   });
   if (permissions.includes("read_chat_attachments")) {
-    authorizedResources.attachments = await toolRunner._resolveAttachmentParamsForPlugin({
+    authorizedResources.attachments = await resolveAttachmentParamsForPlugin(generator, {
       parameters: openaiSpec?.parameters,
       params: tryParseJson(params),
       inlineContent: !networkAccess,
     });
   }
-  return await toolRunner.pluginRunner.runPlugin({
+  return await generator.pluginRunner.runPlugin({
     id: callID,
     name: openaiSpec.name,
     code,
@@ -234,7 +236,7 @@ async function runCodePlugin(
     userSettings: pluginVariables,
     authorizedResources,
     networkAccess,
-    timeout: toolRunner.pluginExecutionTimeout,
+    timeout: generator.pluginExecutionTimeout,
   });
 }
 
@@ -245,7 +247,7 @@ const pluginRunners: Record<string, any> = {
 };
 
 /** Runs one function of a plugin and returns `{ response }` or `{ error }`. */
-export function runPluginFunction(toolRunner: any, options: Record<string, any>) {
+export function runPluginFunction(generator: ModelResponseGenerator, options: Record<string, any>) {
   const runPlugin = pluginRunners[options.targetPluginFunction.implementationType] ?? runCodePlugin;
-  return runPlugin(toolRunner, options);
+  return runPlugin(generator, options);
 }

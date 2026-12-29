@@ -1,17 +1,10 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function PrimaryPillButton(props: ButtonProps) {
   return (
     <Button
       variant="primary"
-      rounded="full"
-      weight="semibold"
-      layout="inlineRow"
-      gap="2"
-      focusRing
-      scale="base"
-      padding="md"
+      className="rounded-full font-semibold inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 text-base px-4 py-2"
       {...props}
     />
   );

@@ -1,13 +1,10 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
+import { type FieldProps, Field } from "../../../shared/ui/Field.tsx";
+
 import { Trans } from "@lingui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { ShareArtifactLink } from "./ShareArtifactElements.tsx";
+
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { CopyIcon } from "../../../shared/icons/CopyIcon.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
 import type { MouseEvent, MouseEventHandler } from "react";
 
@@ -27,19 +24,19 @@ export function ArtifactPublicLink({
   openManageSharedLinks,
 }: ArtifactPublicLinkProps) {
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       <div>
-        <SplitRow mb="1.5">
-          <FieldLabel scale="sm" weight="medium">
-            <Trans id="UmPgGd" /* Public link */ />
-          </FieldLabel>
+        <div className="flex justify-between items-center mb-1.5">
+          <label className="text-sm font-medium">
+            <Trans id="Public link" />
+          </label>
           {isCopied ? (
-            <Text scale="xs" tone="success" className="dark:text-green-400">
-              <Trans id="6V3Ea3" /* Copied */ />
-            </Text>
+            <span className="text-xs text-green-600 dark:text-green-400">
+              <Trans id="Copied" />
+            </span>
           ) : null}
-        </SplitRow>
-        <Row gap="2" align="none">
+        </div>
+        <div className="flex gap-2">
           <ShareArtifactLink
             data-element-id="share-artifact-link-input"
             onClick={copyShareURL}
@@ -47,33 +44,42 @@ export function ArtifactPublicLink({
             readOnly={true}
           />
           <ThemedButton
-            icon={<CopyIcon size="4" width="16px" height="16px" />}
+            icon={<CopyIcon className="w-4 h-4" width="16px" height="16px" />}
             data-element-id="share-artifact-copy-button"
-            noShrink
-            className="h-10"
+            className="shrink-0 h-10"
             onClick={copyShareURL}
           >
-            <Trans id="he3ygx" /* Copy */ />
+            <Trans id="Copy" />
           </ThemedButton>
-        </Row>
+        </div>
       </div>
       {showManageSharedLinks ? (
-        <Paragraph scale="sm" tone="grayMuted">
+        <p className="text-sm text-gray-500 dark:text-gray-400">
           <Trans
-            id="n6LZjg"
-            /* Remove this share later in <0>Manage Shared Links</0>. */ components={{
+            id="Remove this share later in <0>Manage Shared Links</0>."
+            components={{
               0: (
                 <LinkButton
                   data-element-id="share-artifact-manage-shared-links-button"
                   type="button"
                   onClick={openManageSharedLinks}
-                  weight="semibold"
+                  className="font-semibold"
                 />
               ),
             }}
           />
-        </Paragraph>
+        </p>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function ShareArtifactLink(props: FieldProps) {
+  return (
+    <Field
+      className="border border-gray-300 dark:border-zinc-600 px-3 py-2 focus:ring-blue-500 focus:border-blue-500 rounded-xl text-sm flex-1 dark:bg-zinc-800 min-w-0 shadow-sm cursor-pointer"
+      layout="none"
+      {...props}
+    />
   );
 }

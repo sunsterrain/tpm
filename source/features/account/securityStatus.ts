@@ -28,11 +28,7 @@ export function describeSecurityStatus({
   const canUsePasskey = canUsePasskeysHere && getUsablePasskeys(json).length > 0;
   const canAddPasskeyHere = canUsePasskeysHere && !!json?.passkeys?.canAddHere;
   const domainHere = json?.passkeys?.domainHere;
-  const passkeyDomains = getPasskeyDomains(json).join(
-    translate({
-      id: "qEue6Q" /* or */,
-    }),
-  );
+  const passkeyDomains = getPasskeyDomains(json).join(translate(" or "));
   const needsRecentProof = !json?.recentlyVerified;
   const isMfaSatisfied = MFA_OK_STATUSES.includes(json?.requirement?.state);
   const remaining = json?.recoveryCodes?.remaining ?? 0;

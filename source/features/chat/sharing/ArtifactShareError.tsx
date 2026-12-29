@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react";
 
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import type { MouseEventHandler } from "react";
 
 interface ArtifactShareErrorProps {
@@ -19,12 +19,10 @@ export function ArtifactShareError({
   openManageSharedLinks,
 }: ArtifactShareErrorProps) {
   return (
-    <Box
+    <div
       role="alert"
       data-element-id="share-artifact-error"
-      tone="danger"
-      textSize="sm"
-      weight="medium"
+      className="text-red-600 dark:text-red-400 text-sm font-medium"
     >
       {errorMessage}
       {isStorageLimitReached && showManageSharedLinks ? (
@@ -35,12 +33,12 @@ export function ArtifactShareError({
             data-element-id="share-artifact-error-manage-shared-links-button"
             onClick={openManageSharedLinks}
             variant="linkSoft"
-            weight="semibold"
+            className="font-semibold"
           >
-            <Trans id="2Q43sq" /* Manage Shared Links */ />
+            <Trans id="Manage Shared Links" />
           </LinkButton>
         </>
       ) : null}
-    </Box>
+    </div>
   );
 }

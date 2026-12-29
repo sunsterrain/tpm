@@ -1,78 +1,59 @@
+import type { ComponentProps } from "react";
 import { CloudIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { CheckedItem } from "./ui/CheckedItem.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { ComponentProps } from "react";
 
-function TypingMindCloudColumn(props: StackProps) {
+function TypingMindCloudColumn(props: ComponentProps<"div">) {
   return (
-    <Column
-      align="center"
-      justify="between"
-      gap="2"
-      position="relative"
-      padding="8"
-      gapSm="8"
-      fullHeight
-      tone="white"
-      className="bg-gradient-to-br from-blue-700 to-blue-600"
+    <div
+      className="flex flex-col items-center justify-between gap-2 relative p-8 sm:gap-8 h-full text-white bg-gradient-to-br from-blue-700 to-blue-600"
       {...props}
     />
-  );
-}
-
-function TypingMindCloudHeading(props: ComponentProps<typeof Heading>) {
-  return (
-    <Heading scale="xl" weight="semibold" tracking="wide" layout="rowStart" gap="2" {...props} />
   );
 }
 
 export function CloudLoginIntro() {
   return (
     <TypingMindCloudColumn>
-      <TypingMindCloudHeading>
+      <h2 className="text-xl font-semibold tracking-wide flex items-center justify-start gap-2">
         <CloudIcon className="w-8 h-8" />
         <span>
-          <Trans id="Ie5XDH" /* TypingMind Cloud */ />
+          <Trans id="TypingMind Cloud" />
         </span>
-      </TypingMindCloudHeading>
-      <Box from="small">
+      </h2>
+      <div className="hidden sm:block">
         <CheckedItem>
-          <Trans id="2UeFj9" /* Backup & sync data across devices */ />
+          <Trans id={"Backup & sync data across devices"} />
         </CheckedItem>
         <CheckedItem>
-          <Trans id="bbwmyn" /* Simple license management via email */ />
+          <Trans id="Simple license management via email" />
         </CheckedItem>
         <CheckedItem>
-          <Trans id="RQg3Qq" /* Knowledge base & embedding processing */ />
+          <Trans id={"Knowledge base & embedding processing"} />
         </CheckedItem>
         <CheckedItem>
-          <Trans id="sW2vKi" /* Start for free, upgrade any time */ />
+          <Trans id="Start for free, upgrade any time" />
         </CheckedItem>
-      </Box>
-      <Box textSize="xs" opacity="half">
-        <TextLink
+      </div>
+      <div className="text-xs opacity-50">
+        <a
           data-element-id="cloud-login-privacy-link"
           target="_blank"
           href="/privacy"
-          variant="hoverUnderline"
+          className="hover:underline"
         >
-          <Trans id="LcET2C" /* Privacy Policy */ />
-        </TextLink>
+          <Trans id="Privacy Policy" />
+        </a>
         {" | "}
-        <TextLink
+        <a
           data-element-id="cloud-login-terms-link"
           target="_blank"
           href="/terms"
-          variant="hoverUnderline"
+          className="hover:underline"
         >
-          <Trans id="xowcRf" /* Terms of Service */ />
-        </TextLink>
-      </Box>
+          <Trans id="Terms of Service" />
+        </a>
+      </div>
     </TypingMindCloudColumn>
   );
 }

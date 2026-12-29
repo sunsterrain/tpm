@@ -11,51 +11,37 @@ import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.tsx";
 export function describeModelCapabilities(modelInfo: Model, translate: Translate) {
   return [
     {
-      label: translate({
-        id: "ohUJJM" /* Plugins */,
-      }),
+      label: translate("Plugins"),
       isSupported: modelInfo.pluginSupported,
       icon: PuzzlePieceIcon,
     },
     {
-      label: translate({
-        id: "KMO2YP" /* Vision */,
-      }),
+      label: translate("Vision"),
       isSupported: modelInfo.visionSupported,
       icon: EyeIcon,
     },
     {
-      label: translate({
-        id: "g0_9nA" /* Prompt caching */,
-      }),
+      label: translate("Prompt caching"),
       isSupported: modelInfo.promptCachingSupported,
       icon: HistoryRefreshIcon,
     },
     {
-      label: translate({
-        id: "n39nZ6" /* System role */,
-      }),
+      label: translate("System role"),
       isSupported: modelInfo.systemMessageSupported !== false,
       icon: UserOutlineIcon,
     },
     {
-      label: translate({
-        id: "_vJase" /* Streaming */,
-      }),
+      label: translate("Streaming"),
       isSupported: modelInfo.streamOutputSupported !== false,
       icon: PlayIcon,
     },
     {
-      label: translate({
-        id: "Uxo4-G" /* Thinking mode */,
-      }),
+      label: translate("Thinking mode"),
       isSupported: modelInfo.thinkingSupported,
       icon: RadialIndicatorIcon,
     },
     {
-      label: translate({
-        id: "rWBNca" /* Background mode */,
-      }),
+      label: translate("Background mode"),
       isSupported: modelInfo.backgroundSupported,
       icon: ClockHistoryIcon,
     },

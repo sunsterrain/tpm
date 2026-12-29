@@ -14,8 +14,6 @@ import { useCallback, useEffect, useState } from "react";
 import { AdminLimitsRulesetForm } from "./AdminLimitsRulesetForm.tsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
 
-import { Stack } from "../../shared/ui/Stack.tsx";
-
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
 interface AssignedLimitsProps {
@@ -46,7 +44,7 @@ export function AssignedLimits({
   onLimitsFetching,
   onLimitsFetched,
 }: AssignedLimitsProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [group, setGroup] = useState(false);
   const [limitGroups, setLimitGroups] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -110,13 +108,13 @@ export function AssignedLimits({
     <>
       <div>
         {errorMessage ? (
-          <ErrorMessage mt="2"> {i18n._(errorMessage)}</ErrorMessage>
+          <ErrorMessage className="mt-2"> {i18n._(errorMessage)}</ErrorMessage>
         ) : isSaved ? (
-          <Stack mt="2">
+          <div className="mt-2">
             <LoadingSpinner />
-          </Stack>
+          </div>
         ) : (
-          <Stack space="4">
+          <div className="space-y-4">
             {limits.length > 0 && (
               <AssignedLimitItem
                 limits={limits}
@@ -143,14 +141,12 @@ export function AssignedLimits({
                     });
                   }
                 }}
-                weight="semibold"
-                layout="rowCenter"
-                gap="1"
+                className="font-semibold flex items-center justify-center gap-1"
               >
-                <Trans id="qtYf-J" /* Add Limit */ />
+                <Trans id="Add Limit" />
               </LinkButton>
             </div>
-          </Stack>
+          </div>
         )}
       </div>
       <AppDialog

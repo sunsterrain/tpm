@@ -9,7 +9,7 @@ export const footerBlogLinks = [
   {
     name: "Blog",
     nameMsg: {
-      id: "astDB-" /* Blog */,
+      id: "Blog",
     },
     link: "/blog",
     icon: NewspaperIcon,
@@ -17,7 +17,7 @@ export const footerBlogLinks = [
   {
     name: "Changelog",
     nameMsg: {
-      id: "CWe7wB" /* Changelog */,
+      id: "Changelog",
     },
     link: "https://typingmind.com/changelog",
     newTab: true,
@@ -26,7 +26,7 @@ export const footerBlogLinks = [
   {
     name: "Documents",
     nameMsg: {
-      id: "E_muDO" /* Documents */,
+      id: "Documents",
     },
     link: "https://docs.typingmind.com/",
     icon: DocumentIcon,
@@ -34,7 +34,7 @@ export const footerBlogLinks = [
   {
     name: "MCP Directory",
     nameMsg: {
-      id: "9ipU48" /* MCP Directory */,
+      id: "MCP Directory",
     },
     link: "/mcp",
     icon: DisconnectedPlugIcon,
@@ -42,7 +42,7 @@ export const footerBlogLinks = [
   {
     name: "Skills Directory",
     nameMsg: {
-      id: "8RFK9d" /* Skills Directory */,
+      id: "Skills Directory",
     },
     link: "/skills",
     icon: MagicWandIcon,
@@ -50,7 +50,7 @@ export const footerBlogLinks = [
   {
     name: "Self-Hosted AI Models",
     nameMsg: {
-      id: "WGghZo" /* Self-Hosted AI Models */,
+      id: "Self-Hosted AI Models",
     },
     link: "/self-hosted-ai",
     icon: ChipIcon,

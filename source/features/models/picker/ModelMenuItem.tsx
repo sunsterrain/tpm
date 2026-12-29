@@ -1,18 +1,16 @@
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { PlusIcon } from "../../../shared/icons/PlusIcon.tsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { ModelSelectionIconButton } from "../ui/ModelSelectionIconButton.tsx";
 import { MenuChoiceRow } from "../ui/MenuChoiceRow.tsx";
 import { ModelAndProviderIcons } from "../ModelAndProviderIcons.tsx";
 import { ModelCapabilityIndicators } from "../ModelCapabilityIndicators.tsx";
-import { ModelPickerDismissModelButton } from "./ModelPickerElements.tsx";
+
 import type { Model } from "../../../shared/types";
 
 interface ModelMenuItemProps {
@@ -42,83 +40,73 @@ export function ModelMenuItem({
           onSelect(modelInfo.id);
         }}
       >
-        <Row justify="start" gap="2" minZero>
-          <Row title={modelInfo.title} justify="start" gap="2" minZero>
+        <div className="flex items-center justify-start gap-2 min-w-0">
+          <div title={modelInfo.title} className="flex items-center justify-start gap-2 min-w-0">
             <ModelAndProviderIcons
               model={modelInfo.id}
               defaultURL={modelInfo.iconUrl}
               size="size6"
             />
-            <Paragraph title={modelInfo.title} truncate>
+            <p title={modelInfo.title} className="truncate">
               {modelInfo.title}
-            </Paragraph>
+            </p>
             {modelInfo.new && showNewBadge ? (
-              <Text scale="xs" weight="semibold" tone="successLight">
-                <Trans id="p6NueD" /* NEW */ />
-              </Text>
+              <span className="text-xs font-semibold text-green-500">
+                <Trans id="NEW" />
+              </span>
             ) : null}
-          </Row>
-        </Row>
-        <CenteredRow group gap="3">
+          </div>
+        </div>
+        <div className="flex items-center justify-center group gap-3">
           {onDismiss ? (
-            <Row
-              position="relative"
-              {...tooltip(
-                i18n._({
-                  id: "oGCy-V" /* Dismiss this model */,
-                }),
-              )}
-              align="none"
-            >
+            <div className="flex relative" {...tooltip(i18n._("Dismiss this model"))}>
               <ModelPickerDismissModelButton
                 data-element-id="model-picker-dismiss-model-button"
-                aria-label={i18n._({
-                  id: "LHvIwl" /* Dismiss {0} */,
-                  values: {
-                    0: modelInfo.title,
-                  },
+                aria-label={i18n._("Dismiss {0}", {
+                  0: modelInfo.title,
                 })}
                 onClick={(event) => {
                   event.stopPropagation();
                   onDismiss(modelInfo);
                 }}
               >
-                <CloseIcon size="4" />
+                <CloseIcon className="w-4 h-4" />
               </ModelPickerDismissModelButton>
               <div className="[@media(hover:none)]:hidden pointer-fine:group-hover:hidden peer-focus:hidden">
                 <ModelCapabilityIndicators modelInfo={modelInfo} />
               </div>
-            </Row>
+            </div>
           ) : (
             <ModelCapabilityIndicators modelInfo={modelInfo} />
           )}
           {onAddToSelection ? (
             <ModelSelectionIconButton
               data-element-id="model-picker-add-to-selection-button"
-              aria-label={i18n._({
-                id: "idM8Hu" /* Add {0} to selection */,
-                values: {
-                  0: modelInfo.title,
-                },
+              aria-label={i18n._("Add {0} to selection", {
+                0: modelInfo.title,
               })}
-              {...tooltip(
-                isMultiModelActive
-                  ? undefined
-                  : i18n._({
-                      id: "PGA9Wi" /* Activate multi-model */,
-                    }),
-              )}
-              layout="inlineCenter"
+              {...tooltip(isMultiModelActive ? undefined : i18n._("Activate multi-model"))}
+              className="inline-flex items-center justify-center"
               onClick={(event) => {
                 event.stopPropagation();
                 onAddToSelection(modelInfo.id);
               }}
             >
-              <PlusIcon size="4" />
+              <PlusIcon className="w-4 h-4" />
             </ModelSelectionIconButton>
           ) : null}
-        </CenteredRow>
+        </div>
       </MenuChoiceRow>
     </MenuItem>
+  );
+}
+
+function ModelPickerDismissModelButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="menu"
+      className="peer opacity-0 pointer-events-none [@media(hover:none)]:static [@media(hover:none)]:opacity-100 [@media(hover:none)]:pointer-events-auto pointer-fine:group-hover:static pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:pointer-events-auto focus:static focus:opacity-100 focus:pointer-events-auto flex items-center justify-center top-0 end-0 md:p-1 md:rounded-md rounded-lg transition-colors p-2 aspect-square absolute focus-visible:outline-blue-600"
+      {...props}
+    />
   );
 }

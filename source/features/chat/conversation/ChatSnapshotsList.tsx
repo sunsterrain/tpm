@@ -1,6 +1,9 @@
+import { Button } from "../../../shared/ui/Button.tsx";
+
+import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
 import type { ChatSnapshot } from "../../../shared/types";
 import { CloudFilledIcon } from "../../../shared/icons/CloudFilledIcon.tsx";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEventHandler } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 import { SnapshotErrorTranslations } from "../../../i18n/SnapshotErrorTranslations.ts";
 import { formatBytes } from "../../../shared/utils/text.ts";
@@ -10,22 +13,11 @@ import { useHostedUser } from "../../account/HostedUserProvider.tsx";
 import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { CenteredEmptyState } from "../ui/CenteredEmptyState.tsx";
 import { SnapshotLoadingSpinner } from "../ui/SnapshotLoadingSpinner.tsx";
-import {
-  ChatSnapshotsCloudLoginButton,
-  ChatSnapshotsItem,
-  ChatSnapshotsListFrame,
-  ChatSnapshotsViewButton,
-  SnapshotDetailsRow,
-  SnapshotsLoadingRow,
-} from "./ChatSnapshotsListElements.tsx";
-import type { MouseEventHandler } from "react";
 
 interface ChatSnapshotsListProps {
   chatID: string | undefined;
@@ -94,37 +86,37 @@ export function ChatSnapshotsList({
   }, [chatID, hasCloudTokenPayload]);
   if (!hasCloudTokenPayload) {
     return (
-      <Stack layout="column" align="center" justify="center" gap="4" py="8" textAlign="center">
-        <Box fill="slate" padding="4" rounded="full">
-          <CloudFilledIcon size="8" tone="slate-400 | slate-500" />
-        </Box>
-        <Stack space="2">
-          <Paragraph weight="medium" tone="strong">
-            <Trans id="j1yyns" /* Cloud Sync Required */ />
-          </Paragraph>
-          <Paragraph scale="sm" tone="soft" maxWidth="xs">
-            <Trans
-              id="-sVqkY" /* Login with Cloud Sync to store backup and access chat history snapshots. */
-            />
-          </Paragraph>
-        </Stack>
+      <div className="flex flex-col items-center justify-center gap-4 py-8 text-center">
+        <div className="bg-slate-100 dark:bg-white/10 p-4 rounded-full">
+          <CloudFilledIcon className="w-8 h-8 text-slate-400 dark:text-slate-500" />
+        </div>
+        <div className="space-y-2">
+          <p className="font-medium text-slate-900 dark:text-white">
+            <Trans id="Cloud Sync Required" />
+          </p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs">
+            <Trans id="Login with Cloud Sync to store backup and access chat history snapshots." />
+          </p>
+        </div>
         {onRequestCloudLogin ? (
-          <ChatSnapshotsCloudLoginButton
+          <Button
+            variant="primaryFlat"
+            className="rounded-lg font-medium transition-colors text-sm px-4 py-2"
             data-element-id="chat-snapshots-cloud-login-button"
             type="button"
             onClick={onRequestCloudLogin}
           >
-            <Trans id="c8Vv2J" /* Login to Cloud Sync */ />
-          </ChatSnapshotsCloudLoginButton>
+            <Trans id="Login to Cloud Sync" />
+          </Button>
         ) : null}
-      </Stack>
+      </div>
     );
   }
   if (isLoading) {
     return (
-      <SnapshotsLoadingRow>
+      <div className="flex items-center justify-center py-8">
         <SnapshotLoadingSpinner />
-      </SnapshotsLoadingRow>
+      </div>
     );
   }
   if (errorMessage) {
@@ -137,60 +129,66 @@ export function ChatSnapshotsList({
   if (snapshots.length === 0) {
     return (
       <CenteredEmptyState>
-        <Paragraph scale="sm" tone="soft">
-          <Trans id="GPB6W-" /* No snapshots available for this chat yet. */ />
-        </Paragraph>
-        <Paragraph scale="xs" tone="faint">
-          <Trans
-            id="S1f7ll" /* Snapshots are automatically created when you sync your chats and kept for 30 days. */
-          />
-        </Paragraph>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
+          <Trans id="No snapshots available for this chat yet." />
+        </p>
+        <p className="text-xs text-slate-400 dark:text-slate-500">
+          <Trans id="Snapshots are automatically created when you sync your chats and kept for 30 days." />
+        </p>
       </CenteredEmptyState>
     );
   }
   return (
-    <Stack space="2">
-      <Box tone="soft" textSize="sm" px="2">
+    <div className="space-y-2">
+      <div className="text-slate-500 dark:text-slate-400 text-sm px-2">
         <Trans
-          id="GsuenF"
-          /* {0} snapshots available */ values={{
+          id="{0, plural, one {# snapshot available} other {# snapshots available}}"
+          values={{
             0: snapshots.length,
           }}
         />
-      </Box>
-      <ChatSnapshotsListFrame data-element-id="chat-snapshots-list">
+      </div>
+      <div
+        className="flex flex-col overflow-y-auto divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px]"
+        data-element-id="chat-snapshots-list"
+      >
         {snapshots.map((snapshot) => (
-          <ChatSnapshotsItem
+          <div
+            className="flex justify-between items-center py-2 px-2 gap-4 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors"
             data-element-id="chat-snapshots-item"
             data-element-key={snapshot.id}
             key={snapshot.id}
           >
-            <SnapshotDetailsRow>
-              <Text tone="strong" noShrink>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0 flex-1 text-sm">
+              <span className="text-slate-900 dark:text-white shrink-0">
                 {new Date(snapshot.createdAt).toLocaleString()}
-              </Text>
-              <Text tone="faint">•</Text>
-              <Text tone="soft">
+              </span>
+              <span className="text-slate-400 dark:text-slate-500">•</span>
+              <span className="text-slate-500 dark:text-slate-400">
                 <Trans
-                  id="7dDfMK"
-                  /* {0} messages */ values={{
+                  id="{0, plural, one {# message} other {# messages}}"
+                  values={{
                     0: snapshot.messagesCount || 0,
                   }}
                 />
-              </Text>
-              <Text tone="faint">•</Text>
-              <Text tone="soft">{formatBytes(snapshot.size || 0)}</Text>
-            </SnapshotDetailsRow>
-            <ChatSnapshotsViewButton
+              </span>
+              <span className="text-slate-400 dark:text-slate-500">•</span>
+              <span className="text-slate-500 dark:text-slate-400">
+                {formatBytes(snapshot.size || 0)}
+              </span>
+            </div>
+            <LinkButton
+              variant="linkHover"
+              className="font-medium transition-colors text-sm shrink-0 dark:hover:text-blue-300"
               data-element-id="chat-snapshots-view-button"
               type="button"
               onClick={() => onViewSnapshot?.(snapshot.id)}
             >
-              <Trans id="jpctdh" /* View */ />
-            </ChatSnapshotsViewButton>
-          </ChatSnapshotsItem>
+              <Trans id="View" />
+            </LinkButton>
+          </div>
         ))}
-      </ChatSnapshotsListFrame>
-    </Stack>
+      </div>
+    </div>
   );
 }

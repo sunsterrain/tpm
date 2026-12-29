@@ -1,6 +1,5 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function ProviderNameColumn(props: TextProps) {
-  return <Text grow gap="0.5" flex column truncate extraClassName="items-start" {...props} />;
+export function ProviderNameColumn(props: ComponentProps<"span">) {
+  return <span className="flex-1 gap-0.5 flex flex-col truncate items-start" {...props} />;
 }

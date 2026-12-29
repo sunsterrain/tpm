@@ -1,8 +1,8 @@
 import { Button } from "../../../shared/ui/Button.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { i18n } from "@lingui/core";
 import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.tsx";
 import type { RefObject } from "react";
 
@@ -20,89 +20,54 @@ export function AttachmentPageNavigation({
   pageCount,
 }: AttachmentPageNavigationProps) {
   return (
-    <Row
+    <div
       role="group"
-      aria-label={
-        isPresentation
-          ? i18n._({
-              id: "h_BvdS" /* Presentation slides */,
-            })
-          : i18n._({
-              id: "UqpbFs" /* Document pages */,
-            })
-      }
-      noShrink
-      textSize="sm"
+      aria-label={isPresentation ? i18n._("Presentation slides") : i18n._("Document pages")}
+      className="flex items-center shrink-0 text-sm"
     >
       <Button
         data-element-id="attachment-viewer-previous-page-button"
         type="button"
-        aria-label={
-          isPresentation
-            ? i18n._({
-                id: "Bi9a68" /* Previous slide */,
-              })
-            : i18n._({
-                id: "aHKcKc" /* Previous page */,
-              })
-        }
+        aria-label={isPresentation ? i18n._("Previous slide") : i18n._("Previous page")}
         disabled={pageNumber === 1}
         onClick={() => pdfViewerRef.current?.scrollToPage(pageNumber - 1)}
         variant="tabBase"
         tabState="idle"
-        w="8"
-        disabledOpacity="30"
+        className="w-8 disabled:opacity-30"
       >
-        <ChevronLeftIcon size="4" />
+        <ChevronLeftIcon className="w-4 h-4" />
       </Button>
-      <Text
+      <span
         aria-live="polite"
         aria-label={
           isPresentation
-            ? i18n._({
-                id: "SDtLi0" /* Slide {pageNumber} of {pageCount} */,
-                values: {
-                  pageNumber,
-                  pageCount,
-                },
+            ? i18n._("Slide {pageNumber} of {pageCount}", {
+                pageNumber,
+                pageCount,
               })
-            : i18n._({
-                id: "h8AO0f" /* Page {pageNumber} of {pageCount} */,
-                values: {
-                  pageNumber,
-                  pageCount,
-                },
+            : i18n._("Page {pageNumber} of {pageCount}", {
+                pageNumber,
+                pageCount,
               })
         }
-        nowrap
-        tabular
-        px="1"
+        className="whitespace-nowrap tabular-nums px-1"
       >
         {pageNumber}
         {" / "}
         {pageCount}
-      </Text>
+      </span>
       <Button
         data-element-id="attachment-viewer-next-page-button"
         type="button"
-        aria-label={
-          isPresentation
-            ? i18n._({
-                id: "78JEJ2" /* Next slide */,
-              })
-            : i18n._({
-                id: "_dqduX" /* Next page */,
-              })
-        }
+        aria-label={isPresentation ? i18n._("Next slide") : i18n._("Next page")}
         disabled={pageNumber === pageCount}
         onClick={() => pdfViewerRef.current?.scrollToPage(pageNumber + 1)}
         variant="tabBase"
         tabState="idle"
-        w="8"
-        disabledOpacity="30"
+        className="w-8 disabled:opacity-30"
       >
-        <ChevronRightIcon size="4" />
+        <ChevronRightIcon className="w-4 h-4" />
       </Button>
-    </Row>
+    </div>
   );
 }

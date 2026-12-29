@@ -3,15 +3,8 @@ import { StyledTextarea } from "../../../shared/ui/StyledTextarea.tsx";
 import { useId } from "react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import type { FieldLabelProps } from "../../../shared/ui/FieldLabel.tsx";
 
-function OutputCustomInstructionsSettingTitle(props: FieldLabelProps) {
-  return <FieldLabel tone="strong" scale="base" weight="semibold" leading="normal" {...props} />;
-}
+import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
 
 interface OutputCustomInstructionsSettingContainerProps {
   outputCustomInstructions: string;
@@ -27,14 +20,21 @@ export function OutputCustomInstructionsSettingContainer({
   const id = useId();
   const hasCustomInstructions = outputCustomInstructions.trim() !== "";
   return (
-    <Column data-element-id="output-custom-instructions-setting-container" gapY="1">
-      <Row data-element-id="output-custom-instructions-setting-header" justify="start" gap="2">
-        <OutputCustomInstructionsSettingTitle
+    <div
+      data-element-id="output-custom-instructions-setting-container"
+      className="flex flex-col gap-y-1"
+    >
+      <div
+        data-element-id="output-custom-instructions-setting-header"
+        className="flex items-center justify-start gap-2"
+      >
+        <label
+          className="dark:text-white text-slate-900 text-base font-semibold leading-normal"
           data-element-id="output-custom-instructions-setting-title"
           htmlFor={id}
         >
-          <Trans id="FRVFFv" /* Custom instructions */ />
-        </OutputCustomInstructionsSettingTitle>
+          <Trans id="Custom instructions" />
+        </label>
         {hasCustomInstructions ? (
           <>
             <StatusDot tone="attention" />
@@ -45,14 +45,13 @@ export function OutputCustomInstructionsSettingContainer({
                 setOutputCustomInstructions("");
               }}
               variant="linkSoft"
-              weight="semibold"
-              scale="sm"
+              className="font-semibold text-sm"
             >
-              <Trans id="OfhWJH" /* Reset */ />
+              <Trans id="Reset" />
             </LinkButton>
           </>
         ) : null}
-      </Row>
+      </div>
       <StyledTextarea
         id={id}
         data-element-id="output-custom-instructions-setting-input"
@@ -62,11 +61,9 @@ export function OutputCustomInstructionsSettingContainer({
         onChange={(event) => {
           setOutputCustomInstructions(event.target.value);
         }}
-        placeholder={i18n._({
-          id: "FvU5-c" /* For example: Use British spelling and keep answers under 200 words. */,
-        })}
+        placeholder={i18n._("For example: Use British spelling and keep answers under 200 words.")}
         className="py-2"
       />
-    </Column>
+    </div>
   );
 }

@@ -1,18 +1,9 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LandingFadeSlide(props: StackProps) {
+export function LandingFadeSlide({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Box
-      position="absolute"
-      rounded="2xl"
-      mx="auto"
-      overflow="hidden"
-      fill="slatePlain"
-      edges="all"
-      transition="opacity"
-      duration="300"
-      className="aspect-[1420/1080]"
+    <div
+      className={`absolute rounded-2xl mx-auto overflow-hidden bg-slate-200 inset-0 transition-opacity duration-300 aspect-[1420/1080] ${className ?? ""}`}
       {...props}
     />
   );

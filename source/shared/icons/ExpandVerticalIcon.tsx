@@ -1,7 +1,9 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
-type ExpandVerticalIconProps = Omit<SvgIconProps, "fill" | "secondaryfill" | "width" | "height"> & {
+type ExpandVerticalIconProps = Omit<
+  ComponentProps<"svg">,
+  "fill" | "secondaryfill" | "width" | "height"
+> & {
   fill?: string;
   secondaryfill?: string;
   width?: string;
@@ -17,7 +19,13 @@ export const ExpandVerticalIcon = function ({
 }: ExpandVerticalIconProps) {
   secondaryfill = secondaryfill || fill;
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill={fill}>
         <polyline
           fill="none"
@@ -58,6 +66,6 @@ export const ExpandVerticalIcon = function ({
           y2="10.75"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

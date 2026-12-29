@@ -1,515 +1,515 @@
 export const featureGroups = [
   {
     name: {
-      id: "DlwTHg" /* Organization & Management */,
+      id: "Organization & Management",
     },
     type: "group",
   },
   {
     name: {
-      id: "580uL_" /* 📂 Project folders */,
+      id: "📂 Project folders",
     },
   },
   {
     name: {
-      id: "_L3Ytj" /* 📌 Pin favorite chats */,
+      id: "📌 Pin favorite chats",
     },
   },
   {
     name: {
-      id: "KGidrl" /* 🗑️ Bulk delete/archive chats */,
+      id: "🗑️ Bulk delete/archive chats",
     },
   },
   {
     name: {
-      id: "TTmYUg" /* 🏷️ Tags management */,
+      id: "🏷️ Tags management",
     },
   },
   {
     name: {
-      id: "VBELIf" /* 🧨 Dynamic context for projects */,
+      id: "🧨 Dynamic context for projects",
     },
   },
   {
     name: {
-      id: "i3V6DV" /* AI Models & Integration */,
-    },
-    type: "group",
-  },
-  {
-    name: {
-      id: "hQBmv7" /* 🔄 Auto update latest AI */,
-    },
-  },
-  {
-    name: {
-      id: "GY5MHh" /* 🤖 Custom AI models */,
-    },
-  },
-  {
-    name: {
-      id: "4H55Jh" /* ☁️ Azure OpenAI support */,
-    },
-  },
-  {
-    name: {
-      id: "zr0y3D" /* 🔌 OpenRouter integration */,
-    },
-  },
-  {
-    name: {
-      id: "0WnWj-" /* 🔚 Custom endpoints & proxy */,
-    },
-  },
-  {
-    name: {
-      id: "OMmD04" /* 🎯 Fine-tuning models support */,
-    },
-  },
-  {
-    name: {
-      id: "kRthal" /* 🛡️ Safety settings for Gemini */,
-    },
-  },
-  {
-    name: {
-      id: "a8S0wH" /* 🧠 Reasoning effort control */,
-    },
-  },
-  {
-    name: {
-      id: "gVrMm-" /* 🔥 Fireworks AI integration */,
-    },
-  },
-  {
-    name: {
-      id: "ImdGuC" /* ✅ Domain check integration */,
-    },
-  },
-  {
-    name: {
-      id: "geojDr" /* 🔍 Google/Kagi/Brave for search */,
-    },
-  },
-  {
-    name: {
-      id: "6szHG8" /* Chat Experience */,
+      id: "AI Models & Integration",
     },
     type: "group",
   },
   {
     name: {
-      id: "FPNTqG" /* ⚡ Stream AI responses support */,
+      id: "🔄 Auto update latest AI",
     },
   },
   {
     name: {
-      id: "pZdHpK" /* ⚡️ Parallel chat support */,
+      id: "🤖 Custom AI models",
     },
   },
   {
     name: {
-      id: "OPARmb" /* 🔀 Fork chat feature */,
+      id: "☁️ Azure OpenAI support",
     },
   },
   {
     name: {
-      id: "Gt1w3P" /* 🕒 Message timestamp display */,
+      id: "🔌 OpenRouter integration",
     },
   },
   {
     name: {
-      id: "zJeW4w" /* 🧹 Clear chat context */,
+      id: "🔚 Custom endpoints & proxy",
     },
   },
   {
     name: {
-      id: "VNi6Vg" /* 🔁 Reset/Stop chat function */,
+      id: "🎯 Fine-tuning models support",
     },
   },
   {
     name: {
-      id: "G2e0gy" /* ✏️ Edit message function */,
+      id: "🛡️ Safety settings for Gemini",
     },
   },
   {
     name: {
-      id: "x_kj0R" /* 💭 Conversation starter templates */,
+      id: "🧠 Reasoning effort control",
     },
   },
   {
     name: {
-      id: "oimjU6" /* 📍 Pin favorite messages */,
+      id: "🔥 Fireworks AI integration",
     },
   },
   {
     name: {
-      id: "sgzALx" /* 🔔 Sound notification */,
+      id: "✅ Domain check integration",
     },
   },
   {
     name: {
-      id: "FyIWt0" /* Document & File Handling */,
-    },
-    type: "group",
-  },
-  {
-    name: {
-      id: "9cVj32" /* 📄 Chat with PDF */,
+      id: "🔍 Google/Kagi/Brave for search",
     },
   },
   {
     name: {
-      id: "79j7Fe" /* 📥 Upload various file types */,
-    },
-  },
-  {
-    name: {
-      id: "l4r9Gj" /* 🎥 Chat with videos */,
-    },
-  },
-  {
-    name: {
-      id: "5Xvsu0" /* 📚 Upload files for AI agents */,
-    },
-  },
-  {
-    name: {
-      id: "QFm4bJ" /* 📊 Upload XLSX files */,
-    },
-  },
-  {
-    name: {
-      id: "ZgPEC-" /* 📋 RAG (Retrieval Augmented Generation) */,
-    },
-  },
-  {
-    name: {
-      id: "ffIOYu" /* Voice & Audio */,
+      id: "Chat Experience",
     },
     type: "group",
   },
   {
     name: {
-      id: "0GJWp-" /* 🎤 Multi-language voice input */,
+      id: "⚡ Stream AI responses support",
     },
   },
   {
     name: {
-      id: "M5RNvP" /* 🗣️ TTS via ElevenLabs */,
+      id: "⚡️ Parallel chat support",
     },
   },
   {
     name: {
-      id: "rRsS4T" /* 🔊 OpenAI TTS */,
+      id: "🔀 Fork chat feature",
     },
   },
   {
     name: {
-      id: "LQ3v8l" /* 🎵 Custom voice creation */,
+      id: "🕒 Message timestamp display",
     },
   },
   {
     name: {
-      id: "_jxA_j" /* 🎧 Upload audios for transcription */,
+      id: "🧹 Clear chat context",
     },
   },
   {
     name: {
-      id: "ksy5fc" /* 🎙️ Azure Whisper for STT */,
+      id: "🔁 Reset/Stop chat function",
     },
   },
   {
     name: {
-      id: "5K5k-o" /* 🗩 Groq Whisper for STT */,
+      id: "✏️ Edit message function",
     },
   },
   {
     name: {
-      id: "G5iHy6" /* 💻 Local Whisper setup */,
+      id: "💭 Conversation starter templates",
     },
   },
   {
     name: {
-      id: "Wsjt1s" /* Customization & Settings */,
-    },
-    type: "group",
-  },
-  {
-    name: {
-      id: "JWCqoK" /* 🌙 Beautiful dark mode */,
+      id: "📍 Pin favorite messages",
     },
   },
   {
     name: {
-      id: "yNGt-u" /* 🌡️ Temperature settings */,
+      id: "🔔 Sound notification",
     },
   },
   {
     name: {
-      id: "WU7WSG" /* ⚙️ Custom parameters for models */,
-    },
-  },
-  {
-    name: {
-      id: "PMACeY" /* ⌨️ Customize keyboard shortcuts */,
-    },
-  },
-  {
-    name: {
-      id: "Zvm2ed" /* 📝 Change text size */,
-    },
-  },
-  {
-    name: {
-      id: "jxm8HN" /* ↔️ Customize sidebar width */,
-    },
-  },
-  {
-    name: {
-      id: "dq8iv_" /* 🎨 Change theme for sidebar */,
-    },
-  },
-  {
-    name: {
-      id: "aZKz3k" /* 👥 Multiple profiles setup */,
-    },
-  },
-  {
-    name: {
-      id: "uv4G2Q" /* Plugins & Extensions */,
+      id: "Document & File Handling",
     },
     type: "group",
   },
   {
     name: {
-      id: "KymPpR" /* 🔍 Web search plugin */,
+      id: "📄 Chat with PDF",
     },
   },
   {
     name: {
-      id: "E2U2Ml" /* 🖼️ Image search plugin */,
+      id: "📥 Upload various file types",
     },
   },
   {
     name: {
-      id: "n3EdTs" /* 🎭 Dall-E 3 */,
+      id: "🎥 Chat with videos",
     },
   },
   {
     name: {
-      id: "IEc07d" /* 🎴 Stable Diffusion v3 */,
+      id: "📚 Upload files for AI agents",
     },
   },
   {
     name: {
-      id: "pHstfb" /* 📱 Web page reader */,
+      id: "📊 Upload XLSX files",
     },
   },
   {
     name: {
-      id: "g-ZfQa" /* 📰 Market news */,
+      id: "📋 RAG (Retrieval Augmented Generation)",
     },
   },
   {
     name: {
-      id: "-hyKlO" /* 🔆 Azure AI search */,
-    },
-  },
-  {
-    name: {
-      id: "dTKBpA" /* 🔎 Perplexity search */,
-    },
-  },
-  {
-    name: {
-      id: "VXD6DT" /* 📊 Powerpoint generator */,
-    },
-  },
-  {
-    name: {
-      id: "ljqPnu" /* 📜 Word generator */,
-    },
-  },
-  {
-    name: {
-      id: "PjOLp4" /* 📉 Mermaid diagram */,
-    },
-  },
-  {
-    name: {
-      id: "ufsJgF" /* 🖌️ Interactive canvas */,
-    },
-  },
-  {
-    name: {
-      id: "bn26bC" /* 🧩 Browser extension support */,
-    },
-  },
-  {
-    name: {
-      id: "keAM3a" /* 🔧 Multi-function plugins support */,
-    },
-  },
-  {
-    name: {
-      id: "8Fm_sD" /* 🔍 Deep Research plugin */,
-    },
-  },
-  {
-    name: {
-      id: "mq-3NK" /* Sharing & Export */,
+      id: "Voice & Audio",
     },
     type: "group",
   },
   {
     name: {
-      id: "k6UO3D" /* 📤 Export/import chats */,
+      id: "🎤 Multi-language voice input",
     },
   },
   {
     name: {
-      id: "CKCyvH" /* 📋 Quick share chats */,
+      id: "🗣️ TTS via ElevenLabs",
     },
   },
   {
     name: {
-      id: "bhvKZQ" /* 💾 Export settings to JSON */,
+      id: "🔊 OpenAI TTS",
     },
   },
   {
     name: {
-      id: "_KI8fQ" /* 📨 Export multi-chats as JSON */,
+      id: "🎵 Custom voice creation",
     },
   },
   {
     name: {
-      id: "uHkL3b" /* AI Agents */,
-    },
-    type: "group",
-  },
-  {
-    name: {
-      id: "NBWfZ7" /* 🦾 Pre-built AI agent library */,
+      id: "🎧 Upload audios for transcription",
     },
   },
   {
     name: {
-      id: "2xfzyo" /* 🔳 Assign plugins */,
+      id: "🎙️ Azure Whisper for STT",
     },
   },
   {
     name: {
-      id: "Q08hTw" /* 🎚️ Add custom parameters */,
+      id: "🗩 Groq Whisper for STT",
     },
   },
   {
     name: {
-      id: "7Ikhbw" /* 📧 Assign AI agents to Projects */,
+      id: "💻 Local Whisper setup",
     },
   },
   {
     name: {
-      id: "MqJtNb" /* Prompt Library */,
+      id: "Customization & Settings",
     },
     type: "group",
   },
   {
     name: {
-      id: "49qk0T" /* 🌟 50+ community prompts */,
+      id: "🌙 Beautiful dark mode",
     },
   },
   {
     name: {
-      id: "KtKiRy" /* 🔧 Add template variables */,
+      id: "🌡️ Temperature settings",
     },
   },
   {
     name: {
-      id: "fWhGn3" /* ⛓️ Workflow by Prompt Chaining */,
+      id: "⚙️ Custom parameters for models",
     },
   },
   {
     name: {
-      id: "vZCZAm" /* 🤖 Mention AI agents */,
+      id: "⌨️ Customize keyboard shortcuts",
     },
   },
   {
     name: {
-      id: "VYvzgU" /* Cost & Performance */,
-    },
-    type: "group",
-  },
-  {
-    name: {
-      id: "fXKoQM" /* 💰 Cost estimation */,
+      id: "📝 Change text size",
     },
   },
   {
     name: {
-      id: "QLUQHe" /* 📊 Token usage tracking */,
+      id: "↔️ Customize sidebar width",
     },
   },
   {
     name: {
-      id: "o2qbLF" /* 📏 Context length indicator */,
+      id: "🎨 Change theme for sidebar",
     },
   },
   {
     name: {
-      id: "5SD_NS" /* ⚗️ Max token setting */,
+      id: "👥 Multiple profiles setup",
     },
   },
   {
     name: {
-      id: "OHFSRx" /* 🧮 Cost estimation calculator */,
-    },
-  },
-  {
-    name: {
-      id: "GOgnqE" /* 🧠 Prompt Caching */,
-    },
-  },
-  {
-    name: {
-      id: "YMBbMK" /* Security and Privacy */,
+      id: "Plugins & Extensions",
     },
     type: "group",
   },
   {
     name: {
-      id: "gfYYlw" /* 🏠 Local private by default */,
+      id: "🔍 Web search plugin",
     },
   },
   {
     name: {
-      id: "O-46Ys" /* 🔐 API key encryption */,
+      id: "🖼️ Image search plugin",
     },
   },
   {
     name: {
-      id: "lxcZN-" /* 🛡️ No chats used for training */,
+      id: "🎭 Dall-E 3",
     },
   },
   {
     name: {
-      id: "Emme6O" /* Cloud & Sync */,
+      id: "🎴 Stable Diffusion v3",
+    },
+  },
+  {
+    name: {
+      id: "📱 Web page reader",
+    },
+  },
+  {
+    name: {
+      id: "📰 Market news",
+    },
+  },
+  {
+    name: {
+      id: "🔆 Azure AI search",
+    },
+  },
+  {
+    name: {
+      id: "🔎 Perplexity search",
+    },
+  },
+  {
+    name: {
+      id: "📊 Powerpoint generator",
+    },
+  },
+  {
+    name: {
+      id: "📜 Word generator",
+    },
+  },
+  {
+    name: {
+      id: "📉 Mermaid diagram",
+    },
+  },
+  {
+    name: {
+      id: "🖌️ Interactive canvas",
+    },
+  },
+  {
+    name: {
+      id: "🧩 Browser extension support",
+    },
+  },
+  {
+    name: {
+      id: "🔧 Multi-function plugins support",
+    },
+  },
+  {
+    name: {
+      id: "🔍 Deep Research plugin",
+    },
+  },
+  {
+    name: {
+      id: "Sharing & Export",
     },
     type: "group",
   },
   {
     name: {
-      id: "4Iu4ph" /* ⛅ Manage cloud storage */,
+      id: "📤 Export/import chats",
     },
   },
   {
     name: {
-      id: "cgZOwS" /* 📎 Include/exclude attachments in sync */,
+      id: "📋 Quick share chats",
     },
   },
   {
     name: {
-      id: "kx4l5l" /* 🔃 Auto-manage archived chats */,
+      id: "💾 Export settings to JSON",
+    },
+  },
+  {
+    name: {
+      id: "📨 Export multi-chats as JSON",
+    },
+  },
+  {
+    name: {
+      id: "AI Agents",
+    },
+    type: "group",
+  },
+  {
+    name: {
+      id: "🦾 Pre-built AI agent library",
+    },
+  },
+  {
+    name: {
+      id: "🔳 Assign plugins",
+    },
+  },
+  {
+    name: {
+      id: "🎚️ Add custom parameters",
+    },
+  },
+  {
+    name: {
+      id: "📧 Assign AI agents to Projects",
+    },
+  },
+  {
+    name: {
+      id: "Prompt Library",
+    },
+    type: "group",
+  },
+  {
+    name: {
+      id: "🌟 50+ community prompts",
+    },
+  },
+  {
+    name: {
+      id: "🔧 Add template variables",
+    },
+  },
+  {
+    name: {
+      id: "⛓️ Workflow by Prompt Chaining",
+    },
+  },
+  {
+    name: {
+      id: "🤖 Mention AI agents",
+    },
+  },
+  {
+    name: {
+      id: "Cost & Performance",
+    },
+    type: "group",
+  },
+  {
+    name: {
+      id: "💰 Cost estimation",
+    },
+  },
+  {
+    name: {
+      id: "📊 Token usage tracking",
+    },
+  },
+  {
+    name: {
+      id: "📏 Context length indicator",
+    },
+  },
+  {
+    name: {
+      id: "⚗️ Max token setting",
+    },
+  },
+  {
+    name: {
+      id: "🧮 Cost estimation calculator",
+    },
+  },
+  {
+    name: {
+      id: "🧠 Prompt Caching",
+    },
+  },
+  {
+    name: {
+      id: "Security and Privacy",
+    },
+    type: "group",
+  },
+  {
+    name: {
+      id: "🏠 Local private by default",
+    },
+  },
+  {
+    name: {
+      id: "🔐 API key encryption",
+    },
+  },
+  {
+    name: {
+      id: "🛡️ No chats used for training",
+    },
+  },
+  {
+    name: {
+      id: "Cloud & Sync",
+    },
+    type: "group",
+  },
+  {
+    name: {
+      id: "⛅ Manage cloud storage",
+    },
+  },
+  {
+    name: {
+      id: "📎 Include/exclude attachments in sync",
+    },
+  },
+  {
+    name: {
+      id: "🔃 Auto-manage archived chats",
     },
   },
 ];

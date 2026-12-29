@@ -45,7 +45,7 @@ export function ComposerSearchMenuButton({
       showCharacters={isChatFeatureEnabled("pickCharacters", chatFeatures) && !orgForcedCharacter}
       allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}
     >
-      <PlusIcon size="5" noShrink />
+      <PlusIcon className="w-5 h-5 shrink-0" />
     </SearchShortcutButton>
   );
 }

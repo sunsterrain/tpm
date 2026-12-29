@@ -1,4 +1,12 @@
-import type { Dispatch, SetStateAction } from "react";
+import {
+  type Dispatch,
+  type SetStateAction,
+  type KeyboardEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { PromptEditorTitleBar } from "./PromptEditorTitleBar.tsx";
 import { PromptDetailsFields } from "./PromptDetailsFields.tsx";
 import { PromptOrganizationFields } from "./PromptOrganizationFields.tsx";
@@ -8,11 +16,6 @@ import { EMPTY_TAGS, EMPTY_USER_TAGS } from "./promptsPageHelpers.ts";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-
-import { PromptDetailsSection } from "./PromptFormElements.tsx";
-import type { KeyboardEvent } from "react";
 
 interface PromptEditorProps {
   promptItem: Record<string, any> | null | undefined;
@@ -65,11 +68,7 @@ export function PromptEditor({
   const [draftTags, setDraftTags] = useState(
     promptItem?.userTags?.map((userTag: any) => ({
       id: userTag,
-      name:
-        userGroupsByID[userTag]?.title ||
-        translate({
-          id: "cMI3m3" /* (Deleted Group) */,
-        }),
+      name: userGroupsByID[userTag]?.title || translate("(Deleted Group)"),
     })) || EMPTY_USER_TAGS,
   );
   const [favoritedAt, setFavoritedAt] = useState(promptItem?.favoritedAt || "");
@@ -81,16 +80,8 @@ export function PromptEditor({
   }, []);
   const submitPrompt = async () => {
     if (!title || !prompt) {
-      setErrorMessage(
-        translate({
-          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
-        }),
-      );
-      toast.error(
-        translate({
-          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
-        }),
-      );
+      setErrorMessage(translate("Title and prompt cannot be empty!"));
+      toast.error(translate("Title and prompt cannot be empty!"));
       return;
     }
     await onAdd({
@@ -114,16 +105,8 @@ export function PromptEditor({
   };
   const savePrompt = async () => {
     if (!title || !prompt) {
-      setErrorMessage(
-        translate({
-          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
-        }),
-      );
-      toast.error(
-        translate({
-          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
-        }),
-      );
+      setErrorMessage(translate("Title and prompt cannot be empty!"));
+      toast.error(translate("Title and prompt cannot be empty!"));
       return;
     }
     onUpdate({
@@ -153,17 +136,11 @@ export function PromptEditor({
       savePrompt();
     }
   };
-  const firstExampleVariable = `{{${translate({
-    id: "099VRC" /* field 1 */,
-  })}}}`;
-  const secondExampleVariable = `{{${translate({
-    id: "wWlkWH" /* field 2 */,
-  })}}}`;
-  const customExampleVariable = `{{${translate({
-    id: "I8e-C7" /* or anything */,
-  })}}}`;
+  const firstExampleVariable = `{{${translate("field 1")}}}`;
+  const secondExampleVariable = `{{${translate("field 2")}}}`;
+  const customExampleVariable = `{{${translate("or anything")}}}`;
   return (
-    <ContainerBox>
+    <div className="@container">
       <PromptEditorTitleBar
         editorHeaderClassName={editorHeaderClassName}
         title={title}
@@ -176,10 +153,8 @@ export function PromptEditor({
         submitPrompt={submitPrompt}
         onCancel={onCancel}
       />
-      <PromptDetailsSection
-        pt="24"
-        columnsAt640="2"
-        className={joinClassNames("@[640px]:pt-4", editorContentClassName)}
+      <div
+        className={`grid gap-8 pb-10 px-4 sm:px-6 pt-24 @[640px]:grid-cols-2 ${joinClassNames("@[640px]:pt-4", editorContentClassName) ?? ""}`}
       >
         <PromptDetailsFields
           inputRef={inputRef}
@@ -208,7 +183,7 @@ export function PromptEditor({
           draftTags={draftTags}
           orgUserGroups={orgUserGroups}
         />
-      </PromptDetailsSection>
-    </ContainerBox>
+      </div>
+    </div>
   );
 }

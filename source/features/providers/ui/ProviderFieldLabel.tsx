@@ -1,14 +1,9 @@
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import type { FieldLabelProps } from "../../../shared/ui/FieldLabel.tsx";
+import type { ComponentProps } from "react";
 
-export function ProviderFieldLabel(props: FieldLabelProps) {
+export function ProviderFieldLabel(props: ComponentProps<"label">) {
   return (
-    <FieldLabel
-      tone="strong"
-      scale="sm"
-      weight="semibold"
-      leading="5"
-      className="antialiased"
+    <label
+      className="dark:text-white text-slate-900 text-sm font-semibold leading-5 antialiased"
       {...props}
     />
   );

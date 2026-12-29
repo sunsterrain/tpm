@@ -1,16 +1,12 @@
-import { MenuPanel } from "../../../shared/ui/MenuPanel.tsx";
-import type { MenuPanelProps } from "../../../shared/ui/MenuPanel.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { MenuPanel, type MenuPanelProps } from "../../../shared/ui/MenuPanel.tsx";
 
 export function EditorMenuPanel(props: MenuPanelProps) {
   return (
     <MenuPanel
       surface="editor"
-      rounded="md"
-      padding="1"
-      offset="1"
-      layer="80"
-      scroll="hidden"
       {...props}
+      className={joinClassNames("rounded-md p-1 mt-1 z-[80] overflow-hidden", props.className)}
     />
   );
 }

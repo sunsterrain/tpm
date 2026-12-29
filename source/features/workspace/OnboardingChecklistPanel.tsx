@@ -1,19 +1,11 @@
-import { OnboardingStepsArea } from "./OnboardingChecklistPanelElements.tsx";
-import { OnboardingPanelFrame } from "./OnboardingChecklistPanelElements.tsx";
-import { OnboardingProgressTrack } from "./OnboardingChecklistPanelElements.tsx";
-import { OnboardingDismissButton } from "./OnboardingChecklistPanelElements.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  OnboardingWelcome,
-  OnboardingWelcomeRow,
-  ChecklistProgressFill,
-  OnboardingChecklistStepButton,
-  CompletedText,
-} from "./OnboardingChecklistElements.tsx";
+import type { ReactNode, ComponentProps, Dispatch, MouseEventHandler, SetStateAction } from "react";
+import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { Trans } from "@lingui/react";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.tsx";
 import { CollapseDiagonalIcon } from "../../shared/icons/CollapseDiagonalIcon.tsx";
 import { i18n } from "@lingui/core";
@@ -21,7 +13,6 @@ import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 import ConfettiExplosion from "react-confetti-explosion";
 import { ExpandDiagonalIcon } from "../../shared/icons/ExpandDiagonalIcon.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 function getStepLook({ isDone, followsAppTheme }: { isDone: boolean; followsAppTheme: boolean }) {
   if (isDone) return { circle: "bg-green-600", tick: "text-white" };
@@ -40,17 +31,11 @@ interface OnboardingStepMarkProps {
 function OnboardingStepMark({ isDone, followsAppTheme, label }: OnboardingStepMarkProps) {
   const look = getStepLook({ isDone, followsAppTheme });
   return (
-    <Text
-      layout="inlineRow"
-      rounded="full"
-      padding="1"
-      transition="colors"
-      h="22px"
-      justify="start"
-      className={look.circle}
+    <span
+      className={`inline-flex items-center rounded-full p-1 transition-colors h-[22px] justify-start ${look.circle ?? ""}`}
     >
-      <CheckIcon size="3.5" className={look.tick} aria-label={label} />
-    </Text>
+      <CheckIcon className={joinClassNames("w-3.5 h-3.5", look.tick)} aria-label={label} />
+    </span>
   );
 }
 
@@ -67,54 +52,40 @@ function OnboardingChecklistHeader({
   onDismiss,
 }: OnboardingChecklistHeaderProps) {
   return (
-    <OnboardingWelcome>
-      <OnboardingWelcomeRow>
-        <Box textSize="3xl" shrinkNone>
-          👋
-        </Box>
-        <Stack fullWidth space="1" minZero>
-          <Box
-            textSize="sm"
-            weight="semibold"
-            truncate
-            leading="5"
-            tone={followsAppTheme ? "strong" : "white"}
+    <div className="w-full justify-between items-start gap-1 inline-flex overflow-visible">
+      <div className="flex items-center justify-start gap-2 flex-shrink min-w-0">
+        <div className="text-3xl flex-shrink-0">👋</div>
+        <div className="w-full space-y-1 min-w-0">
+          <div
+            className={`text-sm font-semibold truncate leading-5 ${followsAppTheme ? "text-slate-900 dark:text-white" : "text-white"}`}
           >
-            <Trans id="goIoni" /* Welcome to TypingMind! */ />
-          </Box>
-          <Box
-            textSize="xs"
-            weight="normal"
-            truncate
-            leading="4"
-            tone={followsAppTheme ? "body" : "slate-400"}
+            <Trans id="Welcome to TypingMind!" />
+          </div>
+          <div
+            className={`text-xs font-normal truncate leading-4 ${followsAppTheme ? "text-slate-600 dark:text-slate-400" : "text-slate-400"}`}
           >
-            <Trans id="EYsqrj" /* Start your journey here */ />
-          </Box>
-        </Stack>
-      </OnboardingWelcomeRow>
-      <CenteredRow gapX="0.5" shrinkNone overflow="visible">
+            <Trans id="Start your journey here" />
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center justify-center gap-x-0.5 flex-shrink-0 overflow-visible">
         <SidebarThemedIconButton
           data-element-id="onboarding-checklist-minimize-button"
           onClick={onMinimize}
           icon={CollapseDiagonalIcon}
           size="small"
-          aria-label={i18n._({
-            id: "3TSz9S" /* Minimize */,
-          })}
+          aria-label={i18n._("Minimize")}
         />
         <OnboardingDismissButton
           data-element-id="onboarding-checklist-close-button"
-          aria-label={i18n._({
-            id: "gmid3w" /* Close the onboarding checklist */,
-          })}
+          aria-label={i18n._("Close the onboarding checklist")}
           onConfirmed={onDismiss}
           followsAppTheme={followsAppTheme}
         >
-          <CloseIcon size="5" sizeMd="4" />
+          <CloseIcon className="w-5 h-5 md:w-4 md:h-4" />
         </OnboardingDismissButton>
-      </CenteredRow>
-    </OnboardingWelcome>
+      </div>
+    </div>
   );
 }
 
@@ -132,38 +103,24 @@ function OnboardingChecklistStep({ item, isLast, followsAppTheme }: OnboardingCh
       disabled={item.value}
       onClick={item.action}
     >
-      <CompletedText>
+      <span className="inline-flex items-center gap-0.5 justify-start flex-col self-stretch pb-0.5">
         <OnboardingStepMark
           isDone={item.value}
           followsAppTheme={followsAppTheme}
-          label={
-            item.value
-              ? i18n._({
-                  id: "qqWcBV" /* Completed */,
-                })
-              : i18n._({
-                  id: "tHgS4B" /* Not completed yet */,
-                })
-          }
+          label={item.value ? i18n._("Completed") : i18n._("Not completed yet")}
         />
         {isLast ? null : <OnboardingProgressTrack followsAppTheme={followsAppTheme} />}
-      </CompletedText>
-      <Text
-        scale="sm"
-        weight="normal"
-        transition="colors"
-        leading="5"
-        pb={isLast ? undefined : "5"}
-        tone={followsAppTheme ? "strong" : "white"}
-        className="group-hover:opacity-65"
+      </span>
+      <span
+        className={`text-sm font-normal transition-colors leading-5 group-hover:opacity-65 ${isLast ? "" : "pb-5"} ${followsAppTheme ? "text-slate-900 dark:text-white" : "text-white"}`}
       >
         <Trans
-          id="J_hVSQ"
-          /* {0} */ values={{
+          id="{0}"
+          values={{
             0: item.name,
           }}
         />
-      </Text>
+      </span>
     </OnboardingChecklistStepButton>
   );
 }
@@ -188,7 +145,7 @@ export function OnboardingChecklistPanel({
   checklistItems,
 }: OnboardingChecklistPanelProps) {
   return (
-    <Stack padding="2">
+    <div className="p-2">
       <OnboardingPanelFrame isCollapsed={isCollapsed} followsAppTheme={followsAppTheme}>
         {isCollapsed ? null : (
           <OnboardingChecklistHeader
@@ -197,19 +154,20 @@ export function OnboardingChecklistPanel({
             onDismiss={() => setDismissedOnboarding(true)}
           />
         )}
-        <CenteredRow gap="2">
+        <div className="flex items-center justify-center gap-2">
           <OnboardingStepsArea followsAppTheme={followsAppTheme}>
-            <ChecklistProgressFill
+            <div
+              className="rounded-full bg-green-600 transition-all h-2 duration-[4000ms]"
               style={{
                 width: `${completedPercent}%`,
               }}
             >
               {hasJustCompleted ? (
-                <CenteredRow fullWidth h="0">
+                <div className="flex items-center justify-center w-full h-0">
                   <ConfettiExplosion zIndex={"1000" as any} />
-                </CenteredRow>
+                </div>
               ) : null}
-            </ChecklistProgressFill>
+            </div>
           </OnboardingStepsArea>
           {isCollapsed ? (
             <SidebarThemedIconButton
@@ -217,13 +175,11 @@ export function OnboardingChecklistPanel({
               onClick={() => setIsCollapsed(!isCollapsed)}
               icon={ExpandDiagonalIcon}
               size="small"
-              aria-label={i18n._({
-                id: "1A3EXy" /* Expand */,
-              })}
+              aria-label={i18n._("Expand")}
               className="cursor-default"
             />
           ) : null}
-        </CenteredRow>
+        </div>
         {isCollapsed ? null : (
           <div>
             {checklistItems.map((item, index) => (
@@ -237,6 +193,83 @@ export function OnboardingChecklistPanel({
           </div>
         )}
       </OnboardingPanelFrame>
-    </Stack>
+    </div>
+  );
+}
+
+function OnboardingChecklistStepButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-full inline-flex gap-2 w-full text-start cursor-default group justify-start focus:outline-0 items-start transition"
+      {...props}
+    />
+  );
+}
+
+type OnboardingDismissButtonProps = { children?: ReactNode } & Omit<
+  NonNullable<ComponentProps<typeof ConfirmationButton>>,
+  "followsAppTheme"
+> & {
+    followsAppTheme: boolean;
+  };
+
+function OnboardingDismissButton({ followsAppTheme, ...props }: OnboardingDismissButtonProps) {
+  return (
+    <ConfirmationButton
+      className={joinClassNames(
+        "p-2 md:p-1 rounded-lg md:rounded-md justify-center items-center inline-flex cursor-default focus-visible:outline-blue-600 transition-colors text-sm",
+        followsAppTheme
+          ? "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500"
+          : "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400",
+      )}
+      {...props}
+    />
+  );
+}
+
+function OnboardingProgressTrack({
+  followsAppTheme,
+  ...props
+}: Omit<ComponentProps<"span">, "followsAppTheme"> & { followsAppTheme: boolean }) {
+  return (
+    <span
+      className={`w-px flex-grow min-h-[14px] origin-top-left ${followsAppTheme ? "bg-slate-400 dark:bg-slate-600" : "bg-slate-600"}`}
+      {...props}
+    />
+  );
+}
+
+type OnboardingPanelFrameProps = Omit<ComponentProps<"div">, "isCollapsed" | "followsAppTheme"> & {
+  isCollapsed: boolean;
+  followsAppTheme: boolean;
+};
+
+function OnboardingPanelFrame({
+  isCollapsed,
+  followsAppTheme,
+  ...props
+}: OnboardingPanelFrameProps) {
+  return (
+    <div
+      className={`space-y-4 p-4 rounded-xl ${joinClassNames(
+        isCollapsed ? "px-4 py-2" : "p-4",
+        followsAppTheme
+          ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
+          : "text-white bg-[--workspace-color]",
+      )}`}
+      {...props}
+    />
+  );
+}
+
+function OnboardingStepsArea({
+  followsAppTheme,
+  ...props
+}: Omit<ComponentProps<"div">, "followsAppTheme"> & { followsAppTheme: boolean }) {
+  return (
+    <div
+      className={`w-full rounded-full h-2 ${followsAppTheme ? "bg-slate-300 dark:bg-slate-950" : "bg-slate-950"}`}
+      {...props}
+    />
   );
 }

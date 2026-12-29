@@ -1,12 +1,9 @@
 import { Transition } from "@headlessui/react";
-import type { ComponentProps } from "react";
+import { type ComponentProps, Fragment, useEffect, useState } from "react";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { AssistantTypingIcon } from "./AssistantTypingIcon.tsx";
 import { AnimatedEllipsis } from "../ui/AnimatedEllipsis.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Fragment, useEffect, useState } from "react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
 
 type TypingIndicatorTransitionProps = Omit<
   ComponentProps<typeof Transition>,
@@ -45,13 +42,9 @@ export function AssistantTypingIndicator({
   isAssistantTyping,
   assistantTitle,
 }: AssistantTypingIndicatorProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [show, setShow] = useState(false);
-  const assistantName =
-    assistantTitle ||
-    _({
-      id: "d_bvvp" /* Assistant */,
-    });
+  const assistantName = assistantTitle || translate("Assistant");
   useEffect(() => {
     setShow(true);
   }, []);
@@ -59,29 +52,29 @@ export function AssistantTypingIndicator({
     return (
       <TypingIndicatorTransition as={Fragment} show={show} isAssistantTyping={isAssistantTyping}>
         <div>
-          <Stack rounded="lg" mb="2" padding="4">
-            <Row textSize="sm" tone="captionGray" spaceX="2">
+          <div className="rounded-lg mb-2 p-4">
+            <div className="flex items-center text-sm text-gray-500 space-x-2">
               {isAssistantTyping ? <AssistantTypingIcon /> : <LoadingSpinner />}
               <div>
                 {isAssistantTyping ? (
                   <Trans
-                    id="l-URiJ"
-                    /* {assistantName} is typing */ values={{
+                    id="{assistantName} is typing"
+                    values={{
                       assistantName,
                     }}
                   />
                 ) : (
                   <Trans
-                    id="B65M3a"
-                    /* {assistantName} is thinking */ values={{
+                    id="{assistantName} is thinking"
+                    values={{
                       assistantName,
                     }}
                   />
                 )}
                 <AnimatedEllipsis />
               </div>
-            </Row>
-          </Stack>
+            </div>
+          </div>
         </div>
       </TypingIndicatorTransition>
     );

@@ -1,40 +1,20 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import { MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
-import { Dropdown } from "../../shared/ui/Dropdown.tsx";
 import { MenuItemButton } from "../../shared/ui/MenuItemButton.tsx";
-import { MenuPanel } from "../../shared/ui/MenuPanel.tsx";
-import { MenuTrigger } from "../../shared/ui/MenuTrigger.tsx";
-import type { MenuPanelProps } from "../../shared/ui/MenuPanel.tsx";
-import type { MenuTriggerProps } from "../../shared/ui/MenuTrigger.tsx";
-import type {
-  ElementType,
-  Key,
-  MouseEvent,
-  MouseEventHandler,
-  ReactNode,
-  ComponentProps,
-} from "react";
+import { MenuPanel, type MenuPanelProps } from "../../shared/ui/MenuPanel.tsx";
+import { MenuTrigger, type MenuTriggerProps } from "../../shared/ui/MenuTrigger.tsx";
+import type { ElementType, Key, MouseEvent, MouseEventHandler, ReactNode } from "react";
 
 function SplitButtonTrigger(props: MenuTriggerProps) {
   return (
     <MenuTrigger
       variant="primaryFlat"
-      layout="inlineCenter"
-      rounded="xl"
-      transition="colors"
-      padding="chip"
-      outlineOffset
-      disabledCursor
-      fadedWhenDisabled
-      h="10"
-      outlineColor="blue"
-      joined="end"
-      sideLine="start"
-      className="border-black/40 active:bg-blue-800"
+      className="inline-flex items-center justify-center rounded-xl transition-colors px-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-50 h-10 focus-visible:outline-blue-600 rounded-s-none border-s border-black/40 active:bg-blue-800"
       {...props}
     />
   );
@@ -44,31 +24,11 @@ function SplitButtonMenuPanel(props: MenuPanelProps) {
   return (
     <MenuPanel
       surface="popup"
-      layout="columnCenter"
-      placement="end"
-      rounded="xl"
-      padding="2"
-      anchorGap="1"
-      offset="2"
-      layer="20"
-      gap="1"
-      flushSides
-      smooth
       {...props}
-    />
-  );
-}
-
-function SplitButtonMenu(props: ComponentProps<typeof MenuItemButton>) {
-  return (
-    <MenuItemButton
-      rounded="lg"
-      layout="rowStart"
-      gap="2"
-      scale="base"
-      padding="slim"
-      wrap="nowrap"
-      {...props}
+      className={joinClassNames(
+        "flex flex-col justify-center absolute end-0 rounded-xl p-2 [--anchor-gap:1px] mt-2 z-20 gap-1 mx-0 antialiased",
+        props.className,
+      )}
     />
   );
 }
@@ -98,27 +58,27 @@ export function SplitButtonMenuButton({
   "data-element-id": elementID,
 }: SplitButtonMenuButtonProps) {
   return (
-    <Stack layout="inline" align="center" className={className}>
+    <div className={`inline-flex items-center ${className ?? ""}`}>
       <ThemedButton
         data-element-id={elementID}
         onClick={onClick}
-        grow="fill"
-        joined="start"
+        className="grow rounded-e-none"
         disabled={disabled}
       >
         {children}
       </ThemedButton>
-      <Dropdown position="relative" joined>
+      <Menu as="div" className="relative -ms-px">
         <SplitButtonTrigger data-element-id="split-button-menu-button" disabled={disabled}>
           <ScreenReaderText>
-            <Trans id="aR3Jrq" /* Open options */ />
+            <Trans id="Open options" />
           </ScreenReaderText>
-          <ChevronDownIcon size="5" aria-hidden="true" />
+          <ChevronDownIcon className="w-5 h-5" aria-hidden="true" />
         </SplitButtonTrigger>
-        <SplitButtonMenuPanel data-element-id="split-button-menu" width="60">
+        <SplitButtonMenuPanel data-element-id="split-button-menu" className="w-60">
           {items!.map(({ id, label, Icon, onClick }: LocalInput) => (
             <MenuItem disabled={disabled} key={id}>
-              <SplitButtonMenu
+              <MenuItemButton
+                className="rounded-lg flex items-center justify-start gap-2 text-base px-2 py-2 whitespace-nowrap"
                 type="button"
                 data-element-id="split-button-menu-item"
                 data-element-key={id}
@@ -127,11 +87,11 @@ export function SplitButtonMenuButton({
               >
                 <Icon className="w-[18px] h-[18px] shrink-0" />
                 {label}
-              </SplitButtonMenu>
+              </MenuItemButton>
             </MenuItem>
           ))}
         </SplitButtonMenuPanel>
-      </Dropdown>
-    </Stack>
+      </Menu>
+    </div>
   );
 }

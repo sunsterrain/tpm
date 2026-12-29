@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.tsx";
 import type { Model, Message } from "../../../shared/types";
 
@@ -30,7 +30,7 @@ export function AgentWelcomeMessage({
   showOpenInCodePen,
 }: AgentWelcomeMessageProps) {
   return (
-    <Stack rounded="lg" px="4">
+    <div className="rounded-lg px-4">
       <ConversationMessages
         defaultShowAudio={false}
         renderAvatar={renderAvatar}
@@ -50,6 +50,6 @@ export function AgentWelcomeMessage({
         contentWidth={contentWidth}
         showOpenInCodePen={showOpenInCodePen}
       />
-    </Stack>
+    </div>
   );
 }

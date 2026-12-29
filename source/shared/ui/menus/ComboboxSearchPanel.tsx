@@ -1,8 +1,9 @@
-import { ComboboxInputFrame } from "../layout/ComboboxInputFrame.tsx";
+import { SearchIcon } from "../../icons/SearchIcon.tsx";
+
 import { ComboboxSearchField } from "../fields/ComboboxSearchField.tsx";
-import { ComboboxSearchIcon } from "../icons/ComboboxSearchIcon.tsx";
+
 import { OptionList } from "../OptionList.tsx";
-import { Stack } from "../Stack.tsx";
+
 import type { Dispatch, ReactNode, RefObject, SetStateAction } from "react";
 
 interface ComboboxSearchPanelProps {
@@ -32,7 +33,7 @@ export function ComboboxSearchPanel({
 }: ComboboxSearchPanelProps) {
   return (
     <>
-      <ComboboxInputFrame>
+      <div className="w-full inline-flex items-center relative h-[44px]">
         <ComboboxSearchField
           data-element-id={`${elementIDPrefix}-search-input`}
           type="search"
@@ -47,21 +48,21 @@ export function ComboboxSearchPanel({
           }}
           ref={inputRef}
         />
-        <ComboboxSearchIcon aria-hidden="true" />
-      </ComboboxInputFrame>
-      <Stack scrollbar h="48" overflow="auto">
+        <SearchIcon
+          className="dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"
+          aria-hidden="true"
+        />
+      </div>
+      <div className="custom-scrollbar h-48 overflow-auto">
         <OptionList
           data-element-id={`${elementIDPrefix}-list`}
           as="div"
           static={true}
-          textSize="fine"
-          padding="y1"
-          width="full"
-          quiet
+          className="text-base sm:text-sm py-1 w-full focus:outline-none"
         >
           {children}
         </OptionList>
-      </Stack>
+      </div>
     </>
   );
 }

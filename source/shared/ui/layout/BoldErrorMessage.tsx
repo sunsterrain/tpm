@@ -1,6 +1,7 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function BoldErrorMessage(props: StackProps) {
-  return <Stack textSize="sm" weight="semibold" my="2" tone="error" {...props} />;
+export function BoldErrorMessage({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div className={`text-sm font-semibold my-2 text-red-500 ${className ?? ""}`} {...props} />
+  );
 }

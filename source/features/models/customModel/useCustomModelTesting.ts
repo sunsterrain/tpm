@@ -1,15 +1,20 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction, useEffect } from "react";
 import type { I18n } from "@lingui/core";
-import type { BodyRow, HeaderRow, Message, Model, Translate } from "../../../shared/types";
-import { useEffect } from "react";
+import type {
+  BodyRow,
+  HeaderRow,
+  Message,
+  Model,
+  Translate,
+  ProviderTool,
+} from "../../../shared/types";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 import { requestModelCompletion } from "../../providers/requestModelCompletion.ts";
 import { probeModelCapabilities } from "./probeModelCapabilities.ts";
 import { importModelJson } from "./importModelJson.ts";
-import type { ProviderTool } from "../../../shared/types";
 
 export function useCustomModelTesting({
-  _,
+  translate,
   getParameterGroup,
   modelTitle,
   usesTypingMindProxy: useTypingMindProxy,
@@ -48,7 +53,7 @@ export function useCustomModelTesting({
   modelID,
   jsonText,
 }: {
-  _: Translate;
+  translate: Translate;
   getParameterGroup: (apiType: string) => any;
   modelTitle: string;
   usesTypingMindProxy: boolean;
@@ -95,29 +100,21 @@ export function useCustomModelTesting({
   const tabList = [
     {
       id: "authentication",
-      label: _({
-        id: "P8fBlG" /* Authentication */,
-      }),
+      label: translate("Authentication"),
     },
     showPricingInput
       ? {
           id: "pricing",
-          label: _({
-            id: "aHCEmh" /* Pricing */,
-          }),
+          label: translate("Pricing"),
         }
       : null,
     {
       id: "capabilities",
-      label: _({
-        id: "Qx7DM7" /* Capabilities */,
-      }),
+      label: translate("Capabilities"),
     },
     {
       id: "advanced",
-      label: _({
-        id: "_XDceL" /* Request Options */,
-      }),
+      label: translate("Request Options"),
     },
   ].filter(Boolean);
   const getCompletion = (completion: string) =>
@@ -269,7 +266,7 @@ export function useCustomModelTesting({
     );
   const handleImportModelJson = () =>
     importModelJson({
-      _,
+      translate,
       hasAWSCredentials,
       runModelTest,
       customModelTestingOptions,

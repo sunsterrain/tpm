@@ -1,75 +1,8 @@
-import { tooltip } from "../../shared/ui/tooltip.ts";
-import { PLUGIN_PERMISSION_OPTIONS } from "../../shared/constants/ApplicationConstants.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import { ThemedBadge } from "../../shared/ui/ThemedBadge.tsx";
-import { AddPluginButton, SearchExpandButton } from "./PluginsElements.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { useLingui } from "@lingui/react";
-import { useState } from "react";
-import { SearchInput } from "../../shared/ui/SearchInput.tsx";
-import { SearchIcon } from "../../shared/icons/SearchIcon.tsx";
-import type {
-  ComponentProps,
-  Dispatch,
-  FocusEvent,
-  MouseEventHandler,
-  ReactNode,
-  SetStateAction,
-} from "react";
 
-interface PluginsPermissionCheckboxViewProps {
-  permissions: string[];
-  setPermissions: Dispatch<SetStateAction<string[]>>;
-  disabled: boolean;
-}
-
-export function PluginsPermissionCheckboxView({
-  permissions,
-  setPermissions,
-  disabled,
-}: PluginsPermissionCheckboxViewProps) {
-  if (PLUGIN_PERMISSION_OPTIONS.length === 0) return null;
-  return (
-    <Stack space="4">
-      {PLUGIN_PERMISSION_OPTIONS.map((item) => (
-        <LabeledCheckbox
-          data-element-id="plugins-permission-checkbox"
-          data-element-key={item.id}
-          checked={(permissions || []).includes(item.id)}
-          onChange={() => {
-            const id = item.id;
-            if ((permissions || []).includes(id)) {
-              setPermissions((permissions || []).filter((permission) => permission !== id));
-            } else {
-              setPermissions([...(permissions || []), id]);
-            }
-          }}
-          disabled={disabled}
-          containerClassName="items-start"
-          labelClassName="text-sm"
-          label={
-            <InlineRow gap="2" wrapItems>
-              <span>{item.label}</span>
-              <ThemedBadge
-                theme="default-light"
-                className="font-mono dark:bg-white/10 dark:text-white"
-              >
-                {item.id}
-              </ThemedBadge>
-            </InlineRow>
-          }
-          description={item.description}
-          key={item.id}
-        />
-      ))}
-    </Stack>
-  );
-}
+import type { MouseEventHandler, ReactNode } from "react";
 
 interface AddToStoreCardButtonProps {
   children: ReactNode;
@@ -86,7 +19,7 @@ export function AddToStoreCardButton({
 }: AddToStoreCardButtonProps) {
   return (
     <AddPluginButton
-      icon={<PlusIcon size="6" noShrink aria-hidden="true" />}
+      icon={<PlusIcon className="w-6 h-6 shrink-0" aria-hidden="true" />}
       data-element-id={elementID}
       type="button"
       onClick={onClick}
@@ -112,87 +45,29 @@ export function StoreSectionHeader({
 }: StoreSectionHeaderProps) {
   if (!hidden && (title || leading || children)) {
     return (
-      <Column
-        justify="between"
-        gap="4"
-        noShrink
-        directionLg="row"
-        alignLg="center"
-        className={
-          leading ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6" : "pb-6"
-        }
+      <div
+        className={`flex flex-col justify-between gap-4 shrink-0 lg:flex-row lg:items-center ${leading ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6" : "pb-6"}`}
       >
-        {title ? (
-          <Heading nowrap scale="xl2" weight="semibold">
-            {title}
-          </Heading>
-        ) : null}
+        {title ? <h2 className="whitespace-nowrap text-2xl font-semibold">{title}</h2> : null}
         {leading}
         {children ? (
-          <WrappingRow
-            align="center"
-            gap="2"
-            fullWidth
-            wrapItemsMd="nowrap"
-            justifyMd={leading ? "end" : undefined}
-            justify={leading ? undefined : "between"}
-            wMd={title ? "fit" : undefined}
+          <div
+            className={`flex flex-wrap items-center gap-2 w-full md:flex-nowrap ${leading ? "md:justify-end" : ""} ${leading ? "" : "justify-between"} ${title ? "md:w-fit" : ""}`}
           >
             {children}
-          </WrappingRow>
+          </div>
         ) : null}
-      </Column>
+      </div>
     );
   }
   return null;
 }
 
-type ExpandingSearchInputProps = Omit<
-  WithDefaults<ComponentProps<typeof SearchInput>, "value" | "placeholder">,
-  "searchText" | "placeholder" | "onBlur"
-> & {
-  searchText: string;
-  placeholder: string;
-  onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
-};
-
-export function ExpandingSearchInput({
-  searchText,
-  placeholder,
-  onBlur,
-  ...rest
-}: ExpandingSearchInputProps) {
-  const { _ } = useLingui();
-  const [isExpanded, setIsExpanded] = useState(false);
-  const restEntry =
-    rest["aria-label"] ||
-    placeholder ||
-    _({
-      id: "A1taO8" /* Search */,
-    });
-  return isExpanded || searchText ? (
-    <SearchInput
-      {...rest}
-      value={searchText}
-      placeholder={placeholder}
-      autoFocus={true}
-      onBlur={(event) => {
-        onBlur?.(event);
-        if (!event.currentTarget.value) {
-          setIsExpanded(false);
-        }
-      }}
+function AddPluginButton(props: ButtonProps) {
+  return (
+    <Button
+      className="flex items-center justify-center text-slate-600 dark:text-slate-300 rounded-xl font-semibold gap-3 w-full transition-colors text-sm p-4 text-start border disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-blue-600 min-h-24 border-dashed border-slate-300 enabled:hover:bg-slate-900/10 dark:border-slate-600 dark:enabled:hover:bg-white/20"
+      {...props}
     />
-  ) : (
-    <SearchExpandButton
-      type="button"
-      data-element-id="search-expand-button"
-      onClick={() => setIsExpanded(true)}
-      aria-label={restEntry}
-      aria-expanded={false}
-      {...tooltip(restEntry)}
-    >
-      <SearchIcon size="5" aria-hidden="true" />
-    </SearchExpandButton>
   );
 }

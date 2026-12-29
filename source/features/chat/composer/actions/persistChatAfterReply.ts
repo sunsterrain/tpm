@@ -6,12 +6,12 @@ import type {
   Model,
   ModelParameters,
   Chat,
+  ContentPart,
 } from "../../../../shared/types";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { pickOutputSettings } from "../../generation/prompts.ts";
 import { v4 as uuidv4 } from "uuid";
 import { trackVercelEvent } from "../../../account/accountHelpers.ts";
-import type { ContentPart } from "../../../../shared/types";
 
 export async function persistChatAfterReply(
   {
@@ -90,9 +90,9 @@ export async function persistChatAfterReply(
       await onNewChatPersisted({
         id: chatID,
         model: fallbackModel,
-        modelInfo: Lodash.default.pick(modelInfo, ["title", "id", "iconUrl"]),
+        modelInfo: lodash.pick(modelInfo, ["title", "id", "iconUrl"]),
         character: fallbackCharacter
-          ? Lodash.default.pick(fallbackCharacter, ["id", "title", "avatarURL"])
+          ? lodash.pick(fallbackCharacter, ["id", "title", "avatarURL"])
           : null,
         chatParams: activeModelParameters,
         selectedMultimodelIDs,

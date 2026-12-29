@@ -1,8 +1,7 @@
-import type { I18n } from "@lingui/core";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import type { Agent } from "../../shared/types";
 import { useState } from "react";
 import { uploadAttachment } from "../attachments/attachmentUploads.ts";
-import { i18n as CoreI18n } from "@lingui/core";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-hot-toast";
 import { md5Hash } from "../../shared/utils/encryption.ts";
@@ -46,11 +45,8 @@ export function useAgentImport({
       const uploadedAttachment = await uploadAttachment(trainingFile);
       if (!uploadedAttachment)
         throw {
-          userMessage: CoreI18n._({
-            id: "TdwkIA" /* Some of the training files are not available: {0} */,
-            values: {
-              0: trainingFile.metadata?.name,
-            },
+          userMessage: CoreI18n._("Some of the training files are not available: {0}", {
+            0: trainingFile.metadata?.name,
           }),
         };
       uploadedFiles.push(uploadedAttachment);
@@ -84,32 +80,20 @@ export function useAgentImport({
       const fileReader = new FileReader();
       fileReader.onload = async (event: any) => {
         setIsImportingFile(true);
-        const toastID = toast.loading(
-          CoreI18n._({
-            id: "hdsaJo" /* Importing... */,
-          }),
-        );
+        const toastID = toast.loading(CoreI18n._("Importing..."));
         const fileContent = event.target!.result;
         try {
           const agentExport = JSON.parse(fileContent);
           const computedChecksum = md5Hash(JSON.stringify(agentExport.data));
           if (agentExport.checksum !== computedChecksum) {
-            toast.error(
-              CoreI18n._({
-                id: "tea9y8" /* Failed to import because the file is corrupted */,
-              }),
-            );
+            toast.error(CoreI18n._("Failed to import because the file is corrupted"));
             return;
           }
           const importedData = agentExport.data;
           const importedTrainingFiles = await importTrainingFiles(importedData.trainingFiles || []);
           importedData.trainingFiles = importedTrainingFiles;
           handleAdd(importedData);
-          toast.success(
-            CoreI18n._({
-              id: "PZkaBL" /* Imported successfully! */,
-            }),
-          );
+          toast.success(CoreI18n._("Imported successfully!"));
         } catch (error: any) {
           console.error("Failed to import AI agent from JSON", error);
           toast.error(error?.userMessage || i18n._(somethingWentWrongMessage as any));

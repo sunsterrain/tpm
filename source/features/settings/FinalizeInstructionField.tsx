@@ -12,7 +12,7 @@ export function FinalizeInstructionField({
   initialValues,
   onUpdate,
 }: FinalizeInstructionFieldProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [prompt, setPrompt] = useState(initialValues?.prompt || FINALIZE_RESPONSES_PROMPT);
   return (
     <ResettableInstructionField
@@ -25,9 +25,7 @@ export function FinalizeInstructionField({
         setPrompt(newPrompt);
         onUpdate("prompt", newPrompt);
       }}
-      placeholder={_({
-        id: "RswDuF" /* E.g., Combine the best parts of each response into one answer. */,
-      })}
+      placeholder={translate("E.g., Combine the best parts of each response into one answer.")}
     />
   );
 }

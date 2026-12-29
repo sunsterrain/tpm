@@ -1,4 +1,3 @@
-import { LibraryActionLabel } from "./AgentLibraryElements.tsx";
 import type { ElementType, MouseEventHandler } from "react";
 
 interface AgentActionButtonProps {
@@ -29,7 +28,7 @@ export function AgentActionButton({
       aria-label={tooltipContent}
     >
       <Icon className="h-[18px] w-[18px] shrink-0 text-gray-400 group-hover:text-black dark:group-hover:text-white transition-all group-disabled:text-gray-200 dark:group-disabled:text-gray-600 group-disabled:select-none" />
-      <LibraryActionLabel />
+      <span className="text-gray-600 dark:text-gray-200 transition-all group-hover:text-black dark:group-hover:text-white" />
     </button>
   );
 }

@@ -1,4 +1,3 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
 import { WarningNotice } from "../../shared/ui/WarningNotice.tsx";
 import { Trans } from "@lingui/react";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
@@ -6,7 +5,7 @@ import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { i18n } from "@lingui/core";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LockIcon } from "../../shared/icons/LockIcon.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -37,12 +36,12 @@ export function ApiKeyEncryptionFields({
   errorMessage,
 }: ApiKeyEncryptionFieldsProps) {
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       {hasEncryptedKey && needsEncryption ? (
         <WarningNotice>
           <Trans
-            id="Ud2w4n"
-            /* Warning: you have {unencryptedKeys} unencrypted API keys. Please enter your password again... */ values={{
+            id="Warning: you have {unencryptedKeys, plural, one {# unencrypted API key} other {# unencrypted API keys}}. Please enter your password again to encrypt them."
+            values={{
               unencryptedKeys: unencryptedCount,
             }}
           />
@@ -54,27 +53,23 @@ export function ApiKeyEncryptionFields({
           containerClassName="justify-center"
           checked={isEncryptionEnabled}
           onChange={(event) => setIsEncryptionEnabled(event.target.checked)}
-          label={<Trans id="6NbliF" /* Encrypt API key with password */ />}
+          label={<Trans id="Encrypt API key with password" />}
         />
       )}
       {isEncryptionEnabled ? (
-        <Stack space="2">
+        <div className="space-y-2">
           <FieldHeading
             htmlFor={passwordInputID}
-            label={<Trans id="f7sXvi" /* Enter password */ />}
+            label={<Trans id="Enter password" />}
             hint={
-              <Trans
-                id="OnFMha" /* TypingMind will ask for your password every time you open the app. If you forget your pass... */
-              />
+              <Trans id="TypingMind will ask for your password every time you open the app. If you forget your password, you will need to enter your API key again." />
             }
           />
           <StyledTextInput
             data-element-id="api-keys-encrypt-password-input"
             id={passwordInputID}
             type="password"
-            placeholder={i18n._({
-              id: "f7sXvi" /* Enter password */,
-            })}
+            placeholder={i18n._("Enter password")}
             value={encryptionPassword}
             autoComplete="off"
             onChange={(event) => setEncryptionPassword(event.target.value)}
@@ -86,19 +81,19 @@ export function ApiKeyEncryptionFields({
             }}
           />
           {errorMessage ? <ErrorNotice role="alert">{errorMessage}</ErrorNotice> : null}
-          <Row justify="center" align="none">
+          <div className="flex justify-center">
             <ThemedButton
-              icon={<LockIcon size="4" />}
+              icon={<LockIcon className="w-4 h-4" />}
               data-element-id="api-keys-encrypt-lock-button"
               onClick={applyEncryption}
               disabled={!encryptionPassword}
               type="submit"
             >
-              <Trans id="HD2Tiz" /* Lock */ />
+              <Trans id="Lock" />
             </ThemedButton>
-          </Row>
-        </Stack>
+          </div>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

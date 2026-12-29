@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function SmallSpriteBox(props: StackProps) {
-  return <Stack className="w-[20px]" squareAspect rounded="md" overflow="hidden" {...props} />;
+export function SmallSpriteBox(props: ComponentProps<"div">) {
+  return <div className="w-[20px] aspect-square rounded-md overflow-hidden" {...props} />;
 }

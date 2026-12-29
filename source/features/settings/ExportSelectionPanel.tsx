@@ -50,11 +50,7 @@ export function ExportSelectionPanel({
         setIsProcessing(true);
         setItems([]);
         setErrorMessage("");
-        setProgressText(
-          CoreI18n._({
-            id: "lWjDDe" /* Preparing export... */,
-          }),
-        );
+        setProgressText(CoreI18n._("Preparing export..."));
         setTimeout(async () => {
           try {
             const storedCounts = await countStoredData();
@@ -73,11 +69,7 @@ export function ExportSelectionPanel({
                   : !!selectedData[item],
               )
             ) {
-              setErrorMessage(
-                CoreI18n._({
-                  id: "Amd0C9" /* Nothing to export. */,
-                }),
-              );
+              setErrorMessage(CoreI18n._("Nothing to export."));
               return;
             }
             const exportPayload: Record<string, any> = {
@@ -96,11 +88,7 @@ export function ExportSelectionPanel({
               const filename = `${format(date, "yyyyMMdd_HHmmss")}${text}_export.zip`;
               const zipBatchWriter: any = new ZipBatchWriter();
               if (exportSelections.attachments) {
-                setProgressText(
-                  CoreI18n._({
-                    id: "HSySZo" /* Preparing attachments... */,
-                  }),
-                );
+                setProgressText(CoreI18n._("Preparing attachments..."));
                 for (const item of await getAllBlobIDs())
                   zipBatchWriter.queueFile(
                     `attachments/${item}.blob`,
@@ -110,12 +98,9 @@ export function ExportSelectionPanel({
                 for (let index = 0; index < blobEntries.length; index += 10) {
                   const length = blobEntries.length;
                   setProgressText(
-                    CoreI18n._({
-                      id: "EZadyq" /* Downloading synced files {batchStart}/{syncedAttachmentCount}... */,
-                      values: {
-                        batchStart: index,
-                        syncedAttachmentCount: length,
-                      },
+                    CoreI18n._("Downloading synced files {batchStart}/{syncedAttachmentCount}...", {
+                      batchStart: index,
+                      syncedAttachmentCount: length,
                     }),
                   );
                   const blobBatch = blobEntries.slice(index, index + 10);
@@ -183,21 +168,15 @@ export function ExportSelectionPanel({
                   const { processed, total, percentage } = progressEvent;
                   if (progressEvent.phase === "processing") {
                     setProgressText(
-                      CoreI18n._({
-                        id: "C8nTYz" /* Preparing export files {processed}/{total}... */,
-                        values: {
-                          processed,
-                          total,
-                        },
+                      CoreI18n._("Preparing export files {processed}/{total}...", {
+                        processed,
+                        total,
                       }),
                     );
                   } else {
                     setProgressText(
-                      CoreI18n._({
-                        id: "9SHEAF" /* Building zip file {percentage}%... */,
-                        values: {
-                          percentage,
-                        },
+                      CoreI18n._("Building zip file {percentage}%...", {
+                        percentage,
                       }),
                     );
                   }
@@ -216,7 +195,7 @@ export function ExportSelectionPanel({
       type="button"
       disabled={isProcessing}
     >
-      <Trans id="IFNYKF" /* Download File */ />
+      <Trans id="Download File" />
     </SettingsSmallButton>
   );
 }

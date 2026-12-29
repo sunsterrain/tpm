@@ -1,5 +1,5 @@
 import { Field } from "../../../shared/ui/Field.tsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
+
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.tsx";
 import { Trans } from "@lingui/react";
 import { modelInputClasses } from "../modelsHelpers.ts";
@@ -20,16 +20,10 @@ export function AuthHeaderFields({
   locked,
 }: AuthHeaderFieldsProps) {
   return (
-    <ResponsiveGrid
-      columns={{
-        base: 1,
-        md: 2,
-      }}
-      gap={4}
-    >
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <ModelFieldLabel>
-          <Trans id="F6Go3M" /* Header Key */ />
+          <Trans id="Header Key" />
         </ModelFieldLabel>
         <Field
           dir="ltr"
@@ -37,15 +31,7 @@ export function AuthHeaderFields({
           type="text"
           placeholder={getExamplePlaceholder("Authorization")}
           variant="inset"
-          rounded="xl"
-          padding="x4"
-          fullWidth
-          text="sm"
-          borderless
-          h="11"
-          focusRing="2"
-          disabledCursor="default"
-          placeholderOpacity="50"
+          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
           value={authHeaderRows[0]?.key || ""}
           onChange={(event) => {
             const updatedRows = [...authHeaderRows];
@@ -68,7 +54,7 @@ export function AuthHeaderFields({
       </div>
       <div>
         <ModelFieldLabel>
-          <Trans id="BCL8Ot" /* Header Value */ />
+          <Trans id="Header Value" />
         </ModelFieldLabel>
         <SecretInput
           data-element-id="custom-model-auth-header-value-input"
@@ -94,6 +80,6 @@ export function AuthHeaderFields({
           disabled={locked}
         />
       </div>
-    </ResponsiveGrid>
+    </div>
   );
 }

@@ -52,11 +52,9 @@ export function ChatItemMenuActions({
             icon={ArchiveBoxIcon}
             data-element-id="chat-item-unarchive-menu-item"
             onClick={() => onUnarchive(chat.id)}
-            aria-label={i18n._({
-              id: "rOtf7B" /* Unarchive Chat */,
-            })}
+            aria-label={i18n._("Unarchive Chat")}
           >
-            <Trans id="5JOLV9" /* Unarchive */ />
+            <Trans id="Unarchive" />
           </ConversationMenuItem>
         ) : (
           <>
@@ -65,18 +63,14 @@ export function ChatItemMenuActions({
               data-element-id="edit-title-button"
               onClick={startRenaming}
             >
-              <Trans id="8V61zL" /* Edit Title */ />
+              <Trans id="Edit Title" />
             </ConversationMenuItem>
             <ConversationMenuItem
               icon={TagIcon}
               data-element-id="chat-item-tags-menu-item"
               onClick={() => onOpenTagsPopup?.(chat)}
             >
-              {chat.tags?.length ? (
-                <Trans id="ZRx6Ce" /* Update Tags */ />
-              ) : (
-                <Trans id="IKoyMv" /* Add Tags */ />
-              )}
+              {chat.tags?.length ? <Trans id="Update Tags" /> : <Trans id="Add Tags" />}
             </ConversationMenuItem>
             <ConversationMenuItem
               icon={FolderMoveIcon}
@@ -85,21 +79,21 @@ export function ChatItemMenuActions({
                 onMoveToFolder?.(chat);
               }}
             >
-              <Trans id="_DMBqC" /* Move To Folder */ />
+              <Trans id="Move To Folder" />
             </ConversationMenuItem>
             <ConversationMenuItem
               icon={OverlappingSquaresIcon}
               data-element-id="duplicate-chat-button"
               onClick={() => onDuplicate(chat.id)}
             >
-              <Trans id="euc6Ns" /* Duplicate */ />
+              <Trans id="Duplicate" />
             </ConversationMenuItem>
             <ConversationMenuItem
               icon={ArchiveDownloadIcon}
               data-element-id="archive-chat-button"
               onClick={() => onArchive(chat.id)}
             >
-              <Trans id="B495Gs" /* Archive */ />
+              <Trans id="Archive" />
             </ConversationMenuItem>
           </>
         )}
@@ -108,7 +102,7 @@ export function ChatItemMenuActions({
           data-element-id="export-chat-button"
           onClick={() => onExport(chat.id)}
         >
-          <Trans id="GS-Mus" /* Export */ />
+          <Trans id="Export" />
         </ConversationMenuItem>
         {showShareMenu ? (
           <ConversationMenuItem
@@ -116,7 +110,7 @@ export function ChatItemMenuActions({
             data-element-id="share-chat-button"
             onClick={() => onOpenShareChatPopup(chat.id)}
           >
-            <Trans id="Z8lGw6" /* Share */ />
+            <Trans id="Share" />
           </ConversationMenuItem>
         ) : null}
       </FolderMenuPanel>

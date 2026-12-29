@@ -1,4 +1,3 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { MfaProofForm } from "./MfaProofForm.tsx";
 import {
@@ -89,9 +88,9 @@ export function MfaRequired({
     if (
       !logoutClearsLocalData ||
       window.confirm(
-        translate({
-          id: "R446Bm" /* Logging out clears all local data on this device, including chats and drafts that haven't... */,
-        }),
+        translate(
+          "Logging out clears all local data on this device, including chats and drafts that haven't synced. Log out anyway?",
+        ),
       )
     ) {
       setIsSigningOut(true);
@@ -129,20 +128,18 @@ export function MfaRequired({
     (canUsePasskey ? "passkey" : hasTotp || statusUnavailable ? "totp" : "recovery_code");
   const heading = workspaceName ? (
     <Trans
-      id="3hDrj-"
-      /* {workspaceName} requires two-factor authentication */ values={{
+      id="{workspaceName} requires two-factor authentication"
+      values={{
         workspaceName,
       }}
     />
   ) : (
-    <Trans id="z5n1Xp" /* Your workspace requires two-factor authentication */ />
+    <Trans id="Your workspace requires two-factor authentication" />
   );
   return (
-    <Box
+    <div
       data-element-id="mfa-required-screen"
-      fill="slateFaint"
-      minHeight="100svh"
-      className="dark:bg-slate-950"
+      className="bg-slate-50 min-h-[100svh] dark:bg-slate-950"
     >
       <AppDialog
         data-element-id="mfa-required-dialog"
@@ -165,9 +162,7 @@ export function MfaRequired({
           <MfaMethodChooser
             inDialog={true}
             passkeyDomain={mfaStatus?.passkeys?.domainHere}
-            cancelLabel={translate({
-              id: "iH8pgl" /* Back */,
-            })}
+            cancelLabel={translate("Back")}
             onCancel={() => setStep("intro")}
             onChoose={(method) => setStep(method === "passkey" ? "firstPasskey" : "setup")}
           />
@@ -232,6 +227,6 @@ export function MfaRequired({
           />
         ) : null}
       </AppDialog>
-    </Box>
+    </div>
   );
 }

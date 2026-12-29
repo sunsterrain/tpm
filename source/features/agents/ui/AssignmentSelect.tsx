@@ -6,8 +6,8 @@ export function AssignmentSelect(props: FieldProps) {
     <SelectField
       variant="raisedLight"
       scale="selectLoose"
-      rounded="md"
       layout="animated"
+      className="rounded-md"
       {...props}
     />
   );

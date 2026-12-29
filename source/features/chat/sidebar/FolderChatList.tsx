@@ -2,7 +2,7 @@ import { LazyRenderContainer } from "../../../shared/ui/LazyRenderContainer.tsx"
 import { FolderDepthLines } from "./FolderDepthLines.tsx";
 import { Trans } from "@lingui/react";
 import { DraggableItem } from "./DraggableItem.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ShowMoreChatsButton } from "../ui/ShowMoreChatsButton.tsx";
 import type { Chat } from "../../../shared/types";
 import type { MouseEventHandler, ReactNode } from "react";
@@ -27,9 +27,8 @@ const ShowMoreChatsRow = ({
   count,
   onClick,
 }: ShowMoreChatsRowProps) => (
-  <Stack
-    position="relative"
-    padding="2"
+  <div
+    className="relative p-2"
     style={{
       paddingInlineStart: `calc(${16 * depth}px)`,
     }}
@@ -42,13 +41,13 @@ const ShowMoreChatsRow = ({
       isAlwaysDark={isAlwaysDark}
     >
       <Trans
-        id="d4CyQZ"
-        /* Show more chats ({0}) */ values={{
+        id="Show more chats ({0})"
+        values={{
           0: count,
         }}
       />
     </ShowMoreChatsButton>
-  </Stack>
+  </div>
 );
 
 interface FolderChatListProps {

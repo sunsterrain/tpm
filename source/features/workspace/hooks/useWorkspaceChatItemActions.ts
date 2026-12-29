@@ -1,6 +1,5 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect } from "react";
 import type { Agent, Chat } from "../../../shared/types";
-import { useCallback, useEffect } from "react";
 import { parseChatHash } from "../../chat/history/chatList.ts";
 
 export function useWorkspaceChatItemActions({

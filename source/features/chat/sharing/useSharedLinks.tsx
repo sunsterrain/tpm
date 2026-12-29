@@ -10,10 +10,10 @@ import { i18n as CoreI18n } from "@lingui/core";
 
 /** Types of shared links in the order their tabs are shown. */
 export const sharedLinkTypes = [
-  { label: <Trans id="8Q-lLG" /* Chats */ />, value: shareTypes.CHAT },
-  { label: <Trans id="uHkL3b" /* AI Agents */ />, value: shareTypes.CHARACTER },
-  { label: <Trans id="ohUJJM" /* Plugins */ />, value: shareTypes.PLUGIN },
-  { label: <Trans id="4_xiC_" /* Artifacts */ />, value: shareTypes.ARTIFACT },
+  { label: <Trans id="Chats" />, value: shareTypes.CHAT },
+  { label: <Trans id="AI Agents" />, value: shareTypes.CHARACTER },
+  { label: <Trans id="Plugins" />, value: shareTypes.PLUGIN },
+  { label: <Trans id="Artifacts" />, value: shareTypes.ARTIFACT },
 ];
 
 /**
@@ -118,11 +118,7 @@ export function useSharedLinks({
         ...previousRecord,
         [shareType as string]: json,
       }));
-      toast.success(
-        CoreI18n._({
-          id: "uNTuV6" /* Deleted successfully! */,
-        }),
-      );
+      toast.success(CoreI18n._("Deleted successfully!"));
     } catch (error) {
       setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);

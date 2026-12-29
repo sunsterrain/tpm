@@ -19,9 +19,17 @@ import {
   LOAD_SKILL_FUNCTION,
   READ_SKILL_RESOURCE_FUNCTION,
 } from "../../../agents/skills.ts";
+import { knowledgeBaseHandler } from "./knowledgeBaseHandler.ts";
+import { knowledgeBaseChunksContentHandler } from "./knowledgeBaseChunksContentHandler.ts";
+import { attachmentCmdHandler } from "./attachmentCmdHandler.ts";
+import { toolboxHandler } from "./toolboxHandler.ts";
+import { loadSkillHandler } from "./loadSkillHandler.ts";
+import { readSkillResourceHandler } from "./readSkillResourceHandler.ts";
+import { memoryCmdHandler } from "./memoryCmdHandler.ts";
+import { pluginHandler } from "./pluginHandler.ts";
 
 export async function checkAndExecuteTools(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   {
     message,
     plugins,
@@ -43,7 +51,7 @@ export async function checkAndExecuteTools(
   class ToolAbortedError extends Error {}
   const promise = new Promise<any>((resolve, reject) => {
     setIntervalResult = setInterval(() => {
-      if (this.abortController.signal.aborted) {
+      if (generator.abortController.signal.aborted) {
         reject(new ToolAbortedError());
         clearInterval(setIntervalResult);
       }
@@ -54,10 +62,10 @@ export async function checkAndExecuteTools(
       () =>
         reject(
           new PluginTimeoutError(
-            `The plugins you are using are taking too long to respond (maximum ${Math.round(this.pluginExecutionTimeout / 1000)} seconds). Please try again or contact support if the issue persists.`,
+            `The plugins you are using are taking too long to respond (maximum ${Math.round(generator.pluginExecutionTimeout / 1000)} seconds). Please try again or contact support if the issue persists.`,
           ),
         ),
-      this.pluginExecutionTimeout,
+      generator.pluginExecutionTimeout,
     ),
   );
   try {
@@ -80,33 +88,36 @@ export async function checkAndExecuteTools(
             if (!plugin) throw Error(`Handler for function ${originalFuncName} not found.`);
             const internalToolHandlers = {
               [SEARCH_KB_PLUGIN.uuid]: {
-                [SEARCH_KB_PLUGIN.id]: this._knowledgeBaseHandler,
+                [SEARCH_KB_PLUGIN.id]: knowledgeBaseHandler,
               },
               [READ_KB_DOCUMENT_PLUGIN.uuid]: {
-                [READ_KB_DOCUMENT_PLUGIN.id]: this._knowledgeBaseChunksContentHandler,
+                [READ_KB_DOCUMENT_PLUGIN.id]: knowledgeBaseChunksContentHandler,
               },
               [ATTACHMENTS_PLUGIN.uuid]: {
-                [ATTACHMENTS_PLUGIN.id]: this._attachmentCmdHandler,
+                [ATTACHMENTS_PLUGIN.id]: attachmentCmdHandler,
               },
               [TOOLBOX_PLUGIN.uuid]: Object.fromEntries(
                 TOOLBOX_PLUGIN.pluginFunctions.map((pluginFunction) => [
                   pluginFunction.openaiSpec.name,
-                  this._toolboxHandler,
+                  toolboxHandler,
                 ]),
               ),
               [SKILL_PLUGIN_UUID]: {
-                [LOAD_SKILL_FUNCTION]: this._loadSkillHandler,
-                [READ_SKILL_RESOURCE_FUNCTION]: this._readSkillResourceHandler,
+                [LOAD_SKILL_FUNCTION]: loadSkillHandler,
+                [READ_SKILL_RESOURCE_FUNCTION]: readSkillResourceHandler,
               },
               [MEMORY_PLUGIN_UUID]: {
-                [MEMORY_COMMAND_FUNCTION_ID]: this._memoryCmdHandler,
+                [MEMORY_COMMAND_FUNCTION_ID]: memoryCmdHandler,
               },
             };
             const toolHandler =
               (internalToolHandlers as Record<string, any>)[plugin.uuid]?.[originalFuncName] ||
-              this._pluginHandler;
-            if (this.checkPluginUsageLimit && !(await this.checkPluginUsageLimit(pluginUUID)))
-              return this._toolErrorMessage({
+              pluginHandler;
+            if (
+              generator.checkPluginUsageLimit &&
+              !(await generator.checkPluginUsageLimit(pluginUUID))
+            )
+              return generator._toolErrorMessage({
                 name: item.function.name,
                 callID: item.id,
                 message: `Error: Plugin "${plugin.title || plugin.id}" has reached its usage limit. Please try again later.`,
@@ -131,7 +142,7 @@ export async function checkAndExecuteTools(
               (pluginFunction) =>
                 pluginFunction.id === functionNamePluginMap[originalFuncName].pluginFunctionID,
             );
-            return await toolHandler({
+            return await toolHandler(generator, {
               callID: item.id,
               plugin,
               targetPluginFunction: matchingPluginFunction,
@@ -154,7 +165,7 @@ export async function checkAndExecuteTools(
               `Plugin (${item.function.name}) response is not valid:`,
               typeof toolResult,
             );
-            toolResult = this._toolErrorMessage({
+            toolResult = generator._toolErrorMessage({
               name: item.function.name,
               callID: item.id,
               message: "Error: Plugin response is not valid",
@@ -184,7 +195,7 @@ export async function checkAndExecuteTools(
     };
   } catch (error) {
     if (error instanceof ToolAbortedError) {
-      this._sendEvent("toolAborted", null);
+      generator._sendEvent("toolAborted", null);
       return {
         state: "cancelled",
       };

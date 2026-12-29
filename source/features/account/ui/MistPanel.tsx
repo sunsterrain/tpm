@@ -1,6 +1,10 @@
-import { Column } from "../../../shared/ui/Column.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function MistPanel(props: StackProps) {
-  return <Column gap="4" padding="4" rounded="xl" fill="mist" {...props} />;
+export function MistPanel({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex flex-col gap-4 p-4 rounded-xl bg-slate-50 dark:bg-white/5 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

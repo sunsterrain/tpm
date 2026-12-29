@@ -1,8 +1,7 @@
-import { useRef } from "react";
+import { useRef, type Dispatch, type SetStateAction } from "react";
 import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { SearchInput } from "../../../shared/ui/SearchInput.tsx";
 import { i18n } from "@lingui/core";
-import type { Dispatch, SetStateAction } from "react";
 
 export function ModelPickerSearchInput({
   searchKeyword,
@@ -32,9 +31,7 @@ export function ModelPickerSearchInput({
       }}
       autoComplete="off"
       onChange={(event) => onChange(event.target.value)}
-      placeholder={i18n._({
-        id: "A1taO8" /* Search */,
-      })}
+      placeholder={i18n._("Search")}
       ref={searchInputRef}
       type="search"
     />

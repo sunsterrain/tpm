@@ -1,11 +1,10 @@
+import type { ComponentProps } from "react";
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.tsx";
 import { BoltPlusIcon } from "../../shared/icons/BoltPlusIcon.tsx";
 import { LightningBoltIcon } from "../../shared/icons/LightningBoltIcon.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
 
-function EffortBadgeBars(props: TextProps) {
-  return <InlineRow position="absolute" column className="bottom-0.5 end-0.5" {...props} />;
+function EffortBadgeBars(props: ComponentProps<"span">) {
+  return <span className="flex items-center absolute flex-col bottom-0.5 end-0.5" {...props} />;
 }
 
 export function ReasoningEffortBadge({ effort }: { effort: any }) {
@@ -35,7 +34,12 @@ export function ReasoningEffortBadge({ effort }: { effort: any }) {
         {Array.from({
           length,
         }).map((item, index) => (
-          <ChevronUpIcon my="-4px" firstMt="0" lastMb="0" width="12px" height="12px" key={index} />
+          <ChevronUpIcon
+            className="-my-[4px] first:mt-0 last:mb-0"
+            width="12px"
+            height="12px"
+            key={index}
+          />
         ))}
       </EffortBadgeBars>
     );

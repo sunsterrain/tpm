@@ -10,7 +10,7 @@ import { getDeviceInstanceName } from "../../shared/utils/browser.ts";
 import * as jose from "jose";
 import type { LicensePayload } from "../../shared/types";
 
-export const publicKeyBytes = [
+const publicKeyBytes = [
   76, 83, 48, 116, 76, 83, 49, 67, 82, 85, 100, 74, 84, 105, 66, 81, 86, 85, 74, 77, 83, 85, 77,
   103, 83, 48, 86, 90, 76, 83, 48, 116, 76, 83, 48, 75, 84, 85, 108, 74, 81, 48, 108, 113, 81, 85,
   53, 67, 90, 50, 116, 120, 97, 71, 116, 112, 82, 122, 108, 51, 77, 69, 74, 66, 85, 85, 86, 71, 81,

@@ -1,52 +1,49 @@
-import type { Model, Translate } from "../../shared/types"; import { NoneText } from "./ui/NoneText.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+import type { Model, Translate, Agent } from "../../shared/types";
+import { NoneText } from "./ui/NoneText.tsx";
+
 import { LabeledText } from "./ui/LabeledText.tsx";
 import { Trans } from "@lingui/react";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { ModelParametersEditor } from "../models/ModelParametersEditor.tsx";
 import { parameterGroups } from "../models/modelDefaults.ts";
-import type { Agent } from "../../shared/types";
 
 interface AgentModelDetailsProps {
   character: Agent;
   allModels: Model[];
-  _: Translate;
+  translate: Translate;
 }
 
 /** The model of the agent and its parameters. */
-export function AgentModelDetails({ character, allModels, _ }: AgentModelDetailsProps) {
+export function AgentModelDetails({ character, allModels, translate }: AgentModelDetailsProps) {
   return (
-    <Column pb="5" gap="5">
-      <LabeledText label={<Trans id="hDkkvu" /* Model: */ />}>
+    <div className="flex flex-col pb-5 gap-5">
+      <LabeledText label={<Trans id="Model:" />}>
         {character.isEnforceDefaultModel && character?.defaultModel ? (
           allModels.find((model) => model.id === character.defaultModel)?.title ||
-          _({
-            id: "hedKHR" /* A custom model */,
-          })
+          translate("A custom model")
         ) : (
           <NoneText />
         )}
       </LabeledText>
       <div>
-        <FieldLabel scale="base" weight="semibold">
-          <Trans id="n90Qyc" /* Model parameters: */ />
-        </FieldLabel>
+        <label className="text-base font-semibold">
+          <Trans id="Model parameters:" />
+        </label>
         {character.isEnforceDefaultModel && character.isEnforceModelParameters ? (
-          <Box padding="4" sideLine="startThick" line="dark zinc-600">
+          <div className="p-4 border-s-2 dark:border-zinc-600">
             <ModelParametersEditor
               modelParameters={character?.modelParameters}
               supportedParameters={parameterGroups.global}
               allowCustomParams={true}
               readOnly={true}
             />
-          </Box>
+          </div>
         ) : (
-          <Box tone="captionGray" preLine italic>
-            <Trans id="EdQY6l" /* None */ />
-          </Box>
+          <div className="text-gray-500 whitespace-pre-line italic">
+            <Trans id="None" />
+          </div>
         )}
       </div>
-    </Column>
+    </div>
   );
 }

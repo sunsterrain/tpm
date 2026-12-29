@@ -1,6 +1,10 @@
-import { Column } from "../Column.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function MenuScrollSection(props: StackProps) {
-  return <Column pb="2" borderBottom line="slate" grow minHeightZero {...props} />;
+export function MenuScrollSection({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex flex-col pb-2 border-b border-slate-200 dark:border-slate-700 flex-1 min-h-0 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

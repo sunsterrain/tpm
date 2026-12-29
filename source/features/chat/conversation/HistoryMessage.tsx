@@ -1,9 +1,8 @@
-import type { Agent } from "../../../shared/types";
+import type { Agent, Message, Plugin } from "../../../shared/types";
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.tsx";
 import { ConversationMessages } from "./blocks/ConversationMessages.tsx";
 import { isHtmlOrMarkdownToolMessage } from "./messages.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
-import type { Message, Plugin } from "../../../shared/types";
 
 interface HistoryMessageProps {
   isTmMultiResponses: boolean;

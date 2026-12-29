@@ -1,6 +1,5 @@
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import type { FieldLabelProps } from "../../../shared/ui/FieldLabel.tsx";
+import type { ComponentProps } from "react";
 
-export function FormFieldLabel(props: FieldLabelProps) {
-  return <FieldLabel layout="block" scale="sm" weight="medium" className="mb-1" {...props} />;
+export function FormFieldLabel(props: ComponentProps<"label">) {
+  return <label className="block text-sm font-medium mb-1" {...props} />;
 }

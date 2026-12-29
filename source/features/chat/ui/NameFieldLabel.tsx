@@ -1,4 +1,3 @@
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
 import type { ReactNode } from "react";
 
 interface NameFieldLabelProps {
@@ -13,18 +12,13 @@ export function NameFieldLabel({
   children,
 }: NameFieldLabelProps) {
   return (
-    <FieldLabel
+    <label
       data-element-id={elementId}
       htmlFor="name"
-      tone="strong"
-      scale="base"
-      weight="semibold"
-      layout="rowStart"
-      gap="2"
-      leading="normal"
+      className="dark:text-white text-slate-900 text-base font-semibold flex items-center justify-start gap-2 leading-normal"
     >
       <span>{label}</span>
       {children}
-    </FieldLabel>
+    </label>
   );
 }

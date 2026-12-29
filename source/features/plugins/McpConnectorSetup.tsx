@@ -9,23 +9,11 @@ import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 
 import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
 
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { MonoBlock } from "./ui/MonoBlock.tsx";
 
 import { CommandSnippetRow } from "./ui/CommandSnippetRow.tsx";
 
-import {
-  McpLocationRow,
-  McpRemoteConnectorUrlSection,
-  RecommendedConnectorTag,
-} from "./McpConnectorSetupElements.tsx";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
 interface McpConnectorSetupProps {
@@ -93,46 +81,44 @@ export function McpConnectorSetup({
 }: McpConnectorSetupProps) {
   return (
     <div>
-      <Heading level={3} scale="xl" weight="semibold">
-        <Trans id="8jseD1" /* Setup MCP Connector */ />
-      </Heading>
-      <Stack my="2" textSize="sm">
-        <Trans
-          id="FrJa45" /* MCP requires a server to run on. Please choose where you want to run this server. */
-        />{" "}
-        <TextLink
+      <h3 className="text-xl font-semibold">
+        <Trans id="Setup MCP Connector" />
+      </h3>
+      <div className="my-2 text-sm">
+        <Trans id="MCP requires a server to run on. Please choose where you want to run this server." />{" "}
+        <a
           data-element-id="mcp-setup-learn-more-link"
-          variant="link"
+          className="hover:underline text-blue-500"
           href="https://www.typingmind.com/mcp"
           target="_blank"
         >
-          <Trans id="cer5ho" /* (Learn more) */ />
-        </TextLink>
-      </Stack>
+          <Trans id="(Learn more)" />
+        </a>
+      </div>
       {savedMCPConnectorDetails ? (
-        <McpRemoteConnectorUrlSection>
-          <Stack space="2">
-            <FieldLabel weight="semibold" scale="sm">
+        <div className="space-y-4 mt-4 border-t border-gray-200 pt-4 dark:border-slate-700">
+          <div className="space-y-2">
+            <label className="font-semibold text-sm">
               {savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
-                <Trans id="oDbxz7" /* MCP Remote Connector URL */ />
+                <Trans id="MCP Remote Connector URL" />
               ) : (
-                <Trans id="vhvVOh" /* MCP Connector URL */ />
+                <Trans id="MCP Connector URL" />
               )}
-            </FieldLabel>
+            </label>
             <MonoBlock>{savedMCPConnectorDetails.url}</MonoBlock>
-          </Stack>
+          </div>
           {savedMCPConnectorDetails.lastSetupServerMode === "local" ? (
-            <Stack space="2">
-              <FieldLabel weight="semibold" scale="sm">
-                <Trans id="s6wXWY" /* Last Setup Command */ />
-              </FieldLabel>
+            <div className="space-y-2">
+              <label className="font-semibold text-sm">
+                <Trans id="Last Setup Command" />
+              </label>
               <CommandSnippetRow>
-                <Text truncate ps="2">
+                <span className="truncate ps-2">
                   {buildConnectorCommand({
                     connectorURL: savedMCPConnectorDetails.url,
                     authToken: savedMCPConnectorDetails.token,
                   })}
-                </Text>
+                </span>
                 <CopyContentButton
                   content={buildConnectorCommand({
                     connectorURL: savedMCPConnectorDetails.url,
@@ -140,14 +126,14 @@ export function McpConnectorSetup({
                   })}
                 />
               </CommandSnippetRow>
-            </Stack>
+            </div>
           ) : savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
-            <Stack space="2">
-              <FieldLabel weight="semibold" scale="sm">
-                <Trans id="yNsVqk" /* Authentication Token */ />
-              </FieldLabel>
+            <div className="space-y-2">
+              <label className="font-semibold text-sm">
+                <Trans id="Authentication Token" />
+              </label>
               <MonoBlock>{savedMCPConnectorDetails.token}</MonoBlock>
-            </Stack>
+            </div>
           ) : null}
           <McpConnectorStatus
             isConnecting={isConnecting}
@@ -157,13 +143,13 @@ export function McpConnectorSetup({
             connectorCheckError={connectorCheckError}
             lastCheckedTimeAgo={lastCheckedTimeAgo}
           />
-          <SplitRow gap="2">
+          <div className="flex justify-between items-center gap-2">
             <ConfirmationButton
               data-element-id="mcp-setup-reset-button"
               confirmText={() => (
-                <Text tone="error" underlineOnHover weight="semibold">
-                  <Trans id="2LzVdb" /* Delete and re-setup MCP Connector? */ />
-                </Text>
+                <span className="text-red-500 hover:underline font-semibold">
+                  <Trans id="Delete and re-setup MCP Connector?" />
+                </span>
               )}
               onConfirmed={() => {
                 setSavedMCPConnectorDetails(undefined);
@@ -174,37 +160,31 @@ export function McpConnectorSetup({
                 stopPolling();
               }}
             >
-              <Text tone="error" weight="semibold" underlineOnHover>
-                <Trans id="U_put-" /* Change Connector */ />
-              </Text>
+              <span className="text-red-500 font-semibold hover:underline">
+                <Trans id="Change Connector" />
+              </span>
             </ConfirmationButton>
             <ThemedButton
               data-element-id="mcp-setup-done-button"
               onClick={onDoneClick}
               theme="slate"
             >
-              <Trans id="DPfwMq" /* Done */ />
+              <Trans id="Done" />
             </ThemedButton>
-          </SplitRow>
-        </McpRemoteConnectorUrlSection>
+          </div>
+        </div>
       ) : (
         <div>
-          <McpLocationRow>
-            <Stack weight="semibold" textSize="sm" mb="2">
-              <Trans id="Xg-9kK" /* Select where to run MCP servers */ />
-            </Stack>
+          <div className="flex items-baseline justify-start gap-2">
+            <div className="font-semibold text-sm mb-2">
+              <Trans id="Select where to run MCP servers" />
+            </div>
             {connectorType ? (
-              <RecommendedConnectorTag>
-                {connectorType === "local"
-                  ? translate({
-                      id: "d5zxa4" /* Local */,
-                    })
-                  : translate({
-                      id: "qlAIQ1" /* Remote */,
-                    })}
-              </RecommendedConnectorTag>
+              <div className="bg-blue-500 px-3 py-1 rounded-lg text-white">
+                {connectorType === "local" ? translate("Local") : translate("Remote")}
+              </div>
             ) : null}
-          </McpLocationRow>
+          </div>
           {connectorType === "" ? (
             <McpConnectorTypePicker
               translate={translate}

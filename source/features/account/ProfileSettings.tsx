@@ -12,11 +12,6 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 
 import { useMemo } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { Row } from "../../shared/ui/Row.tsx";
-
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
 
 import { Button } from "../../shared/ui/Button.tsx";
 
@@ -38,7 +33,9 @@ export function ProfileSettings({
   const providersNeedingKeys = useMemo(
     () =>
       providers.filter((provider) =>
-        provider.settingDefinitions?.some((settingDefinition: PluginSettingDefinition) => settingDefinition.required),
+        provider.settingDefinitions?.some(
+          (settingDefinition: PluginSettingDefinition) => settingDefinition.required,
+        ),
       ),
     [providers],
   );
@@ -71,41 +68,46 @@ export function ProfileSettings({
     i18n,
   });
   return (
-    <Stack antialiased>
-      <DialogHeading data-element-id="profile-setting-title" tone="strong">
+    <div className="antialiased">
+      <h2
+        data-element-id="profile-setting-title"
+        className="text-center text-xl font-semibold text-slate-900 dark:text-white"
+      >
         {selectedProfile ? (
           isAddingProfile ? (
-            <Trans id="aoFVdB" /* Add profile */ />
+            <Trans id="Add profile" />
           ) : (
-            <Trans id="9OpVZg" /* Edit profile */ />
+            <Trans id="Edit profile" />
           )
         ) : (
-          <Trans id="rguv_K" /* Chat profiles */ />
+          <Trans id="Chat profiles" />
         )}
-      </DialogHeading>
+      </h2>
       {selectedProfile ? (
         <>
-          <Stack data-element-id="profile-setting-description" mt="1" tone="body" textSize="sm">
-            <Trans id="IaRlsW" /* The AI will remember your information on all future chats. */ />
-          </Stack>
-          <Stack mt="4" space="4">
+          <div
+            data-element-id="profile-setting-description"
+            className="mt-1 text-slate-600 dark:text-slate-400 text-sm"
+          >
+            <Trans id="The AI will remember your information on all future chats." />
+          </div>
+          <div className="mt-4 space-y-4">
             <Button
-              icon={<ChevronLeftIcon size="4" />}
+              icon={<ChevronLeftIcon className="w-4 h-4" />}
               data-element-id="profile-setting-back-button"
               disabled={isUploadingPicture}
               onClick={() => {
                 setSelectedProfile(null);
                 setIsAddingProfile(false);
               }}
-              layout="inlineRow"
-              gap="1"
+              className="inline-flex items-center gap-1"
               variant="textLink"
             >
-              <Trans id="tgg7_2" /* Back to profiles */ />
+              <Trans id="Back to profiles" />
             </Button>
-            <Stack space="2">
+            <div className="space-y-2">
               <FormLabel data-element-id="profile-setting-name" htmlFor={nameInputID}>
-                <Trans id="q8yluz" /* Your name */ />
+                <Trans id="Your name" />
               </FormLabel>
               <StyledTextInput
                 data-element-id="profile-setting-name-input"
@@ -113,12 +115,10 @@ export function ProfileSettings({
                 ref={nameInputRef}
                 name="name"
                 value={selectedProfile.name || ""}
-                placeholder={CoreI18n._({
-                  id: "Yo1JjQ" /* e.g., John */,
-                })}
+                placeholder={CoreI18n._("e.g., John")}
                 onChange={(event) => updateProfileField("name", event.target.value)}
               />
-            </Stack>
+            </div>
             <ProfilePictureRow
               selectedProfile={selectedProfile}
               hasLoginToken={hasLoginToken}
@@ -131,15 +131,13 @@ export function ProfileSettings({
               id={informationInputID}
               name="information"
               rows={5}
-              label={<Trans id="4B4RQ4" /* Your information */ />}
+              label={<Trans id="Your information" />}
               hint={
-                <Trans
-                  id="sbk2AF" /* Enter any information you want the AI assistant to remember about you here: */
-                />
+                <Trans id="Enter any information you want the AI assistant to remember about you here:" />
               }
-              placeholder={CoreI18n._({
-                id: "SO1bqa" /* e.g., I am a sales manager, I live in New York, I love playing guitar... */,
-              })}
+              placeholder={CoreI18n._(
+                "e.g., I am a sales manager, I live in New York, I love playing guitar...",
+              )}
               value={selectedProfile.information}
               onValueChange={(value) => updateProfileField("information", value)}
             />
@@ -148,15 +146,11 @@ export function ProfileSettings({
               id={customInstructionInputID}
               name="custom-instruction"
               rows={3}
-              label={<Trans id="_VY1tU" /* Custom instruction */ />}
-              hint={
-                <Trans
-                  id="A2go2m" /* Let the AI know how to respond when this profile is used. */
-                />
-              }
-              placeholder={CoreI18n._({
-                id: "7VW6TH" /* e.g., Respond casually. Use professional tone. Use short responses... */,
-              })}
+              label={<Trans id="Custom instruction" />}
+              hint={<Trans id="Let the AI know how to respond when this profile is used." />}
+              placeholder={CoreI18n._(
+                "e.g., Respond casually. Use professional tone. Use short responses...",
+              )}
               value={selectedProfile.customInstruction}
               onValueChange={(value) => updateProfileField("customInstruction", value)}
             />
@@ -172,7 +166,7 @@ export function ProfileSettings({
                 setSelectedProfile={setSelectedProfile}
               />
             ) : null}
-            <Row justify="end" pt="2" align="none">
+            <div className="flex justify-end pt-2">
               <ThemedButton
                 data-element-id="profile-setting-save-button"
                 disabled={isUploadingPicture}
@@ -181,35 +175,30 @@ export function ProfileSettings({
                   setIsAddingProfile(false);
                 }}
               >
-                <Trans id="DPfwMq" /* Done */ />
+                <Trans id="Done" />
               </ThemedButton>
-            </Row>
-          </Stack>
+            </div>
+          </div>
         </>
       ) : (
         <>
-          <Stack
+          <div
             data-element-id="profile-setting-description"
-            space="1"
-            mt="1"
-            tone="body"
-            textSize="sm"
+            className="space-y-1 mt-1 text-slate-600 dark:text-slate-400 text-sm"
           >
             <div>
-              <Trans
-                id="2B2riu" /* Chat profiles help the AI understand more about you. You can create multiple profiles for... */
-              />
+              <Trans id="Chat profiles help the AI understand more about you. You can create multiple profiles for different scenarios (Personal, Work, etc.)." />
             </div>
-            <Stack pt="6">
+            <div className="pt-6">
               {userProfiles?.length ? (
-                <Trans id="8vh_DW" /* Click a profile to use it */ />
+                <Trans id="Click a profile to use it" />
               ) : (
                 <Trans
-                  id="8nSiib" /* You don't have any profiles, click "Add profile" to create a new one. */
+                  id={'You don\'t have any profiles, click "Add profile" to create a new one.'}
                 />
               )}
-            </Stack>
-          </Stack>
+            </div>
+          </div>
           <UserProfileList
             divRef={divRef}
             userProfiles={userProfiles}
@@ -221,7 +210,7 @@ export function ProfileSettings({
             setSelectedProfile={setSelectedProfile}
             setIsAddingProfile={setIsAddingProfile}
           />
-          <Row mt="6" justify="end" align="none">
+          <div className="flex mt-6 justify-end">
             <ThemedButton
               data-element-id="profile-setting-save-button"
               theme="slate"
@@ -231,11 +220,11 @@ export function ProfileSettings({
                 }
               }}
             >
-              <Trans id="yz7wBu" /* Close */ />
+              <Trans id="Close" />
             </ThemedButton>
-          </Row>
+          </div>
         </>
       )}
-    </Stack>
+    </div>
   );
 }

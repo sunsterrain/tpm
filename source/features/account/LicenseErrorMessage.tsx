@@ -1,7 +1,6 @@
 import { Trans } from "@lingui/react";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import type { I18n } from "@lingui/core";
 
 interface LicenseErrorMessageProps {
@@ -16,17 +15,16 @@ export function LicenseErrorMessage({ licenseError, manageURL, i18n }: LicenseEr
     return (
       <div>
         <Trans
-          id="oMJetb"
-          /* Your license key is being used on more devices than its limit allows. Please unlink other... */ components={{
+          id="Your license key is being used on more devices than its limit allows. Please unlink other devices and enter your license key again.<0/><1>Open the license manager</1>"
+          components={{
             0: <br />,
             1: (
-              <TextLink
+              <a
                 data-element-id="settings-license-limit-manager-link"
                 href={manageURL}
                 target="_blank"
                 rel="noopener noreferrer"
-                weight="semibold"
-                variant="underline"
+                className="font-semibold underline"
               />
             ),
           }}
@@ -45,9 +43,7 @@ export function LicenseErrorMessage({ licenseError, manageURL, i18n }: LicenseEr
   if (licenseError.deviceUnlinked)
     return (
       <div>
-        <Trans
-          id="6QICdW" /* This device has been unlinked from your license key. Please enter your license key again t... */
-        />
+        <Trans id="This device has been unlinked from your license key. Please enter your license key again to activate this device." />
       </div>
     );
   if (licenseError.userMessage)

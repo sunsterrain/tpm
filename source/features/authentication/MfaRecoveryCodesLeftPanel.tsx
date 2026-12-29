@@ -2,8 +2,8 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { LOW_RECOVERY_CODES_THRESHOLD } from "./MfaVerificationForm.tsx";
 import { Trans } from "@lingui/react";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { DialogTitleText } from "../../shared/ui/DialogTitleText.tsx";
+
+import { DialogTitle } from "@headlessui/react";
 import type { MouseEvent } from "react";
 
 interface MfaRecoveryCodesLeftPanelProps {
@@ -20,36 +20,33 @@ export function MfaRecoveryCodesLeftPanel({
 }: MfaRecoveryCodesLeftPanelProps) {
   return (
     <div data-element-id="mfa-required-codes-left-panel">
-      <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
+      <DialogTitle className="text-slate-900 dark:text-white text-xl font-semibold" as="h2">
         {remainingCodes === 0 ? (
-          <Trans id="DKqNKj" /* You have no recovery codes left */ />
+          <Trans id="You have no recovery codes left" />
         ) : remainingCodes === 1 ? (
-          <Trans id="B39-9u" /* You have 1 recovery code left */ />
+          <Trans id="You have 1 recovery code left" />
         ) : (
           <Trans
-            id="WEtkTA"
-            /* You have {remainingCodes} recovery codes left */ values={{
+            id="You have {remainingCodes} recovery codes left"
+            values={{
               remainingCodes,
             }}
           />
         )}
-      </DialogTitleText>
+      </DialogTitle>
       {remainingCodes <= LOW_RECOVERY_CODES_THRESHOLD ? (
-        <Paragraph mt="1" look="muted">
-          <Trans
-            id="OFrY7i" /* Get new codes in Account, under Security, so that you always have a way to log in. */
-          />
-        </Paragraph>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="Get new codes in Account, under Security, so that you always have a way to log in." />
+        </p>
       ) : null}
       <ThemedButton
         data-element-id="mfa-required-continue-button"
-        fullWidth
-        mt="5"
+        className="w-full mt-5"
         disabled={isLoading}
         onClick={onContinue}
       >
         {isLoading ? <LoadingSpinner /> : null}
-        <Trans id="xGVfLh" /* Continue */ />
+        <Trans id="Continue" />
       </ThemedButton>
     </div>
   );

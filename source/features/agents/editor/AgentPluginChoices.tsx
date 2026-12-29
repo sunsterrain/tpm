@@ -1,46 +1,19 @@
+import type { ComponentProps } from "react";
 import type { Plugin, Translate } from "../../../shared/types";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { Button } from "../../../shared/ui/Button.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
+
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import { PluginIcon } from "../../plugins/PluginIcon.tsx";
-import { TextLink } from "../../../shared/ui/TextLink.tsx";
 
-function UnavailableCard(props: StackProps) {
-  return <Box caps textSize="xs" weight="semibold" tone="error" {...props} />;
-}
-
-function AssignedPluginCount(props: TextProps) {
-  return <Text weight="medium" ms="1" className="normal-case tracking-normal" {...props} />;
-}
-
-function AgentsEditorUnavailablePluginRemoveButton(props: ButtonProps) {
-  return <Button weight="semibold" scale="sm" tone="red" underlineOnHover {...props} />;
-}
-
-function NoAgentPluginsRow(props: StackProps) {
+function NoAgentPluginsRow(props: ComponentProps<"div">) {
   return (
-    <WrappingRow
-      textSize="sm"
-      align="center"
-      justify="center"
-      gap="1.5"
-      mx="auto"
-      textAlign="center"
-      bordered
-      dashed
-      className="dark:border-zinc-700"
-      padding="3"
-      rounded="md"
-      extraClassName="text-gray-500"
+    <div
+      className="flex flex-wrap text-sm items-center justify-center gap-1.5 mx-auto text-center border border-dashed dark:border-zinc-700 p-3 rounded-md text-gray-500"
       {...props}
     />
   );
@@ -49,7 +22,7 @@ function NoAgentPluginsRow(props: StackProps) {
 interface AgentPluginChoicesProps {
   assignedPluginList: Plugin[];
   setAssignedPlugins: (value: (previous: any) => any) => void;
-  _: Translate;
+  translate: Translate;
   allPlugins: Plugin[];
   renderPluginChoice: (value: { title: string; plugins: any }) => any;
   pluginChoices: Record<string, any>;
@@ -58,22 +31,24 @@ interface AgentPluginChoicesProps {
 export function AgentPluginChoices({
   assignedPluginList,
   setAssignedPlugins,
-  _,
+  translate,
   allPlugins,
   renderPluginChoice,
   pluginChoices,
 }: AgentPluginChoicesProps) {
   return (
-    <Box space="5" ps="4">
+    <div className="space-y-5 ps-4">
       {assignedPluginList.length > 0 ? (
-        <Stack space="2">
-          <UnavailableCard>
-            <Trans id="jqzUyM" /* Unavailable */ />
-            <AssignedPluginCount>({assignedPluginList.length})</AssignedPluginCount>
-          </UnavailableCard>
-          <Stack space="2">
+        <div className="space-y-2">
+          <div className="uppercase tracking-wide text-xs font-semibold text-red-500">
+            <Trans id="Unavailable" />
+            <span className="font-medium ms-1 normal-case tracking-normal">
+              ({assignedPluginList.length})
+            </span>
+          </div>
+          <div className="space-y-2">
             {assignedPluginList.map((item) => (
-              <SplitRow gap="2" key={item.id}>
+              <div className="flex justify-between items-center gap-2" key={item.id}>
                 <LabeledToggleSwitch
                   data-element-id="agents-editor-unavailable-plugin-checkbox"
                   data-element-key={item.id}
@@ -88,8 +63,9 @@ export function AgentPluginChoices({
                           iconURL: item.iconURL,
                         }}
                       />{" "}
-                      <Text decoration="line-through">{item.title || item.id}</Text>{" "}
-                      <AgentsEditorUnavailablePluginRemoveButton
+                      <span className="line-through">{item.title || item.id}</span>{" "}
+                      <Button
+                        className="font-semibold text-sm text-red-600 hover:underline"
                         data-element-id="agents-editor-unavailable-plugin-remove-button"
                         data-element-key={item.id}
                         type="button"
@@ -102,68 +78,53 @@ export function AgentPluginChoices({
                             return result;
                           });
                         }}
-                        {...tooltip(
-                          _({
-                            id: "jGH3eg" /* This item is no longer available. */,
-                          }),
-                        )}
+                        {...tooltip(translate("This item is no longer available."))}
                       >
-                        <Trans id="t_YqKh" /* Remove */ />
-                      </AgentsEditorUnavailablePluginRemoveButton>
+                        <Trans id="Remove" />
+                      </Button>
                     </span>
                   }
                   enabled={true}
                   setEnabled={() => {}}
                   locked={true}
                 />
-              </SplitRow>
+              </div>
             ))}
-          </Stack>
-        </Stack>
+          </div>
+        </div>
       ) : null}
       {allPlugins?.length > 0 ? (
         <>
           {renderPluginChoice({
-            title: _({
-              id: "7rAV9D" /* Provider tools */,
-            }),
+            title: translate("Provider tools"),
             plugins: pluginChoices.modelTools,
           })}
           {renderPluginChoice({
-            title: _({
-              id: "nA8kxD" /* MCP */,
-            }),
+            title: translate("MCP"),
             plugins: pluginChoices.mcp,
           })}
           {renderPluginChoice({
-            title: _({
-              id: "PCSkw2" /* Skills */,
-            }),
+            title: translate("Skills"),
             plugins: pluginChoices.skills,
           })}
           {renderPluginChoice({
-            title: _({
-              id: "ohUJJM" /* Plugins */,
-            }),
+            title: translate("Plugins"),
             plugins: pluginChoices.plugins,
           })}
         </>
       ) : assignedPluginList.length === 0 ? (
         <NoAgentPluginsRow>
-          <Trans
-            id="wWk1sO" /* You haven't installed any plugins, skills, MCP connectors, or enabled any provider tools y... */
-          />
-          <TextLink
+          <Trans id="You haven't installed any plugins, skills, MCP connectors, or enabled any provider tools yet." />
+          <a
             data-element-id="agents-editor-add-tools-link"
             target="_blank"
             href="/admin/plugins"
-            variant="linkPlain"
-            className="flex"
+            className="hover:underline text-blue-600 flex"
           >
-            <Trans id="u6B27V" /* Add tools → */ />
-          </TextLink>
+            <Trans id="Add tools →" />
+          </a>
         </NoAgentPluginsRow>
       ) : null}
-    </Box>
+    </div>
   );
 }

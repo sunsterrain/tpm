@@ -1,3 +1,5 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
 import { PluginBulkActionsBar } from "./PluginBulkActionsBar.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 
@@ -7,31 +9,21 @@ import { SearchInput } from "../../shared/ui/SearchInput.tsx";
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Disclosure } from "@headlessui/react";
+import { Menu, Disclosure, MenuItem } from "@headlessui/react";
 import { PluginsListItem } from "./PluginsListItem.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
 
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { PluginSectionToggle } from "./ui/PluginSectionToggle.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Dropdown } from "../../shared/ui/Dropdown.tsx";
 
-import { ListMenuItem } from "../../shared/ui/ListMenuItem.tsx";
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.tsx";
 import { MoreActionsPanel } from "../../shared/ui/menus/MoreActionsPanel.tsx";
 import { MoreActionsTrigger } from "../../shared/ui/buttons/MoreActionsTrigger.tsx";
 import { PluginDisclosurePanel } from "./ui/PluginDisclosurePanel.tsx";
 
 import { StoreEmptyNote } from "./ui/StoreEmptyNote.tsx";
-import {
-  NoInstalledPluginsSection,
-  PluginsManagerStoreTabFrame,
-  StoreColumn,
-} from "./PluginsManagerStoreTabElements.tsx";
+
 import type { Plugin } from "../../shared/types";
 import type { Dispatch, MouseEvent, ReactNode, SetStateAction } from "react";
+import { MenuItemButton } from "../../shared/ui/MenuItemButton.tsx";
 
 interface PluginListSectionProps {
   elementId: string;
@@ -139,25 +131,20 @@ export function PluginsManagerStoreTab({
   );
 
   return (
-    <Column
-      fullWidth
-      from={selectedUUID ? "smallFlex" : undefined}
-      hSm="full"
-      maxWidthSm="250px"
-      hidden={preSelectedPlugin || isEditMode}
-      displaySm={preSelectedPlugin || isEditMode ? "hidden" : undefined}
+    <div
+      className={`flex flex-col w-full sm:h-full sm:max-w-[250px] ${selectedUUID ? "hidden sm:flex" : ""} ${preSelectedPlugin || isEditMode ? "hidden" : ""} ${preSelectedPlugin || isEditMode ? "sm:hidden" : ""}`}
     >
       {showPluginsStore ? (
-        <StoreColumn>
-          <Box tone="soft" textSize="sm" weight="medium">
-            <Trans id="mZhteu" /* Store */ />
-          </Box>
+        <div className="flex flex-col border-b border-slate-200 dark:border-slate-800 pb-2 gap-1">
+          <div className="text-slate-500 dark:text-slate-400 text-sm font-medium">
+            <Trans id="Store" />
+          </div>
           {tabs!.map((tab: any) => (
             <PluginsManagerStoreTabFrame
               data-element-id="plugins-manager-store-tab"
               data-element-key={tab.id}
               variant={selectedUUID === tab.id ? "highlighted" : undefined}
-              hoverFill={selectedUUID === tab.id ? undefined : "glass"}
+              className={`${selectedUUID === tab.id ? "" : "hover:bg-slate-900/10 dark:hover:bg-white/20"}`}
               onClick={() => setSelectedUUID(tab.id)}
               aria-current={selectedUUID === tab.id}
               role="tab"
@@ -165,49 +152,49 @@ export function PluginsManagerStoreTab({
             >
               {tab.icon}
               <Trans
-                id="J_hVSQ"
-                /* {0} */ values={{
+                id="{0}"
+                values={{
                   0: tab.title,
                 }}
               />
             </PluginsManagerStoreTabFrame>
           ))}
-        </StoreColumn>
+        </div>
       ) : null}
-      <Column my="2" gap="2" shrinkBySm="0">
-        <Paragraph tone="soft" scale="sm" weight="medium">
-          <Trans id="eQkgKV" /* Installed */ />
-        </Paragraph>
-        <Row gap="1">
-          <Stack grow>
+      <div className="flex flex-col my-2 gap-2 sm:flex-shrink-0">
+        <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">
+          <Trans id="Installed" />
+        </p>
+        <div className="flex items-center gap-1">
+          <div className="flex-1">
             <SearchInput
               data-element-id="plugins-manager-search-input"
               value={searchText}
               onChange={(event) => setSearchText(event.target.value)}
-              placeholder={i18n._({
-                id: "YIix5Y" /* Search... */,
-              })}
+              placeholder={i18n._("Search...")}
               type="search"
             />
-          </Stack>
-          <Dropdown position="relative">
+          </div>
+          <Menu as="div" className="relative">
             <MoreActionsTrigger data-element-id="plugins-manager-options-menu-button">
               <MenuDotsIcon />
             </MoreActionsTrigger>
-            <MoreActionsPanel data-element-id="plugins-manager-options-menu" w="160px">
-              <ListMenuItem
-                icon={<ListLayoutIcon size="4" />}
-                data-element-id="plugins-manager-bulk-mode-menu-item"
-                padding="slim"
-                onClick={() => setIsBulkActionMode(true)}
-              >
-                <Trans id="knMzjB" /* Bulk action */ />
-              </ListMenuItem>
+            <MoreActionsPanel data-element-id="plugins-manager-options-menu" className="w-[160px]">
+              <MenuItem>
+                <MenuItemButton
+                  className="dark:disabled:text-neutral-500 disabled:text-neutral-400 rounded-lg flex items-center justify-start gap-2 text-base px-2 py-2 disabled:hover:bg-transparent"
+                  data-element-id="plugins-manager-bulk-mode-menu-item"
+                  onClick={() => setIsBulkActionMode(true)}
+                >
+                  <ListLayoutIcon className="w-4 h-4" />
+                  <Trans id="Bulk action" />
+                </MenuItemButton>
+              </MenuItem>
             </MoreActionsPanel>
-          </Dropdown>
-        </Row>
+          </Menu>
+        </div>
         {isBulkActionMode ? (
-          <Row justify="end" gap="2">
+          <div className="flex items-center justify-end gap-2">
             <LabeledCheckbox
               data-element-id="plugins-manager-select-all-checkbox"
               checked={
@@ -238,17 +225,17 @@ export function PluginsManagerStoreTab({
               icon={CloseIcon}
               followSidebarTheme={false}
             />
-          </Row>
+          </div>
         ) : null}
-      </Column>
-      <NoInstalledPluginsSection>
+      </div>
+      <div className="flex flex-col gap-1 custom-scrollbar sm:overflow-x-hidden sm:flex-1 sm:overflow-y-auto sm:min-h-0">
         {allPlugins.length === 0 ? (
           <StoreEmptyNote>
-            <Trans id="u2eIHw" /* No installed plugins */ />
+            <Trans id="No installed plugins" />
           </StoreEmptyNote>
         ) : filteredPlugins.length === 0 && searchText ? (
           <StoreEmptyNote>
-            <Trans id="1bv7rW" /* No items found for */ />
+            <Trans id="No items found for" />
             {' "'}
             {searchText}"
           </StoreEmptyNote>
@@ -256,7 +243,7 @@ export function PluginsManagerStoreTab({
         {otherPlugins.length > 0 ? (
           <PluginListSection
             elementId="plugins-manager-plugins-section-button"
-            title={<Trans id="ohUJJM" /* Plugins */ />}
+            title={<Trans id="Plugins" />}
             plugins={otherPlugins}
             renderPlugin={renderPluginListItem}
           />
@@ -264,7 +251,7 @@ export function PluginsManagerStoreTab({
         {mcpPlugins.length > 0 ? (
           <PluginListSection
             elementId="plugins-manager-mcp-section-button"
-            title={<Trans id="nA8kxD" /* MCP */ />}
+            title={<Trans id="MCP" />}
             plugins={mcpPlugins}
             renderPlugin={renderPluginListItem}
           />
@@ -272,7 +259,7 @@ export function PluginsManagerStoreTab({
         {skillPlugins.length > 0 ? (
           <PluginListSection
             elementId="plugins-manager-skills-section-button"
-            title={<Trans id="PCSkw2" /* Skills */ />}
+            title={<Trans id="Skills" />}
             plugins={skillPlugins}
             renderPlugin={renderPluginListItem}
           />
@@ -280,12 +267,24 @@ export function PluginsManagerStoreTab({
         {providerPlugins.length > 0 ? (
           <PluginListSection
             elementId="plugins-manager-model-tools-section-button"
-            title={<Trans id="7vG7kF" /* Model tools */ />}
+            title={<Trans id="Model tools" />}
             plugins={providerPlugins}
             renderPlugin={renderPluginListItem}
           />
         ) : null}
-      </NoInstalledPluginsSection>
-    </Column>
+      </div>
+    </div>
+  );
+}
+
+function PluginsManagerStoreTabFrame(props: ButtonProps) {
+  return (
+    <Button
+      {...props}
+      className={joinClassNames(
+        "rounded-xl font-semibold flex items-center gap-2 w-full transition-all text-sm px-3 truncate relative text-slate-900 dark:text-white focus-visible:outline-slate-900 py-2.5 dark:focus-visible:outline-white",
+        props.className,
+      )}
+    />
   );
 }

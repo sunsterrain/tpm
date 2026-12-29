@@ -340,21 +340,6 @@ function mergeDeltaValue({
   }
 }
 
-interface ContextWindowTruncationProps {
-  usage: any;
-  citations: any;
-  images: any;
-  reasoning_tag_convert_start: any;
-  reasoning_tag_convert_finish: any;
-  thinking_tag_start: any;
-  thinking_tag_finish: any;
-  _reasoning_start: any;
-  reasoning_content: any;
-  _reasoning_finish: any;
-  tool_calls: any;
-  content: any;
-}
-
 export const ContextWindowTruncation = (
   props: any,
   json: string,

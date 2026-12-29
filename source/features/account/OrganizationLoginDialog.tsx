@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
+
 import { OrganizationLogin } from "../organization/OrganizationLogin.tsx";
 import type { HostConfig } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
@@ -23,14 +23,14 @@ export function OrganizationLoginDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <DialogHeading scale="lg" mb="4">
+      <h2 className="text-center text-lg font-semibold mb-4">
         <Trans
-          id="BmQS0i"
-          /* Login to {workspaceName} */ values={{
+          id="Login to {workspaceName}"
+          values={{
             workspaceName: hostConfig?.name,
           }}
         />
-      </DialogHeading>
+      </h2>
       <OrganizationLogin
         hostConfig={hostConfig}
         onLoggedIn={() => {

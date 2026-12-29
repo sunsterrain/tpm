@@ -3,48 +3,35 @@ import { PuzzleOffIcon } from "../../shared/icons/PuzzleOffIcon.tsx";
 import { EyeOffSmallIcon } from "../../shared/icons/EyeOffSmallIcon.tsx";
 import { useLingui } from "@lingui/react";
 import { formatTokenCount } from "../../shared/utils/text.ts";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import type { Model } from "../../shared/types";
 
 export function ModelCapabilityIndicators({ modelInfo }: { modelInfo: Model }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Row justify="start" gap="2">
+    <div className="flex items-center justify-start gap-2">
       {modelInfo.pluginSupported ? null : (
         <PuzzleOffIcon
-          {...tooltip(
-            _({
-              id: "gfxEEw" /* Plugin not supported */,
-            }),
-          )}
+          {...tooltip(translate("Plugin not supported"))}
           className="text-slate-400 w-[15px] h-[15px]"
         />
       )}
       {modelInfo.visionSupported ? null : (
         <EyeOffSmallIcon
-          {...tooltip(
-            _({
-              id: "AUmn7e" /* Vision not supported */,
-            }),
-          )}
+          {...tooltip(translate("Vision not supported"))}
           className="text-slate-400 w-4 h-4"
         />
       )}
-      <Row
+      <div
         {...tooltip(
-          _({
-            id: "DsE_2T" /* {0} context length */,
-            values: {
-              0: formatTokenCount(modelInfo.contextLength),
-            },
+          translate("{0} context length", {
+            0: formatTokenCount(modelInfo.contextLength),
           }),
         )}
-        tone="label"
-        justify="start"
+        className="flex items-center text-slate-700 dark:text-slate-300 justify-start"
       >
-        <Text scale="xs">{formatTokenCount(modelInfo.contextLength)}</Text>
-      </Row>
-    </Row>
+        <span className="text-xs">{formatTokenCount(modelInfo.contextLength)}</span>
+      </div>
+    </div>
   );
 }

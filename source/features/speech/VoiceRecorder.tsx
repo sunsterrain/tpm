@@ -63,11 +63,7 @@ export function VoiceRecorder({
             errorEvent.error === "language-not-supported"
           ) {
             setIsRecognitionUnavailable(true);
-            window.alert(
-              i18n._({
-                id: "ZqFmVi" /* Sorry. Voice input is not yet supported on your device/browser. */,
-              }),
-            );
+            window.alert(i18n._("Sorry. Voice input is not yet supported on your device/browser."));
           }
           console.error("failed", errorEvent);
         }

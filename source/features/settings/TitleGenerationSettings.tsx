@@ -1,11 +1,11 @@
 import { PromptModelSelect } from "./PromptModelSelect.tsx";
 import { ResettableInstructionField } from "./ResettableInstructionField.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { chatTitlePrompt } from "../chat/generation/prompts.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { BlueSummary } from "./ui/BlueSummary.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { SelectHint } from "./ui/SelectHint.tsx";
 
 interface TitleGenerationSettingsProps {
@@ -19,7 +19,7 @@ export function TitleGenerationSettings({
   initialValues,
   onUpdate,
 }: TitleGenerationSettingsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [selectedModelID, setSelectedModelID] = useState(initialValues?.model || "");
   const [draftTitlePrompt, setDraftTitlePrompt] = useState(
     initialValues?.prompt || chatTitlePrompt,
@@ -31,17 +31,15 @@ export function TitleGenerationSettings({
   return (
     <details>
       <BlueSummary>
-        <Trans id="JiIKww" /* Advanced Settings */ />
+        <Trans id="Advanced Settings" />
       </BlueSummary>
       <div>
-        <Stack mt="2">
-          <Text as="div" scale="sm" tone="strong">
-            <Trans id="IYfgnQ" /* Model for title generation */ />
-          </Text>
+        <div className="mt-2">
+          <div className="text-sm text-slate-900 dark:text-white">
+            <Trans id="Model for title generation" />
+          </div>
           <SelectHint>
-            <Trans
-              id="_WLkpC" /* By default, the app will select an optimized model for title generation. You can override... */
-            />
+            <Trans id="By default, the app will select an optimized model for title generation. You can override this setting here." />
           </SelectHint>
           <PromptModelSelect
             elementId="settings-title-generation-model-select"
@@ -52,14 +50,14 @@ export function TitleGenerationSettings({
               setSelectedModelID(newModelID);
               onUpdate("model", newModelID);
             }}
-            emptyLabel={<Trans id="R9Khdg" /* Auto */ />}
+            emptyLabel={<Trans id="Auto" />}
           />
-        </Stack>
+        </div>
         <ResettableInstructionField
-          mt="4"
+          className="mt-4"
+          fullHeight
           data-element-id="settings-title-generation-prompt-textarea"
           type="text"
-          fullHeight
           resetElementId="settings-title-generation-reset-button"
           value={draftTitlePrompt}
           defaultValue={chatTitlePrompt}
@@ -67,9 +65,7 @@ export function TitleGenerationSettings({
             setDraftTitlePrompt(newPrompt);
             onUpdate("prompt", newPrompt);
           }}
-          placeholder={_({
-            id: "RZceWA" /* E.g., Provide a title in Spanish. */,
-          })}
+          placeholder={translate("E.g., Provide a title in Spanish.")}
         />
       </div>
     </details>

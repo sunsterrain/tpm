@@ -4,49 +4,24 @@ import { ArrowTurnRightIcon } from "../../../shared/icons/ArrowTurnRightIcon.tsx
 import { EmbeddedChat } from "../sharing/EmbeddedChat.tsx";
 import { useAttachmentViewer } from "../../attachments/AttachmentAndImageViewer.tsx";
 import { i18n } from "@lingui/core";
-import { useEffect, useRef, useState } from "react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
+
 import { GrayDot } from "../ui/GrayDot.tsx";
 import { IconButton } from "../../../shared/ui/IconButton.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { SetStateAction, ComponentProps } from "react";
 
-function SideChatWindowSection(props: StackProps) {
+function SideChatWindowSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="column"
-      line="grayStrong"
-      align="center"
-      justify="center"
-      position="fixed"
-      rounded="2xl"
-      overflow="hidden"
-      bordered
-      fill="white"
-      shadow="lg"
-      className="z-[200] dark:bg-black"
+    <div
+      className="flex flex-col border-gray-300 dark:border-gray-600 items-center justify-center fixed rounded-2xl overflow-hidden border bg-white shadow-lg z-[200] dark:bg-black"
       {...props}
     />
   );
 }
 
-function CloseSection(props: StackProps) {
+function CloseSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      line="gray"
-      fill="codeGray"
-      layout="row"
-      align="center"
-      justify="center"
-      fullWidth
-      noShrink
-      position="relative"
-      px="4"
-      py="4"
-      borderBottom
-      unselectable
-      className="cursor-move rounded-t-xl"
+    <div
+      className="border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex items-center justify-center w-full shrink-0 relative px-4 py-4 border-b select-none cursor-move rounded-t-xl"
       {...props}
     />
   );
@@ -55,32 +30,17 @@ function CloseSection(props: StackProps) {
 function SideChatCloseButton(props: ComponentProps<typeof IconButton>) {
   return (
     <IconButton
-      rounded="full"
-      transition="colors"
+      className="rounded-full transition-colors cursor-pointer absolute top-1/2 -translate-y-1/2 end-2 hover:bg-gray-200 dark:hover:bg-gray-700"
       padding="icon"
-      cursor="pointer"
-      position="absolute"
-      insetTo="middle"
-      edge="end2"
-      className="hover:bg-gray-200 dark:hover:bg-gray-700"
       {...props}
     />
   );
 }
 
-function SideChatArrowTile(props: StackProps) {
+function SideChatArrowTile(props: ComponentProps<"div">) {
   return (
-    <Stack
-      box="6"
-      layout="row"
-      align="center"
-      justify="center"
-      position="absolute"
-      pb="1"
-      group
-      tone="grayPale"
-      insetTo="bottom"
-      className="right-0 pr-1 cursor-se-resize dark:text-gray-600"
+    <div
+      className="h-6 w-6 flex items-center justify-center absolute pb-1 group text-gray-300 bottom-0 right-0 pr-1 cursor-se-resize dark:text-gray-600"
       {...props}
     />
   );
@@ -189,11 +149,11 @@ export function SideChat({
           };
         }}
       >
-        <Row gap="1" align="none">
+        <div className="flex gap-1">
           <GrayDot />
           <GrayDot />
           <GrayDot />
-        </Row>
+        </div>
         {onClose && (
           <SideChatCloseButton
             data-element-id="side-chat-close-button"
@@ -201,15 +161,13 @@ export function SideChat({
               event.stopPropagation();
               onClose();
             }}
-            aria-label={i18n._({
-              id: "yz7wBu" /* Close */,
-            })}
+            aria-label={i18n._("Close")}
           >
             <CloseIcon />
           </SideChatCloseButton>
         )}
       </CloseSection>
-      <Stack textSize="sm" growToFill fullWidth>
+      <div className="text-sm grow w-full">
         <EmbeddedChat
           maxHeight={`${rect.height - 40}px`}
           defaultModel={modelID}
@@ -217,9 +175,9 @@ export function SideChat({
           onModelChange={onModelChange}
           withBorders={false}
           showRegenerate={false}
-          emptyPlaceholder={i18n._({
-            id: "D45kN9" /* A side chat is not saved. It has the context of all the previous messages in the conversat... */,
-          })}
+          emptyPlaceholder={i18n._(
+            "A side chat is not saved. It has the context of all the previous messages in the conversation.",
+          )}
           defaultInputText={defaultInputText}
           implicitHistoryMessages={historyMessages}
           initialAttachmentRegistry={attachmentRegistry}
@@ -227,7 +185,7 @@ export function SideChat({
             onClose();
           }}
         />
-      </Stack>
+      </div>
       <SideChatArrowTile
         onMouseDown={(event) => {
           event.stopPropagation();

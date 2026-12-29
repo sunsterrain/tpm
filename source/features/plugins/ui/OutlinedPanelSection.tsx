@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function OutlinedPanelSection(props: StackProps) {
-  return <Stack rounded="xl" bordered line="slateGlass" padding="2" {...props} />;
+export function OutlinedPanelSection(props: ComponentProps<"div">) {
+  return <div className="rounded-xl border border-slate-200 dark:border-white/10 p-2" {...props} />;
 }

@@ -2,34 +2,17 @@ import { UploadIcon } from "../../shared/icons/UploadIcon.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useFileUploader } from "../chat/generation/useFileUploader.ts";
-import { useRef, useState } from "react";
+import { useRef, useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import { toast } from "react-hot-toast";
 import { createImageThumbnail } from "../../shared/utils/files.ts";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { ChangeEvent, Dispatch, SetStateAction } from "react";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function ImageUploadButton(props: ButtonProps) {
   return (
     <Button
-      mutedWhenDisabled
-      rounded="tenPx"
-      weight="normal"
-      layout="row"
-      gap="2"
-      transition="colors"
-      scale="base"
-      padding="chip"
-      noShrink
-      hoverFill="glass"
-      focusRow="glass"
-      w="fit"
-      py="2.5"
-      scaleSm="sm"
-      disabledFill="hoverClear"
-      className="active:bg-slate-900/[15%] dark:active:bg-white/25 disabled:events-none"
+      className="dark:disabled:text-neutral-500 disabled:text-neutral-400 rounded-[10px] font-normal flex items-center gap-2 transition-colors text-base px-2 shrink-0 hover:bg-slate-900/10 dark:hover:bg-white/20 data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-fit py-2.5 sm:text-sm disabled:hover:bg-transparent active:bg-slate-900/[15%] dark:active:bg-white/25 disabled:events-none"
       {...props}
     />
   );
@@ -50,7 +33,7 @@ export function ImageUploader({
   isPublic = false,
   resizeBeforeUpload = true,
 }: ImageUploaderProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const { uploadFileToCurrentUserStorage } = useFileUploader();
   const inputRef = useRef<HTMLElement | null>(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -65,11 +48,7 @@ export function ImageUploader({
     if (
       !["image/jpeg", "image/jpg", "image/png", "image/gif", "image/webp"].includes(arrayEntry.type)
     ) {
-      toast.error(
-        _({
-          id: "n2wQ_P" /* Please select a valid image file (JPEG, PNG, GIF, or WebP) */,
-        }),
-      );
+      toast.error(translate("Please select a valid image file (JPEG, PNG, GIF, or WebP)"));
       return;
     }
     handleUploadingChange(true);
@@ -83,11 +62,7 @@ export function ImageUploader({
         }
       }
       if (imageThumbnail.size > 5242880) {
-        toast.error(
-          _({
-            id: "Akhk1e" /* Image file size must be less than 5MB */,
-          }),
-        );
+        toast.error(translate("Image file size must be less than 5MB"));
         handleUploadingChange(false);
         return;
       }
@@ -101,11 +76,8 @@ export function ImageUploader({
           message: errorMessage,
         });
         toast.error(
-          _({
-            id: "6lj3lA" /* Avatar upload failed: {reason} */,
-            values: {
-              reason,
-            },
+          translate("Avatar upload failed: {reason}", {
+            reason,
           }),
         );
         handleUploadingChange(false);
@@ -120,11 +92,8 @@ export function ImageUploader({
         message: error.message,
       });
       toast.error(
-        _({
-          id: "qLf5LN" /* Upload failed: {reason} */,
-          values: {
-            reason,
-          },
+        translate("Upload failed: {reason}", {
+          reason,
         }),
       );
       handleUploadingChange(false);
@@ -146,14 +115,14 @@ export function ImageUploader({
           <>
             <LoadingSpinner />
             <span>
-              <Trans id="GxkJXS" /* Uploading... */ />
+              <Trans id="Uploading..." />
             </span>
           </>
         ) : (
           <>
-            <UploadIcon size="5" />
+            <UploadIcon className="w-5 h-5" />
             <span>
-              <Trans id="6MxxvO" /* Upload image */ />
+              <Trans id="Upload image" />
             </span>
           </>
         )}

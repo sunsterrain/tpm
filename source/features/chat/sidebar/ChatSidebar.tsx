@@ -1,9 +1,15 @@
-import type { Dispatch, SetStateAction } from "react";
-import { ChatSidebarPanel } from "./ChatSidebarElements.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+import {
+  type ComponentProps,
+  type Dispatch,
+  type SetStateAction,
+  memo,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+
 import { SidebarBeginningPart } from "./SidebarBeginningPart.tsx";
 import { SidebarMiddlePart } from "./SidebarMiddlePart.tsx";
-import { memo, useEffect, useMemo, useState } from "react";
 import { useCompactSidebarLine, useSidebarColorHue } from "../../settings/appearancePreferences.ts";
 import { useFolderCategoryExpanded } from "../history/chatListPreferences.ts";
 import { RightToLeftLayoutUtilities } from "../../../i18n/RightToLeftLayoutUtilities.ts";
@@ -11,8 +17,7 @@ import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { SidebarContentColumn } from "./ChatSidebarElements.tsx";
+
 import { useFolderActions } from "./useFolderActions.ts";
 import { useChatSearch } from "./useChatSearch.ts";
 import { useVisibleChats } from "./useVisibleChats.ts";
@@ -223,7 +228,8 @@ export const ChatSidebar = memo(function ChatSidebar({
   });
   const isWorkspaceBarHidden = !isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures);
   return (
-    <SidebarContentColumn
+    <div
+      className="flex flex-col flex-1 min-h-0 hide-when-print bg-gray-800 max-w-[100vw]"
       onTouchMove={(event) => {
         if (
           touchStartX &&
@@ -240,7 +246,7 @@ export const ChatSidebar = memo(function ChatSidebar({
         setTouchStartX(null);
       }}
     >
-      <Column id="navbar" grow>
+      <div id="navbar" className="flex flex-col flex-1">
         <ChatSidebarPanel
           data-element-id="side-bar-background"
           alwaysDark={resolvedSidebarTheme === "always-dark"}
@@ -298,7 +304,7 @@ export const ChatSidebar = memo(function ChatSidebar({
             compactSidebarLine={compactSidebarLine}
             renderFolderChildren={renderFolderChildren}
           />
-          <Box shrinkNone>
+          <div className="flex-shrink-0">
             <SidebarFooter
               cloudTokenPayload={cloudTokenPayload}
               onReviewUnsyncedChats={onReviewUnsyncedChats}
@@ -314,9 +320,9 @@ export const ChatSidebar = memo(function ChatSidebar({
               resolvedSidebarTheme={resolvedSidebarTheme}
               licensePlan={licensePlan}
             />
-          </Box>
+          </div>
         </ChatSidebarPanel>
-      </Column>
+      </div>
       <SidebarDialogs
         folderPicker={folderPicker}
         setFolderPicker={setFolderPicker}
@@ -329,6 +335,22 @@ export const ChatSidebar = memo(function ChatSidebar({
         setChat={setChat}
         onUpdateChatTags={onUpdateChatTags}
       />
-    </SidebarContentColumn>
+    </div>
   );
 });
+
+function ChatSidebarPanel({
+  alwaysDark,
+  ...props
+}: Omit<ComponentProps<"nav">, "alwaysDark"> & { alwaysDark: boolean }) {
+  return (
+    <nav
+      className={`flex flex-col pb-[--workspace-height] h-[calc(100dvh)] md:h-svh md:ps-[--workspace-width] md:pb-0 ${
+        alwaysDark
+          ? "bg-[color:--sidebar-color]"
+          : "text-slate-900 dark:text-white bg-slate-100 dark:bg-[color:--sidebar-color]"
+      }`}
+      {...props}
+    />
+  );
+}

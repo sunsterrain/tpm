@@ -1,6 +1,4 @@
-import type { Chat } from "../../../shared/types";
-import type { ReactNode } from "react";
-import type { Agent } from "../../../shared/types";
+import type { Chat, Agent } from "../../../shared/types";
 import { useEffect, useMemo, useState } from "react";
 import { createSearchRegex } from "../../../services/storage/chatStorageHelpers.ts";
 import { findSearchMatchInChat } from "../../../services/storage/ChatStorage.ts";

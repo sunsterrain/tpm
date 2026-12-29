@@ -7,7 +7,7 @@ export const industryExamples = [
   {
     name: "E-Commerce",
     nameMsg: {
-      id: "mjr_Wx" /* E-Commerce */,
+      id: "E-Commerce",
     },
     link: "https://custom.typingmind.com/industries/ecommerce",
     icon: EcommerceIcon,
@@ -15,7 +15,7 @@ export const industryExamples = [
   {
     name: "Education",
     nameMsg: {
-      id: "aqxYLv" /* Education */,
+      id: "Education",
     },
     link: "https://custom.typingmind.com/industries/education",
     icon: OpenBookIcon,
@@ -23,7 +23,7 @@ export const industryExamples = [
   {
     name: "Finance & Insurance",
     nameMsg: {
-      id: "ur01kU" /* Finance & Insurance */,
+      id: "Finance & Insurance",
     },
     link: "https://custom.typingmind.com/industries/finance-insurance",
     icon: ShieldIcon,
@@ -31,7 +31,7 @@ export const industryExamples = [
   {
     name: "Technology Development",
     nameMsg: {
-      id: "Y1hz3I" /* Technology Development */,
+      id: "Technology Development",
     },
     link: "https://custom.typingmind.com/industries/technology-development",
     icon: ChipIcon,

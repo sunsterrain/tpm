@@ -40,12 +40,7 @@ export function SkillArchiveUploader({
       metadata: preview.catalogueEntry,
       prebuiltZip: preview.repackagedBlob,
     });
-    if (!installedSkill)
-      throw Error(
-        i18n._({
-          id: "ruPS0I" /* Failed to install. Please try again. */,
-        }),
-      );
+    if (!installedSkill) throw Error(i18n._("Failed to install. Please try again."));
     setInstalledPlugins((previousInstalledPlugins = []) => [
       ...previousInstalledPlugins,
       installedSkill,

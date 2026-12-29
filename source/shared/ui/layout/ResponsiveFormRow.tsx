@@ -1,6 +1,5 @@
-import { Column } from "../Column.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ResponsiveFormRow(props: StackProps) {
-  return <Column responsiveRow align="stretch" alignSm="end" gap="3" {...props} />;
+export function ResponsiveFormRow(props: ComponentProps<"div">) {
+  return <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3" {...props} />;
 }

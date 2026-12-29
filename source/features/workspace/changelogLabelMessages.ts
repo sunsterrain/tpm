@@ -1,11 +1,11 @@
 export const changelogLabelMessages: Record<string, any> = {
   New: {
-    id: "isRobC" /* New */,
+    id: "New",
   },
   Improved: {
-    id: "5j51A1" /* Improved */,
+    id: "Improved",
   },
   Fixed: {
-    id: "TpqW74" /* Fixed */,
+    id: "Fixed",
   },
 };

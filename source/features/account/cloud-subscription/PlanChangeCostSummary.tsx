@@ -1,8 +1,10 @@
+import type { ComponentProps } from "react";
+
 import { PlanChangeResult } from "./PlanChangeResult.tsx";
-import { CreCard } from "../PaddleSubscriptionCardElements.tsx";
+
 import { Trans } from "@lingui/react";
 import { formatPaddleAmount } from "../accountHelpers.ts";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import type { PlanChange } from "../../../shared/types";
 
 export function PlanChangeCostSummary({ planChange }: { planChange: PlanChange }) {
@@ -11,8 +13,8 @@ export function PlanChangeCostSummary({ planChange }: { planChange: PlanChange }
       {planChange.updateSummary!.credit ? (
         <p>
           <Trans
-            id="4V3XD5"
-            /* Credit for unused time on current plan: <0>{0}</0> */ values={{
+            id="Credit for unused time on current plan: <0>{0}</0>"
+            values={{
               0: formatPaddleAmount(
                 planChange.updateSummary!.credit.amount,
                 planChange.updateSummary!.credit.currencyCode,
@@ -27,8 +29,8 @@ export function PlanChangeCostSummary({ planChange }: { planChange: PlanChange }
       {planChange.updateSummary!.charge ? (
         <p>
           <Trans
-            id="oo2piC"
-            /* Charge for new plan: <0>{0}</0> */ values={{
+            id="Charge for new plan: <0>{0}</0>"
+            values={{
               0: formatPaddleAmount(
                 planChange.updateSummary!.charge.amount,
                 planChange.updateSummary!.charge.currencyCode,
@@ -41,11 +43,11 @@ export function PlanChangeCostSummary({ planChange }: { planChange: PlanChange }
         </p>
       ) : null}
       {planChange.updateSummary!.result ? (
-        <Paragraph weight="medium">
+        <p className="font-medium">
           {planChange.updateSummary!.result.action === "credit" ? (
             <Trans
-              id="7pz1wv"
-              /* Result: A credit of <0>{0}</0> will be added to your account. */ values={{
+              id="Result: A credit of <0>{0}</0> will be added to your account."
+              values={{
                 0: formatPaddleAmount(
                   planChange.updateSummary!.result.amount,
                   planChange.updateSummary!.result.currencyCode,
@@ -58,8 +60,17 @@ export function PlanChangeCostSummary({ planChange }: { planChange: PlanChange }
           ) : (
             <PlanChangeResult planChange={planChange} />
           )}
-        </Paragraph>
+        </p>
       ) : null}
     </CreCard>
+  );
+}
+
+function CreCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/10 space-y-1 text-xs mt-1 pt-2 border-t"
+      {...props}
+    />
   );
 }

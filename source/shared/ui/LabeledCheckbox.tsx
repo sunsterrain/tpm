@@ -1,6 +1,3 @@
-import { Text } from "./Text.tsx";
-import { Label } from "./Label.tsx";
-
 import type { ChangeEventHandler, ComponentProps, ReactNode } from "react";
 
 function CheckboxToggleInput(props: ComponentProps<"input">) {
@@ -48,13 +45,10 @@ export function LabeledCheckbox({
   ...rest
 }: LabeledCheckboxProps) {
   return (
-    <Label
+    <label
       data-element-id={elementID}
       data-element-key={elementKey}
-      layout="row"
-      align="center"
-      gapX="2"
-      className={containerClassName}
+      className={`flex items-center gap-x-2 ${containerClassName ?? ""}`}
     >
       <CheckboxToggleInput
         data-element-id={checked ? "checkbox-checked" : "checkbox-unchecked"}
@@ -65,21 +59,17 @@ export function LabeledCheckbox({
         {...rest}
       />
       {label ? (
-        <Text
-          tone="strong"
-          weight="semibold"
-          layout={description ? "column" : undefined}
-          gap={description ? "0.5" : undefined}
-          className={labelClassName}
+        <span
+          className={`text-slate-900 dark:text-white font-semibold ${description ? "flex flex-col" : ""} ${description ? "gap-0.5" : ""} ${labelClassName ?? ""}`}
         >
           {label}
           {description ? (
-            <Text tone="body" scale="sm" weight="normal">
+            <span className="text-slate-600 dark:text-slate-400 text-sm font-normal">
               {description}
-            </Text>
+            </span>
           ) : null}
-        </Text>
+        </span>
       ) : null}
-    </Label>
+    </label>
   );
 }

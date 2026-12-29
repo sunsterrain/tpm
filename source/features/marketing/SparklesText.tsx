@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { Sparkle } from "./Sparkle.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
 
 type SparklesTextProps = Omit<
   ComponentProps<"div">,
@@ -73,12 +71,12 @@ export function SparklesText({
         "--sparkles-second-color": `${colors.second}`,
       }}
     >
-      <Text position="relative" inlineBlock>
+      <span className="relative inline-block">
         {sparkles.map((sparkle) => (
           <Sparkle {...sparkle} key={sparkle.id} />
         ))}
         <strong>{text}</strong>
-      </Text>
+      </span>
     </div>
   );
 }

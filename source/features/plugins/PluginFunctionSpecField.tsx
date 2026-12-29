@@ -1,4 +1,3 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
@@ -17,18 +16,20 @@ interface PluginFunctionSpecFieldProps {
 export function PluginFunctionSpecField({ json, setJson, disabled }: PluginFunctionSpecFieldProps) {
   const { _: translate } = useLingui();
   return (
-    <Stack space="2">
+    <div className="space-y-2">
       <FieldHeading
         label={
           <>
-            <Trans id="7HIUd6" /* OpenAI Function Spec */ />
+            <Trans id="OpenAI Function Spec" />
             {" *"}
           </>
         }
         hint={
           <Trans
-            id="i39oBj"
-            /* A JSON string that describes to the AI assistant what the function does and how to use it.... */ components={{
+            id={
+              "A JSON string that describes to the AI assistant what the function does and how to use it. Must strictly follow OpenAI's document about function call. See <0>Instructions & Examples here</0>."
+            }
+            components={{
               0: (
                 <InlineLink
                   data-element-id="plugins-function-spec-docs-link"
@@ -49,29 +50,23 @@ export function PluginFunctionSpecField({ json, setJson, disabled }: PluginFunct
             json.trim() !== JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) &&
             (!json.trim() ||
               window.confirm(
-                translate({
-                  id: "cKyvOf" /* This will overwrite your current OpenAI Function Spec. Are you sure? */,
-                }),
+                translate("This will overwrite your current OpenAI Function Spec. Are you sure?"),
               ))
           ) {
             setJson(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2));
           }
         }}
-        layout="plainRow"
-        align="end"
-        ms="auto"
+        className="flex items-end ms-auto"
         disabled={disabled}
       >
-        <Trans id="Ft7ytC" /* Fill example OpenAI Spec */ />
+        <Trans id="Fill example OpenAI Spec" />
       </TextLinkButton>
       <div>
         <StyledTextarea
           dir="ltr"
           data-element-id="plugins-function-spec-textarea"
           disabled={disabled}
-          placeholder={translate({
-            id: "T3l2_7" /* Put your OpenAI Function Spec here... */,
-          })}
+          placeholder={translate("Put your OpenAI Function Spec here...")}
           autoComplete="off"
           value={json}
           onChange={(event) => setJson(event.target.value)}
@@ -80,11 +75,11 @@ export function PluginFunctionSpecField({ json, setJson, disabled }: PluginFunct
         <ParserOverridingErrorMessageView
           json={json}
           parser={JSON.parse}
-          overridingErrorMessage={translate({
-            id: "svQd1q" /* Invalid OpenAI Function Spec. Please check your JSON. */,
-          })}
+          overridingErrorMessage={translate(
+            "Invalid OpenAI Function Spec. Please check your JSON.",
+          )}
         />
       </div>
-    </Stack>
+    </div>
   );
 }

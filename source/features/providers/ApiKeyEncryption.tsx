@@ -1,21 +1,15 @@
-import type { UserProfile } from "../../shared/types";
-import type { PluginSettingDefinition } from "../../shared/types";
+import type { UserProfile, PluginSettingDefinition } from "../../shared/types";
 import { ApiKeyEncryptionFields } from "./ApiKeyEncryptionFields.tsx";
 
 import { useProviderSettings } from "./providerPreferences.ts";
 import { useUserProfiles } from "../account/accountPreferences.ts";
 import { LockIcon } from "../../shared/icons/LockIcon.tsx";
 
-import { MutedText } from "../../shared/ui/MutedText.tsx";
-
 import { encryptSecret, decryptPayload } from "../../shared/utils/encryption.ts";
 import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useId, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { LockIconRow } from "./LockIconRow.tsx";
 
 function tryDecryptPayload(encryptedText: string, password: string) {
   try {
@@ -86,9 +80,9 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }: ApiKey
         .some((secret) => !tryDecryptPayload(secret, encryptionPassword))
     ) {
       setErrorMessage(
-        i18n._({
-          id: "VoO3VA" /* Incorrect password. All API keys must be encrypted with the same password. If you forgot y... */,
-        }),
+        i18n._(
+          "Incorrect password. All API keys must be encrypted with the same password. If you forgot your password, you can remove all API keys and add them again.",
+        ),
       );
       return;
     }
@@ -163,17 +157,19 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }: ApiKey
   }
   if (allEncrypted) {
     return (
-      <Stack space="1" textAlign="center">
-        <LockIconRow>
-          <LockIcon size="4" noShrink />
-          <Trans id="uxcgu1" /* Your API key is encrypted with a password */ />
-        </LockIconRow>
-        <MutedText>
+      <div className="space-y-1 text-center">
+        <div className="flex items-center justify-center gap-1 text-sm font-semibold text-green-600 dark:text-green-400">
+          <LockIcon className="w-4 h-4 shrink-0" />
+          <Trans id="Your API key is encrypted with a password" />
+        </div>
+        <div className="text-sm text-slate-600 dark:text-slate-400">
           <Trans
-            id="iK_LRS" /* If you forgot or want to change your password, click "Change Key" and enter the API key ag... */
+            id={
+              'If you forgot or want to change your password, click "Change Key" and enter the API key again.'
+            }
           />
-        </MutedText>
-      </Stack>
+        </div>
+      </div>
     );
   }
   return (

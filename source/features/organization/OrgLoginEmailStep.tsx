@@ -1,3 +1,4 @@
+import { ExclamationIcon } from "../../shared/icons/ExclamationIcon.tsx";
 import { UnverifiedOrganizationNotice } from "./UnverifiedOrganizationNotice.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
@@ -5,11 +6,9 @@ import { KeyIcon } from "../../shared/icons/KeyIcon.tsx";
 import { CloudLoginCaptcha } from "../authentication/CloudLoginCaptcha.tsx";
 
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
 
 import { BackArrowIcon } from "./ui/BackArrowIcon.tsx";
-import { InlineExclamationIcon } from "./ui/InlineExclamationIcon.tsx";
+
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
 import type { Dispatch, MouseEvent, ReactNode, RefObject, SetStateAction } from "react";
 
@@ -80,19 +79,17 @@ export function OrgLoginEmailStep({
   return (
     <div>
       {useAltLogin ? (
-        <Row align="start" gap="2" my="2" surface="warningNotice">
-          <InlineExclamationIcon />
+        <div className="flex items-start gap-2 my-2 rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+          <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
-            <Trans
-              id="UQfGo_" /* Using alternative email server. Please enter your email and click send login code again. */
-            />
+            <Trans id="Using alternative email server. Please enter your email and click send login code again." />
           </span>
-        </Row>
+        </div>
       ) : null}
-      <Stack my="4">
-        <Stack mb="2" tone="strong" layout="block" textSize="sm" weight="semibold">
-          <Trans id="C3nD_1" /* Enter your email */ />
-        </Stack>
+      <div className="my-4">
+        <div className="mb-2 text-slate-900 dark:text-white block text-sm font-semibold">
+          <Trans id="Enter your email" />
+        </div>
         <StyledTextInput
           data-element-id="org-login-email-input"
           type="email"
@@ -112,16 +109,16 @@ export function OrgLoginEmailStep({
             }
           }}
         />
-      </Stack>
+      </div>
       {isCaptchaRequired ? (
-        <Stack my="3">
+        <div className="my-3">
           <CloudLoginCaptcha
             onVerify={handleCloudLoginCaptchaVerify}
             onOff={handleCloudLoginCaptchaOff}
             onError={handleCloudLoginCaptchaError}
             refreshKey={refreshKey}
           />
-        </Stack>
+        </div>
       ) : null}
       {unverifiedOrg ? (
         <UnverifiedOrganizationNotice
@@ -131,34 +128,33 @@ export function OrgLoginEmailStep({
         />
       ) : null}
       {loginErrorMessage ? (
-        <Row role="alert" gap="2" my="3" surface="errorNotice">
+        <div
+          role="alert"
+          className="flex items-center gap-2 my-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+        >
           <SmallWarningIcon />
           {loginErrorMessage}
-        </Row>
+        </div>
       ) : null}
-      <Stack mt="4">
+      <div className="mt-4">
         <ThemedButton
           loading={isBusy || isQueued}
           data-element-id="org-login-send-email-button"
-          fullWidth
-          text="sm"
-          height="11"
+          className="w-full !text-sm !h-11"
           theme="slate"
           onClick={requestLoginEmail}
           disabled={signingIn || isQueued || hasCaptchaError || !email || isSubmitting}
         >
           {message}
         </ThemedButton>
-      </Stack>
+      </div>
       {passkeySignIn.available ? (
-        <Stack mt="3">
+        <div className="mt-3">
           <ThemedButton
             loading={passkeySignIn.signingIn}
-            icon={<KeyIcon size="4" noShrink />}
+            icon={<KeyIcon className="w-4 h-4 shrink-0" />}
             data-element-id="org-login-passkey-button"
-            fullWidth
-            text="sm"
-            height="11"
+            className="w-full !text-sm !h-11"
             theme="outline"
             onClick={() => {
               cancelQueuedSend();
@@ -166,18 +162,16 @@ export function OrgLoginEmailStep({
             }}
             disabled={signingIn || isSubmitting}
           >
-            <Trans id="WaqaCM" /* Sign in with a passkey */ />
+            <Trans id="Sign in with a passkey" />
           </ThemedButton>
-        </Stack>
+        </div>
       ) : null}
       {emailLoginRequested ? (
-        <Stack mt="3">
+        <div className="mt-3">
           <ThemedButton
             icon={<BackArrowIcon />}
             data-element-id="org-login-owner-email-back-button"
-            fullWidth
-            text="sm"
-            height="11"
+            className="w-full !text-sm !h-11"
             theme="transparent"
             onClick={() => {
               setEmailLoginRequested(false);
@@ -186,9 +180,9 @@ export function OrgLoginEmailStep({
             }}
             disabled={signingIn}
           >
-            <Trans id="tF5RPI" /* Back to options */ />
+            <Trans id="Back to options" />
           </ThemedButton>
-        </Stack>
+        </div>
       ) : null}
     </div>
   );

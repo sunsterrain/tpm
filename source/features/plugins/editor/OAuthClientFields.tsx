@@ -1,9 +1,7 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
 import { Trans } from "@lingui/react";
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { FormLabel } from "../../../shared/ui/FormLabel.tsx";
-import { OauthDebugLogsNote } from "../OauthDebugLogsNote.tsx";
+
 import { InlineLink } from "../../../shared/ui/InlineLink.tsx";
 import { StyledTextInput } from "../../../shared/ui/StyledTextInput.tsx";
 import { FieldCaption } from "../ui/FieldCaption.tsx";
@@ -20,10 +18,10 @@ type OAuthTextFieldProps = Omit<ComponentProps<"input">, "label" | "hint"> & {
 /** Text input of one OAuth setting, with its caption and hint. */
 function OAuthTextField({ label, hint, ...inputProps }: OAuthTextFieldProps) {
   return (
-    <FieldLabel layout="block" spaceY="2">
+    <label className="block space-y-2">
       <FieldCaption label={label}>{hint}</FieldCaption>
       <StyledTextInput {...inputProps} />
-    </FieldLabel>
+    </label>
   );
 }
 
@@ -64,13 +62,11 @@ export function OAuthClientFields({
   setPrompt,
 }: OAuthClientFieldsProps) {
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       <OAuthTextField
-        label={<Trans id="WyzrCD" /* Authorization URL */ />}
+        label={<Trans id="Authorization URL" />}
         hint={
-          <Trans
-            id="vTNv5F" /* Check your OAuth provider's document for the authorization URL. It is usually something li... */
-          />
+          <Trans id="Check your OAuth provider's document for the authorization URL. It is usually something like https://example.com/oauth/authorize." />
         }
         data-element-id="plugins-oauth-authorization-url-input"
         placeholder="https://example.com/oauth/authorize"
@@ -78,21 +74,19 @@ export function OAuthClientFields({
         value={authorizationURL}
         onChange={(event) => setAuthorizationURL(event.target.value)}
       />
-      <FieldLabel layout="block" spaceY="2">
-        <Text block>
+      <label className="block space-y-2">
+        <span className="block">
           <FormLabel as="span">
-            <Trans id="vWNv6D" /* Token URL */ />
+            <Trans id="Token URL" />
           </FormLabel>
-          <Text block mt="1" look="muted">
-            <Trans
-              id="GSIi_s" /* Check your OAuth provider's document for the token URL. It is usually something like https... */
-            />
-          </Text>
+          <span className="block mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <Trans id="Check your OAuth provider's document for the token URL. It is usually something like https://example.com/oauth/token." />
+          </span>
           {isAdmin ? (
-            <OauthDebugLogsNote>
+            <span className="block mt-1 text-sm text-amber-700 dark:text-amber-400">
               <Trans
-                id="b0Xwjp"
-                /* To view debug logs for failed token requests, go to <0>Debug Logs</0> */ components={{
+                id="To view debug logs for failed token requests, go to <0>Debug Logs</0>"
+                components={{
                   0: (
                     <InlineLink
                       data-element-id="plugins-oauth-debug-logs-link"
@@ -102,9 +96,9 @@ export function OAuthClientFields({
                   ),
                 }}
               />
-            </OauthDebugLogsNote>
+            </span>
           ) : null}
-        </Text>
+        </span>
         <StyledTextInput
           data-element-id="plugins-oauth-token-url-input"
           placeholder="https://example.com/oauth/token"
@@ -112,12 +106,10 @@ export function OAuthClientFields({
           value={tokenURL}
           onChange={(event) => setTokenURL(event.target.value)}
         />
-      </FieldLabel>
-      <FieldLabel layout="block" spaceY="2">
-        <FieldCaption label={<Trans id="IbYr_u" /* Content type */ />}>
-          <Trans
-            id="O6y01T" /* Select what request content type is used by your provider during the authorization flow. M... */
-          />
+      </label>
+      <label className="block space-y-2">
+        <FieldCaption label={<Trans id="Content type" />}>
+          <Trans id="Select what request content type is used by your provider during the authorization flow. Most providers use JSON." />
         </FieldCaption>
         <PrefixedSelect
           data-element-id="plugins-oauth-content-type-select"
@@ -129,12 +121,14 @@ export function OAuthClientFields({
             label: labelMsg ? i18n._(labelMsg) : rest.label,
           }))}
         />
-      </FieldLabel>
+      </label>
       <OAuthTextField
-        label={<Trans id="N_rFzD" /* Scopes */ />}
+        label={<Trans id="Scopes" />}
         hint={
           <Trans
-            id="86dQmw" /* Always include "openid" if the provider supports it. Use white space to separate multiple... */
+            id={
+              'Always include "openid" if the provider supports it. Use white space to separate multiple scopes. For the best experience, please specify enough scopes to get the user\'s email, first name, last name, and profile picture.'
+            }
           />
         }
         data-element-id="plugins-oauth-scope-input"
@@ -144,10 +138,12 @@ export function OAuthClientFields({
         onChange={(event) => setScopes(event.target.value)}
       />
       <OAuthTextField
-        label={<Trans id="eF9mAH" /* Access type */ />}
+        label={<Trans id="Access type" />}
         hint={
           <Trans
-            id="hFoJs-" /* Check your OAuth provider's documentation for the access type. "offline" is recommended as... */
+            id={
+              'Check your OAuth provider\'s documentation for the access type. "offline" is recommended as it enables refresh tokens in most providers.'
+            }
           />
         }
         data-element-id="plugins-oauth-access-type-input"
@@ -157,10 +153,12 @@ export function OAuthClientFields({
         disabled={isDisabled}
       />
       <OAuthTextField
-        label={<Trans id="W9uQXX" /* Prompt */ />}
+        label={<Trans id="Prompt" />}
         hint={
           <Trans
-            id="0xdQjs" /* Check your OAuth provider's documentation for the prompt. Some providers require a specifi... */
+            id={
+              'Check your OAuth provider\'s documentation for the prompt. Some providers require a specific prompt (like Google requires "consent") to enable refresh tokens.'
+            }
           />
         }
         data-element-id="plugins-oauth-prompt-input"
@@ -169,6 +167,6 @@ export function OAuthClientFields({
         onChange={(event) => setPrompt(event.target.value)}
         disabled={isDisabled}
       />
-    </Stack>
+    </div>
   );
 }

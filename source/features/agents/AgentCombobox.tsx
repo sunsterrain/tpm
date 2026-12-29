@@ -9,8 +9,7 @@ import { useUserCharacters } from "./useUserCharacters.ts";
 import { Combobox } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { CenteredMutedText } from "./ui/CenteredMutedText.tsx";
 import { ComboboxOptionDescription } from "../../shared/ui/layout/ComboboxOptionDescription.tsx";
 import { ComboboxOptionTitle } from "../../shared/ui/layout/ComboboxOptionTitle.tsx";
@@ -105,12 +104,10 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }: AgentC
       }}
     >
       {({ activeOption }) => (
-        <Column antialiased gap="2">
+        <div className="flex flex-col antialiased gap-2">
           <ComboboxSearchPanel
             elementIDPrefix="agents-combobox"
-            placeholder={i18n._({
-              id: "4IdIIf" /* Search AI agents... */,
-            })}
+            placeholder={i18n._("Search AI agents...")}
             searchText={inputText}
             onSearch={setInputText}
             onClose={resetSearch}
@@ -125,31 +122,28 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }: AgentC
                   value={character}
                   key={character.id}
                 >
-                  <Row justify="start" textAlign="start" gap="2">
+                  <div className="flex items-center justify-start text-start gap-2">
                     <ResolvedImageAndCharacterAvatar size="rounded-small" character={character} />
                     <ComboboxOptionTitle>{character.title}</ComboboxOptionTitle>
                     <ComboboxOptionDescription>{character.description}</ComboboxOptionDescription>
-                  </Row>
+                  </div>
                 </ComboboxListOption>
               ))}
               {matchingCharacters.length === 0 ? (
                 <CenteredMutedText>
-                  <Trans id="2Pl7Xj" /* No AI agents found */ />
+                  <Trans id="No AI agents found" />
                 </CenteredMutedText>
               ) : null}
               {visibleCharacters.hiddenCount > 0 ? (
                 <CenteredMutedText>
-                  {i18n._({
-                    id: "yN4Oln" /* {0} more AI agents hidden... */,
-                    values: {
-                      0: visibleCharacters.hiddenCount,
-                    },
+                  {i18n._("{0} more AI agents hidden...", {
+                    0: visibleCharacters.hiddenCount,
                   })}
                 </CenteredMutedText>
               ) : null}
             </div>
           </ComboboxSearchPanel>
-        </Column>
+        </div>
       )}
     </Combobox>
   );

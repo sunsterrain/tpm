@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
 import { Trans } from "@lingui/react";
-import * as NextScript from "next/script";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import Script from "next/script";
+
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 export function TurnstileWidget({
   setCfToken,
@@ -65,8 +64,8 @@ export function TurnstileWidget({
     return () => turnstile.remove(widgetID);
   }, [setCfToken, isScriptLoaded, refreshKey, widgetSize]);
   return SharedEnvironment.sharedEnv.NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ? (
-    <Stack fullWidth minZero>
-      <NextScript.default
+    <div className="w-full min-w-0">
+      <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onLoad={() => setIsScriptLoaded(true)}
         onReady={() => setIsScriptLoaded(true)}
@@ -77,18 +76,18 @@ export function TurnstileWidget({
       />
       <div ref={divRef} />
       {errorKind ? (
-        <ErrorMessage role="alert" mt="2">
+        <ErrorMessage role="alert" className="mt-2">
           {errorKind === "load" ? (
-            <Trans id="cPEOrV" /* Verification could not load. Please refresh this page. */ />
+            <Trans id="Verification could not load. Please refresh this page." />
           ) : (
-            <Trans id="22Z-iM" /* Verification failed. Please retry or refresh this page. */ />
+            <Trans id="Verification failed. Please retry or refresh this page." />
           )}
         </ErrorMessage>
       ) : null}
-    </Stack>
+    </div>
   ) : (
     <ErrorMessage role="alert">
-      <Trans id="jzSaYE" /* Verification is temporarily unavailable. Please try again later. */ />
+      <Trans id="Verification is temporarily unavailable. Please try again later." />
     </ErrorMessage>
   );
 }

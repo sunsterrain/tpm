@@ -3,47 +3,20 @@ import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { PluginIcon } from "./PluginIcon.tsx";
 import { i18n } from "@lingui/core";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { OverlapRow } from "./ui/OverlapRow.tsx";
 import { OverlappingIconBadge } from "./ui/OverlappingIconBadge.tsx";
 import { PluginMenuRow } from "./ui/PluginMenuRow.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 import { ConnectedSquaresIcon } from "../../shared/icons/ConnectedSquaresIcon.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import type { SetStateAction, ComponentProps } from "react";
 
-function PresetIcon(props: ComponentProps<typeof ConnectedSquaresIcon>) {
-  return (
-    <ConnectedSquaresIcon
-      className="w-6 h-6 p-0.5 flex-none text-slate-600 dark:text-slate-400"
-      {...props}
-    />
-  );
-}
-
-function PresetActiveMark(props: TextProps) {
-  return (
-    <Text
-      layout="row"
-      box="5"
-      tone="accent"
-      justify="center"
-      className="dark:text-blue-500"
-      {...props}
-    />
-  );
-}
+import type { SetStateAction } from "react";
 
 function PluginPresetEditButton(props: ButtonProps) {
   return (
     <Button
       variant="faint"
-      layout="rowCenter"
-      box="8"
-      rounded="lg"
-      className="sm:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity"
+      className="flex items-center justify-center h-8 w-8 rounded-lg sm:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity"
       {...props}
     />
   );
@@ -78,9 +51,7 @@ export function PluginPresetMenuItem({
       data-element-key={preset.id}
       data-tooltip-id={disabled && disabledReason ? "global" : undefined}
       data-tooltip-content={disabled ? disabledReason : undefined}
-      group
-      weight={active ? "semibold" : "normal"}
-      textSizeSm="sm"
+      className={`group sm:text-sm ${active ? "font-semibold" : "font-normal"}`}
       focusStyle="keyboard"
       disabled={disabled}
       onClick={() => {
@@ -96,11 +67,11 @@ export function PluginPresetMenuItem({
         }
       }}
     >
-      <Row gap="2" minZero>
-        <PresetIcon />
-        <Text truncate>{preset.title}</Text>
-      </Row>
-      <Row gap="1" fixedSize>
+      <div className="flex items-center gap-2 min-w-0">
+        <ConnectedSquaresIcon className="w-6 h-6 p-0.5 flex-none text-slate-600 dark:text-slate-400" />
+        <span className="truncate">{preset.title}</span>
+      </div>
+      <div className="flex items-center gap-1 flex-none">
         <OverlapRow>
           {members.slice(0, 3).map((plugin) => (
             <OverlappingIconBadge key={plugin.uuid}>
@@ -109,35 +80,28 @@ export function PluginPresetMenuItem({
           ))}
         </OverlapRow>
         {members.length > 3 ? (
-          <Text leading="none" scale="sm" tone="strong">
+          <span className="leading-none text-sm text-slate-900 dark:text-white">
             +{members.length - 3}
-          </Text>
+          </span>
         ) : null}
-        <PresetActiveMark>
-          {active ? <CheckIcon size="5" aria-hidden="true" /> : null}
-        </PresetActiveMark>
+        <span className="flex items-center h-5 w-5 text-blue-600 justify-center dark:text-blue-500">
+          {active ? <CheckIcon className="w-5 h-5" aria-hidden="true" /> : null}
+        </span>
         <PluginPresetEditButton
           data-element-id="plugin-preset-edit-button"
           type="button"
-          aria-label={i18n._({
-            id: "N6j2JH" /* Edit {0} */,
-            values: {
-              0: preset.title,
-            },
+          aria-label={i18n._("Edit {0}", {
+            0: preset.title,
           })}
-          {...tooltip(
-            i18n._({
-              id: "Wj4zia" /* Edit preset */,
-            }),
-          )}
+          {...tooltip(i18n._("Edit preset"))}
           onClick={(event) => {
             event.stopPropagation();
             onEdit(preset);
           }}
         >
-          <EditPencilIcon size="4" />
+          <EditPencilIcon className="w-4 h-4" />
         </PluginPresetEditButton>
-      </Row>
+      </div>
     </PluginMenuRow>
   );
 }

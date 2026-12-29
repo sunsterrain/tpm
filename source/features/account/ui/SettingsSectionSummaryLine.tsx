@@ -1,14 +1,9 @@
-import { SummaryLine } from "../../../shared/ui/SummaryLine.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function SettingsSectionSummaryLine(props: TextProps) {
+export function SettingsSectionSummaryLine({ className, ...props }: ComponentProps<"summary">) {
   return (
-    <SummaryLine
-      layout="row"
-      gap="2"
-      justify="between"
-      cursor="pointer"
-      className="-mb-4 flex-row"
+    <summary
+      className={`flex items-center gap-2 justify-between cursor-pointer -mb-4 flex-row ${className ?? ""}`}
       {...props}
     />
   );

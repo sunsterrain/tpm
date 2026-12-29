@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { RefObject, MouseEventHandler } from "react";
 import { DataAndStorageSection } from "./DataAndStorageSection.tsx";
 import { PuzzlePieceIcon } from "../../shared/icons/PuzzlePieceIcon.tsx";
 import { ChatSparkleIcon } from "../../shared/icons/ChatSparkleIcon.tsx";
@@ -33,7 +33,6 @@ import { McpSettings } from "./McpSettings.tsx";
 import { SettingsPanelView } from "./SettingsPanelView.tsx";
 import { ExtensionSettings } from "./ExtensionSettings.tsx";
 import type { HostConfig, LicensePayload } from "../../shared/types";
-import type { MouseEventHandler } from "react";
 
 interface GetAccountSectionsInput {
   userDataStoreRef: RefObject<any>;
@@ -76,16 +75,12 @@ export function getAccountSections({
     currentUser.externalUserID !== "anonymous";
   return [
     {
-      label: i18n._({
-        id: "FMUJSP" /* Account & Data */,
-      }),
+      label: i18n._("Account & Data"),
       type: "group-header",
     },
     {
       id: "data",
-      label: i18n._({
-        id: "2BpVx_" /* App Data & Storage */,
-      }),
+      label: i18n._("App Data & Storage"),
       icon: DatabaseIcon,
       renderSection: () => (
         <DataAndStorageSection
@@ -102,9 +97,7 @@ export function getAccountSections({
       ? [
           {
             id: "account",
-            label: i18n._({
-              id: "AeXO77" /* Account */,
-            }),
+            label: i18n._("Account"),
             icon: UserOutlineIcon,
             renderSection: () => (
               <AccountSecuritySection showSecurity={true} key={user?.id || ""} />
@@ -115,9 +108,7 @@ export function getAccountSections({
     {
       hideLabel: true,
       id: "cloud-sync",
-      label: i18n._({
-        id: "UbVRmW" /* Cloud Sync & Backup */,
-      }),
+      label: i18n._("Cloud Sync & Backup"),
       icon: CloudOutlineIcon,
       renderSection: () => (
         <Account
@@ -131,9 +122,7 @@ export function getAccountSections({
       ? [
           {
             id: "usage",
-            label: i18n._({
-              id: "7FaY4u" /* Usage */,
-            }),
+            label: i18n._("Usage"),
             icon: SunIcon,
             renderSection: () => <UsageLimitProgress />,
           },
@@ -143,9 +132,7 @@ export function getAccountSections({
       ? [
           {
             id: "license",
-            label: i18n._({
-              id: "x2eJEV" /* License key */,
-            }),
+            label: i18n._("License key"),
             icon: UnlockIcon,
             renderSection: () => (
               <LinkedDeviceManagement
@@ -153,11 +140,7 @@ export function getAccountSections({
                 verifyLicenseKey={verifyLicenseKey}
                 licensePayload={licensePayload}
                 onActivated={() => {
-                  toast.success(
-                    i18n._({
-                      id: "iYRN9M" /* License activated successfully! */,
-                    }),
-                  );
+                  toast.success(i18n._("License activated successfully!"));
                 }}
                 onBuyOrUpgrade={onBuyOrUpgrade}
               />
@@ -182,16 +165,12 @@ export function getPreferenceSections({
 }: GetPreferenceSectionsInput) {
   return [
     {
-      label: i18n._({
-        id: "Q6hhn8" /* Preferences */,
-      }),
+      label: i18n._("Preferences"),
       type: "group-header",
     },
     {
       id: "general",
-      label: i18n._({
-        id: "Weq9zb" /* General */,
-      }),
+      label: i18n._("General"),
       icon: SettingsGearIcon,
       renderSection: () => (
         <GeneralPreferences
@@ -204,17 +183,13 @@ export function getPreferenceSections({
     },
     {
       id: "message-display",
-      label: i18n._({
-        id: "_pAZpF" /* Message Display */,
-      }),
+      label: i18n._("Message Display"),
       icon: ChatSparkleIcon,
       renderSection: () => <ResponseDisplaySettings />,
     },
     {
       id: "appearance",
-      label: i18n._({
-        id: "aAIQg2" /* Appearance */,
-      }),
+      label: i18n._("Appearance"),
       icon: PaletteIcon,
       renderSection: () => (
         <AppearanceSettings
@@ -230,9 +205,7 @@ export function getPreferenceSections({
     },
     {
       id: "keyboard-shortcuts",
-      label: i18n._({
-        id: "h7MgpO" /* Keyboard Shortcuts */,
-      }),
+      label: i18n._("Keyboard Shortcuts"),
       icon: CommandKeyIcon,
       renderSection: () => <ShortcutSettings />,
     },
@@ -240,9 +213,7 @@ export function getPreferenceSections({
       ? [
           {
             id: "text-to-speech",
-            label: i18n._({
-              id: "TTBVi5" /* Text-to-speech */,
-            }),
+            label: i18n._("Text-to-speech"),
             icon: DocumentSpeakerIcon,
             renderSection: () => (
               <SpeechVolumeSettings
@@ -263,9 +234,7 @@ export function getPreferenceSections({
       ? [
           {
             id: "voice-input",
-            label: i18n._({
-              id: "8YQMY4" /* Voice Input */,
-            }),
+            label: i18n._("Voice Input"),
             icon: MicrophoneIcon,
             renderSection: () => <Recording showTitle={false} showRecord={false} />,
           },
@@ -286,32 +255,24 @@ export function getAdvancedSections({
   const extensionsIcon = hostConfig!.managed ? ExtensionsIcon : PuzzlePieceIcon;
   return [
     {
-      label: i18n._({
-        id: "JiIKww" /* Advanced Settings */,
-      }),
+      label: i18n._("Advanced Settings"),
       type: "group-header",
     },
     {
       id: "mcp",
-      label: i18n._({
-        id: "9AemJ7" /* Model Context Protocol */,
-      }),
+      label: i18n._("Model Context Protocol"),
       icon: ModelContextProtocolIcon,
       renderSection: () => <McpSettings onPluginShortcutClick={onPluginShortcutClick} />,
     },
     {
       id: "internal-prompts",
-      label: i18n._({
-        id: "jciWez" /* Internal prompts */,
-      }),
+      label: i18n._("Internal prompts"),
       icon: QuoteBubbleIcon,
       renderSection: () => <SettingsPanelView />,
     },
     {
       id: "extensions",
-      label: i18n._({
-        id: "COlIpI" /* Extensions */,
-      }),
+      label: i18n._("Extensions"),
       icon: extensionsIcon,
       renderSection: () => <ExtensionSettings />,
     },

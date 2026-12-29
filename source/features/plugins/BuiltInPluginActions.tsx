@@ -1,4 +1,3 @@
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIcon.tsx";
@@ -24,49 +23,49 @@ export function BuiltInPluginActions({
   onSave,
 }: BuiltInPluginActionsProps) {
   return (
-    <WrappingRow align="center" gap="2">
+    <div className="flex flex-wrap items-center gap-2">
       {isSystemPlugin && !plugin.internalPlugin ? (
         <ConfirmationButton
           data-element-id="plugins-editor-duplicate-button"
           onConfirmed={onDuplicated}
           confirmText={() => (
             <ThemedButton
-              icon={<OverlappingSquaresIcon size="4" />}
+              icon={<OverlappingSquaresIcon className="w-4 h-4" />}
               data-element-id="plugins-editor-duplicate-confirm-button"
               as="span"
               theme="light-slate"
             >
-              <Trans id="Aqw8Kb" /* Sure? */ />
+              <Trans id="Sure?" />
             </ThemedButton>
           )}
         >
           <ThemedButton
-            icon={<OverlappingSquaresIcon size="4" />}
+            icon={<OverlappingSquaresIcon className="w-4 h-4" />}
             data-element-id="plugins-editor-duplicate-initial-button"
             as="span"
             theme="light-slate"
           >
-            <Trans id="euc6Ns" /* Duplicate */ />
+            <Trans id="Duplicate" />
           </ThemedButton>
         </ConfirmationButton>
       ) : null}
       <ThemedButton
-        icon={<CloseIcon size="4" />}
+        icon={<CloseIcon className="w-4 h-4" />}
         data-element-id="plugins-editor-cancel-button"
         theme="light-slate"
         onClick={onCanceled}
       >
-        <Trans id="dEgA5A" /* Cancel */ />
+        <Trans id="Cancel" />
       </ThemedButton>
       {isSystemPlugin ? null : (
         <ThemedButton
-          icon={<CheckIcon size="4" />}
+          icon={<CheckIcon className="w-4 h-4" />}
           data-element-id="plugins-editor-save-button"
           onClick={onSave}
         >
-          <Trans id="tfDRzk" /* Save */ />
+          <Trans id="Save" />
         </ThemedButton>
       )}
-    </WrappingRow>
+    </div>
   );
 }

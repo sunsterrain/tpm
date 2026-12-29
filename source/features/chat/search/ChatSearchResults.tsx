@@ -1,9 +1,7 @@
-import type { Chat } from "../../../shared/types";
-import type { Agent, Prompt } from "../../../shared/types";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+import type { Chat, Agent, Prompt } from "../../../shared/types";
+
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ResultGroup } from "../ui/ResultGroup.tsx";
 import { SearchResultOption } from "../ui/SearchResultOption.tsx";
 import { TitleWithDescription } from "../ui/TitleWithDescription.tsx";
@@ -61,18 +59,18 @@ export function ChatSearchResults({
   matchingChats,
 }: ChatSearchResultsProps) {
   return (
-    <Box mt="2" h="300px">
+    <div className="mt-2 h-[300px]">
       {searchText.length < 2 ? (
-        <Paragraph layout="center" tone="soft">
-          <Trans id="4elSI1" /* Type 2 or more characters to search... */ />
-        </Paragraph>
+        <p className="text-center text-slate-500 dark:text-slate-400">
+          <Trans id="Type 2 or more characters to search..." />
+        </p>
       ) : chatResults.filteredChats?.length ||
         libraryResults.prompts?.length ||
         libraryResults.characters?.length ||
         matchingChats.length ? (
-        <Stack space="4">
+        <div className="space-y-4">
           {matchingChats.length > 0 && (
-            <ResultGroup title={<Trans id="__nm2_" /* Models */ />}>
+            <ResultGroup title={<Trans id="Models" />}>
               {matchingChats.map((item) => (
                 <div key={item.id}>
                   <SearchResultOption
@@ -82,11 +80,8 @@ export function ChatSearchResults({
                     value={item}
                   >
                     <TitleWithDescription
-                      title={CoreI18n._({
-                        id: "1-P9RR" /* Switch to {0} */,
-                        values: {
-                          0: item.title,
-                        },
+                      title={CoreI18n._("Switch to {0}", {
+                        0: item.title,
                       })}
                     />
                   </SearchResultOption>
@@ -96,7 +91,7 @@ export function ChatSearchResults({
           )}
           {libraryResults.prompts?.length > 0 && (
             <LibraryResultGroup
-              title={<Trans id="Qmr3jO" /* Prompts */ />}
+              title={<Trans id="Prompts" />}
               elementId="search-prompt-option"
               type="prompt"
               items={libraryResults.prompts}
@@ -105,7 +100,7 @@ export function ChatSearchResults({
           )}
           {libraryResults.characters?.length > 0 && (
             <LibraryResultGroup
-              title={<Trans id="uHkL3b" /* AI Agents */ />}
+              title={<Trans id="AI Agents" />}
               elementId="search-agent-option"
               type="character"
               items={libraryResults.characters}
@@ -113,7 +108,7 @@ export function ChatSearchResults({
             />
           )}
           {chatResults.filteredChats?.length > 0 && (
-            <ResultGroup title={<Trans id="8Q-lLG" /* Chats */ />}>
+            <ResultGroup title={<Trans id="Chats" />}>
               {chatResults.filteredChats.map((chat) => (
                 <div key={chat.id}>
                   <SearchResultOption
@@ -126,9 +121,7 @@ export function ChatSearchResults({
                       title={
                         chatResults.highlighted[chat.id]?.title ||
                         chat.title ||
-                        CoreI18n._({
-                          id: "q2-WzE" /* New Chat */,
-                        })
+                        CoreI18n._("New Chat")
                       }
                       description={
                         chatResults.highlighted[chat.id]?.preview || chat.preview?.substring(0, 50)
@@ -139,12 +132,12 @@ export function ChatSearchResults({
               ))}
             </ResultGroup>
           )}
-        </Stack>
+        </div>
       ) : (
-        <Paragraph layout="center" tone="soft">
-          <Trans id="ow3fug" /* Nothing found */ />
-        </Paragraph>
+        <p className="text-center text-slate-500 dark:text-slate-400">
+          <Trans id="Nothing found" />
+        </p>
       )}
-    </Box>
+    </div>
   );
 }

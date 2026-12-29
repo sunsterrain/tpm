@@ -8,7 +8,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import ElevenLabsVoiceCatalog from "./ElevenLabsVoiceCatalog.ts";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
 import {
   DEFAULT_ELEVEN_MODEL_ID,
@@ -16,13 +16,7 @@ import {
 } from "../../services/storage/ChatStorage.ts";
 import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.ts";
 import { v4 as uuidv4 } from "uuid";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
-
-import { Text } from "../../shared/ui/Text.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.tsx";
 
 import {
@@ -34,7 +28,6 @@ import {
   useElevenCustomVoices,
 } from "./speechPreferences.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
-import type { Dispatch, SetStateAction } from "react";
 
 interface ElevenLabsSpeechSettingsProps {
   showAdvanced: boolean;
@@ -51,7 +44,7 @@ export function ElevenLabsSpeechSettings({
   handleChangeSpeechSetting,
   isOrgAdmin,
 }: ElevenLabsSpeechSettingsProps) {
-  const { i18n, _ }: any = useLingui();
+  const { i18n, _: translate }: any = useLingui();
   const [isTestingVoice, setIsTestingVoice] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isTestSuccessful, setIsTestSuccessful] = useState<boolean | null>(null);
@@ -144,15 +137,13 @@ export function ElevenLabsSpeechSettings({
     setIsTestingVoice(false);
   };
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       {elevenAPIKey ||
       chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
       speechSettings ? null : (
-        <Box textSize="xs" tone="error">
-          <Trans
-            id="jF__iB" /* Please enter your ElevenLabs API key to start using text-to-speech. */
-          />
-        </Box>
+        <div className="text-xs text-red-500">
+          <Trans id="Please enter your ElevenLabs API key to start using text-to-speech." />
+        </div>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey && !speechSettings && (
         <ElevenLabsApiKeyField
@@ -186,10 +177,10 @@ export function ElevenLabsSpeechSettings({
               voices={voices}
             />
           )}
-          <Stack space="1">
-            <FieldLabel weight="semibold" fixed>
-              <Trans id="hDkkvu" /* Model: */ />
-            </FieldLabel>
+          <div className="space-y-1">
+            <label className="font-semibold shrink-0">
+              <Trans id="Model:" />
+            </label>
             <CompactSelectField
               data-element-id="settings-elevenlabs-model-select"
               id="model"
@@ -211,7 +202,7 @@ export function ElevenLabsSpeechSettings({
               <option value="eleven_v3">Eleven v3</option>
               <option value="eleven_v4">Eleven v4</option>
             </CompactSelectField>
-          </Stack>
+          </div>
           <ElevenLabsStabilityField
             speechSettings={speechSettings}
             elevenStability={elevenStability}
@@ -219,15 +210,15 @@ export function ElevenLabsSpeechSettings({
             setElevenStability={setElevenStability}
             activeModelID={activeModelID}
           />
-          <Stack space="1">
-            <SplitRow>
-              <FieldLabel weight="semibold" fixed>
-                <Trans id="Og2jRc" /* Clarity + Similarity enhancement */ />
-              </FieldLabel>
-              <Text scale="xs" tone="body">
+          <div className="space-y-1">
+            <div className="flex justify-between items-center">
+              <label className="font-semibold shrink-0">
+                <Trans id="Clarity + Similarity enhancement" />
+              </label>
+              <span className="text-xs text-slate-600 dark:text-slate-400">
                 {speechSettings?.elevenClarity ?? elevenClarity}
-              </Text>
-            </SplitRow>
+              </span>
+            </div>
             <SpeechSlider
               elementId="settings-elevenlabs-clarity-input"
               settingName="elevenClarity"
@@ -237,17 +228,15 @@ export function ElevenLabsSpeechSettings({
               handleChangeSpeechSetting={handleChangeSpeechSetting}
               savedValue={elevenClarity}
               onSaveValue={setElevenClarity}
-              startLabel={<Trans id="nTWWCZ" /* Low */ />}
-              endLabel={<Trans id="yx_fMc" /* High */ />}
+              startLabel={<Trans id="Low" />}
+              endLabel={<Trans id="High" />}
             />
-            <Text as="div" scale="xs" tone="captionGray">
-              <Trans
-                id="1RkbIp" /* High enhancement boosts overall voice clarity and target speaker similarity. Very high val... */
-              />
-            </Text>
-          </Stack>
+            <div className="text-xs text-gray-500">
+              <Trans id="High enhancement boosts overall voice clarity and target speaker similarity. Very high values can cause artifacts, so adjusting this setting to find the optimal value is encouraged." />
+            </div>
+          </div>
         </>
       ) : null}
-    </Stack>
+    </div>
   );
 }

@@ -14,18 +14,13 @@ import { getAppStorage } from "../../../services/storage/Storage.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
 import { useInstalledModels } from "../../models/useInstalledModels.ts";
 import { Trans } from "@lingui/react";
-import { useState } from "react";
+import { useState, type Dispatch, type MouseEventHandler, type SetStateAction } from "react";
 import { CloudShare } from "./CloudShare.tsx";
 import { TranscriptExport } from "./TranscriptExport.tsx";
 import { FineTuneExport } from "./FineTuneExport.tsx";
-import { DialogHeading } from "../../../shared/ui/DialogHeading.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
+
 import { ActionButton } from "../../../shared/ui/ActionButton.tsx";
-import { TextLink } from "../../../shared/ui/TextLink.tsx";
 import type { Message, Model } from "../../../shared/types";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 const LazyShareChatHtml = dynamic(
   () => import("./ShareChatHtml.tsx").then((module) => module.ShareChatHtmlApi),
@@ -69,108 +64,105 @@ function ShareModeContent({
   return (
     <div>
       {isDisabled ? (
-        <Stack mt="2">
+        <div className="mt-2">
           <FeatureUpgradeNotice />
-        </Stack>
+        </div>
       ) : (
-        <Stack textSize="lg" weight="semibold" textAlign="center">
-          <Trans id="D0hPsf" /* How do you want to share this chat? */ />
-        </Stack>
+        <div className="text-lg font-semibold text-center">
+          <Trans id="How do you want to share this chat?" />
+        </div>
       )}
-      <Stack my="4">
-        <ResponsiveGrid columns={2} gap={4} align="center">
-          <Row justify="end">
+      <div className="my-4">
+        <div className="grid grid-cols-2 gap-4 items-center">
+          <div className="flex items-center justify-end">
             <ActionButton
               icon={<CloudIcon className="h-5 w-5" />}
               data-element-id="share-chat-secret-link-button"
               disabled={isDisabled}
               onClick={() => setShareMode("typingmind")}
-              gap="space1"
+              className="space-x-1"
             >
-              <Trans id="WNypG5" /* Secret Link */ />
+              <Trans id="Secret Link" />
             </ActionButton>
-          </Row>
-          <div>
-            <Trans
-              id="qedMtm" /* Upload and create a secret link that can be viewed by anyone who has the link. */
-            />
           </div>
-          <Row justify="end">
+          <div>
+            <Trans id="Upload and create a secret link that can be viewed by anyone who has the link." />
+          </div>
+          <div className="flex items-center justify-end">
             <ActionButton
               icon={<DocumentTextIcon className="h-5 w-5" />}
               data-element-id="share-chat-markdown-button"
               disabled={isDisabled}
               onClick={() => setShareMode("text")}
-              gap="space1"
+              className="space-x-1"
             >
-              <Trans id="yJvxHg" /* Text (Markdown) */ />
+              <Trans id="Text (Markdown)" />
             </ActionButton>
-          </Row>
-          <div>
-            <Trans id="TwWdwu" /* Share conversation in Markdown text format */ />
           </div>
-          <Row justify="end">
+          <div>
+            <Trans id="Share conversation in Markdown text format" />
+          </div>
+          <div className="flex items-center justify-end">
             <ActionButton
               icon={<JsonFileIcon className="h-5 w-5" />}
               data-element-id="share-chat-json-button"
               disabled={isDisabled}
               onClick={() => setShareMode("json-fine-tune")}
-              gap="space1"
+              className="space-x-1"
             >
-              <Trans id="B2Zb_F" /* JSON */ />
+              <Trans id="JSON" />
             </ActionButton>
-          </Row>
+          </div>
           <div>
             <Trans
-              id="XJyskP"
-              /* Download as JSON file that can be used for <0>fine-tuning</0> */ components={{
+              id="Download as JSON file that can be used for <0>fine-tuning</0>"
+              components={{
                 0: (
-                  <TextLink
+                  <a
                     data-element-id="share-chat-fine-tuning-docs-link"
                     href="https://platform.openai.com/docs/guides/fine-tuning/fine-tuning-examples"
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="link"
-                    weight="semibold"
+                    className="hover:underline text-blue-500 font-semibold"
                   />
                 ),
               }}
             />
           </div>
-          <Row justify="end">
+          <div className="flex items-center justify-end">
             <ActionButton
               icon={<DocumentTextIcon className="h-5 w-5" />}
               data-element-id="share-chat-html-button"
               disabled={isDisabled}
               onClick={() => setShareMode("html")}
-              gap="space1"
+              className="space-x-1"
             >
-              <Trans id="94nlq2" /* HTML Webpage */ />
+              <Trans id="HTML Webpage" />
             </ActionButton>
-          </Row>
+          </div>
           <div>
-            <Trans id="5zYChD" /* Share conversation in HTML format */ />
+            <Trans id="Share conversation in HTML format" />
           </div>
           {!IS_TYPINGMIND_MAC_APP && (
             <>
-              <Row justify="end">
+              <div className="flex items-center justify-end">
                 <ActionButton
                   icon={<PdfFileIcon className="h-5 w-5" />}
                   data-element-id="share-chat-print-button"
                   disabled={isDisabled}
                   onClick={onPrint}
-                  gap="space1"
+                  className="space-x-1"
                 >
-                  <Trans id="R3vQ4L" /* Print / PDF */ />
+                  <Trans id="Print / PDF" />
                 </ActionButton>
-              </Row>
+              </div>
               <div>
-                <Trans id="8AUk5H" /* Print this page or save as PDF */ />
+                <Trans id="Print this page or save as PDF" />
               </div>
             </>
           )}
-        </ResponsiveGrid>
-      </Stack>
+        </div>
+      </div>
     </div>
   );
 }
@@ -285,9 +277,9 @@ export function ShareChatPanel({
     : null;
   return (
     <div>
-      <DialogHeading>
-        <Trans id="uD5_Z-" /* Share This Chat */ />
-      </DialogHeading>
+      <h2 className="text-center text-xl font-semibold">
+        <Trans id="Share This Chat" />
+      </h2>
       <ShareModeContent
         shareMode={shareMode}
         chatData={chatData}

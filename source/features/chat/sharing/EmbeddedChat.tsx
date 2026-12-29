@@ -1,4 +1,4 @@
-import type { Message } from "../../../shared/types";
+import type { Message, Plugin, ToolCall } from "../../../shared/types";
 import { useEmbeddedChatSession } from "./useEmbeddedChatSession.ts";
 import { EmbeddedChatToolbar } from "./EmbeddedChatToolbar.tsx";
 
@@ -10,16 +10,8 @@ import { useCallback } from "react";
 import { getPluginResponseData } from "../../plugins/pluginExecution.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
 import { EmbeddedChatInput } from "../../attachments/EmbeddedChatInput.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { ItalicEmptyNote } from "../ui/ItalicEmptyNote.tsx";
-import {
-  EmbeddedErrorBox,
-  EmbeddedMessages,
-  EnabledPluginsColumn,
-} from "./EmbeddedChatElements.tsx";
-import type { Plugin, ToolCall } from "../../../shared/types";
-import type { SetStateAction } from "react";
 
 /** The plugin a tool call belongs to: by its own id, or by the function name it calls. */
 function findPluginForToolCall(plugins: Plugin[], toolCall: ToolCall) {
@@ -71,7 +63,7 @@ export function EmbeddedChat({
   initialAttachmentRegistry = {},
   onEscapeWithoutContent,
 }: EmbeddedChatProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const {
     model,
     setModel,
@@ -109,14 +101,11 @@ export function EmbeddedChat({
         toolResponse: getPluginResponseData(toolResultMessage),
         error:
           toolResultMessage?.format === "error"
-            ? toolResultMessage.content ||
-              _({
-                id: "OvFVjH" /* Tool execution failed */,
-              })
+            ? toolResultMessage.content || translate("Tool execution failed")
             : null,
       });
     },
-    [getToolResultMessage, onToolCallDetailsClick, _],
+    [getToolResultMessage, onToolCallDetailsClick, translate],
   );
   const lookupPluginByCallParam = useCallback(
     (toolCall: ToolCall) => findPluginForToolCall(plugins, toolCall),
@@ -124,10 +113,8 @@ export function EmbeddedChat({
   );
   return (
     <AttachmentViewerProvider attachmentRegistry={attachmentRegistry}>
-      <EnabledPluginsColumn
-        line={withBorders ? "slateGlass" : undefined}
-        rounded={withBorders ? "xl" : undefined}
-        bordered={withBorders}
+      <div
+        className={`flex flex-col gap-4 p-4 h-full bg-white dark:bg-white/5 ${withBorders ? "border-slate-200 dark:border-white/10" : ""} ${withBorders ? "rounded-xl" : ""} ${withBorders ? "border" : ""}`}
         style={{
           maxHeight: maxHeight || "80vh",
         }}
@@ -145,17 +132,17 @@ export function EmbeddedChat({
             onStartOver={startOver}
           />
         ) : null}
-        <EmbeddedMessages ref={messageListRef}>
+        <div
+          className="max-w-2xl mx-auto w-full flex-grow overflow-y-auto custom-scrollbar"
+          ref={messageListRef}
+        >
           {addedMessages.length === 0 ? (
             <ItalicEmptyNote>
-              {emptyPlaceholder ||
-                _({
-                  id: "lOG7Xw" /* No messages yet. Start the conversation! */,
-                })}
+              {emptyPlaceholder || translate("No messages yet. Start the conversation!")}
             </ItalicEmptyNote>
           ) : null}
           {addedMessages.map((addedMessage, index: number) => (
-            <Stack px="4" rounded="lg" mb="2" key={index}>
+            <div className="px-4 rounded-lg mb-2" key={index}>
               <ConversationMessages
                 fontSize="small"
                 message={addedMessage}
@@ -166,19 +153,19 @@ export function EmbeddedChat({
                 getToolResultMessage={getToolResultMessage}
                 lookupPluginByCallParam={lookupPluginByCallParam}
               />
-            </Stack>
+            </div>
           ))}
           {errorMessage ? (
-            <EmbeddedErrorBox>
-              <Paragraph scale="sm">{errorMessage}</Paragraph>
-            </EmbeddedErrorBox>
+            <div className="px-4 py-2 bg-red-100 text-red-800 rounded-lg mb-2">
+              <p className="text-sm">{errorMessage}</p>
+            </div>
           ) : null}
           {isResponding ? (
-            <Stack px="6" my="4">
+            <div className="px-6 my-4">
               <LoadingSpinner />
-            </Stack>
+            </div>
           ) : null}
-        </EmbeddedMessages>
+        </div>
         <div>
           <EmbeddedChatInput
             ref={chatInputRef}
@@ -190,7 +177,7 @@ export function EmbeddedChat({
             onEscapeWithoutContent={onEscapeWithoutContent}
           />
         </div>
-      </EnabledPluginsColumn>
+      </div>
     </AttachmentViewerProvider>
   );
 }

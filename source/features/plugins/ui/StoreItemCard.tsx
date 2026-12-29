@@ -1,17 +1,9 @@
-import { Row } from "../../../shared/ui/Row.tsx";
 import type { ComponentProps } from "react";
 
-export function StoreItemCard(props: ComponentProps<typeof Row>) {
+export function StoreItemCard(props: ComponentProps<"div">) {
   return (
-    <Row
-      padding="4"
-      gap="2"
-      rounded="xl"
-      bordered
-      line="slate"
-      highlight="glass"
-      group
-      cursor="pointer"
+    <div
+      className="flex items-center p-4 gap-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"
       {...props}
     />
   );

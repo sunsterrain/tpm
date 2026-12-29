@@ -1,19 +1,15 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 function AdminMenuButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="row"
-      fullWidth
-      scale="sm"
-      cursor="default"
-      wrap="nowrap"
-      noShrink
       {...props}
+      className={joinClassNames(
+        "rounded-md font-medium flex items-center w-full text-sm cursor-default whitespace-nowrap shrink-0",
+        props.className,
+      )}
     />
   );
 }
@@ -25,7 +21,11 @@ export function AdminMenuItem(props: ButtonProps) {
       {({ focus }) => (
         <AdminMenuButton
           {...props}
-          className={`${focus ? "bg-blue-600 text-white" : "text-gray-900"} group space-x-2 ps-2 pe-3 py-2`}
+          className={joinClassNames(
+            focus ? "bg-blue-600 text-white" : "text-gray-900",
+            "group space-x-2 ps-2 pe-3 py-2",
+            props.className,
+          )}
         />
       )}
     </MenuItem>

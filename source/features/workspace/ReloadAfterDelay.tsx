@@ -1,7 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { useEffect } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { FullScreenMessage } from "./ui/FullScreenMessage.tsx";
@@ -13,26 +11,24 @@ export function ReloadAfterDelay() {
     }, 10_000);
   }, []);
   return (
-    <FullScreenMessage gap="6" fill="grayFaint">
-      <Box textSize="5xl" textAlign="center" className="text-gray-900">
-        <Trans id="eNdQmV" /* Sorry... */ />
-      </Box>
-      <Stack weight="medium" tone="captionGray" textAlign="center">
-        <Trans id="ZbgGUE" /* The server is experiencing a temporary problem. */ />
+    <FullScreenMessage className="gap-6 bg-gray-50">
+      <div className="text-5xl text-center text-gray-900">
+        <Trans id="Sorry..." />
+      </div>
+      <div className="font-medium text-gray-500 text-center">
+        <Trans id="The server is experiencing a temporary problem." />
         <br />
         <br />
-        <Trans id="rKxkPC" /* This page will automatically refresh shortly. */ />
+        <Trans id="This page will automatically refresh shortly." />
         <br />
         <br />
-        <CenteredRow>
+        <div className="flex items-center justify-center">
           <LoadingSpinner />
-        </CenteredRow>
+        </div>
         <br />
         <br />
-        <Trans
-          id="miBXnR" /* If this takes too long, please try to quit the app completely and reopen again or contact... */
-        />
-      </Stack>
+        <Trans id="If this takes too long, please try to quit the app completely and reopen again or contact support." />
+      </div>
     </FullScreenMessage>
   );
 }

@@ -1,5 +1,3 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-
 export const filterAndHighlightResults = (
   items: any[],
   text: string,
@@ -27,9 +25,9 @@ export const filterAndHighlightResults = (
           const index = lowerCasedTitle.indexOf(lowerCasedQuery);
           titleParts.push(
             item.title.substring(0, index),
-            <Text tone="blackPlain" fill="yellow">
+            <span className="text-black bg-yellow-500">
               {item.title.substring(index, index + text.length)}
-            </Text>,
+            </span>,
             item.title.substring(index + text.length),
           );
           highlighted[item.id].title = titleParts;
@@ -41,9 +39,9 @@ export const filterAndHighlightResults = (
             index > 50
               ? "..." + item.description.substring(index - 20, index)
               : item.description.substring(0, index),
-            <Text tone="blackPlain" fill="yellow">
+            <span className="text-black bg-yellow-500">
               {item.description.substring(index, index + text.length)}
-            </Text>,
+            </span>,
             item.description.substring(index + text.length),
           );
           highlighted[item.id].description = descriptionParts;

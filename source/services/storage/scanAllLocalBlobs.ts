@@ -1,8 +1,11 @@
 import { collectLocalBlobAttachments } from "./chatStorageHelpers.ts";
 import type { Agent, Chat, Plugin } from "../../shared/types";
+import type { chatStorage as storage } from "./ChatStorage.ts";
 
-export async function scanAllLocalBlobs(this: any, visit: any) {
-  await this.scanAllChats(async (chat: Chat) => {
+type ChatStorage = typeof storage;
+
+export async function scanAllLocalBlobs(chatStorage: ChatStorage, visit: any) {
+  await chatStorage.scanAllChats(async (chat: Chat) => {
     for (const localBlobAttachment of collectLocalBlobAttachments(chat))
       await visit({
         ...localBlobAttachment,
@@ -14,7 +17,7 @@ export async function scanAllLocalBlobs(this: any, visit: any) {
         blobLocationDescription: `Chat ${chat.id || chat.chatID}`,
       });
   });
-  await this.scanAllAgents(async (agent: Agent) => {
+  await chatStorage.scanAllAgents(async (agent: Agent) => {
     for (const trainingFile of agent.trainingFiles || []) {
       if (trainingFile.metadata?.localBlobID) {
         await visit({
@@ -27,7 +30,7 @@ export async function scanAllLocalBlobs(this: any, visit: any) {
       }
     }
   });
-  await this.scanAllProjects(async (project: any) => {
+  await chatStorage.scanAllProjects(async (project: any) => {
     for (const file of project.settings?.files || []) {
       if (file.metadata?.localBlobID) {
         await visit({
@@ -40,8 +43,8 @@ export async function scanAllLocalBlobs(this: any, visit: any) {
       }
     }
   });
-  await this.scanDraftLocalBlobs(visit);
-  await this.scanAllInstalledPlugins(async (plugin: Plugin) => {
+  await chatStorage.scanDraftLocalBlobs(visit);
+  await chatStorage.scanAllInstalledPlugins(async (plugin: Plugin) => {
     const localBlobID = plugin?.skill?.localBlobID;
     if (!localBlobID) return;
     const name = plugin.skill?.name || plugin.title || "unnamed";

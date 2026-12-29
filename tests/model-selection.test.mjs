@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadSource } from "./support/load-source.mjs";
 
-const plainReact = "export const useMemo = (make) => make(); export const useCallback = (callback) => callback;";
+const plainReact =
+  "export const useMemo = (make) => make(); export const useCallback = (callback) => callback;";
 const selection = await loadSource("features/models/modelSelection.ts");
-const { useModelSelection } = await loadSource("features/models/useModelSelection.ts", { react: plainReact });
+const { useModelSelection } = await loadSource("features/models/useModelSelection.ts", {
+  react: plainReact,
+});
 const { useModelPresetList } = await loadSource("features/models/picker/useModelPresetList.ts", {
   "modelPreferences.ts": "export const useModelPresets = () => globalThis.presetState;",
-  "@lingui/core": "export const i18n = { _: ({ values }) => `Preset ${values.nextPresetNumber}` };",
+  "@lingui/core": "export const i18n = { _: (id, values) => `Preset ${values.nextPresetNumber}` };",
   react: plainReact,
 });
 
@@ -20,16 +23,17 @@ const models = {
 /** A chat with its own state, as the composer holds it. */
 function openChat({ selected = [], installed = ["alpha"], needsDefaultModel = false } = {}) {
   const chat = { selected, installed, primary: null, defaultModel: undefined, focused: 0 };
-  chat.hook = () => useModelSelection({
-    selectedModelIDs: chat.selected,
-    getModelInfo: (id) => models[id],
-    needsDefaultModel,
-    selectModel: (id) => (chat.primary = id),
-    setSelectedModelIDs: (ids) => (chat.selected = ids),
-    setUserInstalledModelIDs: (update) => (chat.installed = update(chat.installed)),
-    setDefaultModel: (value) => (chat.defaultModel = value),
-    focusTextInput: () => chat.focused++,
-  });
+  chat.hook = () =>
+    useModelSelection({
+      selectedModelIDs: chat.selected,
+      getModelInfo: (id) => models[id],
+      needsDefaultModel,
+      selectModel: (id) => (chat.primary = id),
+      setSelectedModelIDs: (ids) => (chat.selected = ids),
+      setUserInstalledModelIDs: (update) => (chat.installed = update(chat.installed)),
+      setDefaultModel: (value) => (chat.defaultModel = value),
+      focusTextInput: () => chat.focused++,
+    });
   return chat;
 }
 
@@ -106,14 +110,19 @@ test("chats do not share a selection", () => {
 });
 
 test("only the provider tools every selected model has are offered", () => {
-  assert.deepEqual(openChat({ selected: ["alpha", "beta"] }).hook().availableProviderToolIDs, ["code"]);
+  assert.deepEqual(openChat({ selected: ["alpha", "beta"] }).hook().availableProviderToolIDs, [
+    "code",
+  ]);
   assert.deepEqual(openChat({ selected: ["alpha", "gamma"] }).hook().availableProviderToolIDs, []);
   assert.deepEqual(openChat().hook().availableProviderToolIDs, []);
 });
 
 test("new models disappear once dismissed or installed", () => {
   const list = Object.values(models);
-  assert.deepEqual(selection.getNewModels(list, []).map((model) => model.id), ["gamma"]);
+  assert.deepEqual(
+    selection.getNewModels(list, []).map((model) => model.id),
+    ["gamma"],
+  );
   assert.deepEqual(selection.getNewModels(list, selection.dismissModelID(null, "gamma")), []);
   assert.deepEqual(selection.dismissModelID(["gamma"], "gamma"), ["gamma"]);
 });
@@ -122,7 +131,10 @@ test("a preset is saved, recognised in any order, renamed and deleted", () => {
   const { store, read } = openPresets(undefined, ["alpha", "beta", "alpha"]);
   read().saveSelectionAsPreset();
   assert.equal(store.presets.length, 1);
-  assert.deepEqual([store.presets[0].name, store.presets[0].modelIDs], ["Preset 1", ["alpha", "beta"]]);
+  assert.deepEqual(
+    [store.presets[0].name, store.presets[0].modelIDs],
+    ["Preset 1", ["alpha", "beta"]],
+  );
   store.presets = JSON.parse(JSON.stringify(store.presets));
   store.selected = ["beta", "alpha"];
   assert.equal(read().activePreset.name, "Preset 1");

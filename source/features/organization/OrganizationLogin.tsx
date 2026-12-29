@@ -5,7 +5,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { TrustConnection } from "../authentication/TrustConnection.tsx";
 import { MfaLogin } from "../authentication/MfaLogin.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { useOrganizationSignIn } from "./useOrganizationSignIn.ts";
 import type { HostConfig } from "../../shared/types";
 
@@ -89,16 +89,16 @@ export function OrganizationLogin({
   };
   const signingIn = isVerifyingCode || passkeySignIn.signingIn;
   const allowPublicUse = hostConfig.allowPublicUse && hostConfig.publicModeAllowSignUp;
-  let message = <Trans id="11JwGr" /* Login with email */ />;
+  let message = <Trans id="Login with email" />;
   if (isQueued) {
-    message = <Trans id="QOq-NN" /* Verifying… */ />;
+    message = <Trans id="Verifying…" />;
   } else if (allowPublicUse) {
-    message = <Trans id="FK_gUg" /* Login / Signup */ />;
+    message = <Trans id="Login / Signup" />;
   }
   const loginErrorMessage = loginFailure || passkeySignIn.error;
   if (pendingTrust) {
     return (
-      <Stack mx="auto" fullWidth maxWidth="md">
+      <div className="mx-auto w-full max-w-md">
         <TrustConnection
           maskedEmail={pendingTrust.maskedEmail}
           connectionType={pendingTrust.connectionType}
@@ -109,12 +109,12 @@ export function OrganizationLogin({
             removeConnectionTrustFromURL();
           }}
         />
-      </Stack>
+      </div>
     );
   }
   if (mfaLogin) {
     return (
-      <Stack mx="auto" fullWidth maxWidth="md">
+      <div className="mx-auto w-full max-w-md">
         <MfaLogin
           workspaceName={hostConfig.name}
           adminContactEmail={mfaLogin.adminContactEmail}
@@ -143,7 +143,7 @@ export function OrganizationLogin({
             onSignedIn();
           }}
         />
-      </Stack>
+      </div>
     );
   }
   return (

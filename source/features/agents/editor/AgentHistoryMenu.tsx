@@ -1,23 +1,15 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Menu } from "@headlessui/react";
-import { Fragment } from "react";
-import {
-  AgentsEditorHistoryButton,
-  AgentsEditorHistoryMenu,
-  ChangeHistorySection,
-  ButtonMenuItem,
-  AgentsEditorHistoryMenuItem,
-  AmountText,
-  CurrentVersionText,
-  AgentHeaderActions,
-} from "./AgentHeaderElements.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { type MenuPanelProps, MenuPanel } from "../../../shared/ui/MenuPanel.tsx";
+import { type ComponentProps, Fragment } from "react";
+import { MenuItem, Menu } from "@headlessui/react";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+import { MenuTrigger } from "../../../shared/ui/MenuTrigger.tsx";
+
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.tsx";
 import { Trans } from "@lingui/react";
 import { HistoryIcon } from "../../../shared/icons/libraryIcons.ts";
 import { PopTransition } from "../../../shared/ui/PopTransition.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { InlineMono } from "../ui/InlineMono.tsx";
 import { formatDistanceToNow } from "date-fns";
 
@@ -30,12 +22,15 @@ export function AgentHistoryMenu({
 }) {
   return (
     <Menu as={Fragment}>
-      <AgentsEditorHistoryButton data-element-id="agents-editor-history-button">
+      <MenuTrigger
+        className="flex items-center justify-center ring-1 ring-inset focus:z-10 rounded-md text-gray-400 bg-white p-2.5 ring-gray-300 hover:bg-gray-50"
+        data-element-id="agents-editor-history-button"
+      >
         <ScreenReaderText>
-          <Trans id="9isz8N" /* Change history */ />
+          <Trans id="Change history" />
         </ScreenReaderText>
         <HistoryIcon className="w-4 h-4 text-gray-400" />
-      </AgentsEditorHistoryButton>
+      </MenuTrigger>
       <PopTransition>
         <AgentsEditorHistoryMenu
           data-element-id="agents-editor-history-menu"
@@ -44,13 +39,13 @@ export function AgentHistoryMenu({
             to: "bottom",
             gap: 8,
           }}
-          w="500px"
+          className="w-[500px]"
         >
-          <Stack py="1">
-            <ChangeHistorySection>
-              <Trans id="x6LYhd" /* Change History */ />
-            </ChangeHistorySection>
-            <Box overflow="yAuto" maxHeight="200px">
+          <div className="py-1">
+            <div className="antialiased text-sm font-semibold p-2">
+              <Trans id="Change History" />
+            </div>
+            <div className="overflow-y-auto max-h-[200px]">
               {historyVersions.map((historyVersion, index) => {
                 const versionNumber = historyVersions.length - index;
                 const revertedFromID =
@@ -72,62 +67,95 @@ export function AgentHistoryMenu({
                       data-element-id="agents-editor-history-menu-item"
                       data-element-key={historyVersion.id}
                     >
-                      <AmountText>{versionNumber}.</AmountText>
-                      <Paragraph growToFill minZero>
+                      <span className="text-gray-400 text-xs text-end font-mono dark:text-zinc-500 w-4">
+                        {versionNumber}.
+                      </span>
+                      <p className="grow min-w-0">
                         {historyVersion.userName ? (
                           <>
-                            <Text tone="grayInk" weight="medium" breakWords>
+                            <span className="text-gray-800 dark:text-gray-200 font-medium break-words">
                               {historyVersion.userName}
-                            </Text>{" "}
+                            </span>{" "}
                             {historyVersion.isDeleted ? (
-                              <Text tone="error">
-                                <Trans id="-CSItM" /* deleted this agent */ />
-                              </Text>
+                              <span className="text-red-500">
+                                <Trans id="deleted this agent" />
+                              </span>
                             ) : revertedFromID ? (
                               <>
-                                <Trans id="kpCbyf" /* rolled back to version */ />{" "}
+                                <Trans id="rolled back to version" />{" "}
                                 <InlineMono>#{revertedFromID}</InlineMono>
                               </>
                             ) : (
-                              <Trans id="KZgEjH" /* made changes */ />
+                              <Trans id="made changes" />
                             )}
                           </>
                         ) : (
                           <>
                             {revertedFromID ? (
                               <>
-                                <Trans id="hZN-ZZ" /* Rolled back to version */ />{" "}
+                                <Trans id="Rolled back to version" />{" "}
                                 <InlineMono>#{revertedFromID}</InlineMono>
                               </>
                             ) : (
-                              <Trans id="aHBN1H" /* Changes were made */ />
+                              <Trans id="Changes were made" />
                             )}
                           </>
                         )}
                         {index === 0 && (
-                          <CurrentVersionText>
-                            <Trans id="6vpaH4" /* (Current version) */ />
-                          </CurrentVersionText>
+                          <span className="ms-2 inline-block text-xs text-green-500 font-medium">
+                            <Trans id="(Current version)" />
+                          </span>
                         )}
-                      </Paragraph>
-                      <AgentHeaderActions>
-                        <Text scale="xs" nowrap>
+                      </p>
+                      <div className="flex items-center gap-2 ps-10 sm:ps-6 shrink-0">
+                        <span className="text-xs whitespace-nowrap">
                           {formatDistanceToNow(new Date(historyVersion.createdAt), {
                             addSuffix: true,
                           })}
-                        </Text>
+                        </span>
                         {onSelectHistoryVersion && (
                           <HistoryIcon className="w-3 h-3 text-gray-400" />
                         )}
-                      </AgentHeaderActions>
+                      </div>
                     </AgentsEditorHistoryMenuItem>
                   </ButtonMenuItem>
                 );
               })}
-            </Box>
-          </Stack>
+            </div>
+          </div>
         </AgentsEditorHistoryMenu>
       </PopTransition>
     </Menu>
+  );
+}
+
+function AgentsEditorHistoryMenu(props: MenuPanelProps) {
+  return (
+    <MenuPanel
+      surface="popup"
+      {...props}
+      className={joinClassNames(
+        "text-slate-900 dark:text-white rounded-xl p-2 [--anchor-gap:1px] absolute z-50",
+        props.className,
+      )}
+    />
+  );
+}
+
+function ButtonMenuItem(props: ComponentProps<typeof MenuItem>) {
+  return (
+    <MenuItem
+      className="border-b border-gray-200 dark:border-zinc-700 pb-2 last:border-b-0 data-[focus]:bg-gray-100 dark:data-[focus]:bg-zinc-800 transition-colors cursor-pointer"
+      {...props}
+    />
+  );
+}
+
+function AgentsEditorHistoryMenuItem(props: ButtonProps) {
+  return (
+    <Button
+      className="text-sm flex gap-x-2 justify-between items-baseline gap-y-1 w-full text-start px-2 py-2"
+      {...props}
+    />
   );
 }

@@ -1,21 +1,14 @@
-import {
-  MemoryColumn,
-  MemoriesIntroduction,
-  EmptyMemoriesColumn,
-  MemoryBookmarkTile,
-  GiveYourAiAMemoryHeading,
-  MemoriesExplanation,
-} from "./MemoriesElements.tsx";
+import type { ComponentProps, Dispatch, MouseEvent, SetStateAction } from "react";
+
 import { ResponsiveTitleBar } from "../../shared/ui/layout/ResponsiveTitleBar.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
+
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { TabBar } from "../../shared/ui/TabBar.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { MemorySettings } from "./memories/MemorySettings.tsx";
 import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.tsx";
 import { MemoryBrowser } from "./memories/MemoryBrowser.tsx";
-import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
 interface MemoriesHeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
@@ -37,24 +30,24 @@ export function MemoriesHeader({
   enableMemories,
 }: MemoriesHeaderProps) {
   return (
-    <MemoryColumn>
+    <div className="flex flex-col w-full min-h-full px-6 pt-6 pb-6">
       <ResponsiveTitleBar>
         <div>
-          <Heading scale="xl3" weight="bold">
-            <Trans id="v8o-Rn" /* Memory */ />
-          </Heading>
-          <MemoriesIntroduction>
-            <Trans id="0x5sXY" /* Review the facts and notes AI remembers across your chats. */ />
-          </MemoriesIntroduction>
+          <h2 className="text-3xl font-bold">
+            <Trans id="Memory" />
+          </h2>
+          <div className="text-sm mt-2 text-gray-500 max-w-2xl">
+            <Trans id="Review the facts and notes AI remembers across your chats." />
+          </div>
         </div>
         <ThemedButton
           data-element-id="memory-guide-button"
           onClick={() => setIsOpen(true)}
           theme="blue"
-          nowrap
+          className="whitespace-nowrap"
         >
           <span>
-            <Trans id="8AULTO" /* How it works */ />
+            <Trans id="How it works" />
           </span>
         </ThemedButton>
       </ResponsiveTitleBar>
@@ -67,36 +60,52 @@ export function MemoriesHeader({
           setSelectedTab={setSelectedTab}
         />
       )}
-      <Box
-        fullWidth
-        mt="6"
-        growWide
-        layout={isSavedTabHidden ? "row" : undefined}
-        maxWidth={isSavedTabHidden ? undefined : "800px"}
+      <div
+        className={`w-full mt-6 flex-grow ${isSavedTabHidden ? "flex" : ""} ${isSavedTabHidden ? "" : "max-w-[800px]"}`}
       >
         {selectedTab.id === "settings" ? (
           <MemorySettings />
         ) : isMemoryOff ? (
           <EmptyMemoriesColumn>
             <MemoryBookmarkTile>
-              <BookmarkRibbonIcon size="10" />
+              <BookmarkRibbonIcon className="w-10 h-10" />
             </MemoryBookmarkTile>
-            <GiveYourAiAMemoryHeading>
-              <Trans id="xxjzWm" /* Give your AI a memory */ />
-            </GiveYourAiAMemoryHeading>
-            <MemoriesExplanation>
-              <Trans
-                id="PCtX1b" /* AI models identify relevant facts and notes throughout your conversations and save them to... */
-              />
-            </MemoriesExplanation>
-            <ThemedButton data-element-id="memory-enable-button" mt="5" onClick={enableMemories}>
-              <Trans id="Vhf_iw" /* Enable memory */ />
+            <h3 className="mt-5 text-xl font-semibold">
+              <Trans id="Give your AI a memory" />
+            </h3>
+            <p className="mt-2 max-w-lg text-sm text-slate-600 dark:text-slate-400">
+              <Trans id="AI models identify relevant facts and notes throughout your conversations and save them to the appropriate memory scope. You can also ask the model to remember specific information during a conversation." />
+            </p>
+            <ThemedButton
+              data-element-id="memory-enable-button"
+              className="mt-5"
+              onClick={enableMemories}
+            >
+              <Trans id="Enable memory" />
             </ThemedButton>
           </EmptyMemoriesColumn>
         ) : (
           <MemoryBrowser />
         )}
-      </Box>
-    </MemoryColumn>
+      </div>
+    </div>
+  );
+}
+
+function EmptyMemoriesColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col w-full flex-grow items-center justify-center text-center px-4 py-10"
+      {...props}
+    />
+  );
+}
+
+function MemoryBookmarkTile(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 flex items-center justify-center rounded-3xl w-20 h-20"
+      {...props}
+    />
   );
 }

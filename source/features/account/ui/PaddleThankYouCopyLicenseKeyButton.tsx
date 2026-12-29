@@ -1,7 +1,7 @@
 import { LicenseKeyDisplay } from "../../../shared/ui/layout/LicenseKeyDisplay.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function PaddleThankYouCopyLicenseKeyButton(props: StackProps) {
+export function PaddleThankYouCopyLicenseKeyButton(props: ComponentProps<"div">) {
   return (
     <LicenseKeyDisplay
       data-element-id="paddle-thank-you-copy-license-key-button"

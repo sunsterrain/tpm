@@ -17,13 +17,11 @@ function RemoveAuthenticatorPanel({
     <RemoveMethodPanel
       elementID="user-security-remove-authenticator"
       proofFormElementID="user-security-remove-authenticator-proof-form"
-      title={<Trans id="6cnTsp" /* Remove the authenticator app? */ />}
+      title={<Trans id="Remove the authenticator app?" />}
       description={
-        <Trans
-          id="hHcHgR" /* You won't be able to log in with codes from it. Your passkeys and recovery codes keep work... */
-        />
+        <Trans id="You won't be able to log in with codes from it. Your passkeys and recovery codes keep working." />
       }
-      confirmLabel={translate({ id: "OH33zi" /* Remove authenticator app */ })}
+      confirmLabel={translate("Remove authenticator app")}
       hasAuthenticator={true}
       {...props}
     />

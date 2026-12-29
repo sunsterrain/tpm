@@ -12,10 +12,6 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-
 import { GrayableTextField } from "../../shared/ui/fields/GrayableTextField.tsx";
 import { StoreFilterLink } from "../../shared/ui/buttons/StoreFilterLink.tsx";
 
@@ -25,7 +21,7 @@ interface AgentStoreProps {
 }
 
 export function AgentStore({ onSelected, installedIDs }: AgentStoreProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const builtInAgents = useMemo(() => getBuiltInAgents(), []);
   const [searchText, setSearchText] = useState("");
   const debouncedValue = useDebouncedValue(searchText, 300);
@@ -73,31 +69,27 @@ export function AgentStore({ onSelected, installedIDs }: AgentStoreProps) {
             selectedAgentCount={selectedAgentCount}
           />
         ) : (
-          <SplitRow gap="2" wrapItems>
+          <div className="flex justify-between items-center gap-2 flex-wrap">
             {hasMatchingAgents ? (
-              <CenteredRow gap="4" nowrap>
+              <div className="flex items-center justify-center gap-4 whitespace-nowrap">
                 <StoreFilterLink
                   data-element-id="agents-store-select-multiple-button"
                   onClick={() => setIsSelectingMultiple(true)}
                 >
-                  <ChecklistIcon size="4" />
-                  <Trans id="pvt8IL" /* Select multiple agents */ />
+                  <ChecklistIcon className="w-4 h-4" />
+                  <Trans id="Select multiple agents" />
                 </StoreFilterLink>
-              </CenteredRow>
+              </div>
             ) : null}
             <GrayableTextField
               data-element-id="agents-store-search-input"
               type="search"
-              ms="auto"
-              lineColor="dark white/20"
-              wSm="auto"
-              placeholder={_({
-                id: "NQ-qi8" /* Search agents... */,
-              })}
+              className="ms-auto dark:border-white/20 sm:w-auto"
+              placeholder={translate("Search agents...")}
               value={searchText}
               onChange={(event) => setSearchText(event.target.value)}
             />
-          </SplitRow>
+          </div>
         )}
         <AgentStoreResults
           searchText={searchText}

@@ -1,8 +1,7 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+
 import { Trans } from "@lingui/react";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { McpConnectionConnectorButton } from "./McpConnectionAuthenticationElements.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import type { MouseEventHandler } from "react";
 
 interface McpAuthenticationRequiredProps {
@@ -21,28 +20,29 @@ export function McpAuthenticationRequired({
   via,
 }: McpAuthenticationRequiredProps) {
   return (
-    <Stack grow>
+    <div className="flex-1">
       {authURL ? (
-        <Stack textSize="sm">
+        <div className="text-sm">
           <p className="text-yellow-900 dark:text-yellow-200 font-medium">
-            <Trans id="TOWTDS" /* Authentication Required */ />
+            <Trans id="Authentication Required" />
           </p>
-          <Paragraph tone="warningInk" scale="xs" mt="1">
-            <Trans id="zoFe7D" /* This connection requires OAuth authentication. */ />
-          </Paragraph>
-        </Stack>
+          <p className="text-yellow-800 dark:text-yellow-200 text-xs mt-1">
+            <Trans id="This connection requires OAuth authentication." />
+          </p>
+        </div>
       ) : isConnected ? null : (
-        <Stack textSize="sm">
-          <Paragraph tone="heading" weight="medium">
+        <div className="text-sm">
+          <p className="text-slate-700 dark:text-slate-200 font-medium">
             {onViaTextClicked ? (
               <Trans
-                id="3Q-hC7"
-                /* Connection Required via <0>{viaLabel}</0> */ values={{
+                id="Connection Required via <0>{viaLabel}</0>"
+                values={{
                   viaLabel,
                 }}
                 components={{
                   0: (
-                    <McpConnectionConnectorButton
+                    <Button
+                      className="text-blue-600 dark:text-blue-400 font-medium cursor-pointer underline hover:text-blue-800 dark:hover:text-blue-200"
                       data-element-id="mcp-connection-connector-button"
                       onClick={onViaTextClicked}
                     />
@@ -51,23 +51,23 @@ export function McpAuthenticationRequired({
               />
             ) : via ? (
               <Trans
-                id="rkB_2V"
-                /* Connection Required via <0>{via}</0> */ values={{
+                id="Connection Required via <0>{via}</0>"
+                values={{
                   via,
                 }}
                 components={{
-                  0: <Text tone="heading" weight="medium" />,
+                  0: <span className="text-slate-700 dark:text-slate-200 font-medium" />,
                 }}
               />
             ) : (
-              <Trans id="uy_Hat" /* Connection Required */ />
+              <Trans id="Connection Required" />
             )}
-          </Paragraph>
-          <Paragraph tone="heading" scale="xs" mt="1">
-            <Trans id="iF3hpY" /* Connect to discover available tools. */ />
-          </Paragraph>
-        </Stack>
+          </p>
+          <p className="text-slate-700 dark:text-slate-200 text-xs mt-1">
+            <Trans id="Connect to discover available tools." />
+          </p>
+        </div>
       )}
-    </Stack>
+    </div>
   );
 }

@@ -1,5 +1,4 @@
-import type { Plugin } from "../../../shared/types";
-import type { HostConfig } from "../../../shared/types";
+import type { Plugin, HostConfig } from "../../../shared/types";
 /** Turn on the plugins the team switched on by default, unless the user already chose for a plugin. */
 export function turnOnDefaultPlugins({
   serverHostConfig,

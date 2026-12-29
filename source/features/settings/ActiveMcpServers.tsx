@@ -1,18 +1,14 @@
+import type { ComponentProps, MouseEventHandler } from "react";
+
+import { IconButton } from "../../shared/ui/IconButton.tsx";
 import type { Plugin } from "../../shared/types";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  NoActiveServersNote,
-  McpServersPluginsShortcutButton,
-  McpServersItem,
-} from "./McpServerSettingsElements.tsx";
+
 import { Trans } from "@lingui/react";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { HammerIcon } from "../../shared/icons/HammerIcon.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
-import type { MouseEventHandler } from "react";
 
 interface ActiveMcpServersProps {
   isSaving: boolean;
@@ -38,45 +34,42 @@ export function ActiveMcpServers({
   saveAndStartServers,
 }: ActiveMcpServersProps) {
   return (
-    <Stack
-      fullWidth
-      position="relative"
-      fullHeight
-      clickThrough={isSaving}
-      opacity={isSaving ? "half" : undefined}
+    <div
+      className={`w-full relative h-full ${isSaving ? "pointer-events-none" : ""} ${isSaving ? "opacity-50" : ""}`}
     >
-      <Stack space="2">
+      <div className="space-y-2">
         {connectedServers.length === 0 ? (
           <NoActiveServersNote>
-            <Trans id="lVU8r2" /* No MCP active servers. Click Edit Servers to add one. */ />
+            <Trans id="No MCP active servers. Click Edit Servers to add one." />
           </NoActiveServersNote>
         ) : (
-          <SplitRow gap="2" wrapItems>
-            <Row justify="start" gap="2">
+          <div className="flex justify-between items-center gap-2 flex-wrap">
+            <div className="flex items-center justify-start gap-2">
               <div>
-                <Trans id="YRCl6R" /* Active MCP servers will show up in */ />
+                <Trans id="Active MCP servers will show up in" />
               </div>
-              <McpServersPluginsShortcutButton
+              <IconButton
+                className="inline-flex items-center justify-start gap-2 rounded-xl hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/20"
                 data-element-id="mcp-servers-plugins-shortcut-button"
                 onClick={onPluginShortcutClick}
               >
-                <ModularGridIcon tone="blue-500" />{" "}
-                <Text weight="medium" scale="sm">
-                  <Trans id="ohUJJM" /* Plugins */ />
-                </Text>
-              </McpServersPluginsShortcutButton>
-            </Row>
+                <ModularGridIcon className="text-blue-500" />{" "}
+                <span className="font-medium text-sm">
+                  <Trans id="Plugins" />
+                </span>
+              </IconButton>
+            </div>
             {savedMCPConnectorDetails?.url ? (
-              <Text as="div" scale="xs" tone="captionGray">
+              <div className="text-xs text-gray-500">
                 <Trans
-                  id="_NmTN4"
-                  /* Server: {connectorURL} */ values={{
+                  id="Server: {connectorURL}"
+                  values={{
                     connectorURL: url,
                   }}
                 />
-              </Text>
+              </div>
             ) : null}
-          </SplitRow>
+          </div>
         )}
         {connectedServers.map((item) => {
           const matchingPlugin = allPlugins.find((plugin) => plugin.uuid === item.id);
@@ -86,41 +79,57 @@ export function ActiveMcpServers({
               data-element-key={item.id}
               key={item.id}
             >
-              <Row justify="start" gap="2">
-                <HammerIcon size="5" />
+              <div className="flex items-center justify-start gap-2">
+                <HammerIcon className="w-5 h-5" />
                 {matchingPlugin ? <span>{matchingPlugin.title}</span> : <span>{item.id}</span>}
                 <span>
                   (
                   <Trans
-                    id="Q8HU50"
-                    /* {0} tools */ values={{
+                    id="{0, plural, one {# tool} other {# tools}}"
+                    values={{
                       0: item.tools?.length || 0,
                     }}
                   />
                   )
                 </span>
-              </Row>
+              </div>
               {mcpAsPlugins.find(
                 (mcpAsPlugin) => mcpAsPlugin.mcpDetails?.staticServerID === item.id,
               ) ? null : (
                 <ConfirmationButton
                   data-element-id="mcp-servers-stop-button"
                   disabled={isSaving}
-                  weight="medium"
-                  tone="error"
-                  underlineOnHover
+                  className="font-medium text-red-500 hover:underline"
                   onConfirmed={async () => {
                     await stopServer(item.id);
                     await saveAndStartServers();
                   }}
                 >
-                  <Trans id="e2tFG2" /* Stop Server */ />
+                  <Trans id="Stop Server" />
                 </ConfirmationButton>
               )}
             </McpServersItem>
           );
         })}
-      </Stack>
-    </Stack>
+      </div>
+    </div>
+  );
+}
+
+function NoActiveServersNote(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="w-full p-4 rounded-lg text-sm text-center text-slate-500 border-dashed border-2 border-slate-300 dark:bg-white/10 dark:border-slate-600"
+      {...props}
+    />
+  );
+}
+
+function McpServersItem(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-900 dark:text-white bg-slate-100 dark:bg-white/10 flex items-center justify-between gap-2 p-4 rounded-lg border border-slate-300"
+      {...props}
+    />
   );
 }

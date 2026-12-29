@@ -1,8 +1,9 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
-import type { Message } from "../../../shared/types";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
+import type { Message, ContentPart } from "../../../shared/types";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.ts";
-import type { ContentPart } from "../../../shared/types";
 
 export const mediaMimePrefixes = ["image/", "audio/", "video/"];
 export const documentMimeTypes = new Set([

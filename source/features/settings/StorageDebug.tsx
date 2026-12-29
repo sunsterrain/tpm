@@ -2,19 +2,8 @@ import { i18n } from "@lingui/core";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { CompactTableHeaderCell } from "./ui/CompactTableHeaderCell.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  StorageDebugError,
-  StorageDebugLoading,
-  StorageDebugPage,
-  StorageDebugSpinner,
-  LargestStorageItemsCard,
-  LargestStorageItemsHeader,
-} from "./StorageDebugElements.tsx";
 
 import { describeEnvironment, measureLocalStorage } from "./storageReport.ts";
 import { StorageEnvironmentRow } from "./StorageEnvironmentRow.tsx";
@@ -48,19 +37,11 @@ export const StorageDebug = () => {
         try {
           setIsDeleting(true);
           localStorage.removeItem(localItem.key);
-          toast.success(
-            i18n._({
-              id: "JDsqyg" /* Item deleted. */,
-            }),
-          );
+          toast.success(i18n._("Item deleted."));
           await loadReport();
         } catch (error) {
           console.error(error);
-          toast.error(
-            i18n._({
-              id: "VGYec1" /* Failed to delete item. */,
-            }),
-          );
+          toast.error(i18n._("Failed to delete item."));
         } finally {
           setIsDeleting(false);
         }
@@ -73,69 +54,47 @@ export const StorageDebug = () => {
   }, [loadReport]);
   if (isLoading)
     return (
-      <StorageDebugLoading>
-        <StorageDebugSpinner />
-      </StorageDebugLoading>
+      <div className="flex items-center justify-center h-48">
+        <div className="h-8 w-8 rounded-full border-blue-500 animate-spin border-b-2 dark:border-blue-400" />
+      </div>
     );
   if (!storageReport)
     return (
-      <StorageDebugError>
-        {i18n._({
-          id: "3Smluc" /* Error loading localStorage data */,
-        })}
-      </StorageDebugError>
+      <div className="text-red-700 dark:text-red-400 p-2 rounded text-sm bg-red-100 dark:bg-red-900/30">
+        {i18n._("Error loading localStorage data")}
+      </div>
     );
   const totalSizeLabel = LocalizedFileSizeFormatter(storageReport.totalLocalBytes);
   return (
-    <StorageDebugPage>
+    <div className="max-w-4xl mx-auto p-2 space-y-4">
       {environment ? <StorageEnvironmentRow environment={environment} /> : null}
-      <LargestStorageItemsCard>
-        <LargestStorageItemsHeader>
+      <div className="rounded bg-white shadow-sm dark:bg-gray-900">
+        <div className="flex justify-between items-center px-3 py-2 bg-gray-50 dark:bg-gray-800 border-b dark:border-gray-700">
           <div>
-            <Heading scale="sm" weight="medium" tone="grayBody">
-              {i18n._({
-                id: "E1NZ-o" /* Top 15 localStorage Items */,
+            <h2 className="text-sm font-medium text-gray-700 dark:text-gray-200">
+              {i18n._("Top 15 localStorage Items")}
+            </h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              {i18n._("Total: {totalLocalSize}", {
+                totalLocalSize: totalSizeLabel,
               })}
-            </Heading>
-            <Paragraph scale="xs" tone="grayMuted">
-              {i18n._({
-                id: "AJZP4o" /* Total: {totalLocalSize} */,
-                values: {
-                  totalLocalSize: totalSizeLabel,
-                },
-              })}
-            </Paragraph>
+            </p>
           </div>
-          <Box tone="grayMuted" textSize="xs">
-            {i18n._({
-              id: "GFMj49" /* {localItemCount} items */,
-              values: {
-                localItemCount: storageReport.localItems.length,
-              },
+          <div className="text-gray-500 dark:text-gray-400 text-xs">
+            {i18n._("{localItemCount, plural, one {# item} other {# items}}", {
+              localItemCount: storageReport.localItems.length,
             })}
-          </Box>
-        </LargestStorageItemsHeader>
-        <Stack overflow="xAuto">
-          <Box as="table" fullWidth textSize="xs">
+          </div>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
             <thead>
-              <Box as="tr" tone="grayMuted" fill="grayFaint" className="dark:bg-gray-800">
+              <tr className="text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800">
                 <CompactTableHeaderCell>#</CompactTableHeaderCell>
-                <CompactTableHeaderCell>
-                  {i18n._({
-                    id: "7sMeHQ" /* Key */,
-                  })}
-                </CompactTableHeaderCell>
-                <CompactTableHeaderCell>
-                  {i18n._({
-                    id: "Cj2Gtd" /* Size */,
-                  })}
-                </CompactTableHeaderCell>
-                <CompactTableHeaderCell>
-                  {i18n._({
-                    id: "7L01XJ" /* Actions */,
-                  })}
-                </CompactTableHeaderCell>
-              </Box>
+                <CompactTableHeaderCell>{i18n._("Key")}</CompactTableHeaderCell>
+                <CompactTableHeaderCell>{i18n._("Size")}</CompactTableHeaderCell>
+                <CompactTableHeaderCell>{i18n._("Actions")}</CompactTableHeaderCell>
+              </tr>
             </thead>
             <tbody
               data-element-id="storage-report-item-list"
@@ -151,9 +110,9 @@ export const StorageDebug = () => {
                 />
               ))}
             </tbody>
-          </Box>
-        </Stack>
-      </LargestStorageItemsCard>
-    </StorageDebugPage>
+          </table>
+        </div>
+      </div>
+    </div>
   );
 };

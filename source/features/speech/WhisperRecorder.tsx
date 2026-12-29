@@ -1,6 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { WhisperRecorderActions } from "./WhisperRecorderActions.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { RecordingCountdown } from "./RecordingControls.tsx";
@@ -16,16 +15,7 @@ import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.tsx";
 
 import { RecordingControlPill } from "./ui/RecordingControlPill.tsx";
-import {
-  ListeningCard,
-  ListeningColumn,
-  RecorderButtonFrame,
-  RecorderHint,
-  RecorderLevelRing,
-  TranscribingRow,
-  TranscriptBox,
-  WhisperRecorderFrame,
-} from "./WhisperRecorderElements.tsx";
+
 import { useWhisperRecording } from "./useWhisperRecording.ts";
 import type { MouseEventHandler } from "react";
 
@@ -70,11 +60,14 @@ export function WhisperRecorder({
     onTextAvailable: onTextAvailable as any,
   });
   return (
-    <ListeningColumn>
+    <div className="flex flex-col items-center justify-center gap-4 w-full p-2">
       {isTranscribing || transcript ? null : isRecording ? (
-        <ListeningCard>
-          <RecorderButtonFrame>
-            <RecorderLevelRing viewBox="0 0 100 100">
+        <div className="p-4 text-lg text-gray-500 font-light">
+          <div className="text-center my-2 relative isolate p-1">
+            <svg
+              className="w-full h-full absolute top-0 start-0 z-[-1] text-red-500"
+              viewBox="0 0 100 100"
+            >
               <circle
                 cx={50}
                 cy={50}
@@ -92,58 +85,51 @@ export function WhisperRecorder({
                   repeatCount={1}
                 />
               </circle>
-            </RecorderLevelRing>
+            </svg>
             <RecordingControlPill>
               <MicrophoneSolidIcon className="w-8 h-8 animate-listening" />
             </RecordingControlPill>
-          </RecorderButtonFrame>
-          <Box animate="listening">
-            <Trans id="95r17U" /* Listening... */ />
-          </Box>
+          </div>
+          <div className="animate-listening">
+            <Trans id="Listening..." />
+          </div>
           <RecordingCountdown />
-        </ListeningCard>
+        </div>
       ) : (
-        <RecorderHint>
+        <div className="text-gray-500 text-sm p-4 text-center">
           {transcribeService === speechRecognitionProviders.GROQ_WHISPER ? (
-            <Trans
-              id="NpzMnQ" /* Click Record to start recording audio. Text transcription will be provided by Groq's Whisp... */
-            />
+            <Trans id="Click Record to start recording audio. Text transcription will be provided by Groq's Whisper API." />
           ) : transcribeService === speechRecognitionProviders.AZURE_WHISPER ? (
-            <Trans
-              id="h3L8-6" /* Click Record to start recording audio. Text transcription will be provided by Azure's Whis... */
-            />
+            <Trans id="Click Record to start recording audio. Text transcription will be provided by Azure's Whisper API." />
           ) : (
-            <Trans
-              id="mWkeNy" /* Click Record to start recording audio. Text transcription will be provided by OpenAI's Whi... */
-            />
+            <Trans id="Click Record to start recording audio. Text transcription will be provided by OpenAI's Whisper API." />
           )}
-        </RecorderHint>
+        </div>
       )}
       {isTranscribing ? (
-        <TranscribingRow>
+        <div className="flex items-center justify-center text-gray-500 text-lg font-light p-4 gap-2">
           <LoadingSpinner />
           <span>
-            <Trans id="fp5rKh" /* Transcribing... */ />
+            <Trans id="Transcribing..." />
           </span>
-        </TranscribingRow>
+        </div>
       ) : null}
-      {transcript ? <TranscriptBox>{transcript}</TranscriptBox> : null}
-      {errorMessage ? (
-        <Text as="div" scale="sm" tone="error">
-          {errorMessage}
-        </Text>
+      {transcript ? (
+        <div className="text-start py-2 px-4 bg-gray-100 rounded-md max-w-lg">{transcript}</div>
       ) : null}
+      {errorMessage ? <div className="text-sm text-red-500">{errorMessage}</div> : null}
       {recordingURL && (
-        <WhisperRecorderFrame
+        <a
+          className="flex items-center text-blue-500 cursor-pointer hover:underline disabled:no-underline disabled:cursor-default space-x-1"
           data-element-id="whisper-recorder-download-link"
           href={recordingURL}
           download={true}
         >
           <DownloadFilledIcon size={16} />
           <span>
-            <Trans id="uOcnoU" /* Download your recording */ />
+            <Trans id="Download your recording" />
           </span>
-        </WhisperRecorderFrame>
+        </a>
       )}
       <WhisperRecorderActions
         isRecording={isRecording}
@@ -159,14 +145,12 @@ export function WhisperRecorder({
       {!isTranscribing && !isRecording && (
         <div>
           <Trans
-            id="mp5yqd"
-            /* or <0>Upload an audio file</0> */ components={{
+            id="or <0>Upload an audio file</0>"
+            components={{
               0: (
                 <LinkButton
                   data-element-id="whisper-recorder-upload-button"
-                  cursor="pointer"
-                  disabledCursor
-                  disabledDecoration="no-underline"
+                  className="cursor-pointer disabled:cursor-default disabled:no-underline"
                   onClick={() => inputRef.current?.click()}
                   disabled={isRecording || isTranscribing}
                 />
@@ -193,6 +177,6 @@ export function WhisperRecorder({
           />
         </div>
       )}
-    </ListeningColumn>
+    </div>
   );
 }

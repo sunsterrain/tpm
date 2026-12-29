@@ -1,34 +1,31 @@
 import { ExclamationIcon } from "../../shared/icons/ExclamationIcon.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { Trans } from "@lingui/react";
-import { Box } from "../../shared/ui/Box.tsx";
 
 function SuspendedOrganizationNotice({ forAdmin = false }: { forAdmin?: boolean }) {
   return (
-    <Row role="alert" align="start" gap="2" surface="errorNotice">
-      <ExclamationIcon size="4" noShrink mt="0.5" />
+    <div
+      role="alert"
+      className="flex items-start gap-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+    >
+      <ExclamationIcon className="w-4 h-4 shrink-0 mt-0.5" />
       <span>
         {forAdmin ? (
-          <Trans
-            id="5v-u56" /* This workspace has been suspended. Please contact support@typingmind.com to restore access... */
-          />
+          <Trans id="This workspace has been suspended. Please contact support@typingmind.com to restore access." />
         ) : (
-          <Trans
-            id="1KZwxJ" /* This workspace has been suspended. Please contact your admin for more information. */
-          />
+          <Trans id="This workspace has been suspended. Please contact your admin for more information." />
         )}
       </span>
-    </Row>
+    </div>
   );
 }
 
 export function SuspendedOrganization() {
   return (
-    <CenteredRow padding="4" minScreen>
-      <Box fullWidth maxWidth="md">
+    <div className="flex items-center justify-center p-4 min-h-screen">
+      <div className="w-full max-w-md">
         <SuspendedOrganizationNotice />
-      </Box>
-    </CenteredRow>
+      </div>
+    </div>
   );
 }

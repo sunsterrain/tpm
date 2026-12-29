@@ -1,6 +1,7 @@
-import type { Model } from "../../../shared/types";
-import type { ReactNode } from "react";
-import { Box } from "../../../shared/ui/Box.tsx";
+import { type ComponentProps, type ReactNode, useMemo, useState } from "react";
+
+import type { Model, Message, ModelBranch } from "../../../shared/types";
+
 import { PickResponseHint } from "./PickResponseHint.tsx";
 import { ResponseScrollButtons } from "./ResponseScrollButtons.tsx";
 import { AddModelResponsePopover } from "./AddModelResponsePopover.tsx";
@@ -12,20 +13,10 @@ import { useWidenMultiResponse, useContentWidth } from "../../settings/appearanc
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.ts";
 import { useLingui } from "@lingui/react";
 
-import { useMemo, useState } from "react";
-
 import { ResponseItem } from "./ResponseItem.tsx";
 import { StreamingResponse } from "./StreamingResponse.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
 
-import {
-  GroupErrorText,
-  ResponseColumns,
-  ResponseTabList,
-  StickyResponseTabs,
-} from "./MultiResponseGroupElements.tsx";
 import { useResponseScrolling } from "./useResponseScrolling.ts";
-import type { Message, ModelBranch } from "../../../shared/types";
 
 interface MultiResponseGroupProps {
   getModelInfo: (defaultModel: string) => any;
@@ -165,16 +156,13 @@ export function MultiResponseGroup({
     setHighlightedResponseID(null);
   };
   return (
-    <Box
+    <div
       data-element-id="multi-response-group"
       data-element-key={message.uuid}
-      opacity={message.contextClearedAt ? "half" : undefined}
-      hoverOpacity={message.contextClearedAt ? "100" : undefined}
+      className={`${message.contextClearedAt ? "opacity-50" : ""} ${message.contextClearedAt ? "hover:opacity-100" : ""}`}
     >
-      <Stack
-        mb="2"
-        mt="2"
-        mx="auto"
+      <div
+        className="mb-2 mt-2 mx-auto"
         style={{
           maxWidth: contentWidth,
         }}
@@ -190,10 +178,11 @@ export function MultiResponseGroup({
           responses={responses}
           modelInfoByResponse={modelInfoByResponse}
         />
-      </Stack>
+      </div>
       {showsAllResponses ? (
         <>
-          <StickyResponseTabs
+          <div
+            className="sticky mx-auto top-0 z-[5]"
             style={{
               maxWidth: contentWidth,
             }}
@@ -225,7 +214,7 @@ export function MultiResponseGroup({
                 />
               ) : null}
             </ResponseTabList>
-          </StickyResponseTabs>
+          </div>
           {readOnly || message.primaryResponseID ? null : (
             <PickResponseHint responseCount={responses.length} maxWidth={contentWidth} />
           )}
@@ -300,16 +289,35 @@ export function MultiResponseGroup({
             key={activeResponse.id}
           />
           {activeResponse.error ? (
-            <GroupErrorText
+            <div
+              className="text-red-500 text-sm font-medium mt-4 mx-auto"
               style={{
                 maxWidth: contentWidth,
               }}
             >
               {activeResponse.error}
-            </GroupErrorText>
+            </div>
           ) : null}
         </div>
       )}
-    </Box>
+    </div>
+  );
+}
+
+function ResponseTabList(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-wrap bg-white dark:bg-[--main-dark-color] items-center justify-start gap-1 px-2 sm:gap-2 w-fit max-w-full -ms-2 sm:rounded-b-xl sm:flex-wrap"
+      {...props}
+    />
+  );
+}
+
+function ResponseColumns(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="block sm:flex items-stretch justify-start gap-4 py-4 px-2 sm:px-4 pb-20 overflow-x-auto no-scrollbar"
+      {...props}
+    />
   );
 }

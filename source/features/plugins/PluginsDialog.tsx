@@ -10,14 +10,11 @@ import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { PluginIcon } from "./PluginIcon.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
-import { useState } from "react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import { useState, type Dispatch, type SetStateAction, type ComponentProps } from "react";
+
 import { GrayCountBadge } from "./ui/GrayCountBadge.tsx";
 import { PluginTitleHeading } from "./ui/PluginTitleHeading.tsx";
 import type { Plugin } from "../../shared/types";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
 
 type PluginEnabledSwitchProps = Omit<
   ComponentProps<typeof ConfigurableToggleSwitch>,
@@ -78,12 +75,10 @@ export function PluginsDialog({ open, setOpen, plugin }: PluginsDialogProps) {
             }}
             label={
               <PluginTitleHeading>
-                <InlineRow box="8" noShrink extraClassName="justify-center">
+                <span className="flex items-center h-8 w-8 shrink-0 justify-center">
                   <PluginIcon size="medium" plugin={plugin} />
-                </InlineRow>
-                <Text minZero breakWords>
-                  {plugin?.title}
-                </Text>
+                </span>
+                <span className="min-w-0 break-words">{plugin?.title}</span>
                 {getPluginFunctions(plugin).find(
                   (pluginFunction) => pluginFunction.implementationType === "mcp",
                 ) ? (
@@ -93,9 +88,9 @@ export function PluginsDialog({ open, setOpen, plugin }: PluginsDialogProps) {
             }
           />
           {!isAllowed && showNotAllowed ? (
-            <Stack my="4">
+            <div className="my-4">
               <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
-            </Stack>
+            </div>
           ) : null}
           {internalPlugin ? (
             <PluginOverview plugin={plugin} />

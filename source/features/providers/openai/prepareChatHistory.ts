@@ -1,6 +1,7 @@
 import type { ContentPart, Message, Model, ToolCall } from "../../../shared/types";
 import { SYNCABLE_BLOCK_TYPES } from "../../../shared/constants/ApplicationConstants.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
+import { removeUnsupportedParts } from "./removeUnsupportedParts.ts";
 
 const SUPPORTED_ROLES = ["system", "user", "assistant", "function", "tool"];
 const SUPPORTED_PART_TYPES = [
@@ -22,7 +23,7 @@ export function prepareChatHistory(messages: Message[], modelInfo: Model) {
         ? {
             ...message,
             tool_calls: message.tool_calls.map((tool_call: ToolCall) =>
-              Lodash.default.omit(tool_call, [
+              lodash.omit(tool_call, [
                 "index",
                 "pluginUUID",
                 "pluginFunctionID",
@@ -35,26 +36,7 @@ export function prepareChatHistory(messages: Message[], modelInfo: Model) {
           }
         : message,
     )
-    .map((message: Message) => {
-      if (Array.isArray(message.content)) {
-        const supportedParts = message.content.filter((part: ContentPart) =>
-          SUPPORTED_PART_TYPES.includes(part.type),
-        );
-        if (supportedParts.length !== message.content.length) {
-          console.warn(
-            `Some content in the message is not supported: ${message.content
-              .filter((part: ContentPart) => !SUPPORTED_PART_TYPES.includes(part.type))
-              .map((part: ContentPart) => part.type)
-              .join(", ")}`,
-          );
-        }
-        return {
-          ...message,
-          content: supportedParts,
-        };
-      }
-      return message;
-    })
+    .map((message: Message) => removeUnsupportedParts(message, SUPPORTED_PART_TYPES))
     .map((message: Message) => {
       if (Array.isArray(message.content) && message.content.length === 1) {
         const onlyPart = message.content[0];

@@ -5,9 +5,8 @@ import { useKeyboardShortcuts } from "../settings/appPreferences.ts";
 import { getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.ts";
 import { keyboardShortcuts } from "../settings/settingsDefaults.ts";
 import { isWideViewport } from "../../shared/utils/browser.ts";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { useKeyboardShortcut } from "../chat/useKeyboardShortcut.ts";
-import type { MouseEvent } from "react";
 
 interface NavigationProps {
   showNav?: boolean;

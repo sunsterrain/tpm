@@ -5,15 +5,10 @@ import {
   ATTACHMENT_REF_TYPE,
 } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.tsx";
-import { Column } from "../../../../shared/ui/Column.tsx";
-import type { StackProps } from "../../../../shared/ui/Stack.tsx";
+
 import { UserMessageBubble } from "./UserMessageBubble.tsx";
 import type { Attachment, ContentPart } from "../../../../shared/types";
 import type { Key } from "react";
-
-function UserMessageBlocks(props: StackProps) {
-  return <Column align="start" justify="start" gap="2" fullWidth mb="2" mt="1" {...props} />;
-}
 
 interface UserMessageViewProps {
   content: string | ContentPart[] | null | undefined;
@@ -39,19 +34,19 @@ export function UserMessageView({ content, isEditting, fontSize }: UserMessageVi
     ? content.find((item) => item.type === "text")?.text
     : content!.trim() || "";
   return (
-    <Column align="start" fullWidth minHeight="8">
+    <div className="flex flex-col items-start w-full min-h-8">
       {items.length ? (
-        <UserMessageBlocks>
+        <div className="flex flex-col items-start justify-start gap-2 w-full mb-2 mt-1">
           {items.map((block: Attachment, index: Key) => (
             <ImageBlock block={block} allowPreview={!isEditting} key={block.id || index} />
           ))}
-        </UserMessageBlocks>
+        </div>
       ) : null}
       {messageText ? (
         <UserMessageBubble fontSize={fontSize}>
           <div>{messageText}</div>
         </UserMessageBubble>
       ) : null}
-    </Column>
+    </div>
   );
 }

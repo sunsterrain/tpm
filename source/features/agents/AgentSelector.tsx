@@ -46,23 +46,21 @@ export function AgentSelector({
       onSelect={(agent) => setSelectedAgentID(agent.id)}
       filterOptions={filterAgents}
       renderIcon={(agent) => <ResolvedImageAndCharacterAvatar character={agent} size="size7" />}
-      openLabel={<Trans id="xJVrVC" /* Open agent selection menu */ />}
+      openLabel={<Trans id="Open agent selection menu" />}
       placeholder={i18n._(
-        allAgents.length === 0
-          ? { id: "s97dY9" /* There are no agents to select */ }
-          : { id: "-7s4fw" /* Search agents */ },
+        allAgents.length === 0 ? { id: "There are no agents to select" } : { id: "Search agents" },
       )}
       renderEmptyNote={(query) => (
-        <SearchEmptyNote textSize="base" textSizeSm={size === "small" ? "sm" : undefined}>
-          <Trans id="28GBZq" /* Nothing found for "{query}" */ values={{ query }} />
+        <SearchEmptyNote className={`text-base ${size === "small" ? "sm:text-sm" : ""}`}>
+          <Trans id={'Nothing found for "{query}"'} values={{ query }} />
         </SearchEmptyNote>
       )}
       disabled={disabled}
       size={size}
-      fieldProps={{ pe: "2", italic: isNoAgent(selectedAgent) }}
-      listProps={{ layer: "20", maxHeight: "300px" }}
-      optionProps={{ group: true }}
-      getTitleProps={(agent) => ({ italic: isNoAgent(agent) })}
+      fieldClassName={isNoAgent(selectedAgent) ? "pe-2 italic" : "pe-2"}
+      listClassName="z-20 [--anchor-max-height:300px]"
+      optionClassName="group"
+      getTitleClassName={(agent) => (isNoAgent(agent) ? "italic" : "")}
     />
   );
 }

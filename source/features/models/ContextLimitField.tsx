@@ -1,9 +1,7 @@
-import { Row } from "../../shared/ui/Row.tsx";
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
-import {
-  ModelSettingsContextLimitResetButton,
-  ContextLimitHint,
-} from "./ModelParametersEditorElements.tsx";
+
 import { defaultModelParameters } from "./modelDefaults.ts";
 import { ModelParameterSelect } from "./ui/ModelParameterSelect.tsx";
 
@@ -18,20 +16,18 @@ export function ContextLimitField({
   readOnly,
   onPatchModelParameters,
 }: ContextLimitFieldProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
     <div>
-      <Row weight="semibold" gapX="2" wrapItems antialiased wrapItemsSm="nowrap">
+      <div className="flex items-center font-semibold gap-x-2 flex-wrap antialiased sm:flex-nowrap">
         <span>
-          <Trans id="7ki9Qg" /* Context limit: */ />{" "}
-          {Number(contextLimit) === 0
-            ? _({
-                id: "kS_gaE" /* (All) */,
-              })
-            : contextLimit}
+          <Trans id="Context limit:" />{" "}
+          {Number(contextLimit) === 0 ? translate("(All)") : contextLimit}
         </span>
         {readOnly ? null : (
-          <ModelSettingsContextLimitResetButton
+          <LinkButton
+            variant="linkAuto"
+            className="font-semibold text-xs antialiased"
             data-element-id="model-settings-context-limit-reset-button"
             onClick={() =>
               onPatchModelParameters({
@@ -39,15 +35,13 @@ export function ContextLimitField({
               })
             }
           >
-            (<Trans id="L-rMC9" /* Reset to default */ />)
-          </ModelSettingsContextLimitResetButton>
+            (<Trans id="Reset to default" />)
+          </LinkButton>
         )}
-      </Row>
-      <ContextLimitHint>
-        <Trans
-          id="k2UV77" /* The number of messages to include in the context for the AI assistant. When set to 1, the... */
-        />
-      </ContextLimitHint>
+      </div>
+      <div className="text-xs text-slate-600 dark:text-slate-400 mt-1 mb-2">
+        <Trans id="The number of messages to include in the context for the AI assistant. When set to 1, the AI assistant will only see and remember the most recent message." />
+      </div>
       <ModelParameterSelect
         data-element-id="context-limit-select"
         value={contextLimit}
@@ -60,11 +54,11 @@ export function ContextLimitField({
         {Array.from(Array(101).keys()).map((item) => (
           <option value={item} key={item}>
             {item === 0 ? (
-              <Trans id="98vSRA" /* All Previous Messages */ />
+              <Trans id="All Previous Messages" />
             ) : (
               <Trans
-                id="rt-E3q"
-                /* Last {i} messages */ values={{
+                id="{i, plural, one {Last # message} other {Last # messages}}"
+                values={{
                   i: item,
                 }}
               />

@@ -1,5 +1,5 @@
 import { Button } from "../../shared/ui/Button.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { useState } from "react";
 import { useLicenseKey } from "./accountPreferences.ts";
@@ -8,14 +8,8 @@ import { NeutralButton } from "../../shared/ui/NeutralButton.tsx";
 import { getAppStorage } from "../../services/storage/Storage.ts";
 import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironment.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { RedFieldError } from "./ui/RedFieldError.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function UnlinkConfirmation(props: StackProps) {
-  return <Column mt="3" responsiveRow justifySm="center" gap="2" {...props} />;
-}
+import { RedFieldError } from "./ui/RedFieldError.tsx";
 
 export function UnlinkDeviceButton() {
   const [isConfirming, setIsConfirming] = useState(false);
@@ -52,32 +46,30 @@ export function UnlinkDeviceButton() {
   };
   if (licenseKey) {
     return (
-      <Stack mt="4" textAlign="center">
+      <div className="mt-4 text-center">
         <div>
           <Button
             data-element-id="unlink-device-button"
             onClick={() => setIsConfirming(true)}
             variant="dangerLink"
           >
-            <Trans id="W2RH-r" /* Unlink this device */ />
+            <Trans id="Unlink this device" />
           </Button>
         </div>
         {isConfirming ? (
-          <Stack mt="2">
-            <Text as="div" scale="sm" tone="body">
-              <Trans
-                id="qZyW8X" /* This will remove your license key from this device and you will not be able to use the pre... */
-              />
-            </Text>
+          <div className="mt-2">
+            <div className="text-sm text-slate-600 dark:text-slate-400">
+              <Trans id="This will remove your license key from this device and you will not be able to use the premium features on this device. Are you sure?" />
+            </div>
             {errorMessage ? <RedFieldError role="alert">{errorMessage}</RedFieldError> : null}
-            <UnlinkConfirmation>
+            <div className="flex flex-col mt-3 sm:flex-row sm:justify-center gap-2">
               <NeutralButton
                 data-element-id="unlink-device-cancel-button"
                 type="button"
                 onClick={() => setIsConfirming(false)}
                 disabled={isUnlinking}
               >
-                <Trans id="dEgA5A" /* Cancel */ />
+                <Trans id="Cancel" />
               </NeutralButton>
               <Button
                 data-element-id="unlink-device-confirm-button"
@@ -87,12 +79,12 @@ export function UnlinkDeviceButton() {
                 disabled={isUnlinking}
               >
                 {isUnlinking ? <LoadingSpinner className="w-4 h-4" /> : null}
-                <Trans id="ghhuly" /* Unlink device */ />
+                <Trans id="Unlink device" />
               </Button>
-            </UnlinkConfirmation>
-          </Stack>
+            </div>
+          </div>
         ) : null}
-      </Stack>
+      </div>
     );
   }
   return null;

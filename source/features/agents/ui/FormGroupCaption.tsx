@@ -1,8 +1,5 @@
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function FormGroupCaption(props: TextProps) {
-  return (
-    <Paragraph px="2" scale="sm" cursor="default" tone="captionGray" weight="semibold" {...props} />
-  );
+export function FormGroupCaption(props: ComponentProps<"p">) {
+  return <p className="px-2 text-sm cursor-default text-gray-500 font-semibold" {...props} />;
 }

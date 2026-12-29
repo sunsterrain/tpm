@@ -4,7 +4,7 @@ import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.tsx";
 import { useActivePromotion } from "../../marketing/useActivePromotion.ts";
 import "react-tooltip";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { connectChatController } from "./actions/connectChatController.ts";
 import { useMessageTextGetters } from "./hooks/useMessageTextGetters.ts";
 import { useSelectedMessageActions } from "./hooks/useSelectedMessageActions.ts";
@@ -32,7 +32,6 @@ import type { Agent, Chat, Folder, Plugin, Prompt } from "../../../shared/types"
 import type { MEMORY_PLUGIN } from "../../agents/MemoryCommandRuntime.ts";
 import type { ATTACHMENTS_PLUGIN } from "../../attachments/attachmentsPlugin.ts";
 import type { TOOLBOX_PLUGIN } from "../../plugins/Toolbox.ts";
-import type { Dispatch, SetStateAction } from "react";
 
 const defaultPageProps = {
   onTemporaryChatStarted: async () => {},

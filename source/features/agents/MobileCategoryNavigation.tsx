@@ -1,17 +1,16 @@
-import { CategoryScrollRow } from "./MobileCategoryNavigationElements.tsx";
-import { useEffect, useRef, useState } from "react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
+
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { Button } from "../../shared/ui/Button.tsx";
+
 import { ArrowRightBoldIcon } from "../../shared/icons/libraryIcons.ts";
 import {
   getAbsoluteScrollLeft,
   RightToLeftLayoutUtilities,
 } from "../../i18n/RightToLeftLayoutUtilities.ts";
 import { i18n } from "@lingui/core";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { CarouselArrowButton } from "./ui/CarouselArrowButton.tsx";
-import {
-  MobileCategoryNavigationFrame,
-  CategoryBackArrow,
-} from "./MobileCategoryNavigationElements.tsx";
 
 interface MobileCategoryNavigationProps {
   items: any[];
@@ -26,7 +25,7 @@ export function MobileCategoryNavigation({
 }: MobileCategoryNavigationProps) {
   const [canScrollStart, setCanScrollStart] = useState(false);
   const [canScrollEnd, setCanScrollEnd] = useState(true);
-  const divRef = useRef<HTMLElement | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
   const updateScrollState = () => {
     const scroller = divRef.current;
     if (scroller) {
@@ -60,7 +59,7 @@ export function MobileCategoryNavigation({
     }
   };
   return (
-    <Stack position="relative" fullWidth maxWidth="screen-xl">
+    <div className="relative w-full max-w-screen-xl">
       <CategoryScrollRow
         ref={divRef}
         canScrollStart={canScrollStart}
@@ -71,44 +70,54 @@ export function MobileCategoryNavigation({
         }}
       >
         {items.map((item, index) => (
-          <MobileCategoryNavigationFrame
+          <Button
+            className={`hover:text-black dark:hover:text-white text-sm py-2 whitespace-nowrap focus:text-black ${selectedCategory === item.id ? "text-black dark:text-white" : "text-gray-500 dark:text-gray-400"} ${selectedCategory === item.id ? "font-medium" : ""}`}
             data-element-id="agents-mobile-category-item"
             data-element-key={item.id}
-            tone={selectedCategory === item.id ? "black" : "grayMuted"}
-            weight={selectedCategory === item.id ? "medium" : undefined}
             onClick={() => onClick(item.id)}
             key={index}
           >
             {item.title}
-          </MobileCategoryNavigationFrame>
+          </Button>
         ))}
       </CategoryScrollRow>
       {canScrollStart && (
         <CarouselArrowButton
           data-element-id="agents-mobile-category-scroll-left-button"
-          aria-label={i18n._({
-            id: "K3F3RN" /* Click to scroll left */,
-          })}
+          aria-label={i18n._("Click to scroll left")}
           onClick={() => scrollByDirection("left")}
-          start="-0.5"
-          className="transform"
+          className="-start-0.5 transform"
         >
-          <CategoryBackArrow />
+          <ArrowRightBoldIcon className="h-4 w-4 shrink-0 rotate-180 rtl:-scale-x-100" />
         </CarouselArrowButton>
       )}
       {canScrollEnd && (
         <CarouselArrowButton
           data-element-id="agents-mobile-category-scroll-right-button"
-          aria-label={i18n._({
-            id: "QoDvq2" /* Click to scroll right */,
-          })}
+          aria-label={i18n._("Click to scroll right")}
           onClick={() => scrollByDirection("right")}
-          end="-0.5"
-          className="transform"
+          className="-end-0.5 transform"
         >
           <ArrowRightBoldIcon className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
         </CarouselArrowButton>
       )}
-    </Stack>
+    </div>
+  );
+}
+
+type CategoryScrollRowProps = Omit<ComponentProps<"div">, "canScrollStart" | "canScrollEnd"> & {
+  canScrollStart: boolean;
+  canScrollEnd: boolean;
+};
+
+function CategoryScrollRow({ canScrollStart, canScrollEnd, ...props }: CategoryScrollRowProps) {
+  return (
+    <div
+      className={`flex gap-5 overflow-x-auto ${joinClassNames(
+        "scrollbar-hide scroll-smooth",
+        canScrollStart ? "ps-6" : canScrollEnd ? "pe-6" : "px-0",
+      )}`}
+      {...props}
+    />
   );
 }

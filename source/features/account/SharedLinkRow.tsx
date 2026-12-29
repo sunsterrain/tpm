@@ -3,14 +3,13 @@ import { DividedTableBody } from "./ui/DividedTableBody.tsx";
 import { RelativePaddedCell } from "../../shared/ui/common/RelativePaddedCell.tsx";
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.tsx";
 import { GrayTableCell } from "../../shared/ui/common/GrayTableCell.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { MutedTableCell } from "./ui/MutedTableCell.tsx";
 import { NarrowTableCell } from "../../shared/ui/common/NarrowTableCell.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SharedLinkOpenButton } from "./SharedLinksElements.tsx";
+
 import { getSharedResourceURL } from "../backup/dataTypes.ts";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { LoadingOverlay } from "../../shared/ui/layout/LoadingOverlay.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
@@ -48,7 +47,7 @@ export function SharedLinkRow({
             <CheckboxField
               data-element-id="shared-links-item-checkbox"
               type="checkbox"
-              centered
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
               checked={selectedIDs[item.id]}
               onChange={(event) => {
                 event.stopPropagation();
@@ -57,24 +56,23 @@ export function SharedLinkRow({
             />
           </RelativePaddedCell>
           <GrayTableCell>
-            <Paragraph scale="sm" tone="strong">
-              {item.title}
-            </Paragraph>
+            <p className="text-sm text-slate-900 dark:text-white">{item.title}</p>
           </GrayTableCell>
           <MutedTableCell>{new Date(item.createdAt).toLocaleString()}</MutedTableCell>
           <NarrowTableCell>
-            <Row justify="end" spaceX="4">
+            <div className="flex items-center justify-end space-x-4">
               <div>
-                <SharedLinkOpenButton
+                <a
+                  className="dark:text-blue-400 hover:underline text-blue-600 font-semibold disabled:pointer-events-none disabled:text-gray-400"
                   data-element-id="shared-links-item-open-link"
                   href={getSharedResourceURL(shareType, item)}
                   target="_blank"
                   onClick={(event) => event.stopPropagation()}
                 >
-                  <Trans id="LuXP9q" /* Access */ />
-                </SharedLinkOpenButton>
+                  <Trans id="Access" />
+                </a>
               </div>
-              <Stack position="relative">
+              <div className="relative">
                 {deletingItemID === item.id && (
                   <LoadingOverlay>
                     <LoadingSpinner />
@@ -83,8 +81,7 @@ export function SharedLinkRow({
                 <ConfirmationButton
                   data-element-id="shared-links-item-delete-button"
                   variant="linkStrong"
-                  tone="danger"
-                  opacity={deletingItemID === item.id ? "none" : undefined}
+                  className={`text-red-600 dark:text-red-400 ${deletingItemID === item.id ? "opacity-0" : ""}`}
                   onConfirmed={async () => {
                     setDeletingItemID(item.id);
                     await deleteSharedLinks({
@@ -93,10 +90,10 @@ export function SharedLinkRow({
                     setDeletingItemID(null);
                   }}
                 >
-                  <Trans id="cnGeoo" /* Delete */ />
+                  <Trans id="Delete" />
                 </ConfirmationButton>
-              </Stack>
-            </Row>
+              </div>
+            </div>
           </NarrowTableCell>
         </SelectableTableRow>
       ))}

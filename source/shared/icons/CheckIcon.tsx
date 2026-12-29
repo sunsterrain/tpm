@@ -1,7 +1,6 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
-type CheckIconProps = Omit<SvgIconProps, "className" | "width" | "height" | "thick"> & {
+type CheckIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height" | "thick"> & {
   className?: string;
   width?: string | number;
   height?: string | number;
@@ -16,7 +15,14 @@ export function CheckIcon({
   ...rest
 }: CheckIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <path
           d="M2.75 9.5L6.5 13.25L15.25 4.5"
@@ -27,6 +33,6 @@ export function CheckIcon({
           strokeWidth={thick ? "3" : "1.5"}
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

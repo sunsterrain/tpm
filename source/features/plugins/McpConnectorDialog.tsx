@@ -4,13 +4,6 @@ import { McpConnectionAuthentication } from "./McpConnectionAuthentication.tsx";
 import { useMcpConnection } from "./useMcpConnection.ts";
 import { useState } from "react";
 import { ConnectorDialog } from "./ConnectorDialog.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import type { ComponentProps } from "react";
-
-function AuthenticatingPleaseWaitRow(props: ComponentProps<typeof Row>) {
-  return <Row justify="end" gap="2" textSize="sm" tone="soft" mb="2" {...props} />;
-}
 
 export function McpConnectorDialog({ connectionID }: { connectionID: string }) {
   const [isConnectorDialogOpen, setIsConnectorDialogOpen] = useState(false);
@@ -32,14 +25,14 @@ export function McpConnectorDialog({ connectionID }: { connectionID: string }) {
   return (
     <>
       {connection ? (
-        <Stack mt="4">
+        <div className="mt-4">
           {isAuthenticating ? (
-            <AuthenticatingPleaseWaitRow>
+            <div className="flex items-center justify-end gap-2 text-sm text-slate-500 dark:text-slate-400 mb-2">
               <LoadingSpinner />
               <span>
-                <Trans id="7AVlR_" /* Authenticating, please wait... */ />
+                <Trans id="Authenticating, please wait..." />
               </span>
-            </AuthenticatingPleaseWaitRow>
+            </div>
           ) : null}
           <McpConnectionAuthentication
             connection={connection}
@@ -55,7 +48,7 @@ export function McpConnectorDialog({ connectionID }: { connectionID: string }) {
             }}
             onDisconnect={disconnect}
           />
-        </Stack>
+        </div>
       ) : null}
       <ConnectorDialog
         open={isConnectorDialogOpen}

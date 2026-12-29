@@ -105,16 +105,7 @@ export function useProfileEditor({
       });
       await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
-        testModel: ({ modelID }: { modelID: string }) =>
-          generator.getFirstResponseMessage({
-            model: modelID,
-            historyMessages: [
-              {
-                role: "user",
-                content: "Hello",
-              },
-            ],
-          }),
+        generator,
       });
     } catch (error: any) {
       throw Error(

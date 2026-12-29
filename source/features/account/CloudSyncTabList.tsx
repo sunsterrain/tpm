@@ -2,10 +2,10 @@ import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { CloudSyncTabPanel } from "./CloudSyncTabPanel.tsx";
 import { KnowledgeBaseSyncView } from "./KnowledgeBaseSyncView.tsx";
 import { ConfirmPhraseField } from "./ConfirmPhraseField.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { TabBar } from "../../shared/ui/TabBar.tsx";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
 import { resourceTypes } from "../backup/dataTypes.ts";
@@ -21,21 +21,16 @@ import { CloudAccountSettings } from "./CloudAccountSettings.tsx";
 import { ReferralSettings } from "./ReferralSettings.tsx";
 import { SharedLinks } from "./SharedLinks.tsx";
 import { CloudFiles } from "./CloudFiles.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { Row } from "../../shared/ui/Row.tsx";
 
 import { YellowNoticeColumn } from "../../shared/ui/common/YellowNoticeColumn.tsx";
 
-import { Box } from "../../shared/ui/Box.tsx";
 import { ConfirmCancelButton } from "./ui/ConfirmCancelButton.tsx";
 import { ConfirmWarningIcon } from "./ui/ConfirmWarningIcon.tsx";
 import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.tsx";
 
 import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.tsx";
-import { CloudSyncBackupHeading } from "./CloudSyncTabListElements.tsx";
+
 import type { LicensePayload } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface CloudSyncTabContentProps {
   selectedTab: { label: string; id: string };
@@ -80,21 +75,19 @@ function CloudSyncTabContent({
     return (
       <>
         {isDeleteDialogOpen ? (
-          <WarningConfirmCard opacity={loading ? "muted" : undefined}>
-            <Row align="start" gap="3">
+          <WarningConfirmCard className={loading ? "opacity-70" : ""}>
+            <div className="flex items-start gap-3">
               <ConfirmWarningIcon aria-hidden="true" />
               <YellowNoticeColumn>
                 <p>
-                  <Trans
-                    id="aS8e0y" /* Are you sure you want to clear all your storage? This will delete all cloud data and the c... */
-                  />
+                  <Trans id="Are you sure you want to clear all your storage? This will delete all cloud data and the corresponding local data as well. To prevent data loss, consider using Manual Backup to export your data into a file." />
                 </p>
                 <ConfirmPhraseField
                   elementId="cloud-sync-clear-all-confirm-input"
                   instructions={
                     <Trans
-                      id="3reH7m"
-                      /* To confirm, type <0>"{confirmPhrase}"</0> in the box below: */ values={{
+                      id={'To confirm, type <0>"{confirmPhrase}"</0> in the box below:'}
+                      values={{
                         confirmPhrase,
                       }}
                       components={{
@@ -106,7 +99,7 @@ function CloudSyncTabContent({
                   onValueChange={setConfirmText}
                   disabled={loading || isBusy}
                 />
-                <Row gap="2">
+                <div className="flex items-center gap-2">
                   <DestructiveConfirmButton
                     data-element-id="cloud-sync-clear-all-confirm-button"
                     type="button"
@@ -115,13 +108,13 @@ function CloudSyncTabContent({
                       loading || isBusy || confirmText.trim().toLowerCase() !== confirmPhrase
                     }
                   >
-                    <Text opacity={isBusy ? "none" : undefined}>
-                      <Trans id="dz1nHT" /* Yes, Clear all storage */ />
-                    </Text>
+                    <span className={isBusy ? "opacity-0" : ""}>
+                      <Trans id="Yes, Clear all storage" />
+                    </span>
                     {isBusy && (
-                      <Box edges="center" position="absolute">
+                      <div className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 absolute">
                         <LoadingSpinner />
-                      </Box>
+                      </div>
                     )}
                   </DestructiveConfirmButton>
                   <ConfirmCancelButton
@@ -133,11 +126,11 @@ function CloudSyncTabContent({
                     }}
                     disabled={loading || isBusy}
                   >
-                    <Trans id="dEgA5A" /* Cancel */ />
+                    <Trans id="Cancel" />
                   </ConfirmCancelButton>
-                </Row>
+                </div>
               </YellowNoticeColumn>
-            </Row>
+            </div>
           </WarningConfirmCard>
         ) : null}
         <CloudSyncSettings
@@ -206,24 +199,18 @@ export function CloudSyncTabList({
     serverHostConfig?.managed && !serverHostConfig.allowGuests && !serverHostConfig.allowUserAPIKey;
   const tabList = [
     {
-      label: CoreI18n._({
-        id: "qhpgFG" /* Cloud data */,
-      }),
+      label: CoreI18n._("Cloud data"),
       id: "cloud-data",
     },
     {
-      label: CoreI18n._({
-        id: "vXym84" /* Account & settings */,
-      }),
+      label: CoreI18n._("Account & settings"),
       id: "account-settings",
     },
     ...(managed
       ? []
       : [
           {
-            label: CoreI18n._({
-              id: "6nfq_M" /* Refer friends */,
-            }),
+            label: CoreI18n._("Refer friends"),
             id: "refer-friends",
           },
         ]),
@@ -275,11 +262,7 @@ export function CloudSyncTabList({
       }
       await resetUserSettings();
       scheduleSync();
-      toast.success(
-        CoreI18n._({
-          id: "uNTuV6" /* Deleted successfully! */,
-        }),
-      );
+      toast.success(CoreI18n._("Deleted successfully!"));
     } catch (error) {
       setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
@@ -293,11 +276,11 @@ export function CloudSyncTabList({
     <div>
       {cloudTokenPayload ? (
         <div>
-          {activeView === "MAIN" ? (
-            <Stack gap="4" layout="column">
-              <CloudSyncBackupHeading>
-                <Trans id="UbVRmW" /* Cloud Sync & Backup */ />
-              </CloudSyncBackupHeading>
+          {activeView === "MAIN" && (
+            <div className="gap-4 flex flex-col">
+              <h3 className="md:block hidden text-xl font-bold">
+                <Trans id={"Cloud Sync & Backup"} />
+              </h3>
               {managed ? null : (
                 <TabBar
                   data-element-id="cloud-sync-tab-list"
@@ -310,11 +293,7 @@ export function CloudSyncTabList({
                   }}
                 />
               )}
-              {errorMessage ? (
-                <Text as="div" tone="error">
-                  {errorMessage}
-                </Text>
-              ) : null}
+              {errorMessage ? <div className="text-red-500">{errorMessage}</div> : null}
               <CloudSyncTabContent
                 selectedTab={selectedTab}
                 isDeleteDialogOpen={isDeleteDialogOpen}
@@ -334,27 +313,31 @@ export function CloudSyncTabList({
                 setSelectedTab={setSelectedTab}
                 allowCloudSubscription={allowCloudSubscription}
               />
-            </Stack>
-          ) : activeView === "SHARED_LINKS" ? (
+            </div>
+          )}
+          {activeView === "SHARED_LINKS" && (
             <SharedLinks
               onBackButtonClicked={() => setActiveView("MAIN")}
               licensePayload={licensePayload}
             />
-          ) : activeView === resourceTypes.KB ? (
+          )}
+          {activeView === resourceTypes.KB && (
             <KnowledgeBaseSyncView
               setActiveView={setActiveView}
               syncStats={syncStats}
               numberFormat={numberFormat}
               onNavigateToKB={onNavigateToKB}
             />
-          ) : activeView === "RECENTLY_DELETED" ? (
+          )}
+          {activeView === "RECENTLY_DELETED" && (
             <CloudFiles
               onBackButtonClicked={() => setActiveView("MAIN")}
               dataType={resourceTypes.RECENTLY_DELETED}
             />
-          ) : activeView === dataType ? (
+          )}
+          {activeView === dataType && (
             <CloudFiles onBackButtonClicked={() => setActiveView("MAIN")} dataType={dataType} />
-          ) : null}
+          )}
         </div>
       ) : (
         <CloudSyncTabPanel

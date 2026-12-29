@@ -1,6 +1,10 @@
-import { Heading } from "../../../shared/ui/Heading.tsx";
 import type { ComponentProps } from "react";
 
-export function CapsSectionHeading(props: ComponentProps<typeof Heading>) {
-  return <Heading level={4} scale="xs" weight="semibold" caps tone="soft" mb="2" {...props} />;
+export function CapsSectionHeading(props: ComponentProps<"h4">) {
+  return (
+    <h4
+      className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2"
+      {...props}
+    />
+  );
 }

@@ -1,3 +1,6 @@
+import type { ComponentProps, Dispatch, MouseEvent, SetStateAction } from "react";
+
+import { CloseSolidIcon } from "../../../shared/icons/libraryIcons.ts";
 import type { Translate } from "../../../shared/types";
 import { AgentTitleAndPin } from "./AgentTitleAndPin.tsx";
 import { AgentHistoryMenu } from "./AgentHistoryMenu.tsx";
@@ -8,17 +11,11 @@ import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
 
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-
-import { AiAgentEditorHeader, PhoneCloseIcon } from "./AgentHeaderElements.tsx";
-import type { Dispatch, MouseEvent, SetStateAction } from "react";
-
 interface AgentHeaderProps {
   editorHeaderClassName: string;
   avatarURL: string;
   agentTitle: string;
-  _: Translate;
+  translate: Translate;
   setPinned: Dispatch<SetStateAction<boolean>>;
   pinned: boolean;
   isExistingCharacter: boolean;
@@ -38,7 +35,7 @@ export function AgentHeader({
   editorHeaderClassName,
   avatarURL,
   agentTitle,
-  _,
+  translate,
   setPinned,
   pinned,
   isExistingCharacter,
@@ -56,20 +53,18 @@ export function AgentHeader({
   return (
     <AiAgentEditorHeader
       data-element-id="ai-agent-editor-header"
-      line="dark zinc-700"
-      positionSm="sticky"
-      className={joinClassNames("dark:bg-black", editorHeaderClassName || "top-0")}
+      className={`dark:border-zinc-700 sm:sticky ${joinClassNames("dark:bg-black", editorHeaderClassName || "top-0") || ""}`}
     >
       <AgentTitleAndPin
         avatarURL={avatarURL}
         agentTitle={agentTitle}
-        _={_}
+        translate={translate}
         setPinned={setPinned}
         pinned={pinned}
         isExistingCharacter={isExistingCharacter}
       />
       <div>
-        <Row gap="2" align="none">
+        <div className="flex gap-2">
           {showUpdateHistory && historyVersions?.length > 0 ? (
             <AgentHistoryMenu
               historyVersions={historyVersions}
@@ -83,12 +78,12 @@ export function AgentHeader({
               disabled={isGeneratingFields || isUpdating || isAvatarUploading || isLoadingLimits}
             >
               {isGeneratingFields || isUpdating ? <LoadingSpinner /> : null}
-              <Text from="small" hidden>
-                <Trans id="IUwGEM" /* Save Changes */ />
-              </Text>
-              <Text block from="onlyPhone">
-                <Trans id="tfDRzk" /* Save */ />
-              </Text>
+              <span className="sm:block hidden">
+                <Trans id="Save Changes" />
+              </span>
+              <span className="block sm:hidden">
+                <Trans id="Save" />
+              </span>
             </ThemedButton>
           ) : (
             <ThemedButton
@@ -97,7 +92,7 @@ export function AgentHeader({
               onClick={handleSaveAgent}
               disabled={isGeneratingFields || isUpdating || isAvatarUploading || isLoadingLimits}
             >
-              <Trans id="tfDRzk" /* Save */ />
+              <Trans id="Save" />
             </ThemedButton>
           )}
           <ThemedButton
@@ -106,13 +101,22 @@ export function AgentHeader({
             disabled={isGeneratingFields || isUpdating || isAvatarUploading}
             onClick={closeIfConfirmed}
           >
-            <Text from="small" hidden>
-              <Trans id="dEgA5A" /* Cancel */ />
-            </Text>
-            <PhoneCloseIcon />
+            <span className="sm:block hidden">
+              <Trans id="Cancel" />
+            </span>
+            <CloseSolidIcon className="block sm:hidden h-5 w-5 shrink-0" />
           </ThemedButton>
-        </Row>
+        </div>
       </div>
     </AiAgentEditorHeader>
+  );
+}
+
+function AiAgentEditorHeader({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex items-center justify-between gap-5 w-full fixed px-5 py-3 border-b bg-white z-10 ${className ?? ""}`}
+      {...props}
+    />
   );
 }

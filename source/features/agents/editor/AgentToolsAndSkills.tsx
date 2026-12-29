@@ -5,23 +5,21 @@ import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx"
 import { Trans } from "@lingui/react";
 import { CharacterSpeechSettings } from "../CharacterSpeechSettings.tsx";
 
-import { Column } from "../../../shared/ui/Column.tsx";
-
 import { FormGroupCaption } from "../ui/FormGroupCaption.tsx";
 import type { Dispatch, ReactElement, ReactNode, SetStateAction } from "react";
 
 function getSpeechSourceLabel(speechSettings: Record<string, any>, _: Translate) {
   if (speechSettings?.speechSource === "openai-text-to-speech")
     return _({
-      id: "GAv_8X" /* OpenAI TTS */,
+      id: "OpenAI TTS",
     });
   if (speechSettings?.speechSource === "elevenlabs")
     return _({
-      id: "o2is_9" /* ElevenLabs TTS */,
+      id: "ElevenLabs TTS",
     });
   if (speechSettings?.speechSource === "browser")
     return _({
-      id: "NKHjNY" /* Browser TTS */,
+      id: "Browser TTS",
     });
   return null;
 }
@@ -32,7 +30,7 @@ interface AgentToolsAndSkillsProps {
       | { sectionCode: string; title: string; indicator: () => void; children: ReactElement }
       | ReactNode,
   ) => any;
-  _: Translate;
+  translate: Translate;
   isEnforceAssignedPlugins: boolean;
   renderBadgeLabel: (label: string | number | null) => ReactNode;
   assignedPlugins: Record<string, any>;
@@ -51,7 +49,7 @@ interface AgentToolsAndSkillsProps {
 
 export function AgentToolsAndSkills({
   agentEditorRenderers,
-  _,
+  translate,
   isEnforceAssignedPlugins,
   renderBadgeLabel,
   assignedPlugins,
@@ -68,15 +66,13 @@ export function AgentToolsAndSkills({
   setSpeechSettings,
 }: AgentToolsAndSkillsProps) {
   return (
-    <Column gap="1">
+    <div className="flex flex-col gap-1">
       <FormGroupCaption>
-        <Trans id="T7n9gH" /* Tools & skills */ />
+        <Trans id={"Tools & skills"} />
       </FormGroupCaption>
       {agentEditorRenderers({
         sectionCode: "assigned-tools",
-        title: _({
-          id: "mNl4Hf" /* Assigned tools */,
-        }),
+        title: translate("Assigned tools"),
         indicator: () => {
           if (isEnforceAssignedPlugins)
             return renderBadgeLabel(
@@ -89,12 +85,10 @@ export function AgentToolsAndSkills({
             <LabeledToggleSwitch
               data-element-id="agents-editor-assign-plugins-checkbox"
               className="text-gray-200"
-              label={_({
-                id: "OW-aXt" /* Assign tools & skills for this AI agent */,
-              })}
-              description={_({
-                id: "RmySwq" /* Users can't change the assigned tools, MCP connectors, skills, or plugins when using this... */,
-              })}
+              label={translate("Assign tools & skills for this AI agent")}
+              description={translate(
+                "Users can't change the assigned tools, MCP connectors, skills, or plugins when using this AI agent.",
+              )}
               enabled={isEnforceAssignedPlugins}
               setEnabled={(enabled) => {
                 setIsEnforceAssignedPlugins(enabled);
@@ -107,7 +101,7 @@ export function AgentToolsAndSkills({
               <AgentPluginChoices
                 assignedPluginList={assignedPluginList}
                 setAssignedPlugins={setAssignedPlugins}
-                _={_}
+                translate={translate}
                 allPlugins={allPlugins}
                 renderPluginChoice={renderPluginChoice}
                 pluginChoices={pluginChoices}
@@ -118,21 +112,17 @@ export function AgentToolsAndSkills({
       })}
       {agentEditorRenderers({
         sectionCode: "text-to-speech",
-        title: _({
-          id: "TTBVi5" /* Text-to-speech */,
-        }),
+        title: translate("Text-to-speech"),
         indicator: () => {
           if (isEnforceSpeechSettings)
-            return renderBadgeLabel(getSpeechSourceLabel(speechSettings, _));
+            return renderBadgeLabel(getSpeechSourceLabel(speechSettings, translate));
         },
         children: (
           <div>
             <LabeledToggleSwitch
               data-element-id="agents-editor-assign-speech-checkbox"
               className="text-gray-200"
-              label={_({
-                id: "-hGIlR" /* Assign text-to-speech settings for this AI agent */,
-              })}
+              label={translate("Assign text-to-speech settings for this AI agent")}
               enabled={isEnforceSpeechSettings}
               setEnabled={setIsEnforceSpeechSettings}
             />
@@ -147,6 +137,6 @@ export function AgentToolsAndSkills({
           </div>
         ),
       })}
-    </Column>
+    </div>
   );
 }

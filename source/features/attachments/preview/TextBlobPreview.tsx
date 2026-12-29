@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type ComponentProps, useEffect, useState } from "react";
 import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
@@ -8,45 +8,11 @@ import { MathRenderer } from "../../../shared/ui/MathRenderer.tsx";
 import { formatBytes } from "../../../shared/utils/text.ts";
 import { Trans } from "@lingui/react";
 import { Highlight } from "../../chat/conversation/Highlight.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Preformatted } from "../../../shared/ui/Preformatted.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
 
-function TextPreviewScrollArea(props: StackProps) {
-  return <Stack minHeightZero grow overflow="auto" fill="page" {...props} />;
-}
-
-function TruncatedPreviewNote(props: TextProps) {
+function PlainTextPreview(props: ComponentProps<"pre">) {
   return (
-    <Paragraph
-      tone="amberInk"
-      scale="xs"
-      px="4"
-      py="2"
-      sideLine="bottom"
-      className="border-amber-200 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10"
-      {...props}
-    />
-  );
-}
-
-function MarkdownPreview(props: StackProps) {
-  return <Box prose="small" padding="4" paddingSm="6" breakWords maxWidth="none" {...props} />;
-}
-
-function PlainTextPreview(props: TextProps) {
-  return (
-    <Preformatted
-      tone="ink"
-      wrapText="keepAndWrap"
-      scale="xs"
-      padding="4"
-      leading="5"
-      mono
-      flushMargin
+    <pre
+      className="text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-words text-xs p-4 leading-5 font-mono m-0"
       {...props}
     />
   );
@@ -97,19 +63,19 @@ export function TextBlobPreview({
   const length = blobText.split("\n").length;
   const minWidth = `${0.6 * String(length).length + 1.5}em`;
   return (
-    <TextPreviewScrollArea>
+    <div className="min-h-0 flex-1 overflow-auto bg-white dark:bg-zinc-900">
       {isTruncated ? (
-        <TruncatedPreviewNote>
+        <p className="text-amber-800 dark:text-amber-200 text-xs px-4 py-2 border-b border-amber-200 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10">
           <Trans
-            id="isGAU1"
-            /* Showing the first {0}. Download the file to see all of it. */ values={{
+            id="Showing the first {0}. Download the file to see all of it."
+            values={{
               0: formatBytes(1_000_000),
             }}
           />
-        </TruncatedPreviewNote>
+        </p>
       ) : null}
       {isMarkdown ? (
-        <MarkdownPreview>
+        <div className="prose prose-sm dark:prose-invert p-4 sm:p-6 break-words max-w-none">
           <MathRenderer
             remarkPlugins={REMARK_PLUGINS}
             rehypePlugins={REHYPE_PLUGINS}
@@ -117,7 +83,7 @@ export function TextBlobPreview({
           >
             {blobText}
           </MathRenderer>
-        </MarkdownPreview>
+        </div>
       ) : canHighlightSyntax ? (
         <Highlight
           language={language}
@@ -148,6 +114,6 @@ export function TextBlobPreview({
       ) : (
         <PlainTextPreview>{blobText}</PlainTextPreview>
       )}
-    </TextPreviewScrollArea>
+    </div>
   );
 }

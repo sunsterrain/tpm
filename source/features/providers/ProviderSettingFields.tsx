@@ -1,14 +1,12 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import type { ComponentProps, ReactNode, Dispatch, SetStateAction } from "react";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import type { ProviderSettingDefinition } from "../../shared/types";
-import type { ReactNode } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  ProviderSettingsFormOptionalFieldsButton,
-  OptionalSettingsGroup,
-} from "./ProviderFormFieldElements.tsx";
+
 import { Trans } from "@lingui/react";
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.tsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface ProviderSettingFieldsProps {
   requiredSettings: ProviderSettingDefinition[];
@@ -32,8 +30,8 @@ export function ProviderSettingFields({
   optionalSettingCount,
 }: ProviderSettingFieldsProps) {
   return (
-    <Stack space="3">
-      <Stack space="3">
+    <div className="space-y-3">
+      <div className="space-y-3">
         {requiredSettings.map((requiredSetting, index) =>
           renderSettingField({
             setting: requiredSetting,
@@ -42,23 +40,23 @@ export function ProviderSettingFields({
             showGuideURL: index === 0,
           }),
         )}
-      </Stack>
+      </div>
       {optionalSettings.length > 0 ? (
-        <Stack space="2">
+        <div className="space-y-2">
           <ProviderSettingsFormOptionalFieldsButton
             data-element-id="provider-settings-form-optional-fields-button"
             type="button"
             onClick={() => setShowChevronUpIcon((previousFlag) => !previousFlag)}
             disabled={disabled}
-            underlineOnHover={!disabled}
+            className={`${!disabled ? "hover:underline" : ""}`}
           >
             <span>
               {showChevronUpIcon ? (
-                <Trans id="6lGV3K" /* Show less */ />
+                <Trans id="Show less" />
               ) : (
                 <Trans
-                  id="DdOZKu"
-                  /* Optional fields ({optionalSettingsCount}) */ values={{
+                  id="{optionalSettingsCount, plural, one {Optional field (#)} other {Optional fields (#)}}"
+                  values={{
                     optionalSettingsCount: optionalSettingCount,
                   }}
                 />
@@ -80,8 +78,29 @@ export function ProviderSettingFields({
               )}
             </OptionalSettingsGroup>
           ) : null}
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function ProviderSettingsFormOptionalFieldsButton(props: ButtonProps) {
+  return (
+    <Button
+      {...props}
+      className={joinClassNames(
+        "font-semibold flex items-center gap-2 transition-colors text-xs antialiased text-blue-600 disabled:opacity-50 dark:text-blue-500",
+        props.className,
+      )}
+    />
+  );
+}
+
+function OptionalSettingsGroup(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="space-y-4 pt-2 border-slate-200 ps-4 ms-1.5 border-s dark:border-slate-800"
+      {...props}
+    />
   );
 }

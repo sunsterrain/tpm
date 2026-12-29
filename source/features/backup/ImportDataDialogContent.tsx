@@ -1,3 +1,4 @@
+import type { ElementType, ComponentProps, MouseEvent, SetStateAction } from "react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LazyRenderContainer } from "../../shared/ui/LazyRenderContainer.tsx";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.tsx";
@@ -13,25 +14,11 @@ import {
 import { UploadIcon } from "../../shared/icons/UploadIcon.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
-import { i18n as CoreI18n } from "@lingui/core";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+import { i18n as CoreI18n, type I18n } from "@lingui/core";
+
 import { Highlight } from "../chat/conversation/Highlight.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { SummaryLine } from "../../shared/ui/SummaryLine.tsx";
+
 import { DialogIconTile } from "../../shared/ui/layout/DialogIconTile.tsx";
-import {
-  ImportDataSkippedChatToggle,
-  ImportItemCount,
-  ImportItemRow,
-  ImportNotice,
-  WarningTriangleIconRow,
-} from "./ImportDataDialogContentElements.tsx";
-import type { I18n } from "@lingui/core";
-import type { MouseEvent, SetStateAction } from "react";
 
 function ImportStatusNotice({
   importStep,
@@ -51,14 +38,12 @@ function ImportStatusNotice({
     className = "text-red-600 dark:text-red-400";
   }
   return (
-    <ImportNotice>
+    <div className="text-slate-700 dark:text-slate-300 flex items-start gap-3 text-sm sm:text-base">
       {StatusIcon ? (
         <StatusIcon className={`w-5 h-5 mt-0.5 flex-shrink-0 ${className}`} aria-hidden="true" />
       ) : null}
-      <Paragraph minZero breakWords>
-        {statusMessage}
-      </Paragraph>
-    </ImportNotice>
+      <p className="min-w-0 break-words">{statusMessage}</p>
+    </div>
   );
 }
 
@@ -93,7 +78,7 @@ function ImportStepActions({
               onClose();
             }}
           >
-            <Trans id="zga9sT" /* OK */ />
+            <Trans id="OK" />
           </ThemedButton>
         </div>
       );
@@ -107,7 +92,7 @@ function ImportStepActions({
             disabled={isImporting}
             onClick={onClose}
           >
-            <Trans id="zga9sT" /* OK */ />
+            <Trans id="OK" />
           </ThemedButton>
         </div>
       );
@@ -121,7 +106,7 @@ function ImportStepActions({
             disabled={isImporting}
             onClick={onClose}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </ThemedButton>
           <ThemedButton
             data-element-id="import-data-confirm-button"
@@ -135,7 +120,7 @@ function ImportStepActions({
             ) : (
               <UploadIcon width={16} height={16} />
             )}
-            <Trans id="l3s5ri" /* Import */ />
+            <Trans id="Import" />
           </ThemedButton>
         </div>
       );
@@ -184,37 +169,30 @@ export function ImportDataDialogContent({
       showCloseButton={false}
       delayMount={true}
     >
-      <Row gap="3">
+      <div className="flex items-center gap-3">
         <DialogIconTile>
-          <UploadIcon size="5" aria-hidden="true" />
+          <UploadIcon className="w-5 h-5" aria-hidden="true" />
         </DialogIconTile>
-        <Stack minZero>
-          <Heading scale="lg" weight="semibold" tone="strong">
-            <Trans id="FhMhTR" /* Import Data */ />
-          </Heading>
+        <div className="min-w-0">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <Trans id="Import Data" />
+          </h2>
           {isConfirmStep ? (
-            <Paragraph scale="sm" tone="soft">
-              <Trans id="AmBtT_" /* This file contains the following data. */ />
-            </Paragraph>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              <Trans id="This file contains the following data." />
+            </p>
           ) : null}
-        </Stack>
-      </Row>
-      <Stack mt="5" space="5">
+        </div>
+      </div>
+      <div className="mt-5 space-y-5">
         {importStep === IMPORT_STEP_PREPARING && isImporting ? (
-          <Row justify="center" py="6" align="none">
+          <div className="flex justify-center py-6">
             <LoadingSpinner />
-          </Row>
+          </div>
         ) : null}
         <ImportStatusNotice importStep={importStep} statusMessage={statusMessage} />
         {isConfirmStep ? (
-          <ResponsiveGrid
-            as="ul"
-            columns={{
-              base: 2,
-              sm: 3,
-            }}
-            gap={2}
-          >
+          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {filtered!.map((item: any) => {
               const Icon = item.icon;
               return (
@@ -223,43 +201,44 @@ export function ImportDataDialogContent({
                     className="w-5 h-5 flex-shrink-0 text-slate-500 dark:text-slate-400"
                     aria-hidden="true"
                   />
-                  <Stack minZero>
-                    <ImportItemCount>{item.count.toLocaleString(i18n.locale)}</ImportItemCount>
-                    <Box tone="soft" textSize="xs" truncate>
+                  <div className="min-w-0">
+                    <div className="text-slate-900 dark:text-white text-base font-semibold tabular-nums">
+                      {item.count.toLocaleString(i18n.locale)}
+                    </div>
+                    <div className="text-slate-500 dark:text-slate-400 text-xs truncate">
                       {item.label}
-                    </Box>
-                  </Stack>
+                    </div>
+                  </div>
                 </ImportItemRow>
               );
             })}
-          </ResponsiveGrid>
+          </ul>
         ) : null}
         {isConfirmStep ? (
-          <WarningTriangleIconRow role="note">
-            <WarningTriangleIcon size="4" shrinkNone aria-hidden="true" />
+          <div
+            className="flex items-center gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"
+            role="note"
+          >
+            <WarningTriangleIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
             <p>
-              <Trans
-                id="t6puwr" /* Imported data will be treated as new and may duplicate data you already have. */
-              />
+              <Trans id="Imported data will be treated as new and may duplicate data you already have." />
             </p>
-          </WarningTriangleIconRow>
+          </div>
         ) : null}
         {data?.fail?.length > 0 && showFailedItems && (
           <details data-element-id="import-data-skipped-chats-panel" className="!mt-4">
-            <SummaryLine
+            <summary
               data-element-id="import-data-skipped-chats-toggle-button"
-              layout="center"
-              cursor="pointer"
-              underlineOnHover
+              className="text-center cursor-pointer hover:underline"
             >
               <Trans
-                id="Ada8m-"
-                /* Skipped {0} chats, see details */ values={{
+                id="Skipped {0} chats, see details"
+                values={{
                   0: data?.fail?.length,
                 }}
               />
-            </SummaryLine>
-            <Stack mt="4" space="4" fullWidth>
+            </summary>
+            <div className="mt-4 space-y-4 w-full">
               {data?.fail.map((item: any, index: number) => (
                 <details
                   data-element-id="import-data-skipped-chat-item"
@@ -267,13 +246,12 @@ export function ImportDataDialogContent({
                   className={""}
                   key={item.id}
                 >
-                  <ImportDataSkippedChatToggle data-element-id="import-data-skipped-chat-toggle-button">
-                    {item.title ||
-                      item.id ||
-                      CoreI18n._({
-                        id: "e43Ana" /* (Untitled) */,
-                      })}
-                  </ImportDataSkippedChatToggle>
+                  <summary
+                    className="cursor-pointer hover:underline max-w-[300px] mx-auto"
+                    data-element-id="import-data-skipped-chat-toggle-button"
+                  >
+                    {item.title || item.id || CoreI18n._("(Untitled)")}
+                  </summary>
                   <LazyRenderContainer minHeight={200} className="mt-1">
                     <div>
                       <Highlight language="json" className="h-[200px] overflow-auto">
@@ -283,7 +261,7 @@ export function ImportDataDialogContent({
                   </LazyRenderContainer>
                 </details>
               ))}
-            </Stack>
+            </div>
           </details>
         )}
         <ImportStepActions
@@ -294,7 +272,19 @@ export function ImportDataDialogContent({
           containerClassName={containerClassName}
           themedButtonClassName={themedButtonClassName}
         />
-      </Stack>
+      </div>
     </AppDialog>
+  );
+}
+
+function ImportItemRow({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-white/5 p-3 min-w-0"
+      {...props}
+    />
   );
 }

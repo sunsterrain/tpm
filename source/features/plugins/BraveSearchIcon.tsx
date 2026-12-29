@@ -1,8 +1,12 @@
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-
 export function BraveSearchIcon({ className }: { className: string }) {
   return (
-    <SvgIcon className={className} aria-label="Brave" role="img" viewBox="0 0 512 512">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="Brave"
+      role="img"
+      viewBox="0 0 512 512"
+    >
       <linearGradient id="a">
         <stop offset={0} stopColor="#f50" />
         <stop offset={1} stopColor="#f20" />
@@ -15,6 +19,6 @@ export function BraveSearchIcon({ className }: { className: string }) {
         d="M343 127s45 54 45 66c-3 21-30 42-45 57-17 16 6 35-3 51-6 12-17 20-24 19-15-8-53-21-55-40 2-18 42-22 44-36 0-13-18-31-17-44 8-14 44-24 59-29 2-2 2-3-6-3-17-2-52-3-66 8-4 16 17 68 4 71-19 5-26 3-45 0-13-8 11-52 3-71-19-12-45-11-66-8-7 0-8 1-6 3 14 7 57 14 59 29 1 17-17 29-17 44 7 15 43 20 45 35-7 20-38 36-55 41-7 1-18-7-25-19-10-20 14-38-3-51-13-15-45-41-45-57 0-12 45-66 45-66l43 7c5 0 17-5 27-8s17-3 17-3 7 0 17 3 22 8 27 8l43-7m-35 216-52 39c-18-12-37-28-52-39-8-9 13-15 22-20 10-5 20-9 30-11 10 3 20 6 30 11 9 4 30 13 22 20"
         fill="#fff"
       />
-    </SvgIcon>
+    </svg>
   );
 }

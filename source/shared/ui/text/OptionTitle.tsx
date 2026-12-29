@@ -1,6 +1,10 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function OptionTitle(props: TextProps) {
-  return <Text tone="strong" truncate block antialiased scale="base" {...props} />;
+export function OptionTitle({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      className={`text-slate-900 dark:text-white truncate block antialiased text-base ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

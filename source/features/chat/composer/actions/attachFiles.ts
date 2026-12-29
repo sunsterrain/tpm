@@ -8,7 +8,11 @@ export async function attachFiles(
     fileUploadMaxTokens,
     setDraftAttachments,
     draftAttachments,
-  }: { fileUploadMaxTokens: any; setDraftAttachments: (value: any[]) => void; draftAttachments: any },
+  }: {
+    fileUploadMaxTokens: any;
+    setDraftAttachments: (value: any[]) => void;
+    draftAttachments: any;
+  },
   source: unknown[],
 ) {
   try {
@@ -21,11 +25,8 @@ export async function attachFiles(
     if (errorMessages.length) {
       const errorText = errorMessages.join(", ");
       toast.error(
-        i18n._({
-          id: "n8MJ9m" /* Unsupported files: {unsupportedFileNames} */,
-          values: {
-            unsupportedFileNames: errorText,
-          },
+        i18n._("Unsupported files: {unsupportedFileNames}", {
+          unsupportedFileNames: errorText,
         }),
       );
     }
@@ -37,20 +38,14 @@ export async function attachFiles(
       );
       if (allAttachments.length > 100)
         throw Error(
-          i18n._({
-            id: "5u-jhV" /* The number of files exceed the limit ({fileUploadMaxTokens}). */,
-            values: {
-              fileUploadMaxTokens,
-            },
+          i18n._("The number of files exceed the limit ({fileUploadMaxTokens}).", {
+            fileUploadMaxTokens,
           }),
         );
       if (totalTokenCount > fileUploadMaxTokens)
         throw Error(
-          i18n._({
-            id: "-mOvod" /* Total tokens of the files exceed the limit ({fileUploadMaxTokens}). */,
-            values: {
-              fileUploadMaxTokens,
-            },
+          i18n._("Total tokens of the files exceed the limit ({fileUploadMaxTokens}).", {
+            fileUploadMaxTokens,
           }),
         );
     }
@@ -59,11 +54,8 @@ export async function attachFiles(
     console.error("error while parsing dropped files:", error);
     const message = error.message;
     toast.error(
-      i18n._({
-        id: "Uhcg5w" /* Error: {errorMessage} */,
-        values: {
-          errorMessage: message,
-        },
+      i18n._("Error: {errorMessage}", {
+        errorMessage: message,
       }),
     );
   }

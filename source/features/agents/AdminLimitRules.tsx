@@ -5,7 +5,6 @@ import { limitRuleTypeOptions, limitTimeUnits } from "./agentsPageHelpers.ts";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import { createLimitRule } from "../account/UsageLimitUtilities.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
 import { Button } from "../../shared/ui/Button.tsx";
 
@@ -37,7 +36,7 @@ export function AdminLimitRules({
   supportedLimitTypes,
   disabled,
 }: AdminLimitRulesProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const matchingLimitRuleTypeOptions = limitRuleTypeOptions.filter((limitRuleTypeOption) =>
     supportedLimitTypes.includes(limitRuleTypeOption.limitBy),
   );
@@ -54,7 +53,7 @@ export function AdminLimitRules({
     );
   };
   return (
-    <Stack space="2">
+    <div className="space-y-2">
       {filteredRules.map((rule) => (
         <AdminLimitRuleItem
           key={rule.id}
@@ -66,7 +65,7 @@ export function AdminLimitRules({
         />
       ))}
       <Button
-        icon={<PlusIcon size="4" />}
+        icon={<PlusIcon className="w-4 h-4" />}
         data-element-id="admin-limits-rule-add-button"
         type="button"
         disabled={disabled}
@@ -85,13 +84,11 @@ export function AdminLimitRules({
             }),
           ]);
         }}
-        layout="inlineRow"
-        gap="1"
-        padding="y2"
+        className="inline-flex items-center gap-1 py-2"
         variant="textLink"
       >
-        <Trans id="O8tK4v" /* Add rule */ />
+        <Trans id="Add rule" />
       </Button>
-    </Stack>
+    </div>
   );
 }

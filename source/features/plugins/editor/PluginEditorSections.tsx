@@ -17,7 +17,7 @@ interface PluginEditorSectionsProps {
   setTabID: Dispatch<SetStateAction<string>>;
   loading: boolean | undefined;
   readOnly: boolean | undefined;
-  _: Translate;
+  translate: Translate;
   authenticationTypeOptions: { label: string; value: string }[];
   sharedOAuthConnections: any[];
   isAdmin: boolean | undefined;
@@ -36,7 +36,7 @@ export function PluginEditorSections({
   setTabID,
   loading,
   readOnly,
-  _,
+  translate,
   authenticationTypeOptions,
   sharedOAuthConnections,
   isAdmin,
@@ -88,7 +88,7 @@ export function PluginEditorSections({
         <PluginDetailsSection
           loading={loading!}
           readOnly={readOnly}
-          _={_}
+          translate={translate}
           pluginTitle={pluginTitle}
           setPluginTitle={setPluginTitle}
           iconURL={editedIconURL}
@@ -100,7 +100,7 @@ export function PluginEditorSections({
       userSettings={
         <PluginUserSettingsSection
           userSettingsJSON={userSettingsJSON}
-          _={_}
+          translate={translate}
           links={links}
           setUserSettingsJSON={setUserSettingsJSON}
           loading={loading!}
@@ -111,7 +111,7 @@ export function PluginEditorSections({
         <PluginAuthenticationSection
           authenticationTypeOptions={authenticationTypeOptions}
           authenticationType={draftAuthenticationType}
-          _={_}
+          translate={translate}
           setDraftAuthenticationType={setDraftAuthenticationType}
           loading={loading!}
           readOnly={readOnly}
@@ -128,7 +128,7 @@ export function PluginEditorSections({
       permissionList={
         <PluginPermissionsSection
           permissions={permissions}
-          _={_}
+          translate={translate}
           setPermissions={setPermissions}
           loading={loading!}
           readOnly={readOnly}
@@ -137,7 +137,7 @@ export function PluginEditorSections({
       context={
         <PluginContextSection
           dynamicContextEndpoints={dynamicContextEndpoints}
-          _={_}
+          translate={translate}
           setDynamicContextEndpoints={setDynamicContextEndpoints}
           loading={loading!}
           readOnly={readOnly}

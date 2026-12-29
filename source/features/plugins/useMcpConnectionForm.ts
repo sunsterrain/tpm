@@ -64,21 +64,13 @@ export function useMcpConnectionForm({
     event.preventDefault();
     setErrorMessage("");
     if (!url.trim()) {
-      setErrorMessage(
-        translate({
-          id: "HtrFfw" /* URL is required */,
-        }),
-      );
+      setErrorMessage(translate("URL is required"));
       return;
     }
     try {
       new URL(url);
     } catch (error: any) {
-      setErrorMessage(
-        translate({
-          id: "dQP_IT" /* Invalid URL format */,
-        }),
-      );
+      setErrorMessage(translate("Invalid URL format"));
       return;
     }
     const userOauthClient =
@@ -110,12 +102,7 @@ export function useMcpConnectionForm({
       try {
         await onSubmit(connectionInput);
       } catch (error: any) {
-        setErrorMessage(
-          error.message ||
-            translate({
-              id: "ub2JFW" /* Failed to submit connection */,
-            }),
-        );
+        setErrorMessage(error.message || translate("Failed to submit connection"));
       } finally {
         setLocked(false);
       }

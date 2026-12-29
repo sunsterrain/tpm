@@ -1,10 +1,8 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Dispatch } from "react";
-import type { Agent } from "../../../../shared/types";
+import { type Dispatch, useCallback, useEffect, useMemo } from "react";
+import type { Agent, MemorySettings } from "../../../../shared/types";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
-import { useCallback, useEffect, useMemo } from "react";
 import { mergeIntoMessageField } from "../../generation/mergeIntoMessageField.ts";
-import type { MemorySettings } from "../../../../shared/types";
 
 export function useDraftActions({
   chatController,

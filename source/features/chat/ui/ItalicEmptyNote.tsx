@@ -1,16 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ItalicEmptyNote(props: StackProps) {
+export function ItalicEmptyNote(props: ComponentProps<"div">) {
   return (
-    <Stack
-      textAlign="center"
-      tone="soft"
-      px="4"
-      pb="4"
-      pt="1"
-      extraClassName="italic"
-      textSize="sm"
+    <div
+      className="text-center text-slate-500 dark:text-slate-400 px-4 pb-4 pt-1 italic text-sm"
       {...props}
     />
   );

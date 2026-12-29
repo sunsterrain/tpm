@@ -1,7 +1,5 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { MemorySettings } from "../../../../shared/types";
-import type { Agent, Message, Plugin } from "../../../../shared/types";
-import type { Folder } from "../../../../shared/types";
+import type { MemorySettings, Agent, Message, Plugin, Folder } from "../../../../shared/types";
 export function generateMultiResponse(
   {
     createResponseGenerator,

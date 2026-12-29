@@ -1,38 +1,25 @@
-import { PlanFeatureTitle } from "./PlansRenderBuyButtonElements.tsx";
+import type { ComponentProps, ReactNode } from "react";
+import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.tsx";
+import { CircleLineIcon } from "../../shared/icons/CircleLineIcon.tsx";
+
 import { planFeatures } from "./planFeatures.ts";
 import { PRICING_TOOLTIP_ID } from "./PricingTooltip.tsx";
 import { useLingui } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { TableCell } from "../../shared/ui/TableCell.tsx";
-import { TableHeader } from "../../shared/ui/TableHeader.tsx";
-import {
-  PlanExcludedIcon,
-  PlanFeatureCell,
-  PlanFeatureGroupCell,
-  PlanHeaderCell,
-  PlanIncludedIcon,
-  PlansTable,
-  PlansTableSection,
-} from "./PlansRenderBuyButtonElements.tsx";
-import type { ReactNode } from "react";
 
-const STICKY_HEADER_CLASS = "sticky top-0 z-10 bg-white dark:bg-[#09090b]";
 const COMPARED_PLAN_IDS = ["standard", "extended", "premium"];
 
 // Tick or cross that says whether a plan has the feature
 function PlanFeatureAvailability({ isIncluded }: { isIncluded: boolean }) {
   const { _: translate } = useLingui();
   return isIncluded ? (
-    <PlanIncludedIcon
-      aria-label={translate({
-        id: "C4qYgu" /* Included */,
-      })}
+    <CheckCircleFilledIcon
+      className="w-5 h-5 text-blue-600 dark:text-blue-500 mx-auto"
+      aria-label={translate("Included")}
     />
   ) : (
-    <PlanExcludedIcon
-      aria-label={translate({
-        id: "JQUXsv" /* Not included */,
-      })}
+    <CircleLineIcon
+      className="w-5 h-5 text-slate-300 dark:text-slate-500 mx-auto"
+      aria-label={translate("Not included")}
     />
   );
 }
@@ -45,38 +32,21 @@ interface PlansRenderBuyButtonProps {
 export function PlansRenderBuyButton({ plans, renderBuyButton }: PlansRenderBuyButtonProps) {
   const { i18n } = useLingui();
   return (
-    <PlansTableSection>
-      <PlansTable>
+    <section className="text-start bg-white dark:bg-[#09090b] overflow-x-auto sm:overflow-x-visible">
+      <table className="w-full min-w-[320px] text-start border-separate border-spacing-0">
         <thead>
           <tr>
-            <TableHeader
-              px="2"
-              py="3"
-              position="sticky"
-              fill="white"
-              layer="10"
-              insetTo="top"
-              w="2/5"
-              pxSm="3"
-              className="dark:bg-[#09090b]"
-            />
+            <th className="px-2 py-3 sticky bg-white z-10 top-0 w-2/5 sm:px-3 dark:bg-[#09090b]" />
             {plans.map((plan) => (
-              <PlanHeaderCell
-                position="sticky"
-                fill="white"
-                layer="10"
-                insetTo="top"
-                pxSm="3"
-                className="dark:bg-[#09090b]"
+              <th
+                className="text-center px-2 py-3 align-top sticky bg-white z-10 top-0 sm:px-3 dark:bg-[#09090b]"
                 key={plan.id}
               >
-                <Stack space="2">
-                  <Stack textSize="sm" textSizeSm="base" weight="semibold">
-                    {plan.name}
-                  </Stack>
+                <div className="space-y-2">
+                  <div className="text-sm sm:text-base font-semibold">{plan.name}</div>
                   {renderBuyButton ? renderBuyButton(plan) : null}
-                </Stack>
-              </PlanHeaderCell>
+                </div>
+              </th>
             ))}
           </tr>
         </thead>
@@ -91,7 +61,9 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }: PlansRenderBuyB
               const rowBorderClass = index ? "border-t border-slate-100 dark:border-zinc-800" : "";
               return (
                 <tr key={feature.name.id}>
-                  <PlanFeatureCell pxSm="4" pySm="3" className={rowBorderClass}>
+                  <td
+                    className={`text-slate-800 dark:text-slate-200 text-sm px-3 py-2.5 sm:px-4 sm:py-3 ${rowBorderClass ?? ""}`}
+                  >
                     <PlanFeatureTitle
                       data-tooltip-id={feature.tooltip ? PRICING_TOOLTIP_ID : undefined}
                       data-tooltip-content={feature.tooltip ? i18n._(feature.tooltip) : undefined}
@@ -99,26 +71,47 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }: PlansRenderBuyB
                     >
                       {i18n._(feature.name)}
                     </PlanFeatureTitle>
-                  </PlanFeatureCell>
+                  </td>
                   {COMPARED_PLAN_IDS.map((planID) => (
-                    <TableCell
+                    <td
                       key={planID}
-                      layout="center"
-                      px="2"
-                      py="2.5"
-                      pxSm="3"
-                      pySm="3"
-                      className={rowBorderClass}
+                      className={`text-center px-2 py-2.5 sm:px-3 sm:py-3 ${rowBorderClass ?? ""}`}
                     >
                       <PlanFeatureAvailability isIncluded={feature[planID]} />
-                    </TableCell>
+                    </td>
                   ))}
                 </tr>
               );
             }),
           ])}
         </tbody>
-      </PlansTable>
-    </PlansTableSection>
+      </table>
+    </section>
+  );
+}
+
+function PlanFeatureGroupCell(props: ComponentProps<"td">) {
+  return (
+    <td
+      className="text-sm font-semibold rounded-lg px-3 py-2 bg-slate-100 dark:bg-white/20 sm:px-4 sm:py-2.5"
+      {...props}
+    />
+  );
+}
+
+type PlanFeatureTitleProps = Omit<ComponentProps<"span">, "explained"> & {
+  explained: { id: string } | undefined;
+};
+
+function PlanFeatureTitle({ explained, ...props }: PlanFeatureTitleProps) {
+  return (
+    <span
+      className={
+        explained
+          ? "underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
+          : ""
+      }
+      {...props}
+    />
   );
 }

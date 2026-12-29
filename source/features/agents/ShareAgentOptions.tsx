@@ -1,7 +1,5 @@
 import { clickDownloadLink } from "../../shared/utils/downloadFile.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { CloudIcon, JsonFileIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
@@ -27,32 +25,23 @@ export function ShareAgentOptions({
 }: ShareAgentOptionsProps) {
   return (
     <div>
-      <Stack my="4">
-        <ResponsiveGrid
-          columns={{
-            base: 1,
-            sm: "[auto,1fr]",
-          }}
-          gap={4}
-          align="center"
-        >
-          <Row justify="start" justifySm="end">
+      <div className="my-4">
+        <div className="grid grid-cols-1 sm:grid-cols-[auto,1fr] gap-4 items-center">
+          <div className="flex items-center justify-start sm:justify-end">
             <ActionButton
               icon={<CloudIcon className="h-5 w-5" />}
               data-element-id="agents-share-cloud-button"
               disabled={isSharing || isSharingNotAllowed}
               onClick={createShareLink}
-              gap="space1"
+              className="space-x-1"
             >
-              <Trans id="WNypG5" /* Secret Link */ />
+              <Trans id="Secret Link" />
             </ActionButton>
-          </Row>
-          <div>
-            <Trans
-              id="HlMu3W" /* Anyone with the link can import this agent. Files and the avatar image are not included. */
-            />
           </div>
-          <Row justify="start" justifySm="end">
+          <div>
+            <Trans id="Anyone with the link can import this agent. Files and the avatar image are not included." />
+          </div>
+          <div className="flex items-center justify-start sm:justify-end">
             <ActionButton
               icon={<JsonFileIcon className="h-5 w-5" />}
               data-element-id="agents-share-download-json-button"
@@ -75,18 +64,16 @@ export function ShareAgentOptions({
                   attach: false,
                 });
               }}
-              gap="space1"
+              className="space-x-1"
             >
-              <Trans id="B2Zb_F" /* JSON */ />
+              <Trans id="JSON" />
             </ActionButton>
-          </Row>
-          <div>
-            <Trans
-              id="A-GBJc" /* Download as a JSON file. Files and the avatar image are not included. */
-            />
           </div>
-        </ResponsiveGrid>
-      </Stack>
+          <div>
+            <Trans id="Download as a JSON file. Files and the avatar image are not included." />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

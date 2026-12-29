@@ -1,4 +1,3 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -8,15 +7,11 @@ import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 import { FormTitle } from "../../shared/ui/FormTitle.tsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useId, useRef, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import { useEffect, useId, useRef, useState, type MouseEvent, type SubmitEvent } from "react";
+
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
 import { TrustShieldIcon } from "./ui/TrustShieldIcon.tsx";
-import type { MouseEvent, SubmitEvent } from "react";
 
 interface TrustConnectionProps {
   maskedEmail: any;
@@ -44,17 +39,8 @@ export function TrustConnection({
   const id = useId();
   const descriptionID = useId();
   const errorID = useId();
-  const genericErrorText = translate({
-    id: "fWsBTs" /* Something went wrong. Please try again. */,
-  });
-  const connectionKind =
-    connectionType === "sso"
-      ? translate({
-          id: "YEOVrT" /* SAML SSO */,
-        })
-      : translate({
-          id: "b_j06W" /* OAuth */,
-        });
+  const genericErrorText = translate("Something went wrong. Please try again.");
+  const connectionKind = connectionType === "sso" ? translate("SAML SSO") : translate("OAuth");
   const canSubmit = code.length === 8 && !readOnly && !isResending;
   useEffect(() => {
     codeInputRef.current?.focus();
@@ -109,11 +95,7 @@ export function TrustConnection({
         return;
       }
       setCode("");
-      setResendNotice(
-        translate({
-          id: "ATIgpm" /* We sent a new code. The previous code no longer works. */,
-        }),
-      );
+      setResendNotice(translate("We sent a new code. The previous code no longer works."));
       codeInputRef.current?.focus();
     } catch (error) {
       console.error(error);
@@ -123,13 +105,13 @@ export function TrustConnection({
     }
   };
   return (
-    <Stack data-element-id="login-connection-trust-panel" my="4">
-      <Row mb="4" align="start" gap="3">
+    <div data-element-id="login-connection-trust-panel" className="my-4">
+      <div className="flex items-start mb-4 gap-3">
         <TrustShieldIcon aria-hidden="true" />
         <FormTitle>
-          <Trans id="6uNoaV" /* Confirm it's you */ />
+          <Trans id="Confirm it's you" />
         </FormTitle>
-      </Row>
+      </div>
       {isExpired ? (
         <div>
           <WarningAlert>
@@ -137,40 +119,36 @@ export function TrustConnection({
           </WarningAlert>
           <ThemedButton
             data-element-id="login-connection-trust-start-over-button"
-            fullWidth
-            text="sm"
-            height="11"
-            mt="4"
+            className="w-full !text-sm !h-11 mt-4"
             theme="slate"
             onClick={onStartOver}
           >
-            <Trans id="i88wdJ" /* Start over */ />
+            <Trans id="Start over" />
           </ThemedButton>
         </div>
       ) : (
-        <Column
-          as="form"
+        <form
           data-element-id="login-connection-trust-form"
           onSubmit={handleSubmit}
           noValidate={true}
-          gap="2"
+          className="flex flex-col gap-2"
         >
-          <Paragraph id={descriptionID} mb="2" look="muted">
+          <p id={descriptionID} className="mb-2 text-sm text-slate-600 dark:text-slate-400">
             <Trans
-              id="Q_P2Af"
-              /* This is your first sign-in with <0>{connectionName}</0> ({connectionKind}). To keep your a... */ values={{
+              id="This is your first sign-in with <0>{connectionName}</0> ({connectionKind}). To keep your account safe, we sent a code to <1>{maskedEmail}</1>."
+              values={{
                 connectionName,
                 connectionKind,
                 maskedEmail,
               }}
               components={{
-                0: <Text as="strong" tone="strong" weight="semibold" breakWords />,
-                1: <Text as="strong" tone="strong" weight="semibold" breakAll />,
+                0: <strong className="text-slate-900 dark:text-white font-semibold break-words" />,
+                1: <strong className="text-slate-900 dark:text-white font-semibold break-all" />,
               }}
             />
-          </Paragraph>
+          </p>
           <FormLabel htmlFor={id}>
-            <Trans id="4rEOLU" /* Code from the email */ />
+            <Trans id="Code from the email" />
           </FormLabel>
           <StyledTextInput
             data-element-id="login-connection-trust-code-input"
@@ -189,60 +167,55 @@ export function TrustConnection({
             readOnly={readOnly}
             onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 8))}
           />
-          <Column align="start">
+          <div className="flex flex-col items-start">
             <TextLinkButton
               type="button"
               data-element-id="login-connection-trust-resend-button"
-              py="2.5"
-              my="-2.5"
+              className="py-2.5 -my-2.5"
               onClick={resendEmail}
               disabled={isResending || readOnly}
             >
-              <Trans id="YQG-gM" /* Send a new code */ />
+              <Trans id="Send a new code" />
             </TextLinkButton>
-          </Column>
+          </div>
           <div aria-live="polite">
             {errorMessage ? (
-              <Row id={errorID} role="alert" align="start" gap="2" mt="2" surface="errorNotice">
+              <div
+                id={errorID}
+                role="alert"
+                className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+              >
                 <InlineWarningIcon />
-                <Stack minZero grow>
-                  {errorMessage}
-                </Stack>
-              </Row>
+                <div className="min-w-0 flex-1">{errorMessage}</div>
+              </div>
             ) : null}
             {resendNotice && !errorMessage ? (
-              <Stack mt="2" tone="body" textSize="sm">
-                {resendNotice}
-              </Stack>
+              <div className="mt-2 text-slate-600 dark:text-slate-400 text-sm">{resendNotice}</div>
             ) : null}
           </div>
-          <Column mt="2" gap="2">
+          <div className="flex flex-col mt-2 gap-2">
             <ThemedButton
               data-element-id="login-connection-trust-submit-button"
               type="submit"
               theme="slate"
-              fullWidth
-              text="sm"
-              height="11"
+              className="w-full !text-sm !h-11"
               disabled={!canSubmit}
             >
               {readOnly ? <LoadingSpinner /> : null}
-              <Trans id="xGVfLh" /* Continue */ />
+              <Trans id="Continue" />
             </ThemedButton>
             <ThemedButton
               data-element-id="login-connection-trust-cancel-button"
               theme="transparent"
-              fullWidth
-              text="sm"
-              height="11"
+              className="w-full !text-sm !h-11"
               onClick={onStartOver}
               disabled={readOnly}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ThemedButton>
-          </Column>
-        </Column>
+          </div>
+        </form>
       )}
-    </Stack>
+    </div>
   );
 }

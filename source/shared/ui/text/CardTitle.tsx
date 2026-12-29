@@ -1,6 +1,7 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function CardTitle(props: TextProps) {
-  return <Text truncate scale="sm" weight="medium" leading="5" {...props} />;
+export function CardTitle({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span className={`truncate text-sm font-medium leading-5 ${className ?? ""}`} {...props} />
+  );
 }

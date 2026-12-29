@@ -4,12 +4,7 @@ import { formatBytes } from "../../../shared/utils/text.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Heading } from "../../../shared/ui/Heading.tsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
+
 import { StatPanel } from "../ui/StatPanel.tsx";
 import type { Message, Model } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
@@ -37,9 +32,7 @@ export function ResponseStatsDialog({
   const message = messages.filter((message: Message) => message.role === "assistant").slice(-1)[0];
   const messageCreatedAt = message?.createdAt || messages[messages.length - 1]?.createdAt;
   const title = response?.combined
-    ? i18n._({
-        id: "C5ATQG" /* Finalized response */,
-      })
+    ? i18n._("Finalized response")
     : modelInfo?.title || response?.model;
   return (
     <AppDialog
@@ -49,71 +42,63 @@ export function ResponseStatsDialog({
       size="xl"
       position="top"
     >
-      <Stack space="4">
-        <Text as="h1" scale="xl" weight="bold">
-          {title}
-        </Text>
-        <Column align="start" justify="center" gap="8">
-          <Column gap="2">
+      <div className="space-y-4">
+        <h1 className="text-xl font-bold">{title}</h1>
+        <div className="flex flex-col items-start justify-center gap-8">
+          <div className="flex flex-col gap-2">
             {createdAt ? (
-              <Row tone="soft" gap="2">
+              <div className="flex items-center text-slate-500 dark:text-slate-400 gap-2">
                 <span>
-                  <Trans id="YeUQpx" /* Created at */ />:
+                  <Trans id="Created at" />:
                 </span>
-                <Text weight="medium" tone="strong">
+                <span className="font-medium text-slate-900 dark:text-white">
                   {new Date(createdAt).toLocaleString()}
-                </Text>
-              </Row>
+                </span>
+              </div>
             ) : null}
             {messageCreatedAt ? (
-              <Row tone="soft" gap="2">
-                <Text minWidth="71px">
-                  <Trans id="JGvwnU" /* Last used */ />:
-                </Text>
-                <Text weight="medium" tone="strong">
+              <div className="flex items-center text-slate-500 dark:text-slate-400 gap-2">
+                <span className="min-w-[71px]">
+                  <Trans id="Last used" />:
+                </span>
+                <span className="font-medium text-slate-900 dark:text-white">
                   {new Date(messageCreatedAt).toLocaleString()}
-                </Text>
-              </Row>
+                </span>
+              </div>
             ) : null}
-          </Column>
-          <Stack fullWidth space="2">
-            <Heading tracking="tight" weight="medium">
-              <Trans id="2NbyY_" /* Statistics */ />
-            </Heading>
-            <ResponsiveGrid
-              columns={{
-                base: 2,
-                md: 3,
-              }}
-              gap={2}
-            >
-              <StatPanel title={<Trans id="X4STYl" /* Total messages */ />}>
+          </div>
+          <div className="w-full space-y-2">
+            <h2 className="tracking-tight font-medium">
+              <Trans id="Statistics" />
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              <StatPanel title={<Trans id="Total messages" />}>
                 {messages.filter((message: Message) => message && message.role !== "system").length}
               </StatPanel>
-              <StatPanel title={<Trans id="vXYLWC" /* Total tokens spent */ />}>
+              <StatPanel title={<Trans id="Total tokens spent" />}>
                 {formatTokenCount(tokenUsage.totalTokens)}{" "}
-                <Text scale="xs" weight="normal" tone="soft">
-                  <Trans id="RMz1kh" /* (estimated) */ />
-                </Text>
+                <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                  <Trans id="(estimated)" />
+                </span>
               </StatPanel>
-              <StatPanel title={<Trans id="22YcmH" /* Total tokens cached */ />}>
+              <StatPanel title={<Trans id="Total tokens cached" />}>
                 {formatTokenCount(tokenUsage.totalCachedTokens)}
               </StatPanel>
               {tokenUsage.totalReasoningTokens ? (
-                <StatPanel title={<Trans id="uv692r" /* Reasoning tokens */ />}>
+                <StatPanel title={<Trans id="Reasoning tokens" />}>
                   {formatTokenCount(tokenUsage.totalReasoningTokens)}
                 </StatPanel>
               ) : null}
-              <StatPanel title={<Trans id="ytTeWV" /* Estimated size */ />}>
+              <StatPanel title={<Trans id="Estimated size" />}>
                 {formatBytes(JSON.stringify(response || {}).length)}
               </StatPanel>
               {showCostEstimation && tokenUsage.totalCostUSD > 0 ? (
                 <EstimatedCostPanel totalCostUSD={tokenUsage.totalCostUSD} />
               ) : null}
-            </ResponsiveGrid>
-          </Stack>
-        </Column>
-      </Stack>
+            </div>
+          </div>
+        </div>
+      </div>
     </AppDialog>
   );
 }

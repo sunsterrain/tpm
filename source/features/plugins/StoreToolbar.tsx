@@ -1,10 +1,19 @@
+import {
+  type ComponentProps,
+  type FocusEvent,
+  type Dispatch,
+  type MouseEventHandler,
+  type SetStateAction,
+  useState,
+} from "react";
+import { SearchInput } from "../../shared/ui/SearchInput.tsx";
+import { SearchExpandButton } from "./PluginsElements.tsx";
+import { SearchIcon } from "../../shared/icons/SearchIcon.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useLingui } from "@lingui/react";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { SquareToolbarButton } from "./ui/SquareToolbarButton.tsx";
-import { ExpandingSearchInput } from "./PluginStoreElements.tsx";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface StoreSearchInputProps {
   elementId: string;
@@ -25,7 +34,7 @@ export function StoreSearchInput({
     <ExpandingSearchInput
       data-element-id={elementId}
       type="search"
-      placeholder={translate({ id: "A1taO8" /* Search */ })}
+      placeholder={translate("Search")}
       searchText={searchText}
       onChange={(event) => onSearchTextChange(event.target.value)}
       containerClassName={joinClassNames(
@@ -45,7 +54,7 @@ export function SelectMultipleButton({
   onClick: MouseEventHandler<HTMLButtonElement>;
 }) {
   const { _: translate } = useLingui();
-  const label = translate({ id: "xwI_lX" /* Select multiple */ });
+  const label = translate("Select multiple");
   return (
     <SquareToolbarButton
       data-element-id={elementId}
@@ -54,7 +63,52 @@ export function SelectMultipleButton({
       {...tooltip(label)}
       aria-label={label}
     >
-      <ChecklistIcon size="5" />
+      <ChecklistIcon className="w-5 h-5" />
     </SquareToolbarButton>
+  );
+}
+
+type ExpandingSearchInputProps = Omit<
+  WithDefaults<ComponentProps<typeof SearchInput>, "value" | "placeholder">,
+  "searchText" | "placeholder" | "onBlur"
+> & {
+  searchText: string;
+  placeholder: string;
+  onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
+};
+
+function ExpandingSearchInput({
+  searchText,
+  placeholder,
+  onBlur,
+  ...rest
+}: ExpandingSearchInputProps) {
+  const { _: translate } = useLingui();
+  const [isExpanded, setIsExpanded] = useState(false);
+  const restEntry = rest["aria-label"] || placeholder || translate("Search");
+  return isExpanded || searchText ? (
+    <SearchInput
+      {...rest}
+      value={searchText}
+      placeholder={placeholder}
+      autoFocus={true}
+      onBlur={(event) => {
+        onBlur?.(event);
+        if (!event.currentTarget.value) {
+          setIsExpanded(false);
+        }
+      }}
+    />
+  ) : (
+    <SearchExpandButton
+      type="button"
+      data-element-id="search-expand-button"
+      onClick={() => setIsExpanded(true)}
+      aria-label={restEntry}
+      aria-expanded={false}
+      {...tooltip(restEntry)}
+    >
+      <SearchIcon className="w-5 h-5" aria-hidden="true" />
+    </SearchExpandButton>
   );
 }

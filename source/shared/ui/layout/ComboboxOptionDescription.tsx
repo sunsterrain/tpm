@@ -1,6 +1,10 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ComboboxOptionDescription(props: StackProps) {
-  return <Stack textSize="xs" tone="body" weight="normal" truncate fullWidth {...props} />;
+export function ComboboxOptionDescription(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-xs text-slate-600 dark:text-slate-400 font-normal truncate w-full"
+      {...props}
+    />
+  );
 }

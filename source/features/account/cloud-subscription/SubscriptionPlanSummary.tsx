@@ -1,8 +1,7 @@
-import { Column } from "../../../shared/ui/Column.tsx";
-import { PlansText, PaddleTotalRow } from "../PaddleSubscriptionCardElements.tsx";
+import type { ComponentProps } from "react";
+
 import { Trans } from "@lingui/react";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { formatPaddleAmount } from "../accountHelpers.ts";
 
 interface SubscriptionPlanSummaryProps {
@@ -20,44 +19,56 @@ export function SubscriptionPlanSummary({
   billingIntervalLabel,
 }: SubscriptionPlanSummaryProps) {
   return (
-    <Column gap="2">
-      <PlansText>
-        <Trans id="lWy5a1" /* Plans */ />
-      </PlansText>
-      <Column gap="1.5" textSize="sm" tone="heading">
+    <div className="flex flex-col gap-2">
+      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <Trans id="Plans" />
+      </p>
+      <div className="flex flex-col gap-1.5 text-sm text-slate-700 dark:text-slate-200">
         {subscriptionItems.map((subscriptionItem, index) => (
-          <SplitRow align="start" gap="3" key={subscriptionItem.product?.id || index}>
-            <Text minZero breakWords>
-              {subscriptionItem.product?.name || <Trans id="HX5SVx" /* Item */ />}
+          <div
+            className="flex justify-between items-start gap-3"
+            key={subscriptionItem.product?.id || index}
+          >
+            <span className="min-w-0 break-words">
+              {subscriptionItem.product?.name || <Trans id="Item" />}
               {subscriptionItem.quantity > 1 ? (
-                <Text tone="soft">
+                <span className="text-slate-500 dark:text-slate-400">
                   {" "}
                   {"× "}
                   {subscriptionItem.quantity}
-                </Text>
+                </span>
               ) : null}
-            </Text>
-            <Text noShrink tabular>
+            </span>
+            <span className="shrink-0 tabular-nums">
               {formatPaddleAmount(
                 Number(subscriptionItem.price?.unitPrice?.amount || 0) *
                   (subscriptionItem.quantity || 1),
                 subscriptionItem.price?.unitPrice?.currencyCode || currencyCode,
               )}
-            </Text>
-          </SplitRow>
+            </span>
+          </div>
         ))}
         <PaddleTotalRow>
           <span>
-            <Trans id="72c5Qo" /* Total */ />
+            <Trans id="Total" />
           </span>
-          <Text tabular>
+          <span className="tabular-nums">
             {formatPaddleAmount(subscriptionTotal, currencyCode)}
-            <Text tone="soft" weight="normal">
+            <span className="text-slate-500 dark:text-slate-400 font-normal">
               {billingIntervalLabel}
-            </Text>
-          </Text>
+            </span>
+          </span>
         </PaddleTotalRow>
-      </Column>
-    </Column>
+      </div>
+    </div>
+  );
+}
+
+function PaddleTotalRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex justify-between items-center mt-1 pt-2 gap-3 border-t border-slate-200 dark:border-white/10 text-sm font-semibold text-slate-900 dark:text-white"
+      {...props}
+    />
   );
 }

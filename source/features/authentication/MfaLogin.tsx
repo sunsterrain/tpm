@@ -1,4 +1,3 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { LowRecoveryCodesPanel } from "./LowRecoveryCodesPanel.tsx";
 import { PasskeyLoginPanel } from "./PasskeyLoginPanel.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
@@ -20,15 +19,11 @@ import { MfaSessionExpiredPanel } from "./MfaSessionExpiredPanel.tsx";
 
 import { useLingui, Trans } from "@lingui/react";
 import { startAuthentication } from "@simplewebauthn/browser";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import { useState, type MouseEvent, type ReactNode } from "react";
 
-import { Row } from "../../shared/ui/Row.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
 
 import { TrustShieldIcon } from "./ui/TrustShieldIcon.tsx";
-import { MfaLostAccessHelp } from "./MfaLoginElements.tsx";
-import type { MouseEvent, ReactNode } from "react";
 
 interface MfaLoginProps {
   workspaceName: string;
@@ -196,13 +191,13 @@ export function MfaLogin({
     );
   }
   return (
-    <Stack data-element-id="login-mfa-panel" my="4">
-      <Row mb="4" align="start" gap="3">
+    <div data-element-id="login-mfa-panel" className="my-4">
+      <div className="flex items-start mb-4 gap-3">
         <TrustShieldIcon aria-hidden="true" />
         <FormTitle>
-          <Trans id="EIU345" /* Two-factor authentication */ />
+          <Trans id="Two-factor authentication" />
         </FormTitle>
-      </Row>
+      </div>
       {isSessionExpired ? (
         <MfaSessionExpiredPanel
           message={errorMessage || mfaErrorMessage}
@@ -226,9 +221,7 @@ export function MfaLogin({
             ) : null}
             <MfaCodeForm
               data-element-id="login-mfa-form"
-              submitLabel={translate({
-                id: "sQia9P" /* Log in */,
-              })}
+              submitLabel={translate("Log in")}
               showHelp={false}
               allowRecoveryCode={allowRecoveryCode}
               allowAuthenticator={allowAuthenticator}
@@ -245,9 +238,7 @@ export function MfaLogin({
                   <Button
                     type="button"
                     data-element-id="login-mfa-use-passkey-button"
-                    layout="inlineRow"
-                    gap="2"
-                    padding="y1"
+                    className="inline-flex items-center gap-2 py-1"
                     variant="textLink"
                     disabled={loading || isPasskeyPending}
                     onClick={() => {
@@ -260,7 +251,7 @@ export function MfaLogin({
                     }}
                   >
                     {isPasskeyPending ? <LoadingSpinner /> : null}
-                    <Trans id="IPYRha" /* Use a passkey instead */ />
+                    <Trans id="Use a passkey instead" />
                   </Button>
                 ) : null
               }
@@ -272,10 +263,13 @@ export function MfaLogin({
           </>
         )
       ) : (
-        <Box data-element-id="login-mfa-checking-methods" minHeight="9rem" />
+        <div data-element-id="login-mfa-checking-methods" className="min-h-[9rem]" />
       )}
       {!isSessionExpired && (hasLostAccessHelp || isRecoveryCodeEvent) ? (
-        <MfaLostAccessHelp as="p" data-element-id="login-mfa-lost-access-help">
+        <p
+          className="text-sm text-slate-600 dark:text-slate-400 mt-4 border-t border-slate-200 pt-4 dark:border-white/10"
+          data-element-id="login-mfa-lost-access-help"
+        >
           <LostAccessHelpMessage
             lostAccessHelp={lostAccessHelp}
             hasLostAccessHelp={hasLostAccessHelp}
@@ -283,8 +277,8 @@ export function MfaLogin({
             adminContactEmail={adminContactEmail}
             workspaceName={workspaceName}
           />
-        </MfaLostAccessHelp>
+        </p>
       ) : null}
-    </Stack>
+    </div>
   );
 }

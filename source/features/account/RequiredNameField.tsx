@@ -1,7 +1,6 @@
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import type { ChangeEventHandler, ReactNode } from "react";
 
 interface RequiredNameFieldProps {
@@ -31,13 +30,13 @@ export function RequiredNameField({
   const isMissing = showValidation && !value.trim();
   const errorId = `${elementId}-error`;
   return (
-    <FieldLabel layout="column" gap="2">
+    <label className="flex flex-col gap-2">
       <FormLabel as="span">
         {label}
-        <Text aria-hidden="true" tone="danger">
+        <span aria-hidden="true" className="text-red-600 dark:text-red-400">
           {" "}
           {"*"}
-        </Text>
+        </span>
       </FormLabel>
       <StyledTextInput
         data-element-id={`${elementId}-input`}
@@ -51,10 +50,10 @@ export function RequiredNameField({
         disabled={disabled}
       />
       {isMissing ? (
-        <Text id={errorId} role="alert" scale="sm" tone="danger">
+        <span id={errorId} role="alert" className="text-sm text-red-600 dark:text-red-400">
           {errorText}
-        </Text>
+        </span>
       ) : null}
-    </FieldLabel>
+    </label>
   );
 }

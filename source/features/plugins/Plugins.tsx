@@ -1,3 +1,5 @@
+import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
+
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
@@ -11,14 +13,8 @@ import { PluginImportDialog } from "./PluginImportDialog.tsx";
 import { PluginEditor } from "./PluginEditor.tsx";
 import { PluginManager } from "./PluginManager.tsx";
 import { SharePluginPanel } from "./SharePluginPanel.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import {
-  PluginImportLayout,
-  PluginImportIntroduction,
-  PluginUrlInput,
-  PluginsImportUrlFormColumn,
-} from "./PluginsElements.tsx";
 
 function Plugins({
   onOpenManageSharedLinks,
@@ -40,7 +36,7 @@ function Plugins({
     !chatRuntimeContext?.serverHostConfig.managed ||
     chatRuntimeContext?.serverHostConfig.allowUserAPIKey;
   return (
-    <PluginImportLayout>
+    <div className="px-6 py-6 overflow-y-auto h-screen sm:overflow-hidden sm:flex sm:flex-col">
       <PluginImportDialog
         open={!!sharedPluginID}
         setOpen={() => {
@@ -115,11 +111,11 @@ function Plugins({
         showCloseButton={false}
       >
         <div>
-          <PluginImportIntroduction>
-            <Trans id="m5Z2VD" /* Import a plugin via URL: */ />
-          </PluginImportIntroduction>
-          <PluginsImportUrlFormColumn
-            as="form"
+          <div className="my-4 text-center text-gray-500 hidden sm:block">
+            <Trans id="Import a plugin via URL:" />
+          </div>
+          <form
+            className="flex flex-col my-4 items-center justify-center gap-2"
             data-element-id="plugins-import-url-form"
             onSubmit={(event) => {
               event.preventDefault();
@@ -136,27 +132,34 @@ function Plugins({
               name="url"
               required={true}
               pattern={PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.source}
-              placeholder={i18n._({
-                id: "16o4lC" /* Enter the plugin URL */,
-              })}
+              placeholder={i18n._("Enter the plugin URL")}
             />
-            <Stack textAlign="center">
+            <div className="text-center">
               <ActionButton
                 data-element-id="continue-import-plugin-button"
-                gap="2"
+                className="gap-2 whitespace-nowrap"
                 padding="cozy"
-                wrap="nowrap"
               >
-                <Trans id="xGVfLh" /* Continue */ />
+                <Trans id="Continue" />
               </ActionButton>
-            </Stack>
-          </PluginsImportUrlFormColumn>
+            </div>
+          </form>
         </div>
       </AppDialog>
-    </PluginImportLayout>
+    </div>
   );
 }
 
 export const PluginsApi = {
   default: Plugins,
 };
+
+function PluginUrlInput(props: FieldProps) {
+  return (
+    <Field
+      className="border border-gray-300 dark:border-gray-500 rounded-lg px-4 w-full text-sm dark:bg-zinc-800 py-2 dark:focus:border-blue-500 focus:border-blue-500"
+      layout="none"
+      {...props}
+    />
+  );
+}

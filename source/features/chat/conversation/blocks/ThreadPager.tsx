@@ -1,5 +1,5 @@
 import { ChevronRightIcon } from "../../../../shared/icons/ChevronRightIcon.tsx";
-import { ResponseFooterRow } from "./ResponseBlockElements.tsx";
+
 import type { Message } from "../../../../shared/types";
 
 interface ThreadPagerProps {
@@ -18,7 +18,9 @@ export function ThreadPager({
 }: ThreadPagerProps) {
   const isLocked = disabled || message.contextClearedAt;
   return (
-    <ResponseFooterRow clickThrough={isLocked} opacity={isLocked ? "half" : undefined}>
+    <div
+      className={`flex items-center justify-start gap-1 text-sm mt-2 text-gray-500 -ms-10 sm:ms-0 ${isLocked ? "pointer-events-none" : ""} ${isLocked ? "opacity-50" : ""}`}
+    >
       <button
         data-element-id="response-thread-previous-button"
         type="button"
@@ -30,7 +32,7 @@ export function ThreadPager({
         }
         disabled={isLocked}
       >
-        <ChevronRightIcon size="4" turn="180" />
+        <ChevronRightIcon className="w-4 h-4 rotate-180" />
       </button>{" "}
       <span>
         {threadIndex + 1}
@@ -48,8 +50,8 @@ export function ThreadPager({
           })
         }
       >
-        <ChevronRightIcon size="4" />
+        <ChevronRightIcon className="w-4 h-4" />
       </button>{" "}
-    </ResponseFooterRow>
+    </div>
   );
 }

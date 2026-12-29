@@ -1,5 +1,5 @@
-import { OnboardingBarFrame } from "./OnboardingChecklistElements.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+import { type ComponentProps, useEffect, useState } from "react";
+
 import { OnboardingChecklistPanel } from "./OnboardingChecklistPanel.tsx";
 
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
@@ -13,15 +13,8 @@ import { useHostedUser } from "../account/HostedUserProvider.tsx";
 import { useProviders } from "../providers/useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { useEffect, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
-import { Column } from "../../shared/ui/Column.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { RoundIconSlot } from "../../shared/ui/text/RoundIconSlot.tsx";
 import { SmallPrimaryButton } from "../../shared/ui/buttons/SmallPrimaryButton.tsx";
-import { OnboardingChecklistDocsLink } from "./OnboardingChecklistElements.tsx";
 
 interface OnboardingChecklistProps {
   setOpenAPIKeysPopup: (value: boolean) => void;
@@ -52,17 +45,13 @@ export function OnboardingChecklist({
     {
       id: "API_KEY",
       value: hasValidActiveProvider,
-      name: i18n._({
-        id: "Eki_-i" /* Enter API key to chat */,
-      }),
+      name: i18n._("Enter API key to chat"),
       action: () => setOpenAPIKeysPopup(true),
     },
     {
       id: "FIRST_MESSAGE",
       value: sentFirstMessage || (cloudTokenPayload && cloudTokenPayload.iat < iat),
-      name: i18n._({
-        id: "QEQlnV" /* Send your first message */,
-      }),
+      name: i18n._("Send your first message"),
       action: () => {
         if (!isWideViewport()) {
           setSidebarOpen(false);
@@ -75,17 +64,13 @@ export function OnboardingChecklist({
     {
       id: "LOGIN",
       value: hasCloudAccount,
-      name: i18n._({
-        id: "UjFbj1" /* Login to sync your data */,
-      }),
+      name: i18n._("Login to sync your data"),
       action: () => setOpenCloudLoginPopup(true),
     },
     {
       id: "LICENSE_KEY",
       value: licenseVerified !== false,
-      name: i18n._({
-        id: "FKZXRo" /* Unlock all premium features */,
-      }),
+      name: i18n._("Unlock all premium features"),
       action: () => setOpenBuy(true),
     },
   ];
@@ -106,27 +91,26 @@ export function OnboardingChecklist({
   if (dismissedOnboarding) return null;
   if (completedPercent >= 100) {
     return (
-      <Stack padding="2">
+      <div className="p-2">
         <OnboardingBarFrame followsAppTheme={followsAppTheme}>
-          <Column align="center" justify="start" gap="2">
-            <RoundIconSlot box="12" fill="green">
-              <CheckIcon size="8" tone="white" />
-            </RoundIconSlot>
-            <Text scale="base" weight="bold">
-              <Trans id="Ooe1lZ" /* Great job! You are now all set! */ />
-            </Text>
-          </Column>
-          <Box
-            textSize="sm"
-            textAlign="center"
-            my="2"
-            tone={followsAppTheme ? "body" : "slate-400"}
+          <div className="flex flex-col items-center justify-start gap-2">
+            <span className="flex items-center h-12 w-12 rounded-full justify-center bg-green-500">
+              <CheckIcon className="w-8 h-8 text-white" />
+            </span>
+            <span className="text-base font-bold">
+              <Trans id="Great job! You are now all set!" />
+            </span>
+          </div>
+          <div
+            className={`text-sm text-center my-2 ${followsAppTheme ? "text-slate-600 dark:text-slate-400" : "text-slate-400"}`}
           >
             <Trans
-              id="pcGj5q" /* Read our documentations to explore more awesome features of TypingMind, or click "Finish"... */
+              id={
+                'Read our documentations to explore more awesome features of TypingMind, or click "Finish" to close this window.'
+              }
             />
-          </Box>
-          <ResponsiveGrid columns={2} gap={2} mt="4">
+          </div>
+          <div className="grid grid-cols-2 gap-2 mt-4">
             <OnboardingChecklistDocsLink
               data-element-id="onboarding-checklist-docs-link"
               href="https://docs.typingmind.com"
@@ -134,7 +118,7 @@ export function OnboardingChecklist({
               type="submit"
             >
               <span>
-                <Trans id="NgeSlx" /* Learn More */ />
+                <Trans id="Learn More" />
               </span>
               ↗
             </OnboardingChecklistDocsLink>
@@ -142,16 +126,15 @@ export function OnboardingChecklist({
               data-element-id="onboarding-checklist-dismiss-button"
               onClick={() => setDismissedOnboarding(true)}
               type="submit"
-              padding="compact"
-              cursor="default"
+              className="px-3 py-1.5 cursor-default"
             >
               <span>
-                <Trans id="JmZ_-d" /* Finish */ />
+                <Trans id="Finish" />
               </span>
             </SmallPrimaryButton>
-          </ResponsiveGrid>
+          </div>
         </OnboardingBarFrame>
-      </Stack>
+      </div>
     );
   }
   return (
@@ -163,6 +146,31 @@ export function OnboardingChecklist({
       completedPercent={completedPercent}
       hasJustCompleted={hasJustCompleted}
       checklistItems={checklistItems}
+    />
+  );
+}
+
+function OnboardingChecklistDocsLink(props: ComponentProps<"a">) {
+  return (
+    <a
+      className="flex items-center text-white text-sm font-medium gap-2 rounded-md px-3 py-1.5 bg-blue-600 border-transparent border justify-center shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400"
+      {...props}
+    />
+  );
+}
+
+function OnboardingBarFrame({
+  followsAppTheme,
+  ...props
+}: Omit<ComponentProps<"div">, "followsAppTheme"> & { followsAppTheme: boolean }) {
+  return (
+    <div
+      className={`space-y-4 p-4 rounded-xl ${
+        followsAppTheme
+          ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
+          : "text-white bg-[--workspace-color]"
+      }`}
+      {...props}
     />
   );
 }

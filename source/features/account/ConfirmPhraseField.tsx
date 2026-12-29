@@ -1,4 +1,3 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
 import { ConfirmInputField } from "./ui/ConfirmInputField.tsx";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 
@@ -19,7 +18,7 @@ export function ConfirmPhraseField({
   disabled,
 }: ConfirmPhraseFieldProps) {
   return (
-    <Stack space="1">
+    <div className="space-y-1">
       <p>{instructions}</p>
       <ConfirmInputField
         data-element-id={elementId}
@@ -28,6 +27,6 @@ export function ConfirmPhraseField({
         onChange={(event) => onValueChange(event.target.value)}
         disabled={disabled}
       />
-    </Stack>
+    </div>
   );
 }

@@ -1,26 +1,13 @@
-import type { ComponentProps } from "react";
-import { Text } from "../../shared/ui/Text.tsx";
+import { type ComponentProps, useEffect, useState } from "react";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { Trans, useLingui } from "@lingui/react";
-import { useEffect, useState } from "react";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function PricingSaleCopyCodeButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="semibold"
-      transition="colors"
-      scale="xs"
-      border
-      outlineOffset
-      ring
-      tone="white"
-      outlineColor="white"
-      outlineWidth="2"
-      px="1.5"
-      className="inline-grid border-dashed border-white/70 bg-white/15 py-0.5 font-mono hover:bg-white/25"
+      className="rounded-md font-semibold transition-colors text-xs border focus-visible:outline-offset-2 focus-visible:outline text-white focus-visible:outline-white focus-visible:outline-2 px-1.5 inline-grid border-dashed border-white/70 bg-white/15 py-0.5 font-mono hover:bg-white/25"
       {...props}
     />
   );
@@ -39,15 +26,11 @@ function CouponButtonLabel({
 }
 
 export function SaleCouponButton({ campaign }: { campaign: any }) {
-  return campaign!.isCyberMonday ? (
-    <Trans id="hj7X66" /* Cyber Monday */ />
-  ) : (
-    <Trans id="wTzlQn" /* Black Friday */ />
-  );
+  return campaign!.isCyberMonday ? <Trans id="Cyber Monday" /> : <Trans id="Black Friday" />;
 }
 
 export function CouponCodeCopyButton({ code }: { code: string }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [isCopied, setIsCopied] = useState(false);
   useEffect(() => {
     if (!isCopied) return;
@@ -67,29 +50,26 @@ export function CouponCodeCopyButton({ code }: { code: string }) {
       type="button"
       data-element-id="pricing-sale-copy-code-button"
       onClick={copyCouponCode}
-      aria-label={_({
-        id: "jbB6y5" /* Copy code {code} */,
-        values: {
-          code,
-        },
+      aria-label={translate("Copy code {code}", {
+        code,
       })}
       {...tooltip(
-        _(
+        translate(
           isCopied
             ? {
-                id: "6V3Ea3" /* Copied */,
+                id: "Copied",
               }
             : {
-                id: "oRH1PC" /* Copy code */,
+                id: "Copy code (coupon)",
               },
         ),
       )}
     >
       <CouponButtonLabel concealed={isCopied}>{code}</CouponButtonLabel>
       {isCopied ? (
-        <Text spanCols="start-1" spanRows="start-1" fontFamily="sans" aria-live="polite">
-          <Trans id="6V3Ea3" /* Copied */ />
-        </Text>
+        <span className="col-start-1 row-start-1 font-sans" aria-live="polite">
+          <Trans id="Copied" />
+        </span>
       ) : null}
     </PricingSaleCopyCodeButton>
   );

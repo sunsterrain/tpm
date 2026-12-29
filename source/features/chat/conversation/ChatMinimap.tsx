@@ -1,6 +1,9 @@
+import { type ComponentProps, type RefObject, useEffect, useMemo, useRef, useState } from "react";
+
+import { Field } from "../../../shared/ui/Field.tsx";
 import { ChatMinimapMessages } from "./ChatMinimapMessages.tsx";
 
-import { useDebouncedState } from "../../../shared/hooks/useDebouncedState.ts";
+import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.ts";
 
 import { ChatTitleRegeneration } from "../history/ChatTitleRegeneration.tsx";
 import { getMessageText } from "./messageText.ts";
@@ -8,12 +11,7 @@ import { getMessageText } from "./messageText.ts";
 import { useInstalledModels } from "../../models/useInstalledModels.ts";
 import { i18n } from "@lingui/core";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-
-import { ChatMinimapSearchInput, MinimapOverlay, MinimapPanel } from "./ChatMinimapElements.tsx";
 import type { Message } from "../../../shared/types";
-import type { RefObject } from "react";
 
 function highlightQuery(excerpt: string, query: string) {
   if (!query) return excerpt || "";
@@ -52,7 +50,7 @@ export function ChatMinimap({
   const divRef = useRef<any>(null);
   const onCloseRef = useRef(onClose);
   const [searchValue, setSearchValue] = useState("");
-  const debouncedState = useDebouncedState(searchValue, 300, "");
+  const debouncedState = useDebouncedValue(searchValue, 300, "");
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
@@ -127,19 +125,21 @@ export function ChatMinimap({
   return (
     <MinimapOverlay>
       <MinimapPanel ref={divRef}>
-        <Stack padding="2">
+        <div className="p-2">
           <ChatTitleRegeneration
             chatTitle={chatTitle}
             onRegenerateTitleClicked={onRegenerateTitleClicked}
           />
-        </Stack>
-        <Stack px="2" py="1">
-          <ChatMinimapSearchInput
+        </div>
+        <div className="px-2 py-1">
+          <Field
+            variant="outlined"
+            scale="wide"
+            className="rounded-lg"
+            layout="none"
             data-element-id="search-input"
             type="search"
-            placeholder={i18n._({
-              id: "BWF1kC" /* Search messages... */,
-            })}
+            placeholder={i18n._("Search messages...")}
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
             onKeyDownCapture={(event) => {
@@ -152,7 +152,7 @@ export function ChatMinimap({
             }}
             autoFocus={true}
           />
-        </Stack>
+        </div>
         <ChatMinimapMessages
           minimapItems={minimapItems}
           onMessageSelected={onMessageSelected}
@@ -162,5 +162,23 @@ export function ChatMinimap({
         />
       </MinimapPanel>
     </MinimapOverlay>
+  );
+}
+
+function MinimapOverlay(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-start justify-center fixed z-40 pointer-events-none inset-x-0 top-[54px] sm:inset-x-0 sm:top-14 sm:items-start"
+      {...props}
+    />
+  );
+}
+
+function MinimapPanel(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="ring-1 ring-slate-200 dark:ring-white/[15%] flex flex-col text-slate-900 dark:text-white bg-white dark:bg-[--main-dark-popup-color] p-2 rounded-xl overflow-hidden z-50 shadow-lg [--anchor-gap:1px] sm:absolute sm:end-2 sm:top-full pointer-events-auto w-[calc(100vw-2rem)] sm:w-80 focus:outline-none max-h-[calc(100vh-100px)]"
+      {...props}
+    />
   );
 }

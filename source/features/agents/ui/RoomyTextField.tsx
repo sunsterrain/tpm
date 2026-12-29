@@ -1,15 +1,14 @@
-import { Field } from "../../../shared/ui/Field.tsx";
-import type { FieldProps } from "../../../shared/ui/Field.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { Field, type FieldProps } from "../../../shared/ui/Field.tsx";
 
 export function RoomyTextField(props: FieldProps) {
   return (
     <Field
       variant="raisedLight"
       scale="roomy"
-      rounded="md"
       layout="animated"
-      focusLineDark="blue"
       {...props}
+      className={joinClassNames("rounded-md dark:focus:border-blue-500", props.className)}
     />
   );
 }

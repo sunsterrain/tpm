@@ -1,11 +1,11 @@
-import { Row } from "../../shared/ui/Row.tsx";
+import { type PopoverCardProps, PopoverCard } from "../../shared/ui/PopoverCard.tsx";
+
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.tsx";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.tsx";
 import { Popover } from "@headlessui/react";
 import { IconPopoverTrigger } from "../../shared/ui/buttons/IconPopoverTrigger.tsx";
 import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.tsx";
-import { McpConnectionMoreMenu } from "./McpConnectionAuthenticationElements.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import type { MouseEventHandler } from "react";
@@ -25,17 +25,15 @@ export function McpConnectionActions({
   disconnect,
   isDisconnecting,
 }: McpConnectionActionsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Row gap="2">
+    <div className="flex items-center gap-2">
       <SidebarThemedIconButton
         data-element-id="mcp-connection-refresh-button"
         onClick={connect}
         disabled={isConnecting || disabled}
         icon={RefreshIcon}
-        tooltipContent={_({
-          id: "sEw0Tv" /* Refresh connection */,
-        })}
+        tooltipContent={translate("Refresh connection")}
         size="medium"
         iconClassName={isConnecting && "animate-spin"}
         followSidebarTheme={false}
@@ -46,16 +44,14 @@ export function McpConnectionActions({
             <IconPopoverTrigger
               data-element-id="mcp-connection-more-button"
               variant="sidebarStrong"
-              mutedText="sidebarStrong"
+              className="disabled:text-neutral-500 dark:disabled:text-neutral-400"
               disabled={disabled}
-              aria-label={_({
-                id: "JcD7qf" /* More actions */,
-              })}
+              aria-label={translate("More actions")}
             >
-              <MoreVerticalIcon size="5" />
+              <MoreVerticalIcon className="w-5 h-5" />
             </IconPopoverTrigger>
             <McpConnectionMoreMenu data-element-id="mcp-connection-more-menu" anchor="bottom end">
-              <Stack px="1">
+              <div className="px-1">
                 <ConfirmationButton
                   data-element-id="mcp-connection-disconnect-button"
                   onConfirmed={() => {
@@ -63,36 +59,35 @@ export function McpConnectionActions({
                     close();
                   }}
                   disabled={isDisconnecting || disabled}
-                  layout="row"
-                  padding="md"
-                  tone="danger"
-                  hoverFill="danger"
-                  rounded="md"
-                  gap="2"
-                  fullWidth
-                  scale="sm"
-                  align="start"
-                  cursor={isDisconnecting || disabled ? "notAllowed" : undefined}
-                  opacity={isDisconnecting || disabled ? "half" : undefined}
+                  className={`flex items-center px-4 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md gap-2 w-full text-sm text-start ${isDisconnecting || disabled ? "cursor-not-allowed" : ""} ${isDisconnecting || disabled ? "opacity-50" : ""}`}
                 >
                   {isDisconnecting ? (
                     <>
-                      <RefreshIcon size="4" animate="spin" />
+                      <RefreshIcon className="w-4 h-4 animate-spin" />
                       <span>
-                        <Trans id="P1i39T" /* Disconnecting... */ />
+                        <Trans id="Disconnecting..." />
                       </span>
                     </>
                   ) : (
                     <span>
-                      <Trans id="-K0AvT" /* Disconnect */ />
+                      <Trans id="Disconnect" />
                     </span>
                   )}
                 </ConfirmationButton>
-              </Stack>
+              </div>
             </McpConnectionMoreMenu>
           </>
         )}
       </Popover>
-    </Row>
+    </div>
+  );
+}
+
+function McpConnectionMoreMenu(props: PopoverCardProps) {
+  return (
+    <PopoverCard
+      className="border border-slate-200 dark:border-slate-700 rounded-lg py-1 mt-2 z-[60] shadow-lg bg-white dark:bg-slate-800 min-w-[180px]"
+      {...props}
+    />
   );
 }

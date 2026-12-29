@@ -1,20 +1,11 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { ModelCapability } from "./ModelCapability.tsx";
 import { listModelFacts } from "./modelFacts.ts";
 import { ModelPricingDetails } from "./ModelPricingDetails.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import {
-  PricingGrid,
-  ModelFactValue,
-  CapabilityIconFrame,
-  JsonSourceGrid,
-} from "./ModelDetailsCardElements.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
+import { PricingGrid } from "./PricingGrid.tsx";
+
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import type { Model, Translate } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
@@ -44,15 +35,15 @@ export function ModelSpecifications({
   showMore,
 }: ModelSpecificationsProps) {
   return (
-    <Column gap="4">
+    <div className="flex flex-col gap-4">
       {listModelFacts(modelInfo, translate).map((item) => (
         <PricingGrid key={item.label}>
-          <Paragraph tone="body" spanCols="1">
-            {item.label}
-          </Paragraph>
-          <Box spanCols="2">
-            <ModelFactValue>{item.value}</ModelFactValue>
-          </Box>
+          <p className="text-slate-600 dark:text-slate-400 col-span-1">{item.label}</p>
+          <div className="col-span-2">
+            <p className="font-medium text-slate-900 dark:text-white break-words sm:break-normal">
+              {item.value}
+            </p>
+          </div>
         </PricingGrid>
       ))}
       {showModelPricing ? (
@@ -62,62 +53,50 @@ export function ModelSpecifications({
           translate={translate}
         />
       ) : null}
-      <Row gap="4" align="none">
-        <Paragraph tone="body" w="139px">
-          <Trans id="PpZkda" /* Features */ />
-        </Paragraph>
-        <ResponsiveGrid
-          columns={{
-            base: 2,
-            "@550": 3,
-          }}
-          gap={2}
-        >
+      <div className="flex gap-4">
+        <p className="text-slate-600 dark:text-slate-400 w-[139px]">
+          <Trans id="Features" />
+        </p>
+        <div className="grid grid-cols-2 @[550px]:grid-cols-3 gap-2">
           {capabilities!.map((capability) => (
             <ModelCapability key={capability.label} {...capability} translate={translate} />
           ))}
-        </ResponsiveGrid>
-      </Row>
+        </div>
+      </div>
       {providerToolDetails.length > 0 ? (
-        <Row gap="4" align="none">
-          <Paragraph tone="body" w="139px">
-            <Trans id="7rAV9D" /* Provider tools */ />
-          </Paragraph>
-          <WrappingRow gap="2">
+        <div className="flex gap-4">
+          <p className="text-slate-600 dark:text-slate-400 w-[139px]">
+            <Trans id="Provider tools" />
+          </p>
+          <div className="flex flex-wrap gap-2">
             {providerToolDetails.map((item) => (
-              <Row gap="2" cursor="default" key={item!.id}>
-                <CapabilityIconFrame>
-                  <Box as="img" src={item!.iconURL} alt={item!.name} box="3.5" invert="dark base" />
-                </CapabilityIconFrame>
-                <Text scale="sm" tone="strong">
-                  {item!.name}
-                </Text>
-              </Row>
+              <div className="flex items-center gap-2 cursor-default" key={item!.id}>
+                <span className="p-1 rounded-md bg-green-100 dark:bg-green-800">
+                  <img src={item!.iconURL} alt={item!.name} className="w-3.5 h-3.5 dark:invert" />
+                </span>
+                <span className="text-sm text-slate-900 dark:text-white">{item!.name}</span>
+              </div>
             ))}
-          </WrappingRow>
-        </Row>
+          </div>
+        </div>
       ) : null}
       {modelInfo.source || modelInfo.system ? null : (
-        <JsonSourceGrid>
-          <Paragraph tone="body" spanCols="1">
-            <Trans id="XDMosx" /* JSON source */ />
-          </Paragraph>
-          <Box spanCols="2">
+        <div className="grid grid-cols-3 gap-4 max-w-md w-full">
+          <p className="text-slate-600 dark:text-slate-400 col-span-1">
+            <Trans id="JSON source" />
+          </p>
+          <div className="col-span-2">
             <LinkButton
               data-element-id="models-detail-json-toggle-button"
               onClick={() => setShowMore(!showMore)}
               variant="linkAuto"
-              weight="semibold"
+              className="font-semibold"
             >
-              {showMore ? (
-                <Trans id="OSyEAt" /* Hide source */ />
-              ) : (
-                <Trans id="Y6SK9K" /* Show source */ />
-              )}
+              {showMore ? <Trans id="Hide source" /> : <Trans id="Show source" />}
             </LinkButton>
-          </Box>
-        </JsonSourceGrid>
+          </div>
+        </div>
       )}
-    </Column>
+    </div>
   );
 }

@@ -10,33 +10,14 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { LanguageOption } from "./LanguageOption.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+
 import { SmallGlobeIcon } from "../../shared/ui/icons/SmallGlobeIcon.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function LanguageButtonFrame(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="rowCenter"
-      gap="1.5"
-      transition="all"
-      scale="sm"
-      padding="mini"
-      cursor="default"
-      outlineOffset
-      ring
-      tone="white"
-      fill="whiteGlassStrong"
-      group
-      outlineColor="white"
-      outlineWidth="2"
-      minWidthNone
-      className="hover:bg-white/40"
+      className="rounded-md font-medium flex items-center justify-center gap-1.5 transition-all text-sm px-2 py-1 cursor-default focus-visible:outline-offset-2 focus-visible:outline text-white bg-white/20 group focus-visible:outline-white focus-visible:outline-2 min-w-0 hover:bg-white/40"
       {...props}
     />
   );
@@ -48,7 +29,7 @@ interface LanguageButtonProps {
 }
 
 export function LanguageButton({ languages, renderTrigger }: LanguageButtonProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
   const [pendingLocale, setPendingLocale] = useState<string | null>(null);
   const { enabledLanguages } = useChatRuntimeContext().serverHostConfig || {};
@@ -105,33 +86,22 @@ export function LanguageButton({ languages, renderTrigger }: LanguageButtonProps
           ) : (
             <SmallGlobeIcon aria-hidden="true" />
           )}
-          <Text lang={selectedLocaleOption?.locale} truncate>
+          <span lang={selectedLocaleOption?.locale} className="truncate">
             {selectedLocaleOption?.nativeName ||
               selectedLocaleOption?.name ||
-              _({
-                id: "vXIe7J" /* Language */,
-              })}
-          </Text>
+              translate("Language")}
+          </span>
         </LanguageButtonFrame>
       )}
       <AppDialog
         data-element-id="language-dialog"
         open={isOpen}
         setOpen={setOpen}
-        title={_({
-          id: "MHm_fc" /* Select Language */,
-        })}
+        title={translate("Select Language")}
         size="xl"
       >
-        <ContainerBox mt="5">
-          <ResponsiveGrid
-            columns={{
-              base: 1,
-              "@288": 2,
-              "@512": 3,
-            }}
-            gap={2}
-          >
+        <div className="@container mt-5">
+          <div className="grid grid-cols-1 @[288px]:grid-cols-2 @[512px]:grid-cols-3 gap-2">
             {visibleLocaleOptions.map(
               (language: { locale: string; name: string; nativeName: any }) => (
                 <LanguageOption
@@ -143,8 +113,8 @@ export function LanguageButton({ languages, renderTrigger }: LanguageButtonProps
                 />
               ),
             )}
-          </ResponsiveGrid>
-        </ContainerBox>
+          </div>
+        </div>
       </AppDialog>
     </>
   );

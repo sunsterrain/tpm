@@ -1,8 +1,7 @@
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-
 export function BingSearchIcon({ className }: { className: string }) {
   return (
-    <SvgIcon
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
       className={className}
       viewBox="-29.62167543756803 0.1 574.391675437568 799.8100000000002"
       width={1888}
@@ -91,6 +90,6 @@ export function BingSearchIcon({ className }: { className: string }) {
         fill="url(#d)"
         opacity=".15"
       />
-    </SvgIcon>
+    </svg>
   );
 }

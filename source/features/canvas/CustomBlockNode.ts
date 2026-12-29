@@ -1,9 +1,15 @@
-import { $applyNodeReplacement, $isRangeSelection, ElementNode } from "lexical";
+import {
+  $applyNodeReplacement,
+  $isRangeSelection,
+  ElementNode,
+  type LexicalUpdateJSON,
+  type SerializedElementNode,
+  type SerializedLexicalNode,
+} from "lexical";
 import { addClassNamesToElement, removeClassNamesFromElement } from "@lexical/utils";
 import { emptyCustomBlockData } from "./canvasHelpers.ts";
-import type { LexicalUpdateJSON, SerializedElementNode, SerializedLexicalNode } from "lexical";
 
-export function $createCustomBlockNode(ids = emptyCustomBlockData) {
+function $createCustomBlockNode(ids = emptyCustomBlockData) {
   return $applyNodeReplacement(new CustomBlockNode(ids));
 }
 

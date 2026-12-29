@@ -1,13 +1,15 @@
-import type { ContentPart, RequestUsage } from "../../../shared/types";
-import type { ModelResponseGenerator } from "./ModelResponseGenerator.ts";
 import type {
+  ContentPart,
+  RequestUsage,
   Attachment,
   Chat,
   Message,
   MessageThread,
   ToolCall,
   Model,
+  UsageRecord,
 } from "../../../shared/types";
+import type { ModelResponseGenerator } from "./ModelResponseGenerator.ts";
 import { toPositiveNumber } from "../../../shared/utils/toPositiveNumber.ts";
 import { setChatGenerating } from "./ChatGenerationEvents.ts";
 import {
@@ -21,7 +23,6 @@ import { trackVercelEvent } from "../../account/accountHelpers.ts";
 import { builtInModels } from "../../models/builtInModels.ts";
 import { CUSTOM_PROVIDER } from "../../providers/ProviderCatalog.ts";
 import EventEmitter from "eventemitter3";
-import type { UsageRecord } from "../../../shared/types";
 
 function getCaptureAttributionFromUrl({
   model,

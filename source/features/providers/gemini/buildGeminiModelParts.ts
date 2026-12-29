@@ -1,5 +1,7 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
 import type { ContentPart, Message, ToolCall } from "../../../shared/types";
 import { buildGeminiMessageParts, resolveMetaBlobText } from "./geminiMessageParts.ts";
 import {

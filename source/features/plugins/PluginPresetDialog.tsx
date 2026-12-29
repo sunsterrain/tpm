@@ -12,42 +12,6 @@ import { filterByTitleOrDescription } from "../../shared/utils/text.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Label } from "../../shared/ui/Label.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-
-function PresetDialogDescription(props: TextProps) {
-  return <Paragraph mt="2" layout="center" scale="sm" tone="soft" {...props} />;
-}
-
-function PluginPresetPluginList(props: StackProps) {
-  return (
-    <Box
-      line="slateGlass"
-      rounded="xl"
-      overflow="yAuto"
-      bordered
-      scrollbar
-      className="max-h-[45vh] divide-y divide-slate-100 dark:divide-white/5"
-      {...props}
-    />
-  );
-}
-
-function NoPluginsFoundSection(props: StackProps) {
-  return <Stack textSize="sm" textAlign="center" tone="soft" py="6" {...props} />;
-}
-
-function PluginPresetPluginItem(props: StackProps) {
-  return <Label layout="row" align="center" gap="3" px="3" py="2" cursor="pointer" {...props} />;
-}
 
 interface PluginPresetDialogProps {
   preset: any;
@@ -93,24 +57,14 @@ export function PluginPresetDialog({
       setOpen={onClose}
       size="lg"
       showCloseButton={false}
-      title={
-        isNewPreset
-          ? i18n._({
-              id: "08JbI8" /* New plugin preset */,
-            })
-          : i18n._({
-              id: "M5JYR6" /* Edit plugin preset */,
-            })
-      }
+      title={isNewPreset ? i18n._("New plugin preset") : i18n._("Edit plugin preset")}
     >
-      <PresetDialogDescription>
-        <Trans id="S6mBhI" /* Select plugins, skills, or MCPs for this preset. */ />
-      </PresetDialogDescription>
-      <Column
-        as="form"
+      <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
+        <Trans id="Select plugins, skills, or MCPs for this preset." />
+      </p>
+      <form
         data-element-id="plugin-preset-form"
-        mt="4"
-        gap="3"
+        className="flex flex-col mt-4 gap-3"
         onSubmit={(event) => {
           event.preventDefault();
           if (canSavePreset) {
@@ -120,11 +74,8 @@ export function PluginPresetDialog({
               pluginUUIDs,
             });
             toast.success(
-              i18n._({
-                id: "kr-qXe" /* Preset "{0}" saved */,
-                values: {
-                  0: presetTitle.trim(),
-                },
+              i18n._('Preset "{0}" saved', {
+                0: presetTitle.trim(),
               }),
             );
             onClose();
@@ -136,9 +87,7 @@ export function PluginPresetDialog({
           autoFocus={true}
           value={presetTitle}
           onChange={(event) => setPresetTitle(event.target.value)}
-          placeholder={i18n._({
-            id: "ppWQhV" /* Preset name, e.g. Research */,
-          })}
+          placeholder={i18n._("Preset name, e.g. Research")}
         />
         <SearchInput
           data-element-id="plugin-preset-search-input"
@@ -146,24 +95,24 @@ export function PluginPresetDialog({
           autoComplete="off"
           value={searchValue}
           onChange={(event) => setSearchValue(event.target.value)}
-          placeholder={i18n._({
-            id: "2nEemi" /* Search plugins, skills, MCP... */,
-          })}
+          placeholder={i18n._("Search plugins, skills, MCP...")}
         />
-        <PluginPresetPluginList data-element-id="plugin-preset-plugin-list">
+        <div
+          className="border-slate-200 dark:border-white/10 rounded-xl overflow-y-auto border custom-scrollbar max-h-[45vh] divide-y divide-slate-100 dark:divide-white/5"
+          data-element-id="plugin-preset-plugin-list"
+        >
           {sortedPlugins.length === 0 ? (
-            <NoPluginsFoundSection>
-              <Trans id="uLNH6C" /* No plugins found */ />
-            </NoPluginsFoundSection>
+            <div className="text-sm text-center text-slate-500 dark:text-slate-400 py-6">
+              <Trans id="No plugins found" />
+            </div>
           ) : null}
           {sortedPlugins.map((plugin) => {
             const isChecked = pluginUUIDs.includes(plugin.uuid);
             return (
-              <PluginPresetPluginItem
+              <label
+                className={`flex items-center gap-3 px-3 py-2 cursor-pointer ${isChecked ? "bg-blue-50 dark:bg-blue-500/10" : ""} ${isChecked ? "" : "hover:bg-slate-50 dark:hover:bg-white/5"}`}
                 data-element-id="plugin-preset-plugin-item"
                 data-element-key={plugin.uuid}
-                fill={isChecked ? "blue" : undefined}
-                hoverFill={isChecked ? undefined : "mist"}
                 key={plugin.uuid}
               >
                 <LabeledCheckbox
@@ -179,42 +128,33 @@ export function PluginPresetDialog({
                   }}
                 />
                 <PluginIcon plugin={plugin} size="size6" />
-                <Text truncate scale="sm" tone="strong">
+                <span className="truncate text-sm text-slate-900 dark:text-white">
                   {plugin.title}
-                </Text>
-              </PluginPresetPluginItem>
+                </span>
+              </label>
             );
           })}
-        </PluginPresetPluginList>
-        <SplitRow gap="2" pt="2">
-          <Box tone="soft" textSize="sm">
+        </div>
+        <div className="flex justify-between items-center gap-2 pt-2">
+          <div className="text-slate-500 dark:text-slate-400 text-sm">
             <Trans
-              id="R_3nkY"
-              /* {0} plugins selected */ values={{
+              id="{0, plural, one {# plugin selected} other {# plugins selected}}"
+              values={{
                 0: pluginUUIDs.length,
               }}
             />
-          </Box>
-          <Row gap="2">
+          </div>
+          <div className="flex items-center gap-2">
             {isNewPreset ? null : (
               <ConfirmationButton
                 data-element-id="plugin-preset-delete-button"
-                tone="danger"
-                rounded="xl"
-                weight="semibold"
-                scale="sm"
-                padding="narrow"
-                h="10"
-                className="hover:bg-red-50 dark:hover:bg-red-500/10"
-                defaultText={() => <Trans id="cnGeoo" /* Delete */ />}
+                className="text-red-600 dark:text-red-400 rounded-xl font-semibold text-sm px-3 h-10 hover:bg-red-50 dark:hover:bg-red-500/10"
+                defaultText={() => <Trans id="Delete" />}
                 onConfirmed={() => {
                   onDelete(preset.id);
                   toast.success(
-                    i18n._({
-                      id: "ZYqZpv" /* Preset "{0}" deleted */,
-                      values: {
-                        0: preset.title,
-                      },
+                    i18n._('Preset "{0}" deleted', {
+                      0: preset.title,
                     }),
                   );
                   onClose();
@@ -226,18 +166,18 @@ export function PluginPresetDialog({
               theme="light-slate"
               onClick={onClose}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ThemedButton>
             <ThemedButton
               data-element-id="plugin-preset-save-button"
               type="submit"
               disabled={!canSavePreset}
             >
-              <Trans id="tfDRzk" /* Save */ />
+              <Trans id="Save" />
             </ThemedButton>
-          </Row>
-        </SplitRow>
-      </Column>
+          </div>
+        </div>
+      </form>
     </AppDialog>
   );
 }

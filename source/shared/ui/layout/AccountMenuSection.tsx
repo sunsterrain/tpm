@@ -1,6 +1,5 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function AccountMenuSection(props: StackProps) {
-  return <Stack textSize="sm" textAlign="start" pt="1" pb="1" {...props} />;
+export function AccountMenuSection(props: ComponentProps<"div">) {
+  return <div className="text-sm text-start pt-1 pb-1" {...props} />;
 }

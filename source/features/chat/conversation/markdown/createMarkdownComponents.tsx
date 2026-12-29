@@ -1,7 +1,5 @@
-import { Text } from "../../../../shared/ui/Text.tsx";
-import { Box } from "../../../../shared/ui/Box.tsx";
 import { DownloadDocumentIcon } from "../../../../shared/icons/DownloadDocumentIcon.tsx";
-import { topLevelDomains } from "./topLevelDomains.ts";
+import topLevelDomains from "tlds";
 import { CodeBlock, MermaidDiagram } from "../CodeBlock.tsx";
 import { ImageAltTextToggle } from "../ImageAltTextToggle.tsx";
 import { ImageContentBlock } from "../ImageContentBlock.tsx";
@@ -11,14 +9,9 @@ import {
 } from "../../../../shared/constants/ApplicationConstants.ts";
 import { AdminDomainCheck } from "../../../account/AdminDomainCheck.tsx";
 import { TableViewerDialog } from "../TableViewerDialog.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
+
 import { languages, Highlight } from "../Highlight.tsx";
-import {
-  CitationPill,
-  ColorSwatch,
-  DownloadPill,
-  InlineCodeText,
-} from "./createMarkdownComponentsElements.tsx";
+
 import type { ComponentProps, ReactNode } from "react";
 
 type LocalInput = Omit<
@@ -80,11 +73,11 @@ export const createMarkdownComponents = ({
         {children}
       </TableViewerDialog>
     ) : (
-      <Box overflow="auto" className="tm-table">
+      <div className="overflow-auto tm-table">
         <table className={className} {...rest}>
           {children}
         </table>
-      </Box>
+      </div>
     ),
   li({ node, inline, className, children, ...rest }: LiInput) {
     const domain = children && children[0];
@@ -96,7 +89,7 @@ export const createMarkdownComponents = ({
           .toLowerCase()
           .match(/^[a-z0-9]+([\-_\.]{1}[a-z0-9]+)*\.[a-z]{2,5}$/)
       ) {
-        const topLevelDomain = domain.trim().toUpperCase().split(".").slice(-1)[0];
+        const topLevelDomain = domain.trim().toLowerCase().split(".").slice(-1)[0];
         if (topLevelDomains.includes(topLevelDomain)) {
           items.push(<AdminDomainCheck domain={domain} key="check-domain" />);
         }
@@ -118,7 +111,7 @@ export const createMarkdownComponents = ({
         className={(className || "") + (items.length ? " group" : "")}
         {...rest}
         // @ts-expect-error the site puts this attribute on list items
-        ordered={(rest).ordered ? "true" : "false"}
+        ordered={rest.ordered ? "true" : "false"}
       >
         {children}
         {items}
@@ -134,16 +127,14 @@ export const createMarkdownComponents = ({
       return (
         <CitationPill data-source-indices={sourceIndices}>
           {indices.slice(0, 3).map((item, index) => (
-            <Box
-              as="img"
+            <img
               src={`https://www.google.com/s2/favicons?domain=${item}&sz=64`}
               alt={""}
-              box="3"
-              rounded="sm"
+              className="h-3 w-3 rounded-sm"
               key={index}
             />
           ))}
-          {indices.length > 3 ? <Text scale="tiny">+{indices.length - 3}</Text> : null}
+          {indices.length > 3 ? <span className="text-[10px]">+{indices.length - 3}</span> : null}
         </CitationPill>
       );
     }
@@ -153,7 +144,7 @@ export const createMarkdownComponents = ({
       );
       return (
         <DownloadPill data-file-index={fileIndex}>
-          <DownloadDocumentIcon size="3" />
+          <DownloadDocumentIcon className="w-3 h-3" />
         </DownloadPill>
       );
     }
@@ -215,9 +206,9 @@ export const createMarkdownComponents = ({
       const attachmentID = attachmentPrefix ? trimmed.slice(attachmentPrefix.length) : "";
       if (/^[A-Za-z0-9_-]+$/.test(attachmentID))
         return (
-          <Stack my="4">
+          <div className="my-4">
             <ImageContentBlock attachmentID={attachmentID} renderVideo={true} />
-          </Stack>
+          </div>
         );
     }
     return (
@@ -229,7 +220,15 @@ export const createMarkdownComponents = ({
   code({ node, inline, className, children, ...rest }: CodeInput) {
     const match = /language-(\w+)/.exec(className || "");
     const language = match ? match[1].toLowerCase() : "";
-    if (inline) return <InlineCodeText dir="ltr">{children}</InlineCodeText>;
+    if (inline)
+      return (
+        <code
+          className="border-gray-200 dark:border-gray-700 rounded px-1 bg-gray-100 border inline dark:bg-gray-900"
+          dir="ltr"
+        >
+          {children}
+        </code>
+      );
     const highlightLanguage = languages.includes(language) ? language : "text";
     return (
       <CodeBlock code={children![0]} language={language} showOpenInCodePen={showOpenInCodePen}>
@@ -249,3 +248,30 @@ export const createMarkdownComponents = ({
     );
   },
 });
+
+function ColorSwatch(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="h-4 w-4 inline-block rounded-md border border-gray-200 ms-1 m-0 align-middle"
+      {...props}
+    />
+  );
+}
+
+function CitationPill(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-blue-600 dark:text-blue-400 inline-flex items-center text-xs font-medium gap-0.5 rounded px-1 py-0.5 cursor-pointer align-middle mx-0.5 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 h-6"
+      {...props}
+    />
+  );
+}
+
+function DownloadPill(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-gray-600 dark:text-gray-300 inline-flex items-center bg-gray-100 dark:bg-gray-700 text-xs font-medium gap-1 rounded px-1.5 py-0.5 ms-2 cursor-pointer align-middle mx-0.5 h-6 hover:bg-gray-200 dark:hover:bg-gray-600"
+      {...props}
+    />
+  );
+}

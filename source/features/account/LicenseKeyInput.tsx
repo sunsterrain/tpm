@@ -25,12 +25,8 @@ export function LicenseKeyInput({
       data-element-id="settings-license-key-input"
       ref={inputRef}
       disabled={isActivating}
-      aria-label={CoreI18n._({
-        id: "x2eJEV" /* License key */,
-      })}
-      placeholder={CoreI18n._({
-        id: "j_jUA8" /* Enter your license key here */,
-      })}
+      aria-label={CoreI18n._("License key")}
+      placeholder={CoreI18n._("Enter your license key here")}
       value={licenseKey}
       onChange={(event) => onChange(event.target.value)}
       onKeyDown={(event) => {

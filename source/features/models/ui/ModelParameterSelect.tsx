@@ -6,8 +6,8 @@ export function ModelParameterSelect(props: FieldProps) {
     <SelectField
       variant="ringSlate"
       scale="selectRoomy"
-      rounded="lg"
       layout="borderless"
+      className="rounded-lg"
       {...props}
     />
   );

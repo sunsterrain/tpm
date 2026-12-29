@@ -1,8 +1,7 @@
-import type { Ref } from "react";
+import { type Ref, forwardRef, memo, useMemo, useState } from "react";
 import { MessageRowFrame } from "./MessageRowFrame.tsx";
 import { ChatStartDate } from "./ChatStartDate.tsx";
 import { StreamingTypingIndicator, isWritingText } from "./StreamingTypingIndicator.tsx";
-import { forwardRef, memo, useMemo, useState } from "react";
 import { useFontSize, useContentWidth } from "../../settings/appearancePreferences.ts";
 import { useCustomNumberMessagesToLoad } from "../chatPreferences.ts";
 import { hasTextContent } from "./MessageContent.tsx";

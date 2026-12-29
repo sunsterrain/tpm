@@ -1,9 +1,5 @@
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  UnableToCloneConversationSection,
-  CloningConversationCenteredActions,
-} from "./ChatWorkspaceElements.tsx";
+
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
@@ -30,21 +26,21 @@ export function ForkChatDialog({
       size="lg"
       showCloseButton={false}
     >
-      <Stack textAlign="center">
+      <div className="text-center">
         {forkError ? (
           <>
-            <UnableToCloneConversationSection>
-              <Trans id="jlkjMY" /* Unable to Clone Conversation */ />
-            </UnableToCloneConversationSection>
+            <div className="text-xl font-semibold mb-4 text-center">
+              <Trans id="Unable to Clone Conversation" />
+            </div>
             <div>
               <Trans
-                id="ofDolX"
-                /* There is an error while cloning the conversation. <0/>Please try again or contact support... */ components={{
+                id="There is an error while cloning the conversation. <0/>Please try again or contact support if the problem persists."
+                components={{
                   0: <br />,
                 }}
               />
             </div>
-            <Stack mt="5" mtSm="6">
+            <div className="mt-5 sm:mt-6">
               <ThemedButton
                 data-element-id="close-modal-button"
                 type="button"
@@ -54,29 +50,29 @@ export function ForkChatDialog({
                   setForkError(null);
                 }}
               >
-                <Trans id="yz7wBu" /* Close */ />
+                <Trans id="Close" />
               </ThemedButton>
-            </Stack>
+            </div>
           </>
         ) : (
           <>
-            <CloningConversationCenteredActions>
+            <div className="text-center flex items-center justify-center text-xl font-semibold mb-4 gap-4">
               <LoadingSpinner />
               <span>
-                <Trans id="WG6tc6" /* Cloning Conversation... */ />
+                <Trans id="Cloning Conversation..." />
               </span>
-            </CloningConversationCenteredActions>
+            </div>
             <div>
               <Trans
-                id="8jBuvz"
-                /* Preparing your new conversation from the current chat. <0/> This may take a moment. */ components={{
+                id="Preparing your new conversation from the current chat. <0/> This may take a moment."
+                components={{
                   0: <br />,
                 }}
               />
             </div>
           </>
         )}
-      </Stack>
+      </div>
     </AppDialog>
   );
 }

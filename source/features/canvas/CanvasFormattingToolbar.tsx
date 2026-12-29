@@ -15,12 +15,9 @@ import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link";
 import { $setBlocksType } from "@lexical/selection";
 import { getBlockTypeOptions } from "./canvasHelpers.ts";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-
-import { TextStyleCard } from "./CanvasFormattingToolbarElements.tsx";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { createToolbarActionGroups } from "./createToolbarActionGroups.ts";
-import type { ReactNode } from "react";
 
 /** Which button groups are in the overflow menu because the toolbar is too narrow for them. */
 function useHiddenToolbarGroups(divRef: { current: any }) {
@@ -57,7 +54,7 @@ export function CanvasFormattingToolbar({
   children,
 }: CanvasFormattingToolbarProps) {
   const [lexicalComposerContext] = useLexicalComposerContext();
-  const divRef = useRef<HTMLElement | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
   const hiddenActions = useHiddenToolbarGroups(divRef);
   const [blockType, setBlockType] = useState("paragraph");
   const [toolbarState, setToolbarState] = useState<Record<string, any>>({});
@@ -156,7 +153,7 @@ export function CanvasFormattingToolbar({
   });
   const blockTypeOptions = getBlockTypeOptions();
   return (
-    <TextStyleCard ref={divRef} name="editor-toolbar">
+    <div className="@container/editor-toolbar flex flex-col gap-2 min-w-0 py-2" ref={divRef}>
       <CanvasFormattingActions
         disabled={disabled}
         blockTypeOptions={blockTypeOptions}
@@ -180,6 +177,6 @@ export function CanvasFormattingToolbar({
           linkError={linkError}
         />
       ) : null}
-    </TextStyleCard>
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+import { type ComponentProps, useState } from "react";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { CloudStoragePlanCard } from "./CloudStoragePlanCard.tsx";
 
@@ -12,13 +13,8 @@ import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
 
-import { useState } from "react";
-
-import { Text } from "../../shared/ui/Text.tsx";
-
 import { SettingsSectionSummaryLine } from "./ui/SettingsSectionSummaryLine.tsx";
 import { SummaryChevron } from "./ui/SummaryChevron.tsx";
-import { StorageUpgradeDetails } from "./CloudStoragePlansElements.tsx";
 
 export function CloudStoragePlans({ showExpandControl = true }: { showExpandControl?: boolean }) {
   const { i18n }: any = useLingui();
@@ -55,12 +51,12 @@ export function CloudStoragePlans({ showExpandControl = true }: { showExpandCont
             const localeDateString = date.toLocaleDateString(resolveI18nLocale(i18n), {
               dateStyle: "long",
             });
-            return i18n._({
-              id: "KgVhl3" /* Your Stripe Cloud plan ends on {stripeEndDate}. You can buy storage here after that. */,
-              values: {
+            return i18n._(
+              "Your Stripe Cloud plan ends on {stripeEndDate}. You can buy storage here after that.",
+              {
                 stripeEndDate: localeDateString,
               },
-            });
+            );
           }
           return (
             handleI18nMessage({
@@ -110,15 +106,24 @@ export function CloudStoragePlans({ showExpandControl = true }: { showExpandCont
       open={isStorageUpgradeDetailsOpen}
       onToggle={(event: any) => setIsStorageUpgradeDetailsOpen(event.target.open)}
     >
-      <SettingsSectionSummaryLine px="4" py="4">
-        <Text leading="none" scale="base" weight="medium">
-          <Trans id="ZuDIxL" /* Storage Upgrade */ />
-        </Text>
+      <SettingsSectionSummaryLine className="px-4 py-4">
+        <span className="leading-none text-base font-medium">
+          <Trans id="Storage Upgrade" />
+        </span>
         <SummaryChevron />
       </SettingsSectionSummaryLine>
       {planCard}
     </StorageUpgradeDetails>
   ) : (
     planCard
+  );
+}
+
+function StorageUpgradeDetails(props: ComponentProps<"details">) {
+  return (
+    <details
+      className="no-marker group scroll-mt-20 gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl w-full"
+      {...props}
+    />
   );
 }

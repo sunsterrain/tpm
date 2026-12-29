@@ -2,14 +2,12 @@ import type { Passkey } from "../../shared/types";
 import { useLingui, Trans } from "@lingui/react";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { TermLabel } from "./ui/TermLabel.tsx";
 import { TermValue } from "./ui/TermValue.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { Button } from "../../shared/ui/Button.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { List } from "../../shared/ui/List.tsx";
+
 import { SecuritySettingRow } from "./ui/SecuritySettingRow.tsx";
 import type { MouseEventHandler } from "react";
 
@@ -36,7 +34,7 @@ export function PasskeyManagement({
   onRename,
   onRemove,
 }: PasskeyManagementProps) {
-  const { i18n, _ }: any = useLingui();
+  const { i18n, _: translate }: any = useLingui();
   const registeredPasskeys = passkeys.items || [];
   const hasReachedLimit = registeredPasskeys.length >= passkeys.max;
   const showEmptyState = registeredPasskeys.length === 0 && canUsePasskeysHere;
@@ -46,152 +44,145 @@ export function PasskeyManagement({
   if (canUsePasskeysHere) {
     if (passkeys.canAddHere) {
       if (hasReachedLimit) {
-        addPasskeyHint = _({
-          id: "0pSIGv" /* You can have up to {max} passkeys. Remove one to add another. */,
-          values: {
+        addPasskeyHint = translate(
+          "You can have up to {max} passkeys. Remove one to add another.",
+          {
             max: passkeys.max,
           },
-        });
+        );
       }
     } else {
-      addPasskeyHint = _({
-        id: "xSylY_" /* Passkeys can't be added at this web address. Ask your workspace admin which address to use... */,
-      });
+      addPasskeyHint = translate(
+        "Passkeys can't be added at this web address. Ask your workspace admin which address to use.",
+      );
     }
   } else {
-    addPasskeyHint = _({
-      id: "YjvhJv" /* Passkeys can't be added here. Open your workspace in Chrome, Safari, Edge or Firefox to ad... */,
-    });
+    addPasskeyHint = translate(
+      "Passkeys can't be added here. Open your workspace in Chrome, Safari, Edge or Firefox to add one.",
+    );
   }
   return (
-    <Stack data-element-id="user-security-passkeys" py="3">
+    <div data-element-id="user-security-passkeys" className="py-3">
       <TermLabel>
-        <Trans id="UZKLEA" /* Passkeys */ />
+        <Trans id="Passkeys" />
       </TermLabel>
       <TermValue>
         {showEmptyState ? (
           <p>
-            <Trans
-              id="tEyAdG" /* When you log in, use your fingerprint, face or screen lock instead of a code from your aut... */
-            />
+            <Trans id="When you log in, use your fingerprint, face or screen lock instead of a code from your authenticator app." />
           </p>
         ) : null}
         {registeredPasskeys.length > 0 ? (
-          <List data-element-id="user-security-passkey-list" divide="glass">
+          <ul
+            data-element-id="user-security-passkey-list"
+            className="divide-y divide-slate-200 dark:divide-white/10"
+          >
             {registeredPasskeys.map((item) => (
               <SecuritySettingRow
                 as="li"
                 data-element-id="user-security-passkey-item"
                 data-element-key={item.id}
-                py="2.5"
+                className="py-2.5"
                 key={item.id}
               >
-                <Stack minZero grow>
-                  <Box title={item.name} tone="strong" breakWords lineClamp="2">
+                <div className="min-w-0 flex-1">
+                  <div
+                    title={item.name}
+                    className="text-slate-900 dark:text-white break-words line-clamp-2"
+                  >
                     {item.name}
-                  </Box>
+                  </div>
                   <div>
                     {item.lastUsedAt ? (
                       <Trans
-                        id="13frX3"
-                        /* Added {0} · last used {1} */ values={{
+                        id="Added {0} · last used {1}"
+                        values={{
                           0: formatDate(item.createdAt),
                           1: formatDate(item.lastUsedAt),
                         }}
                       />
                     ) : (
                       <Trans
-                        id="phr7Gl"
-                        /* Added {0} · not used yet */ values={{
+                        id="Added {0} · not used yet"
+                        values={{
                           0: formatDate(item.createdAt),
                         }}
                       />
                     )}
                   </div>
                   {item.canSignIn === false ? (
-                    <Box
+                    <div
                       data-element-id="user-security-passkey-readd-hint"
                       data-element-key={item.id}
-                      breakWords
+                      className="break-words"
                     >
-                      <Trans
-                        id="QssVEf" /* To sign in with this passkey without an email code, add a new passkey, then remove this on... */
-                      />
-                    </Box>
+                      <Trans id="To sign in with this passkey without an email code, add a new passkey, then remove this one." />
+                    </div>
                   ) : null}
                   {item.usableHere ? null : (
-                    <Box breakWords>
+                    <div className="break-words">
                       <Trans
-                        id="ZxKZCn"
-                        /* Works only at {0} */ values={{
+                        id="Works only at {0}"
+                        values={{
                           0: item.domain,
                         }}
                       />
-                    </Box>
+                    </div>
                   )}
-                </Stack>
-                <Row noShrink gap="4">
+                </div>
+                <div className="flex items-center shrink-0 gap-4">
                   <TextLinkButton
                     type="button"
                     data-element-id="user-security-passkey-rename-button"
                     data-element-key={item.id}
-                    aria-label={_({
-                      id: "0TnCvC" /* Rename {0} */,
-                      values: {
-                        0: item.name,
-                      },
+                    aria-label={translate("Rename {0}", {
+                      0: item.name,
                     })}
-                    py="2.5"
-                    my="-2.5"
+                    className="py-2.5 -my-2.5"
                     onClick={() => onRename(item)}
                   >
-                    <Trans id="2wxgft" /* Rename */ />
+                    <Trans id="Rename" />
                   </TextLinkButton>
                   {canRemove ? (
                     <Button
                       type="button"
                       data-element-id="user-security-passkey-remove-button"
                       data-element-key={item.id}
-                      aria-label={_({
-                        id: "w61W3L" /* Remove {0} */,
-                        values: {
-                          0: item.name,
-                        },
+                      aria-label={translate("Remove {0}", {
+                        0: item.name,
                       })}
                       variant="dangerLink"
-                      py="2.5"
-                      my="-2.5"
+                      className="py-2.5 -my-2.5"
                       onClick={() => onRemove(item)}
                     >
-                      <Trans id="t_YqKh" /* Remove */ />
+                      <Trans id="Remove" />
                     </Button>
                   ) : null}
-                </Row>
+                </div>
               </SecuritySettingRow>
             ))}
-          </List>
+          </ul>
         ) : null}
         {addPasskeyHint ? (
-          <Paragraph data-element-id="user-security-passkey-unavailable" mt="2" look="muted">
+          <p
+            data-element-id="user-security-passkey-unavailable"
+            className="mt-2 text-sm text-slate-600 dark:text-slate-400"
+          >
             {addPasskeyHint}
-          </Paragraph>
+          </p>
         ) : (
           <Button
             type="button"
             data-element-id="user-security-add-passkey-button"
-            layout="inlineRow"
-            gap="1"
-            py="2.5"
+            className="inline-flex items-center gap-1 py-2.5 mt-2 -mb-2.5"
             variant="textLink"
-            mt="2"
-            mb="-2.5"
             onClick={onAdd}
           >
-            <PlusIcon size="4" aria-hidden="true" />
-            <Trans id="Oa4IM-" /* Add a passkey */ />
+            <PlusIcon className="w-4 h-4" aria-hidden="true" />
+            <Trans id="Add a passkey" />
           </Button>
         )}
       </TermValue>
-    </Stack>
+    </div>
   );
 }

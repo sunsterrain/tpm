@@ -21,15 +21,13 @@ export function ImageSizeField({
     <ResettableParameterField
       parameterName="imageSize"
       elementIdPrefix="model-settings-image-size"
-      labelMessageId="eKU-46" /* Image resolution: {0} */
+      labelMessageId="Image resolution: {0}"
       value={imageSize}
       valueWhenEnabled={"1K"}
       readOnly={readOnly}
       onPatchModelParameters={onPatchModelParameters}
       hint={
-        <Trans
-          id="nT5uCQ" /* The resolution of generated images. Higher resolutions produce more detailed images but ma... */
-        />
+        <Trans id="The resolution of generated images. Higher resolutions produce more detailed images but may take longer to generate." />
       }
     >
       <ModelParameterSelect

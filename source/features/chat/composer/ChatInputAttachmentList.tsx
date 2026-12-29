@@ -1,47 +1,20 @@
-import { Box } from "../../../shared/ui/Box.tsx";
+import type { ComponentProps, Key } from "react";
 import {
   useWorkspaceOptions,
   useComposerModel,
   useComposerDraft,
 } from "./context/composerContexts.ts";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { renderAttachmentFile } from "./actions/renderAttachmentFile.tsx";
 import { InfoCircleIcon } from "../../../shared/icons/InfoCircleIcon.tsx";
 import { Trans } from "@lingui/react";
 import { WrappingAttachmentRow } from "../../../shared/ui/layout/WrappingAttachmentRow.tsx";
 import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { Key } from "react";
 
-function MessagesWillBeQueuedSection(props: StackProps) {
+function MessagesWillBeQueuedSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      ringLine="slate"
-      tone="strong"
-      fill="main"
-      layout="inline"
-      justify="start"
-      gap="2"
-      fullWidth
-      padding="3"
-      rounded="xl"
-      mb="2"
-      antialiased
-      className="ring-inset"
-      {...props}
-    />
-  );
-}
-
-function ChatInputQueueDisableButton(props: ButtonProps) {
-  return (
-    <Button
-      weight="semibold"
-      tone="red"
-      underlineOnHover
-      className="dark:text-red-500"
+    <div
+      className="ring-1 ring-slate-400 dark:ring-slate-600 text-slate-900 dark:text-white bg-white dark:bg-[--main-dark-color] inline-flex justify-start gap-2 w-full p-3 rounded-xl mb-2 antialiased ring-inset"
       {...props}
     />
   );
@@ -71,7 +44,7 @@ export function ChatInputAttachmentList() {
   } = useComposerDraft();
 
   return (
-    <Box inert={inert} opacity={inert ? "half" : undefined}>
+    <div inert={inert} className={inert ? "opacity-50" : ""}>
       {draftAttachments.length ? (
         <WrappingAttachmentRow data-element-id="chat-input-attachment-list">
           {draftAttachments.map(
@@ -107,30 +80,33 @@ export function ChatInputAttachmentList() {
       ) : null}
       {isMessageSplitEnabled && (draftContent || "").indexOf("\n----") > -1 ? (
         <MessagesWillBeQueuedSection>
-          <InfoCircleIcon size="5" shrinkNone />
-          <Column gap="1">
-            <Stack textSize="sm" weight="semibold" leading="5">
+          <InfoCircleIcon className="w-5 h-5 flex-shrink-0" />
+          <div className="flex flex-col gap-1">
+            <div className="text-sm font-semibold leading-5">
               <Trans
-                id="A8sVYP"
-                /* {0} messages will be queued */ values={{
+                id="{0, plural, one {# message will be queued} other {# messages will be queued}}"
+                values={{
                   0: splitQueuedContent(draftContent).queueItems?.length + 1 || 0,
                 }}
               />{" "}
-              <ChatInputQueueDisableButton
+              <Button
+                className="font-semibold text-red-600 hover:underline dark:text-red-500"
                 data-element-id="chat-input-queue-disable-button"
                 onClick={() => setIsMessageSplitEnabled(false)}
               >
-                (<Trans id="cO9-2L" /* Disable */ />)
-              </ChatInputQueueDisableButton>
-            </Stack>
-            <Stack textSize="sm" weight="normal" leading="5">
+                (<Trans id="Disable" />)
+              </Button>
+            </div>
+            <div className="text-sm font-normal leading-5">
               <Trans
-                id="7fH3I5" /* Tip: Use exactly 4 dashes "----" as the separator to queue more than one message in one go... */
+                id={
+                  'Tip: Use exactly 4 dashes "----" as the separator to queue more than one message in one go.'
+                }
               />
-            </Stack>
-          </Column>
+            </div>
+          </div>
         </MessagesWillBeQueuedSection>
       ) : null}
-    </Box>
+    </div>
   );
 }

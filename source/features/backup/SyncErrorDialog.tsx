@@ -1,18 +1,15 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { useLastDismissedSyncErrorAt } from "./syncPreferences.ts";
 import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.ts";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
 export function SyncErrorDialog({ onOpenSync }: { onOpenSync: () => void }) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
   const [lastDismissedSyncErrorAt, setLastDismissedSyncErrorAt] = useLastDismissedSyncErrorAt("");
   const { syncDetails, syncStats } = useSession();
@@ -35,9 +32,7 @@ export function SyncErrorDialog({ onOpenSync }: { onOpenSync: () => void }) {
   };
   const lastSyncTime = syncStats?.lastSyncAt
     ? new Date(syncStats.lastSyncAt).toLocaleString()
-    : _({
-        id: "eHLI7G" /* (never) */,
-      });
+    : translate("(never)");
   return (
     <AppDialog
       data-element-id="sync-error-dialog"
@@ -45,16 +40,16 @@ export function SyncErrorDialog({ onOpenSync }: { onOpenSync: () => void }) {
       setOpen={setIsOpen}
       showCloseButton={false}
     >
-      <DialogHeading>
-        <Text me="1">⚠️</Text>
+      <h2 className="text-center text-xl font-semibold">
+        <span className="me-1">⚠️</span>
         <span>
-          <Trans id="O7hKeS" /* You have unsynced changes */ />
+          <Trans id="You have unsynced changes" />
         </span>
-      </DialogHeading>
-      <Stack mt="4">
+      </h2>
+      <div className="mt-4">
         <Trans
-          id="CWC32N"
-          /* You have <0>{0} changes</0> that have not been synced to the cloud. Your last sync was {la... */ values={{
+          id="You have <0>{0} changes</0> that have not been synced to the cloud. Your last sync was {lastSyncTime} (<1>{1}</1>)."
+          values={{
             0: syncDetails?.pendingChangesCount,
             lastSyncTime,
             1: DateTimeFormatting(syncStats?.lastSyncAt, {
@@ -66,8 +61,8 @@ export function SyncErrorDialog({ onOpenSync }: { onOpenSync: () => void }) {
             1: <b />,
           }}
         />
-      </Stack>
-      <CenteredRow gap="2" mt="4">
+      </div>
+      <div className="flex items-center justify-center gap-2 mt-4">
         <ActionButton
           data-element-id="sync-error-open-sync-button"
           onClick={() => {
@@ -76,23 +71,23 @@ export function SyncErrorDialog({ onOpenSync }: { onOpenSync: () => void }) {
               onOpenSync();
             }, 300);
           }}
-          gap="2"
+          className="gap-2"
           padding="cozy"
         >
           <span>
-            <Trans id="0Zv01M" /* Open Backup & Sync */ />
+            <Trans id={"Open Backup & Sync"} />
           </span>
         </ActionButton>
         <LinkButton
           data-element-id="sync-error-dismiss-button"
           onClick={dismissSyncError}
-          padding="cozy"
+          className="px-3 py-2"
         >
           <span>
-            <Trans id="y_AqEB" /* Remind me later */ />
+            <Trans id="Remind me later" />
           </span>
         </LinkButton>
-      </CenteredRow>
+      </div>
     </AppDialog>
   );
 }

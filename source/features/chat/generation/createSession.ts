@@ -1,5 +1,10 @@
-import type { PluginSession } from "./ModelResponse.ts";
-import { sessions, destroySession, MAX_SESSIONS, scheduleExpiration } from "./ModelResponse.ts";
+import {
+  type PluginSession,
+  sessions,
+  destroySession,
+  MAX_SESSIONS,
+  scheduleExpiration,
+} from "./ModelResponse.ts";
 import { createPluginSandbox } from "./createPluginSandbox.ts";
 
 export function createSession({

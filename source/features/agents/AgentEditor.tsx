@@ -1,16 +1,12 @@
+import type { ComponentProps } from "react";
+
 import { AgentHeader } from "./editor/AgentHeader.tsx";
 import { AgentIdentity } from "./editor/AgentIdentity.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
+
 import { createAgentEditorRenderers } from "./editor/createAgentEditorRenderers.tsx";
 import { useAgentEditorState } from "./editor/useAgentEditorState.ts";
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  ChatExperienceGrid,
-  EditorBadgeLabel,
-  EditorSectionDivider,
-} from "./AgentEditorElements.tsx";
+
 import { AgentPreviewHeading } from "./editor/AgentPreviewHeading.tsx";
 import { AgentSettingsColumn } from "./editor/AgentSettingsColumn.tsx";
 
@@ -53,7 +49,7 @@ export function AgentEditor(editorOptions: any) {
     userCategories,
   });
   const {
-    _,
+    translate,
     handleSaveAgent,
     handleUpdate,
     closeIfConfirmed,
@@ -86,7 +82,7 @@ export function AgentEditor(editorOptions: any) {
     tags,
     textareaRef,
   } = editor;
-  const renderDivider = () => <EditorSectionDivider />;
+  const renderDivider = () => <span className="mb-2.5 w-full bg-gray-100 dark:bg-zinc-700 h-px" />;
   const renderBadgeLabel = (label: string | number | null) => (
     <EditorBadgeLabel>{label}</EditorBadgeLabel>
   );
@@ -95,18 +91,16 @@ export function AgentEditor(editorOptions: any) {
     assignedPlugins,
   });
   return (
-    <Stack fullHeight>
+    <div className="h-full">
       {showPreview ? <AgentPreviewHeading editor={editor} /> : null}
-      <Box
-        fullHeight
-        fill="white"
-        className={joinClassNames("dark:bg-transparent", editorClassName || "overflow-y-auto")}
+      <div
+        className={`h-full bg-white ${joinClassNames("dark:bg-transparent", editorClassName || "overflow-y-auto")}`}
       >
         <AgentHeader
           editorHeaderClassName={editorHeaderClassName}
           avatarURL={avatarURL}
           agentTitle={agentTitle}
-          _={_}
+          translate={translate}
           setPinned={setPinned}
           pinned={pinned}
           isExistingCharacter={isExistingCharacter}
@@ -121,16 +115,12 @@ export function AgentEditor(editorOptions: any) {
           handleSaveAgent={handleSaveAgent}
           closeIfConfirmed={closeIfConfirmed}
         />
-        <ContainerBox>
-          <ChatExperienceGrid
-            columns={{
-              "@700": 2,
-            }}
-          >
+        <div className="@container">
+          <div className="grid @[700px]:grid-cols-2 @[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0">
             <AgentIdentity
               agentEditorRenderers={agentEditorRenderers}
               inputRef={inputRef}
-              _={_}
+              translate={translate}
               handleKeyDown={handleKeyDown}
               agentTitle={agentTitle}
               setAgentTitle={setAgentTitle}
@@ -167,9 +157,18 @@ export function AgentEditor(editorOptions: any) {
               editor={editor}
               editorOptions={editorOptions}
             />
-          </ChatExperienceGrid>
-        </ContainerBox>
-      </Box>
-    </Stack>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EditorBadgeLabel(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-gray-600 dark:text-gray-300 inline-flex items-center text-xs font-medium rounded-md px-2 py-0.5 ms-1 sm:ms-2 bg-gray-500/10 dark:bg-gray-700"
+      {...props}
+    />
   );
 }

@@ -1,5 +1,4 @@
 import { StrokePath } from "../ui/StrokePath.tsx";
-import { SvgIcon } from "../ui/SvgIcon.tsx";
 
 interface LightbulbIconProps {
   fill?: any;
@@ -15,7 +14,13 @@ export function LightbulbIcon(props: LightbulbIconProps) {
   const width = props.width || "1em";
   const height = props.height || "1em";
   return (
-    <SvgIcon className={props.className} height={height} width={width} viewBox="0 0 18 18">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={props.className}
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+    >
       <g fill={fill}>
         <line
           fill="none"
@@ -33,6 +38,6 @@ export function LightbulbIcon(props: LightbulbIconProps) {
           stroke={fill}
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

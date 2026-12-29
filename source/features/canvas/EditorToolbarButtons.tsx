@@ -1,9 +1,9 @@
 import type { Prompt } from "../../shared/types";
-import { RewriteSection } from "./EditorToolbarElements.tsx";
+
 import { CanvasFormattingToolbar } from "./CanvasFormattingToolbar.tsx";
 import { i18n } from "@lingui/core";
 import { CanvasRewriteActions } from "./CanvasRewriteActions.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ToolbarFormatButton } from "./ToolbarFormatButton.tsx";
 import { UNDO_COMMAND, REDO_COMMAND } from "lexical";
 import { ReplyIcon } from "../../shared/icons/ReplyIcon.tsx";
@@ -63,9 +63,7 @@ export function EditorToolbarButtons({
             onRewrite
               ? [
                   {
-                    label: i18n._({
-                      id: "HLaotW" /* Rewrite */,
-                    }),
+                    label: i18n._("Rewrite"),
                     onClick: () => requestRewrite(),
                   },
                   ...toolbarActions.map((item) => ({
@@ -76,9 +74,7 @@ export function EditorToolbarButtons({
                       }),
                   })),
                   {
-                    label: i18n._({
-                      id: "9oAIYm" /* Enter your prompt */,
-                    }),
+                    label: i18n._("Enter your prompt"),
                     onClick: () =>
                       setRewriteTarget({
                         fullyRewrite: true,
@@ -108,11 +104,9 @@ export function EditorToolbarButtons({
             ) : null)!
           }
         >
-          <Row noShrink>
+          <div className="flex items-center shrink-0">
             <ToolbarFormatButton
-              label={i18n._({
-                id: "hgNOt7" /* Undo changes */,
-              })}
+              label={i18n._("Undo changes")}
               disabled={loading}
               onClick={() => {
                 if (isRaw) {
@@ -122,12 +116,10 @@ export function EditorToolbarButtons({
                 }
               }}
             >
-              <ReplyIcon size="4" />
+              <ReplyIcon className="w-4 h-4" />
             </ToolbarFormatButton>
             <ToolbarFormatButton
-              label={i18n._({
-                id: "lJLwnC" /* Redo changes */,
-              })}
+              label={i18n._("Redo changes")}
               disabled={loading}
               onClick={() => {
                 if (isRaw) {
@@ -137,9 +129,9 @@ export function EditorToolbarButtons({
                 }
               }}
             >
-              <ReplyIcon size="4" className="-scale-x-100" />
+              <ReplyIcon className="w-4 h-4 -scale-x-100" />
             </ToolbarFormatButton>
-          </Row>
+          </div>
           <EditorOptionsMenu
             onToggleEditor={onToggleEditor}
             loading={loading}
@@ -151,7 +143,7 @@ export function EditorToolbarButtons({
         </CanvasFormattingToolbar>
       </EditorToolbarArea>
       {rewriteTarget ? (
-        <Row position="absolute" edges="all" py="2">
+        <div className="flex items-center absolute inset-0 py-2">
           <CanvasCustomPromptForm
             onSubmit={(event) => {
               requestRewrite({
@@ -162,8 +154,17 @@ export function EditorToolbarButtons({
             }}
             onCancel={() => setRewriteTarget(null)}
           />
-        </Row>
+        </div>
       ) : null}
     </RewriteSection>
+  );
+}
+
+function RewriteSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col bg-white dark:bg-zinc-900 justify-center relative border-b border-gray-200 min-h-[44px]"
+      {...props}
+    />
   );
 }

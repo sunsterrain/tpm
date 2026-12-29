@@ -1,4 +1,4 @@
-import type { ChatFeatures } from "../../chatFeatures.ts";
+import { type ChatFeatures, isChatFeatureEnabled } from "../../chatFeatures.ts";
 import type { ChatController } from "../../generation/ChatController.ts";
 import type { Agent } from "../../../../shared/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -26,7 +26,6 @@ import { getMessageText } from "../../conversation/messageText.ts";
 import { chatTitlePrompt } from "../../generation/prompts.ts";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../../history/chatList.ts";
 import { DEFAULT_QUEUE_DELAY_SECONDS } from "../../generation/requestPreparation.ts";
-import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import { DEFAULT_HIDDEN_COMPOSER_ACTIONS } from "../../chatActions.tsx";
 import { useChatModel } from "./useChatModel.ts";
 import { useDraftAttachments } from "./useDraftAttachments.ts";

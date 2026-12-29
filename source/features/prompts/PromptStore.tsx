@@ -1,4 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
+
 import { PromptStoreBulkActions } from "./PromptStoreBulkActions.tsx";
 import { PromptStoreResults } from "./PromptStoreResults.tsx";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.tsx";
@@ -11,13 +12,10 @@ import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useMemo, useState } from "react";
 import { TagFilterMenuButton } from "./TagFilterMenuButton.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 
 import { SearchBarFrame } from "../../shared/ui/layout/SearchBarFrame.tsx";
 import { SearchFieldIcon } from "../../shared/ui/icons/SearchFieldIcon.tsx";
 import { StoreFilterLink } from "../../shared/ui/buttons/StoreFilterLink.tsx";
-import { PromptStoreSearchInput } from "./PromptStoreElements.tsx";
 
 export function PromptStore({ onSelected }: { onSelected: (event: string[]) => void }) {
   const { i18n } = useLingui();
@@ -50,7 +48,7 @@ export function PromptStore({ onSelected }: { onSelected: (event: string[]) => v
   const [selectedPromptIDs, setSelectedPromptIDs] = useState<string[]>([]);
   const [isSelectingMultiple, setIsSelectingMultiple] = useState(false);
   return (
-    <Box space="6" minHeight="450px">
+    <div className="space-y-6 min-h-[450px]">
       {isSelectingMultiple ? (
         <PromptStoreBulkActions
           selectedPromptIDs={selectedPromptIDs}
@@ -60,23 +58,21 @@ export function PromptStore({ onSelected }: { onSelected: (event: string[]) => v
           setIsSelectingMultiple={setIsSelectingMultiple}
         />
       ) : (
-        <Stack layout="column" gap="3" gapSm="2" responsiveRow alignSm="center" justifySm="between">
+        <div className="flex flex-col gap-3 sm:gap-2 sm:flex-row sm:items-center sm:justify-between">
           <StoreFilterLink
             data-element-id="prompt-store-select-multiple-button"
             onClick={() => setIsSelectingMultiple(true)}
-            w="fit"
+            className="w-fit"
           >
-            <ChecklistIcon size="4" />
-            <Trans id="MZXtNc" /* Select multiple prompts */ />
+            <ChecklistIcon className="w-4 h-4" />
+            <Trans id="Select multiple prompts" />
           </StoreFilterLink>
-          <CenteredRow fullWidth wSm="fit" gap="2">
-            <SearchBarFrame fullWidth>
+          <div className="flex items-center justify-center w-full sm:w-fit gap-2">
+            <SearchBarFrame className="w-full">
               <PromptStoreSearchInput
                 data-element-id="prompt-store-search-input"
                 type="search"
-                placeholder={CoreI18n._({
-                  id: "z-mgCt" /* Search prompts... */,
-                })}
+                placeholder={CoreI18n._("Search prompts...")}
                 value={searchText}
                 onChange={(event) => setSearchText(event.target.value)}
               />
@@ -88,8 +84,8 @@ export function PromptStore({ onSelected }: { onSelected: (event: string[]) => v
               setTagsForFilter={setTagsForFilter}
               panelClassName="!w-64"
             />
-          </CenteredRow>
-        </Stack>
+          </div>
+        </div>
       )}
       <PromptStoreResults
         searchText={searchText}
@@ -99,6 +95,17 @@ export function PromptStore({ onSelected }: { onSelected: (event: string[]) => v
         setSelectedPromptIDs={setSelectedPromptIDs}
         onSelected={onSelected}
       />
-    </Box>
+    </div>
+  );
+}
+
+function PromptStoreSearchInput(props: FieldProps) {
+  return (
+    <Field
+      variant="soft10"
+      layout="filled"
+      className="rounded-xl w-full text-base ps-10 pe-2 h-full grow"
+      {...props}
+    />
   );
 }

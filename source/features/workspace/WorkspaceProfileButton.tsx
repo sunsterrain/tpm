@@ -1,5 +1,10 @@
-import { WorkspaceProfileImage } from "./WorkspaceProfileButtonElements.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { type PopoverTriggerProps, PopoverTrigger } from "../../shared/ui/PopoverTrigger.tsx";
+
+import { type PopoverCardProps, PopoverCard } from "../../shared/ui/PopoverCard.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+import { UserProfileImage } from "../account/UserProfileImage.tsx";
+
 import { SyncStatusIndicator } from "../backup/SyncStatusIndicator.tsx";
 import { SmallWarningTriangleIcon } from "../../shared/icons/SmallWarningTriangleIcon.tsx";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
@@ -11,14 +16,8 @@ import { Trans } from "@lingui/react";
 import { UserPanel } from "../account/UserPanel.tsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
 import { CenteredPopover } from "./ui/CenteredPopover.tsx";
-import {
-  ProfilePopoverCard,
-  ProfileWarningBadge,
-  WorkspaceProfileButtonFrame,
-  WorkspaceUserPanel,
-} from "./WorkspaceProfileButtonElements.tsx";
+
 import type { HostConfig, LicensePayload } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface WorkspaceProfileButtonProps {
   hostConfig: HostConfig;
@@ -59,35 +58,22 @@ export function WorkspaceProfileButton({
       {({ open }) => (
         <>
           <WorkspaceProfileButtonFrame
-            aria-label={i18n._({
-              id: "d8AZPW" /* Open User Profile */,
-            })}
+            aria-label={i18n._("Open User Profile")}
             data-element-id="workspace-profile-button"
-            fill={open ? "whiteGlass" : undefined}
-            column
-            focusRingBy="0"
-            hoverFill={resolvedSidebarTheme === "always-dark" ? "white" : "slate-900/15 | white/20"}
-            focusFill={
-              resolvedSidebarTheme === "always-dark" ? "white/20" : "slate-900/15 | white/20"
-            }
+            className={`flex-col focus:ring-0 ${open ? "bg-white/10" : ""} ${resolvedSidebarTheme === "always-dark" ? "hover:bg-white/20" : "hover:bg-slate-900/15 dark:hover:bg-white/20"} ${resolvedSidebarTheme === "always-dark" ? "focus:bg-white/20" : "focus:bg-slate-900/15 dark:focus:bg-white/20"}`}
           >
             {needsSyncAttention ? (
               <ProfileWarningBadge>
-                <SmallWarningTriangleIcon size="3" shown="inline" />
+                <SmallWarningTriangleIcon className="w-3 h-3 inline" />
               </ProfileWarningBadge>
             ) : null}
             <WorkspaceProfileImage small={small} />
             <ScreenReaderText>
-              <Trans id="WzMCru" /* User Profile */ />
+              <Trans id="User Profile" />
             </ScreenReaderText>
-            <Box
-              position="absolute"
-              bottom="1"
-              edges={small ? "end" : undefined}
-              end={small ? undefined : "1"}
-            >
+            <div className={`absolute bottom-1 ${small ? "end-0" : ""} ${small ? "" : "end-1"}`}>
               <SyncStatusIndicator />
-            </Box>
+            </div>
           </WorkspaceProfileButtonFrame>
           <WorkspaceUserPanel data-element-id="workspace-user-panel" anchor="top end">
             <ProfilePopoverCard
@@ -112,4 +98,52 @@ export function WorkspaceProfileButton({
       )}
     </CenteredPopover>
   );
+}
+
+function WorkspaceProfileButtonFrame(props: PopoverTriggerProps) {
+  return (
+    <PopoverTrigger
+      {...props}
+      className={joinClassNames(
+        "inline-flex items-center justify-center rounded-xl gap-1.5 transition-colors p-1 aspect-square cursor-default shrink-0 focus:outline-0",
+        props.className,
+      )}
+    />
+  );
+}
+
+function ProfileWarningBadge(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center gap-1 absolute rounded-sm text-xs font-semibold px-0.5 py-0.5 truncate cursor-default text-white end-0 transition-colors bg-red-700 hover:bg-red-600 top-1 md:top-0"
+      {...props}
+    />
+  );
+}
+
+function WorkspaceUserPanel(props: PopoverCardProps) {
+  return (
+    <PopoverCard
+      transition
+      className="transition data-[closed]:opacity-0 data-[enter]:ease-out data-[leave]:ease-in absolute z-[70] flex [--anchor-gap:24px] md:[--anchor-gap:10px] px-2 data-[closed]:translate-y-1 data-[enter]:duration-200 data-[leave]:duration-150"
+      {...props}
+    />
+  );
+}
+
+function ProfilePopoverCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="rounded-xl text-sm font-semibold border shadow-lg leading-6 w-screen border-white/20 md:w-[360px] shrink text-gray-900 ring-1 ring-gray-900/5"
+      {...props}
+    />
+  );
+}
+
+type WorkspaceProfileImageProps = Omit<ComponentProps<typeof UserProfileImage>, "small"> & {
+  small: boolean;
+};
+
+function WorkspaceProfileImage({ small, ...props }: WorkspaceProfileImageProps) {
+  return <UserProfileImage className={small ? "h-9 w-9 shrink-0" : ""} {...props} />;
 }

@@ -1,7 +1,6 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction, useRef, useCallback } from "react";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.ts";
 import { keyboardShortcuts } from "../../settings/settingsDefaults.ts";
-import { useRef, useCallback } from "react";
 import { trackVercelEvent } from "../../account/accountHelpers.ts";
 import { useKeyboardShortcut } from "../useKeyboardShortcut.ts";
 

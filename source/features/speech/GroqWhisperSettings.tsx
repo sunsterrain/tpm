@@ -1,13 +1,12 @@
 import { SpeechApiKeyField } from "./SpeechApiKeyField.tsx";
 import { WhisperPromptField } from "./WhisperPromptField.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { useGroqWhisperModel, useGroqWhisperPrompt, useGroqAPIKey } from "./speechPreferences.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
+
 import { TrailingLinkButton } from "./ui/TrailingLinkButton.tsx";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.tsx";
 
@@ -53,14 +52,14 @@ export function GroqWhisperSettings() {
   return (
     <>
       {groqAPIKey || chatRuntimeContext.serverHostConfig?.hasGroqAPIKey ? null : (
-        <Text as="div" scale="sm" tone="error">
-          <Trans id="ve-NlK" /* Please enter your Groq API key to start using Groq Whisper. */ />
-        </Text>
+        <div className="text-sm text-red-500">
+          <Trans id="Please enter your Groq API key to start using Groq Whisper." />
+        </div>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasGroqAPIKey && (
         <SpeechApiKeyField
-          space="2"
-          title={<Trans id="s6va97" /* Groq API Key */ />}
+          className="space-y-2"
+          title={<Trans id="Groq API Key" />}
           elementIdPrefix="settings-groq-whisper"
           registerUrl="https://console.groq.com/keys"
           apiKey={groqAPIKey}
@@ -70,9 +69,7 @@ export function GroqWhisperSettings() {
           errorMessage={errorMessage}
           isTestSuccessful={isTestSuccessful}
           billingNote={
-            <Trans
-              id="YCZmv6" /* Note: You pay for your own API usage directly to Groq. API requests to Groq are sent direc... */
-            />
+            <Trans id="Note: You pay for your own API usage directly to Groq. API requests to Groq are sent directly from your browser without any intermediate server. No one can see your chat content and audio. Enjoy your privacy!" />
           }
         />
       )}
@@ -80,31 +77,27 @@ export function GroqWhisperSettings() {
         data-element-id="settings-groq-whisper-advanced-button"
         onClick={() => setShowAdvanced(!showAdvanced)}
       >
-        {showAdvanced ? (
-          <Trans id="9aHqty" /* Hide Advanced Options */ />
-        ) : (
-          <Trans id="PUO6ed" /* Show Advanced Options */ />
-        )}
+        {showAdvanced ? <Trans id="Hide Advanced Options" /> : <Trans id="Show Advanced Options" />}
       </TrailingLinkButton>
       {showAdvanced && (
         <>
-          <Stack space="2">
-            <FieldLabel weight="semibold" fixed>
-              <Trans id="-bBKUL" /* Whisper Model: */ />
-            </FieldLabel>
+          <div className="space-y-2">
+            <label className="font-semibold shrink-0">
+              <Trans id="Whisper Model:" />
+            </label>
             <CompactSelectField
               data-element-id="settings-groq-whisper-model-select"
               id="groq-whisper-models"
-              lineColor="gray300"
+              className="border-gray-300"
               value={groqWhisperModel}
               onChange={(event) => setGroqWhisperModel(event.target.value)}
             >
               <option value="whisper-large-v3">Whisper large-v3</option>
               <option value="distil-whisper-large-v3-en">Distil-Whisper English</option>
             </CompactSelectField>
-          </Stack>
+          </div>
           <WhisperPromptField
-            label={<Trans id="YlQFre" /* Groq Whisper Prompt: */ />}
+            label={<Trans id="Groq Whisper Prompt:" />}
             elementId="settings-groq-whisper-prompt-input"
             guideElementId="settings-groq-whisper-prompt-guide-link"
             guideUrl="https://console.groq.com/docs/speech-text#prompting-guidelines"

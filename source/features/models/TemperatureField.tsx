@@ -1,6 +1,5 @@
 import { Trans } from "@lingui/react";
 import { ParameterSlider, ResettableParameterField } from "./ResettableParameterField.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 
 interface TemperatureFieldProps {
   temperature: number | null | undefined;
@@ -19,15 +18,13 @@ export function TemperatureField({
     <ResettableParameterField
       parameterName="temperature"
       elementIdPrefix="model-settings-temperature"
-      labelMessageId="r6Q6b1" /* Temperature: {0} */
+      labelMessageId="Temperature: {0}"
       value={temperature}
       valueWhenEnabled={1}
       readOnly={readOnly}
       onPatchModelParameters={onPatchModelParameters}
       hint={
-        <Trans
-          id="ScdGLq" /* Higher values like 0.8 will make the output more random, while lower values like 0.2 will... */
-        />
+        <Trans id="Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic." />
       }
     >
       <>
@@ -39,17 +36,17 @@ export function TemperatureField({
           defaultMax={2}
           onPatchModelParameters={onPatchModelParameters}
         />
-        <SplitRow weight="semibold" tone="body">
+        <div className="flex justify-between items-center font-semibold text-slate-600 dark:text-slate-400">
           <div>
-            <Trans id="6LWacs" /* Precise */ />
+            <Trans id="Precise" />
           </div>
           <div>
-            <Trans id="proQUv" /* Neutral */ />
+            <Trans id="Neutral" />
           </div>
           <div>
-            <Trans id="0xD_Jm" /* Creative */ />
+            <Trans id="Creative" />
           </div>
-        </SplitRow>
+        </div>
       </>
     </ResettableParameterField>
   );

@@ -1,5 +1,15 @@
-import { PluginCountBadge } from "./PluginsMenuElements.tsx";
-import { PluginsDropdown } from "./PluginsMenuElements.tsx";
+import { Menu } from "@headlessui/react";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import type {
+  ComponentProps,
+  Dispatch,
+  MouseEventHandler,
+  ReactNode,
+  RefObject,
+  SetStateAction,
+} from "react";
+import { type MenuPanelProps, MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+
 import { PluginPresetsPanel } from "./PluginPresetsPanel.tsx";
 
 import { PluginsMenuSearchBar } from "./PluginsMenuSearchBar.tsx";
@@ -13,17 +23,14 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { PluginPresetDialog } from "./PluginPresetDialog.tsx";
 
-import { Column } from "../../shared/ui/Column.tsx";
-
 import { PopTransition } from "../../shared/ui/PopTransition.tsx";
 import { HeaderMenuTrigger } from "../../shared/ui/buttons/HeaderMenuTrigger.tsx";
 import { MenuChevronDown } from "../../shared/ui/icons/MenuChevronDown.tsx";
 import { MenuEmptyNote } from "../../shared/ui/layout/MenuEmptyNote.tsx";
 
 import { MenuScrollSection } from "../../shared/ui/layout/MenuScrollSection.tsx";
-import { PluginsNavMenu } from "./PluginsMenuElements.tsx";
+
 import type { Plugin } from "../../shared/types";
-import type { Dispatch, MouseEventHandler, ReactNode, RefObject, SetStateAction } from "react";
 
 interface PluginsMenuProps {
   hidePluginsOnMobile: boolean | undefined;
@@ -117,9 +124,7 @@ export function PluginsMenu({
           />
           <HeaderMenuTrigger
             data-element-id="plugins-nav-menu-button"
-            aria-label={i18n._({
-              id: "QyQQ0D" /* Plugins and integrations */,
-            })}
+            aria-label={i18n._("Plugins and integrations")}
             variant={open ? "highlighted" : "toolbar"}
           >
             {activatePlugins && assignedPlugins?.length > 0 ? (
@@ -129,7 +134,7 @@ export function PluginsMenu({
             ) : (
               <>
                 <PluginCountBadge active={activatePlugins}>
-                  <ModularGridIcon size="4" tone="white" />
+                  <ModularGridIcon className="w-4 h-4 text-white" />
                 </PluginCountBadge>
               </>
             )}
@@ -147,16 +152,9 @@ export function PluginsMenu({
               data-element-id="plugins-nav-menu"
               modal={false}
               anchor="top start"
-              width="dialog"
-              height={
-                allPlugins.length > 7 && activatePlugins && allowModifyPlugins
-                  ? "modelList"
-                  : undefined
-              }
-              fullHeightAuto={!(allPlugins.length > 7 && activatePlugins && allowModifyPlugins)}
-              mxSm="0"
+              className={`w-[calc(100vw-2rem)] sm:w-[380px] sm:mx-0 ${allPlugins.length > 7 && activatePlugins && allowModifyPlugins ? "h-[calc(100vh-250px)]" : ""} ${!(allPlugins.length > 7 && activatePlugins && allowModifyPlugins) ? "h-auto" : ""}`}
             >
-              <Column tone="strong" fullHeight gap="2">
+              <div className="flex flex-col text-slate-900 dark:text-white h-full gap-2">
                 {activatePlugins && allowModifyPlugins ? (
                   <MenuScrollSection>
                     <PluginsMenuSearchBar
@@ -169,7 +167,7 @@ export function PluginsMenu({
                     />
                     {allPlugins.length === 0 ? (
                       <MenuEmptyNote>
-                        <Trans id="Eo6Lg5" /* No plugins available */ />
+                        <Trans id="No plugins available" />
                       </MenuEmptyNote>
                     ) : null}
                     <PluginPresetsPanel
@@ -198,11 +196,49 @@ export function PluginsMenu({
                   shortcuts={shortcuts}
                   setActivatePlugins={setActivatePlugins}
                 />
-              </Column>
+              </div>
             </PluginsNavMenu>
           </PopTransition>
         </>
       )}
     </PluginsDropdown>
+  );
+}
+
+function PluginsNavMenu(props: MenuPanelProps) {
+  return (
+    <MenuPanel
+      surface="popup"
+      {...props}
+      className={joinClassNames(
+        "[--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] absolute top-full rounded-[16px] p-2 [--anchor-gap:4px] z-50 sm:start-auto",
+        props.className,
+      )}
+    />
+  );
+}
+
+function PluginsDropdown({
+  hiddenOnMobile,
+  ...props
+}: Omit<ComponentProps<typeof Menu>, "hiddenOnMobile"> & { hiddenOnMobile: boolean | undefined }) {
+  return (
+    <Menu
+      as="div"
+      className={`sm:relative ${hiddenOnMobile ? "hidden sm:block" : ""}`}
+      {...props}
+    />
+  );
+}
+
+function PluginCountBadge({
+  active,
+  ...props
+}: Omit<ComponentProps<"span">, "active"> & { active: boolean }) {
+  return (
+    <span
+      className={`flex items-center rounded-full justify-center p-[4px] ${active ? "bg-blue-600" : "dark:bg-slate-400 bg-slate-900/50"}`}
+      {...props}
+    />
   );
 }

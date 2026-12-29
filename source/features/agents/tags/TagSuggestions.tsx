@@ -1,7 +1,4 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { TagInputSuggestionList } from "../PromptTagsInputElements.tsx";
-import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { ComponentProps, Dispatch, RefObject, SetStateAction } from "react";
 
 interface TagSuggestionsProps {
   ulRef: RefObject<any>;
@@ -35,16 +32,10 @@ export function TagSuggestions({
       role="listbox"
     >
       {items.map((item, index) => (
-        <Box
-          as="li"
+        <li
           data-element-id="tag-input-suggestion-item"
           data-element-key={item.id}
-          padding="2"
-          truncate
-          cursor="pointer"
-          tone={highlightedIndex === index ? "white" : undefined}
-          fill={highlightedIndex === index ? "blue-500" : undefined}
-          hoverFill={highlightedIndex === index ? undefined : "blue-100 | blue-900"}
+          className={`p-2 truncate cursor-pointer ${highlightedIndex === index ? "text-white" : ""} ${highlightedIndex === index ? "bg-blue-500" : ""} ${highlightedIndex === index ? "" : "hover:bg-blue-100 dark:hover:bg-blue-900"}`}
           onClick={() => {
             addTag(item);
             setShowSuggestions(false);
@@ -55,18 +46,12 @@ export function TagSuggestions({
           key={item.id}
         >
           {item.name}
-        </Box>
+        </li>
       ))}
       {canCreateTag && (
-        <Box
-          as="li"
+        <li
           data-element-id="tag-input-new-tag-item"
-          padding="2"
-          truncate
-          cursor="pointer"
-          tone={highlightedIndex === items.length ? "white" : undefined}
-          fill={highlightedIndex === items.length ? "blue-500" : undefined}
-          hoverFill={highlightedIndex === items.length ? undefined : "blue-100 | blue-900"}
+          className={`p-2 truncate cursor-pointer ${highlightedIndex === items.length ? "text-white" : ""} ${highlightedIndex === items.length ? "bg-blue-500" : ""} ${highlightedIndex === items.length ? "" : "hover:bg-blue-100 dark:hover:bg-blue-900"}`}
           onClick={() => {
             addTag(tagName);
             setShowSuggestions(false);
@@ -75,9 +60,18 @@ export function TagSuggestions({
           role="option"
           aria-selected={highlightedIndex === items.length}
         >
-          <Text opacity="70">{resolvedNewTagText}</Text> {tagName}
-        </Box>
+          <span className="opacity-70">{resolvedNewTagText}</span> {tagName}
+        </li>
       )}
     </TagInputSuggestionList>
+  );
+}
+
+function TagInputSuggestionList(props: ComponentProps<"ul">) {
+  return (
+    <ul
+      className="text-black dark:text-white border-gray-200 dark:border-gray-600 bg-white dark:bg-zinc-900 w-full absolute rounded-lg font-medium mt-1 overflow-hidden border z-10 start-0 shadow-lg overflow-y-auto top-full max-h-60"
+      {...props}
+    />
   );
 }

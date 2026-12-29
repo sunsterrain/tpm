@@ -1,5 +1,5 @@
 import { WhisperPromptField } from "./WhisperPromptField.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import {
   useAzureWhisperAPIKey,
   useAzureWhisperEndpoint,
@@ -10,16 +10,11 @@ import { dataUrlToFile } from "../attachments/AttachmentContentBuilders.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
+import { useState, type ReactNode } from "react";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { TrailingLinkButton } from "./ui/TrailingLinkButton.tsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.tsx";
-import type { ReactNode } from "react";
 
 interface AzureWhisperTextFieldProps {
   elementId: string;
@@ -41,11 +36,11 @@ function AzureWhisperTextField({
   disabled,
 }: AzureWhisperTextFieldProps) {
   return (
-    <Stack space="2">
-      <FieldLabel weight="semibold" fixed>
+    <div className="space-y-2">
+      <label className="font-semibold shrink-0">
         <span className={""}>{label}</span>:
-      </FieldLabel>
-      <CenteredRow gap="2">
+      </label>
+      <div className="flex items-center justify-center gap-2">
         <RaisedTextField
           data-element-id={elementId}
           type={type}
@@ -56,8 +51,8 @@ function AzureWhisperTextField({
           value={value}
           onChange={(event) => onValueChange(event.target.value)}
         />
-      </CenteredRow>
-    </Stack>
+      </div>
+    </div>
   );
 }
 
@@ -77,20 +72,12 @@ export function AzureWhisperSettings() {
     setIsTestSuccessful(false);
     setErrorMessage("");
     if (!azureWhisperEndpoint) {
-      setErrorMessage(
-        CoreI18n._({
-          id: "gZgzWU" /* Please enter the endpoint. */,
-        }),
-      );
+      setErrorMessage(CoreI18n._("Please enter the endpoint."));
       setIsSaving(false);
       return;
     }
     if (!azureWhisperEndpoint.startsWith("https://")) {
-      setErrorMessage(
-        CoreI18n._({
-          id: "9pywHz" /* The endpoint is invalid. */,
-        }),
-      );
+      setErrorMessage(CoreI18n._("The endpoint is invalid."));
       setIsSaving(false);
       return;
     }
@@ -131,19 +118,17 @@ export function AzureWhisperSettings() {
       {azureWhisperAPIKey ||
       azureWhisperEndpoint ||
       chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey ? null : (
-        <Text as="div" scale="sm" tone="error">
-          <Trans
-            id="RHJKj9" /* Please enter your API endpoint and API key to start using Azure Whisper. */
-          />
-        </Text>
+        <div className="text-sm text-red-500">
+          <Trans id="Please enter your API endpoint and API key to start using Azure Whisper." />
+        </div>
       )}
       {!chatRuntimeContext.serverHostConfig?.hasAzureWhisperAPIKey && (
         <>
-          <Stack space="3">
+          <div className="space-y-3">
             <AzureWhisperTextField
               elementId="settings-azure-whisper-endpoint-input"
               type="text"
-              label={<Trans id="DPli6Z" /* Azure Whisper API Endpoint */ />}
+              label={<Trans id="Azure Whisper API Endpoint" />}
               placeholder="https://..."
               value={azureWhisperEndpoint}
               onValueChange={setAzureWhisperEndpoint}
@@ -152,14 +137,14 @@ export function AzureWhisperSettings() {
             <AzureWhisperTextField
               elementId="settings-azure-whisper-api-key-input"
               type="password"
-              label={<Trans id="J58HQL" /* Azure Whisper API key */ />}
+              label={<Trans id="Azure Whisper API key" />}
               placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
               value={azureWhisperAPIKey}
               onValueChange={setAzureWhisperAPIKey}
               disabled={isSaving}
             />
-            <SplitRow align="start">
-              <TextLink
+            <div className="flex justify-between items-start">
+              <a
                 data-element-id="settings-azure-whisper-key-guide-link"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -167,56 +152,44 @@ export function AzureWhisperSettings() {
                   links?.getAzureWhisperKeyAndEndpointGuide ||
                   "https://docs.typingmind.com/voice-input-(speech-to-text)#0af46adca59748d5928a9f0de6729a82"
                 }
-                variant="link"
-                weight="medium"
+                className="hover:underline text-blue-500 font-medium"
               >
-                <Trans id="PI4HzG" /* How to get one? */ />
-              </TextLink>
+                <Trans id="How to get one?" />
+              </a>
               <ActionButton
                 data-element-id="settings-azure-whisper-check-key-button"
                 onClick={() => handleSave()}
                 type="submit"
                 disabled={isSaving}
-                gap="2"
-                shrinkNone
+                className="gap-2 flex-shrink-0"
               >
                 <span>
-                  <Trans id="hlKjs_" /* Check Key */ />
+                  <Trans id="Check Key" />
                 </span>
               </ActionButton>
-            </SplitRow>
-            {errorMessage ? (
-              <Text as="div" scale="sm" tone="error">
-                {errorMessage}
-              </Text>
-            ) : null}
+            </div>
+            {errorMessage ? <div className="text-sm text-red-500">{errorMessage}</div> : null}
             {isTestSuccessful ? (
-              <Text as="div" scale="sm" tone="successLight">
-                <Trans id="gMX609" /* 🎉 Awesome. API Key and API Endpoint are working! */ />
-              </Text>
+              <div className="text-sm text-green-500">
+                <Trans id="🎉 Awesome. API Key and API Endpoint are working!" />
+              </div>
             ) : null}
-          </Stack>
-          <Stack textSize="xs" tone="captionGray" my="4">
-            <Trans
-              id="743mE0" /* Note: You pay for your own API usage directly to Azure. API requests to Azure are sent dir... */
-            />
-          </Stack>
+          </div>
+          <div className="text-xs text-gray-500 my-4">
+            <Trans id="Note: You pay for your own API usage directly to Azure. API requests to Azure are sent directly from your browser without any intermediate server. No one can see your chat content and audio. Enjoy your privacy!" />
+          </div>
         </>
       )}
       <TrailingLinkButton
         data-element-id="settings-azure-whisper-advanced-button"
         onClick={() => setShowAdvanced(!showAdvanced)}
       >
-        {showAdvanced ? (
-          <Trans id="9aHqty" /* Hide Advanced Options */ />
-        ) : (
-          <Trans id="PUO6ed" /* Show Advanced Options */ />
-        )}
+        {showAdvanced ? <Trans id="Hide Advanced Options" /> : <Trans id="Show Advanced Options" />}
       </TrailingLinkButton>
       {showAdvanced && (
         <>
           <WhisperPromptField
-            label={<Trans id="FP3F7G" /* Azure Whisper Prompt: */ />}
+            label={<Trans id="Azure Whisper Prompt:" />}
             elementId="settings-azure-whisper-prompt-input"
             guideElementId="settings-azure-whisper-prompt-guide-link"
             guideUrl="https://platform.openai.com/docs/guides/speech-to-text/prompting"

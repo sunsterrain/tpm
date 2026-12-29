@@ -12,9 +12,6 @@ import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeForm
 
 import { Trans } from "@lingui/react";
 
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { Row } from "../../shared/ui/Row.tsx";
 import { DividedTable } from "../../shared/ui/common/DividedTable.tsx";
 
 import { DividedTableBody } from "./ui/DividedTableBody.tsx";
@@ -79,7 +76,7 @@ export function CloudFilesTable({
 }: CloudFilesTableProps) {
   return (
     <div>
-      <Stack overflow="auto">
+      <div className="overflow-auto">
         <DividedTable>
           <CloudFilesTableHeader
             isBusy={isBusy}
@@ -105,8 +102,7 @@ export function CloudFilesTable({
                     data-element-id="cloud-files-select-checkbox"
                     disabled={isBusy}
                     type="checkbox"
-                    centered
-                    disabledOpacity="50"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 disabled:opacity-50"
                     checked={selectedFiles[item.id]}
                     onChange={(event) => {
                       event.stopPropagation();
@@ -135,9 +131,9 @@ export function CloudFilesTable({
                     restoreFiles={restoreFiles}
                   />
                 ) : (
-                  <FileTableCell minWidth="80px">
-                    <Row justify="end">
-                      <Stack position="relative">
+                  <FileTableCell className="min-w-[80px]">
+                    <div className="flex items-center justify-end">
+                      <div className="relative">
                         {deletingFileID === item.id && (
                           <LoadingOverlay>
                             <LoadingSpinner />
@@ -146,8 +142,7 @@ export function CloudFilesTable({
                         <ConfirmationButton
                           data-element-id="cloud-files-delete-button"
                           variant="linkStrong"
-                          tone="danger"
-                          opacity={deletingFileID === item.id ? "none" : undefined}
+                          className={`text-red-600 dark:text-red-400 ${deletingFileID === item.id ? "opacity-0" : ""}`}
                           disabled={isBusy}
                           onConfirmed={async () => {
                             setDeletingFileID(item.id);
@@ -155,17 +150,17 @@ export function CloudFilesTable({
                             setDeletingFileID(null);
                           }}
                         >
-                          <Trans id="cnGeoo" /* Delete */ />
+                          <Trans id="Delete" />
                         </ConfirmationButton>
-                      </Stack>
-                    </Row>
+                      </div>
+                    </div>
                   </FileTableCell>
                 )}
               </SelectableTableRow>
             ))}
           </DividedTableBody>
         </DividedTable>
-      </Stack>
+      </div>
       <CloudFilesPagination
         pageIndex={pageIndex}
         totalCount={totalCount}

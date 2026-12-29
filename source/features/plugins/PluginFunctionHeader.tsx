@@ -12,9 +12,6 @@ import { McpConnectorSettings } from "./McpConnectorSettings.tsx";
 
 import { Trans } from "@lingui/react";
 
-import { Row } from "../../shared/ui/Row.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.tsx";
 import type { MouseEvent, MouseEventHandler } from "react";
 
@@ -41,12 +38,12 @@ export function PluginFunctionHeader({
   onDelete,
 }: PluginFunctionHeaderProps) {
   return (
-    <WrappingRow align="center" justify="between" gap="3">
-      <Row gap="3" minZero>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-3 min-w-0">
         <McpConnectorSettings type={type} />
         <TruncatedTitle>{name}</TruncatedTitle>
-      </Row>
-      <WrappingRow align="center" gap="2">
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
         {hasUnsavedChanges ? (
           <>
             <ConfirmationButton
@@ -54,67 +51,67 @@ export function PluginFunctionHeader({
               onConfirmed={onDiscard}
               confirmText={() => (
                 <ThemedButton
-                  icon={<CloseIcon size="4" />}
+                  icon={<CloseIcon className="w-4 h-4" />}
                   data-element-id="plugins-function-discard-confirm-button"
-                  text="sm"
+                  className="!text-sm"
                   as="span"
                   theme="light-slate"
                 >
-                  <Trans id="Aqw8Kb" /* Sure? */ />
+                  <Trans id="Sure?" />
                 </ThemedButton>
               )}
             >
               <ThemedButton
-                icon={<CloseIcon size="4" />}
+                icon={<CloseIcon className="w-4 h-4" />}
                 data-element-id="plugins-function-discard-initial-button"
-                text="sm"
+                className="!text-sm"
                 as="span"
                 theme="light-slate"
               >
-                <Trans id="3EbjfR" /* Discard changes */ />
+                <Trans id="Discard changes" />
               </ThemedButton>
             </ConfirmationButton>
             <ThemedButton
-              icon={<CheckIcon size="4" />}
+              icon={<CheckIcon className="w-4 h-4" />}
               data-element-id="plugins-function-save-button"
-              text="sm"
+              className="!text-sm"
               onClick={onSave}
             >
-              <Trans id="y3aU20" /* Save changes */ />
+              <Trans id="Save changes" />
             </ThemedButton>
           </>
         ) : (
           <>
             <NeutralButton
-              icon={<ChevronUpIcon size="4" />}
+              icon={<ChevronUpIcon className="w-4 h-4" />}
               data-element-id="plugins-function-collapse-button"
               type="button"
               onClick={onCollapse}
             >
-              <Trans id="H86f9p" /* Collapse */ />
+              <Trans id="Collapse" />
             </NeutralButton>
             {!canDelete ? null : (
               <DangerConfirmationButton
-                icon={<TrashIcon size="4" />}
+                icon={<TrashIcon className="w-4 h-4" />}
                 data-element-id="plugins-function-remove-button"
                 onConfirmed={() => {
                   onDelete();
                 }}
                 confirmText={() => (
                   <>
-                    <TrashIcon size="4" />
+                    <TrashIcon className="w-4 h-4" />
                     <span>
-                      <Trans id="Aqw8Kb" /* Sure? */ />
+                      <Trans id="Sure?" />
                     </span>
                   </>
                 )}
               >
-                <Trans id="t_YqKh" /* Remove */ />
+                <Trans id="Remove" />
               </DangerConfirmationButton>
             )}
           </>
         )}
-      </WrappingRow>
-    </WrappingRow>
+      </div>
+    </div>
   );
 }

@@ -6,7 +6,7 @@ import type {
   MessageThread,
   ModelBranch,
 } from "../../shared/types";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { getMessageText } from "../../features/chat/conversation/messageText.ts";
 
 /** The parts of a chat that hold its files; also given for chats that are not saved yet. */
@@ -20,7 +20,7 @@ export const BLOCK_SOURCE = {
 };
 
 export const createSearchRegex = (text: string) =>
-  RegExp(`(${Lodash.default.escapeRegExp(text.trim())})`, "iu");
+  RegExp(`(${lodash.escapeRegExp(text.trim())})`, "iu");
 
 export const matchesPattern = (chatTitle: string, searchRegex: RegExp) =>
   chatTitle.search(searchRegex) !== -1;

@@ -1,11 +1,10 @@
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
 import type { ReactNode } from "react";
 
 export function RangeEndLabels({ start, end }: { start: ReactNode; end: ReactNode }) {
   return (
-    <SplitRow tone="captionGray" textSize="xs">
+    <div className="flex justify-between items-center text-gray-500 text-xs">
       <div>{start}</div>
       <div>{end}</div>
-    </SplitRow>
+    </div>
   );
 }

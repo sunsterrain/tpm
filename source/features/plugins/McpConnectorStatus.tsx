@@ -1,10 +1,7 @@
-import { StatusLabel } from "./McpConnectorSetupElements.tsx";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
 
 interface McpConnectorStatusProps {
   isConnecting: boolean;
@@ -25,9 +22,9 @@ export function McpConnectorStatus({
 }: McpConnectorStatusProps) {
   return (
     <div className={""}>
-      <StatusLabel>
+      <label className="font-semibold text-sm flex items-center justify-start gap-2">
         <span>
-          <Trans id="uAQUqI" /* Status */ />
+          <Trans id="Status" />
         </span>
         <LinkButton
           data-element-id="mcp-setup-status-check-button"
@@ -39,42 +36,41 @@ export function McpConnectorStatus({
               });
             }
           }}
-          weight="semibold"
-          padding="iconMd"
+          className="font-semibold p-2"
         >
-          <Trans id="vVs0rW" /* Click to check */ />
+          <Trans id="Click to check" />
         </LinkButton>
-      </StatusLabel>
-      <Row justify="start" gap="2">
+      </label>
+      <div className="flex items-center justify-start gap-2">
         {isConnecting ? (
           <LoadingSpinner />
         ) : lastConnectorChecked ? (
           connectorCheckError ? (
-            <Box weight="semibold" tone="error">
+            <div className="font-semibold text-red-500">
               <Trans
-                id="HrLM4i"
-                /* Error: {connectorCheckError} */ values={{
+                id="Error: {connectorCheckError}"
+                values={{
                   connectorCheckError,
                 }}
               />
-            </Box>
+            </div>
           ) : (
-            <Box weight="semibold" tone="successLight">
-              <Trans id="ckH3fT" /* Ready */ />{" "}
+            <div className="font-semibold text-green-500">
+              <Trans id="Ready" />{" "}
               {lastConnectorChecked ? (
-                <Text tone="captionGray" scale="xs" weight="normal">
+                <span className="text-gray-500 text-xs font-normal">
                   <Trans
-                    id="Er13Wt"
-                    /* (Last checked: {lastCheckedTimeAgo}) */ values={{
+                    id="(Last checked: {lastCheckedTimeAgo})"
+                    values={{
                       lastCheckedTimeAgo,
                     }}
                   />
-                </Text>
+                </span>
               ) : null}
-            </Box>
+            </div>
           )
         ) : null}
-      </Row>
+      </div>
     </div>
   );
 }

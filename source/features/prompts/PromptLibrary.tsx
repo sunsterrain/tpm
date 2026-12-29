@@ -1,5 +1,6 @@
+import type { ComponentProps, ReactNode, Dispatch, SetStateAction } from "react";
+
 import type { Prompt } from "../../shared/types";
-import type { ReactNode } from "react";
 import { PromptCard } from "./PromptCard.tsx";
 import { PromptSearchInput } from "./PromptSearchInput.tsx";
 import { PromptStoreDialog } from "./PromptStoreDialog.tsx";
@@ -11,16 +12,9 @@ import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.tsx"
 import { EmptyPromptLibrary } from "./EmptyPromptLibrary.tsx";
 import { PromptEditor } from "./PromptEditor.tsx";
 import { Trans } from "@lingui/react";
-import { i18n as CoreI18n } from "@lingui/core";
+import { i18n as CoreI18n, type I18n } from "@lingui/core";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-hot-toast";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-
-import { NothingFoundForCard, WarningTriangleIconRow } from "./PromptLibraryElements.tsx";
-import type { I18n } from "@lingui/core";
-import type { Dispatch, SetStateAction } from "react";
 
 interface PromptLibraryProps {
   promptItem: Prompt | null;
@@ -98,9 +92,9 @@ export function PromptLibrary({
   localePromptStore,
 }: PromptLibraryProps) {
   return (
-    <ContainerBox overflow="yAuto" h="screen">
+    <div className="@container overflow-y-auto h-screen">
       {promptItem || isPromptEditorOpen ? null : (
-        <Stack padding="6" space="4" spaceSm="6">
+        <div className="p-6 space-y-4 sm:space-y-6">
           <PromptLibraryHeader
             showPrompts={showPrompts}
             allPrompts={allPrompts}
@@ -120,26 +114,26 @@ export function PromptLibrary({
             promptListLayout={promptListLayout}
           />
           {hasSystemPromptsForOnlyMembers && !user && (
-            <WarningTriangleIconRow>
-              <WarningTriangleIcon size="5" />
-              <Trans id="m1DS6L" /* Please login to see all available prompts */ />
-            </WarningTriangleIconRow>
+            <div className="flex items-center justify-center gap-2 text-red-500 rounded-lg p-4 bg-red-500/10 w-full">
+              <WarningTriangleIcon className="w-5 h-5" />
+              <Trans id="Please login to see all available prompts" />
+            </div>
           )}
           {showPrompts ? (
             allPrompts.length === 0 ? (
-              <CenteredRow h="70vh">
+              <div className="flex items-center justify-center h-[70vh]">
                 <EmptyPromptLibrary
                   canAddNew={true}
                   onAddClick={() => setIsPromptEditorOpen(true)}
                   canBrowse={canUseCommunityPrompts}
                   onBrowseClick={() => openPromptStore(true)}
                 />
-              </CenteredRow>
+              </div>
             ) : filterPrompts(taggedPrompts, searchText).length === 0 ? (
               <NothingFoundForCard>
                 <Trans
-                  id="dk-V_P"
-                  /* Nothing found for "{0}" */ values={{
+                  id={'Nothing found for "{0}"'}
+                  values={{
                     0: searchText || selectedTags.map((selectedTag) => selectedTag.name).join(", "),
                   }}
                 />
@@ -147,14 +141,8 @@ export function PromptLibrary({
             ) : null
           ) : null}
           {promptItem ? null : (
-            <Stack
-              layout="grid"
-              gap="4"
-              columns="1"
-              columnsAt1000={promptListLayout === "list" ? undefined : "3"}
-              columnsAt640={promptListLayout === "list" ? undefined : "2"}
-              columnsAt1400={promptListLayout === "list" ? undefined : "4"}
-              className="auto-rows-fr"
+            <div
+              className={`grid gap-4 grid-cols-1 auto-rows-fr ${promptListLayout === "list" ? "" : "@[1000px]:grid-cols-3"} ${promptListLayout === "list" ? "" : "@[640px]:grid-cols-2"} ${promptListLayout === "list" ? "" : "@[1400px]:grid-cols-4"}`}
             >
               {filterPrompts(sortPrompts(taggedPrompts, promptLibrarySortBy), searchText)
                 .filter((item) => item?.prompt)
@@ -172,9 +160,9 @@ export function PromptLibrary({
                     key={prompt.id}
                   />
                 ))}
-            </Stack>
+            </div>
           )}
-        </Stack>
+        </div>
       )}
       {promptItem || isPromptEditorOpen ? (
         <PromptEditor
@@ -245,14 +233,19 @@ export function PromptLibrary({
                 })),
             ]);
             scheduleSync();
-            toast.success(
-              CoreI18n._({
-                id: "tywOcg" /* Added to your prompt library */,
-              }),
-            );
+            toast.success(CoreI18n._("Added to your prompt library"));
           }}
         />
       ) : null}
-    </ContainerBox>
+    </div>
+  );
+}
+
+function NothingFoundForCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-gray-700 dark:text-gray-200 border-gray-300 dark:border-zinc-600 p-4 rounded-lg text-center border border-dashed"
+      {...props}
+    />
   );
 }

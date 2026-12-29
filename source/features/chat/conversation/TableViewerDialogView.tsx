@@ -1,4 +1,5 @@
-import { Box } from "../../../shared/ui/Box.tsx";
+import { type ComponentProps, type ReactNode, useCallback, useRef, useState } from "react";
+
 import { Button } from "../../../shared/ui/Button.tsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
 import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.tsx";
@@ -6,41 +7,24 @@ import { CheckIcon } from "../../../shared/icons/CheckIcon.tsx";
 import { useCopyTable } from "./tableViewerDialogHelpers.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { Transition, Dialog } from "@headlessui/react";
-import { useCallback, useRef, useState } from "react";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { FullScreenViewerPanel } from "../../../shared/ui/layout/FullScreenViewerPanel.tsx";
 import { ViewerDialogHeader } from "../../../shared/ui/layout/ViewerDialogHeader.tsx";
 import { ViewerDialogTitle } from "../../../shared/ui/text/ViewerDialogTitle.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { ReactNode } from "react";
 
-function TableViewerBackdropPanel(props: StackProps) {
+function TableViewerBackdropPanel(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="row"
-      grow
-      padding="2"
-      paddingSm="6"
-      minHeightZero
-      duration="200"
-      className="pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
+    <div
+      className="flex flex-1 p-2 sm:p-6 min-h-0 duration-200 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
       {...props}
     />
   );
 }
 
-function TableDocument(props: StackProps) {
+function TableDocument(props: ComponentProps<"div">) {
   return (
-    <Box
-      prose="full"
-      padding="4"
-      rounded="lg"
-      paddingSm="6"
-      overflow="auto"
-      fill="white"
-      maxWidth="full"
-      className="tm-table m-auto max-h-full dark:bg-slate-900"
+    <div
+      className="prose dark:prose-invert p-4 rounded-lg sm:p-6 overflow-auto bg-white max-w-full tm-table m-auto max-h-full dark:bg-slate-900"
       {...props}
     />
   );
@@ -53,8 +37,8 @@ export function TableViewerDialogView({
   children: ReactNode;
   onClose: () => void;
 }) {
-  const { _ } = useLingui();
-  const tableRef = useRef<HTMLElement | null>(null);
+  const { _: translate } = useLingui();
+  const tableRef = useRef<HTMLTableElement | null>(null);
   const isBackdropPressRef = useRef(false);
   const { copied, copyTable } = useCopyTable();
   const [show, setShow] = useState(true);
@@ -65,63 +49,41 @@ export function TableViewerDialogView({
         <FullScreenViewerPanel data-element-id="table-viewer-dialog" transition={true}>
           <ViewerDialogHeader>
             <ViewerDialogTitle>
-              <Trans id="4hJhzz" /* Table */ />
+              <Trans id="Table" />
             </ViewerDialogTitle>
-            <Row noShrink gap="1">
+            <div className="flex items-center shrink-0 gap-1">
               <Button
                 data-element-id="table-viewer-copy-button"
                 type="button"
                 onClick={() => copyTable(tableRef.current!)}
-                aria-label={_(
+                aria-label={translate(
                   copied
                     ? {
-                        id: "PiH3UR" /* Copied! */,
+                        id: "Copied!",
                       }
                     : {
-                        id: "Q-T9qu" /* Copy table */,
+                        id: "Copy table",
                       },
                 )}
-                layout="rowCenter"
-                box="9"
-                rounded="full"
-                transition="colors"
-                noShrink
-                ring
-                tone="white/90"
-                outlineColor="white"
-                outlineWidth="2"
-                hoverFill="white/15"
-                disabledFill="hoverClear"
-                disabledOpacity="40"
-                activeFill="white/25"
+                className="flex items-center justify-center h-9 w-9 rounded-full transition-colors shrink-0 focus-visible:outline text-white/90 focus-visible:outline-white focus-visible:outline-2 hover:bg-white/15 disabled:hover:bg-transparent disabled:opacity-40 active:bg-white/25"
               >
-                {copied ? <CheckIcon size="18px" /> : <OverlappingSquaresIcon size="18px" />}
+                {copied ? (
+                  <CheckIcon className="w-[18px] h-[18px]" />
+                ) : (
+                  <OverlappingSquaresIcon className="w-[18px] h-[18px]" />
+                )}
               </Button>
               <Button
                 data-element-id="table-viewer-close-button"
                 type="button"
                 onClick={handleDialogClose}
-                aria-label={_({
-                  id: "f3PdaA" /* Close table viewer */,
-                })}
+                aria-label={translate("Close table viewer")}
                 data-autofocus={true}
-                layout="rowCenter"
-                box="9"
-                rounded="full"
-                transition="colors"
-                noShrink
-                ring
-                tone="white/90"
-                outlineColor="white"
-                outlineWidth="2"
-                hoverFill="white/15"
-                disabledFill="hoverClear"
-                disabledOpacity="40"
-                activeFill="white/25"
+                className="flex items-center justify-center h-9 w-9 rounded-full transition-colors shrink-0 focus-visible:outline text-white/90 focus-visible:outline-white focus-visible:outline-2 hover:bg-white/15 disabled:hover:bg-transparent disabled:opacity-40 active:bg-white/25"
               >
-                <CloseIcon size="18px" />
+                <CloseIcon className="w-[18px] h-[18px]" />
               </Button>
-            </Row>
+            </div>
           </ViewerDialogHeader>
           <TableViewerBackdropPanel
             data-element-id="table-viewer-backdrop-panel"
@@ -135,9 +97,9 @@ export function TableViewerDialogView({
             }}
           >
             <TableDocument dir="auto">
-              <Box as="table" ref={tableRef} my="0">
+              <table ref={tableRef} className="my-0">
                 {children}
-              </Box>
+              </table>
             </TableDocument>
           </TableViewerBackdropPanel>
         </FullScreenViewerPanel>

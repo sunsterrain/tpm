@@ -7,7 +7,7 @@ import { testCustomModel } from "./testCustomModel.ts";
 
 /** Test and save the custom model. */
 export function createCustomModelSaving({
-  _,
+  translate,
   setModelTitle,
   getParameterGroup,
   hasAWSCredentials,
@@ -57,7 +57,7 @@ export function createCustomModelSaving({
   capabilitiesAutoCheck,
   testResponse,
 }: {
-  _: Translate;
+  translate: Translate;
   setModelTitle: Dispatch<any>;
   getParameterGroup: (apiType: string) => any;
   hasAWSCredentials: (customModelInfo: any[]) => void;
@@ -117,7 +117,7 @@ export function createCustomModelSaving({
   const handleSaveCustomModel = (customModelTestingOptions: Record<string, any>) =>
     saveCustomModel(
       {
-        _,
+        translate,
         setModelTitle,
         getParameterGroup,
         hasAWSCredentials,

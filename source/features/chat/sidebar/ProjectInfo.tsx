@@ -1,3 +1,7 @@
+import { type PopoverTriggerProps, PopoverTrigger } from "../../../shared/ui/PopoverTrigger.tsx";
+import { FolderOpenIcon } from "./FolderOpenIcon.tsx";
+import { FolderFilledIcon } from "../../../shared/icons/FolderFilledIcon.tsx";
+
 import { ProjectInfoSummary } from "./ProjectInfoSummary.tsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.tsx";
 import { MemoryDetailDialog } from "../../agents/MemoryDetailDialog.tsx";
@@ -14,21 +18,12 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 
-import { Column } from "../../../shared/ui/Column.tsx";
-
 import { ChatTitleMenuItem } from "../ui/ChatTitleMenuItem.tsx";
 import { ChatTitleText } from "../ui/ChatTitleText.tsx";
 import { ItemsPopoverCard } from "../../../shared/ui/menus/ItemsPopoverCard.tsx";
 
 import { PopoverEmptyNote } from "../../../shared/ui/text/PopoverEmptyNote.tsx";
 
-import {
-  DetailsText,
-  ProjectFolderIcon,
-  ProjectFolderOpenIcon,
-  ProjectInfoButton,
-  ProjectInfoDivider,
-} from "./ProjectInfoElements.tsx";
 import type { Folder } from "../../../shared/types";
 
 interface ProjectInfoProps {
@@ -92,53 +87,55 @@ export function ProjectInfo({
           <>
             <ProjectInfoButton data-element-id="project-info-button">
               {open ? (
-                <ProjectFolderOpenIcon aria-hidden="true" />
+                <FolderOpenIcon
+                  className="dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"
+                  aria-hidden="true"
+                />
               ) : (
-                <ProjectFolderIcon aria-hidden="true" />
+                <FolderFilledIcon
+                  className="dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"
+                  aria-hidden="true"
+                />
               )}
               <ChatTitleText>
-                {localizeExamplesFolderTitle(folder) ||
-                  i18n._({
-                    id: "-8C1tw" /* Untitled Project */,
-                  })}
+                {localizeExamplesFolderTitle(folder) || i18n._("Untitled Project")}
               </ChatTitleText>
             </ProjectInfoButton>
             <ItemsPopoverCard
               data-element-id="project-info-panel"
               anchor="bottom start"
-              anchorGap="4"
-              w="320px"
+              className="[--anchor-gap:4px] w-[320px]"
             >
-              <Column justify="center">
+              <div className="flex flex-col justify-center">
                 {showSettingsAndDetails ? (
                   <ChatTitleMenuItem
-                    icon={<EditPencilIcon size="18px" />}
+                    icon={<EditPencilIcon className="w-[18px] h-[18px]" />}
                     data-element-id="project-info-settings-button"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
                     }}
                   >
-                    <Trans id="jXsah0" /* Project settings */ />
+                    <Trans id="Project settings" />
                   </ChatTitleMenuItem>
                 ) : null}
                 <ChatTitleMenuItem
-                  icon={<PlusIcon size="18px" />}
+                  icon={<PlusIcon className="w-[18px] h-[18px]" />}
                   data-element-id="project-info-new-chat-button"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
                   }}
                 >
-                  <Trans id="j7PcTp" /* New chat in folder */ />
+                  <Trans id="New chat in folder" />
                 </ChatTitleMenuItem>
-              </Column>
+              </div>
               {showSettingsAndDetails ? (
                 <>
-                  <ProjectInfoDivider />
-                  <DetailsText>
-                    <Trans id="URmyfc" /* Details */ />
-                  </DetailsText>
+                  <span className="my-2 w-full h-px flex bg-slate-200 dark:bg-slate-700" />
+                  <p className="text-slate-500 dark:text-slate-400 text-xs font-medium px-2 tracking-tight pt-2">
+                    <Trans id="Details" />
+                  </p>
                   {hasProjectContext ? (
                     <ProjectInfoSummary
                       systemMessage={systemMessage}
@@ -152,7 +149,7 @@ export function ProjectInfo({
                     />
                   ) : (
                     <PopoverEmptyNote>
-                      <Trans id="notA-r" /* No project settings configured */ />
+                      <Trans id="No project settings configured" />
                     </PopoverEmptyNote>
                   )}
                 </>
@@ -171,5 +168,15 @@ export function ProjectInfo({
         }}
       />
     </>
+  );
+}
+
+function ProjectInfoButton(props: PopoverTriggerProps) {
+  return (
+    <PopoverTrigger
+      variant="toolbarLight"
+      className="inline-flex items-center justify-center dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-slate-500 rounded-lg transition-colors p-2 cursor-default focus-visible:outline-offset-2 gap-x-1.5"
+      {...props}
+    />
   );
 }

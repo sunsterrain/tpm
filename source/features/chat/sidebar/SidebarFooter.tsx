@@ -4,7 +4,7 @@ import { UnsyncedChatsReminder } from "../../backup/UnsyncedChatsReminder.tsx";
 import { OnboardingChecklist } from "../../workspace/OnboardingChecklist.tsx";
 import { LockedApiKeysNotice } from "../../providers/LockedApiKeysNotice.tsx";
 import { UpgradeOfferBadge } from "../../account/UpgradeOfferBadge.tsx";
-import { DemoInstanceLabel } from "./ChatSidebarElements.tsx";
+
 import type { HostConfig } from "../../../shared/types";
 import type { MouseEventHandler } from "react";
 
@@ -56,9 +56,9 @@ export function SidebarFooter({
         />
       )}
       {hostConfig.metadata?.isDemoInstance ? (
-        <DemoInstanceLabel>
-          <Trans id="SCsFmd" /* Demo Instance */ />
-        </DemoInstanceLabel>
+        <div className="text-center text-xs text-gray-500 my-1">
+          <Trans id="Demo Instance" />
+        </div>
       ) : null}
       <LockedApiKeysNotice setOpenDecrypt={setOpenDecrypt} />
       {isWorkspaceBarHidden && setOpenSecurityPopup ? (

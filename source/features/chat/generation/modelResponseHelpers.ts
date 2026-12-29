@@ -1,25 +1,10 @@
-import type { BlobSyncState } from "../../../shared/types";
-import type { Plugin } from "../../../shared/types";
+import type { BlobSyncState, Plugin } from "../../../shared/types";
 import { isSkillPlugin } from "../../agents/skills.ts";
 import { getBlob, saveBlob } from "../../../services/storage/ChatStorage.ts";
 import { getBlobPresignTokens } from "../../attachments/getBlobPresignTokens.ts";
 import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.ts";
 import { v4 as uuidv4 } from "uuid";
 import { getAppStorage } from "../../../services/storage/Storage.ts";
-
-export const REDACTED_PLACEHOLDER = "[REDACTED]";
-export const SENSITIVE_BODY_KEYS = ["client_secret", "clientSecret"];
-export const redactBodyObject = (parsed: any) => {
-  const result = {
-    ...parsed,
-  };
-  for (const item of SENSITIVE_BODY_KEYS) {
-    if (item in result) {
-      result[item] = REDACTED_PLACEHOLDER;
-    }
-  }
-  return result;
-};
 
 export function normalizeJSONValue(json: Record<string, any>, jsonKey: string) {
   if (json && typeof json.toJSON == "function") {

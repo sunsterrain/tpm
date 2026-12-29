@@ -1,4 +1,10 @@
-import type { PluginFunction, Translate } from "../../../../shared/types";
+import type {
+  PluginFunction,
+  Translate,
+  Attachment,
+  Plugin,
+  ToolCall,
+} from "../../../../shared/types";
 import { Button } from "../../../../shared/ui/Button.tsx";
 import { tooltip } from "../../../../shared/ui/tooltip.ts";
 import { AlertCircleIcon } from "../../../../shared/icons/AlertCircleIcon.tsx";
@@ -17,12 +23,11 @@ import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageView
 import { EXPLANATION_ARG_KEY } from "../../../../shared/constants/ApplicationConstants.ts";
 import { ATTACHMENT_CMD_TYPE } from "../../../attachments/attachmentsPlugin.ts";
 import { useLingui } from "@lingui/react";
-import { Row } from "../../../../shared/ui/Row.tsx";
+
 import { IconTile } from "../../../../shared/ui/common/IconTile.tsx";
-import { Text } from "../../../../shared/ui/Text.tsx";
+
 import { ToolCallSummaryRow } from "../../../../shared/ui/layout/ToolCallSummaryRow.tsx";
-import { ToolUseErrorButton } from "./ToolUseErrorButton.tsx";
-import type { Attachment, Plugin, ToolCall } from "../../../../shared/types";
+
 import type { MouseEventHandler } from "react";
 
 interface DescribeCommandInput {
@@ -65,50 +70,33 @@ function getMemoryCommandDetails(toolCall: ToolCall, _: Translate) {
   switch (toolCall?.function?.name === MEMORY_COMMAND_FUNCTION_ID ? parsedJson.command : null) {
     case MEMORY_COMMAND.HELP:
       return {
-        label: _({
-          id: "SYN37y" /* Reading memory instructions */,
-        }),
+        label: _("Reading memory instructions"),
       };
     case MEMORY_COMMAND.SEARCH:
       return {
-        label: _({
-          id: "mv_PQi" /* Searching saved memories */,
-        }),
+        label: _("Searching saved memories"),
         detail: parsedJson.query,
       };
     case MEMORY_COMMAND.READ:
       return {
-        label: _({
-          id: "cnYVYR" /* Reading memory details */,
-        }),
+        label: _("Reading memory details"),
         detail:
           parsedJson.from && parsedJson.to ? `${parsedJson.from}–${parsedJson.to}` : parsedJson.id,
       };
     case MEMORY_COMMAND.EDIT:
       return {
-        label: _({
-          id: "rcEKhP" /* Editing memory details */,
-        }),
+        label: _("Editing memory details"),
       };
     case MEMORY_COMMAND.ADD: {
       const result: Record<string, any> = {
         label:
           (
             {
-              global: _({
-                id: "nwGbSn" /* Saving to global memory */,
-              }),
-              agent: _({
-                id: "a4bpal" /* Saving to agent memory */,
-              }),
-              project: _({
-                id: "QfEW3D" /* Saving to project memory */,
-              }),
+              global: _("Saving to global memory"),
+              agent: _("Saving to agent memory"),
+              project: _("Saving to project memory"),
             } as Record<string, any>
-          )[parsedJson.scope] ||
-          _({
-            id: "cl49g5" /* Saving to memory */,
-          }),
+          )[parsedJson.scope] || _("Saving to memory"),
       };
       try {
         result.detail = getMemoryTitleAndDescription(parsedJson).title;
@@ -117,9 +105,7 @@ function getMemoryCommandDetails(toolCall: ToolCall, _: Translate) {
     }
     case MEMORY_COMMAND.DELETE:
       return {
-        label: _({
-          id: "6P13ja" /* Removing saved memory */,
-        }),
+        label: _("Removing saved memory"),
       };
     default:
       return null;
@@ -139,7 +125,7 @@ export function ToolCallSummary({
   lookupPluginByCallParam,
   hasError = false,
 }: ToolCallSummaryProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const plugin = lookupPluginByCallParam?.(toolCall);
   const isAttachmentCommand = plugin?.id === ATTACHMENT_CMD_TYPE;
   const { attachmentRegistry } = useAttachmentViewer();
@@ -155,7 +141,7 @@ export function ToolCallSummary({
   const mcpFunction = pluginFunctions?.find(
     (item) => item.implementationType === "mcp" || item.implementationType === "mcp_http",
   );
-  const memoryCommandDetails = getMemoryCommandDetails(toolCall, _);
+  const memoryCommandDetails = getMemoryCommandDetails(toolCall, translate);
   const parsedJson = tryParseJson(toolCall.function.arguments);
   const task_description = parsedJson?.task_description;
   let detail = memoryCommandDetails
@@ -165,62 +151,53 @@ export function ToolCallSummary({
     detail = task_description.trim();
   }
   return (
-    <Row justify="start" gap="2" fullWidth key={toolCall.id}>
+    <div className="flex items-center justify-start gap-2 w-full" key={toolCall.id}>
       <IconTile>
         <PluginIcon size="extra-small" plugin={plugin} />
       </IconTile>
       <ToolCallSummaryRow>
         {memoryCommandDetails ? (
-          <Text weight="semibold" fixedSize>
-            {memoryCommandDetails.label}
-          </Text>
+          <span className="font-semibold flex-none">{memoryCommandDetails.label}</span>
         ) : isAttachmentCommand ? (
-          <Text weight="semibold">{plugin.title}</Text>
+          <span className="font-semibold">{plugin.title}</span>
         ) : (
           <Button
             data-element-id="tool-use-details-button"
             onClick={onToolCallClick}
-            cursor="pointer"
-            underlineOnHover
+            className="cursor-pointer hover:underline"
           >
-            <Text weight="semibold">{plugin?.title || toolCall.function?.name}</Text>
+            <span className="font-semibold">{plugin?.title || toolCall.function?.name}</span>
             {pluginFunctions?.length > 1 && pluginFunction ? (
-              <Text ms="1">{pluginFunction.name}</Text>
+              <span className="ms-1">{pluginFunction.name}</span>
             ) : mcpFunction ? (
-              <Text ms="1">{toolCall.annotations?.title || toolCall.function.name}</Text>
+              <span className="ms-1">{toolCall.annotations?.title || toolCall.function.name}</span>
             ) : null}
           </Button>
         )}
         {hasError ? (
-          <ToolUseErrorButton
+          <Button
+            className="shrink-0 text-red-500 hover:text-red-600 dark:text-red-400"
             data-element-id="tool-use-error-button"
             type="button"
             onClick={onToolCallClick}
-            aria-label={_({
-              id: "8KfdG4" /* View tool error */,
-            })}
-            {...tooltip(
-              _({
-                id: "oegfSO" /* Tool call failed */,
-              }),
-            )}
+            aria-label={translate("View tool error")}
+            {...tooltip(translate("Tool call failed"))}
           >
-            <AlertCircleIcon size="4" />
-          </ToolUseErrorButton>
+            <AlertCircleIcon className="w-4 h-4" />
+          </Button>
         ) : null}
         {detail ? (
-          <Text
+          <span
             style={{
               fontFeatureSettings: "tnum",
               fontVariantNumeric: "tabular-nums",
             }}
-            italic
-            truncate
+            className="italic truncate"
           >
             {detail}
-          </Text>
+          </span>
         ) : null}
       </ToolCallSummaryRow>
-    </Row>
+    </div>
   );
 }

@@ -1,11 +1,11 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Chat } from "../../../../shared/types";
-import type { Attachment, CustomModel, Message } from "../../../../shared/types";
+import type { Chat, Attachment, CustomModel, Message } from "../../../../shared/types";
 import { createSyncExecutor } from "../../../../shared/utils/asyncTasks.ts";
 import { parseChatHash } from "../../history/chatList.ts";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import type { ReactElement, Dispatch, SetStateAction } from "react";
+import debounce from "lodash/debounce";
 
 export function connectChatController({
   messageHistoryRef,
@@ -132,11 +132,8 @@ export function connectChatController({
           toast.error(errorMessage);
         } else {
           toast.error(
-            i18n._({
-              id: "xC39vd" /* Attachment upload failed due to unexpected error. {errorMessage} */,
-              values: {
-                errorMessage,
-              },
+            i18n._("Attachment upload failed due to unexpected error. {errorMessage}", {
+              errorMessage,
             }),
           );
         }
@@ -245,17 +242,8 @@ export function connectChatController({
       }
     };
     let resizeObserver: any = null;
-    const debounce = function (delay: number, task: any) {
-      let timeoutID: any;
-      return function (this: any) {
-        clearTimeout(timeoutID);
-        const boundArguments = Array.prototype.slice.call(arguments);
-        boundArguments.unshift(this);
-        timeoutID = setTimeout(task.bind.apply(task, boundArguments), delay);
-      };
-    };
     const timeoutID = setTimeout(() => {
-      resizeObserver = new ResizeObserver(debounce(500, handleResize));
+      resizeObserver = new ResizeObserver(debounce(handleResize, 500));
       resizeObserver.observe(composerAreaRef.current);
       resizeObserver.observe(composerContainerRef.current);
     }, 1000);

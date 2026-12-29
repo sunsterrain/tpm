@@ -1,11 +1,8 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { Trans } from "@lingui/react";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import type { ReactNode } from "react";
 
 interface SpeechApiKeyFieldProps {
@@ -16,7 +13,7 @@ interface SpeechApiKeyFieldProps {
   onChangeApiKey: (nextStateOrUpdater: string | ((previousState: string) => string)) => void;
   onCheckKey: () => void;
   isDisabled: boolean;
-  space: "1" | "2";
+  className: string;
   billingNote: ReactNode;
   errorMessage: string | null;
   isTestSuccessful: boolean | null;
@@ -31,27 +28,27 @@ export function SpeechApiKeyField({
   onChangeApiKey,
   onCheckKey,
   isDisabled,
-  space,
+  className,
   billingNote,
   errorMessage,
   isTestSuccessful,
 }: SpeechApiKeyFieldProps) {
   return (
-    <Stack space={space}>
-      <FieldLabel weight="semibold" fixed>
-        <Text tone={apiKey ? undefined : "error"}>{title}</Text>: (
-        <TextLink
+    <div className={className}>
+      <label className="font-semibold shrink-0">
+        <span className={apiKey ? "" : "text-red-500"}>{title}</span>: (
+        <a
           data-element-id={`${elementIdPrefix}-register-link`}
           href={registerUrl}
           target="_blank"
           rel="noopener noreferrer"
-          variant="link"
+          className="hover:underline text-blue-500"
         >
-          <Trans id="JhXfkQ" /* Register Here */ />
-        </TextLink>
+          <Trans id="Register Here" />
+        </a>
         )
-      </FieldLabel>
-      <CenteredRow gap="2">
+      </label>
+      <div className="flex items-center justify-center gap-2">
         <RaisedTextField
           data-element-id={`${elementIdPrefix}-api-key-input`}
           type="password"
@@ -67,27 +64,20 @@ export function SpeechApiKeyField({
           onClick={() => onCheckKey()}
           type="submit"
           disabled={isDisabled}
-          gap="2"
-          shrinkNone
+          className="gap-2 flex-shrink-0"
         >
           <span>
-            <Trans id="hlKjs_" /* Check Key */ />
+            <Trans id="Check Key" />
           </span>
         </ActionButton>
-      </CenteredRow>
-      {errorMessage ? (
-        <Text as="div" scale="sm" tone="error">
-          {errorMessage}
-        </Text>
-      ) : null}
+      </div>
+      {errorMessage ? <div className="text-sm text-red-500">{errorMessage}</div> : null}
       {isTestSuccessful ? (
-        <Text as="div" scale="sm" tone="successLight">
-          <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
-        </Text>
+        <div className="text-sm text-green-500">
+          <Trans id="🎉 Awesome. API Key is working!" />
+        </div>
       ) : null}
-      <Stack textSize="xs" tone="captionGray" my="4">
-        {billingNote}
-      </Stack>
-    </Stack>
+      <div className="text-xs text-gray-500 my-4">{billingNote}</div>
+    </div>
   );
 }

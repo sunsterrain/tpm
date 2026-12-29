@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
 import { PinnedMessages } from "./PinnedMessages.tsx";
@@ -28,11 +30,6 @@ import { ImageViewerDialog } from "../../attachments/AttachmentAndImageViewer.ts
 import { ChatComposerChatRightPanel } from "./ChatComposerChatRightPanel.tsx";
 import { ChatConversationColumn } from "./ChatConversationColumn.tsx";
 import { ChatModelInfoDialog } from "./ChatModelInfoDialog.tsx";
-import {
-  ChatSpaceBackgroundCard,
-  InputQueueDock,
-  PinnedMessagesHeading,
-} from "./ChatSpaceBackgroundElements.tsx";
 
 /** What a plugin was asked and what it answered. */
 function ToolCallDialog() {
@@ -89,9 +86,9 @@ function PinnedMessagesDialog() {
       setOpen={dialogs.pinnedMessages.setOpen}
       size="lg"
     >
-      <PinnedMessagesHeading>
-        <Trans id="AURbCJ" /* Pinned Messages */ />
-      </PinnedMessagesHeading>
+      <h3 className="text-lg font-semibold text-center">
+        <Trans id="Pinned Messages" />
+      </h3>
       <PinnedMessages />
     </AppDialog>
   );
@@ -170,9 +167,9 @@ export function ChatSpaceBackground() {
         />
       )}
       {inputQueue?.length ? (
-        <InputQueueDock>
+        <div className="fixed px-10 z-50 max-w-full bottom-40 sm:end-20 sm:max-w-[300px]">
           <InputQueue inputQueue={inputQueue} />
-        </InputQueueDock>
+        </div>
       ) : null}
       <ChatOutputSettingsDialog />
       <ToolCallDialog />
@@ -194,5 +191,14 @@ export function ChatSpaceBackground() {
         <ImageViewerDialog {...viewedImage} onClose={() => setViewedImage(null)} />
       ) : null}
     </ChatSpaceBackgroundCard>
+  );
+}
+
+function ChatSpaceBackgroundCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="@container resize-container relative flex h-full min-h-0 flex-1 dark:bg-[--main-dark-color]"
+      {...props}
+    />
   );
 }

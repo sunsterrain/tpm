@@ -4,16 +4,15 @@ import { PluginsEditorSectionToggleButton } from "../PluginsEditorSectionToggleB
 import { SectionChevron } from "../../ui/SectionChevron.tsx";
 import { Trans } from "@lingui/react";
 import { IndentedFormSection } from "../../ui/IndentedFormSection.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../../../shared/ui/WrappingRow.tsx";
+
 import { FormLabel } from "../../../../shared/ui/FormLabel.tsx";
-import { MutedText } from "../../../../shared/ui/MutedText.tsx";
+
 import { StyledTextInput } from "../../../../shared/ui/StyledTextInput.tsx";
-import { Row } from "../../../../shared/ui/Row.tsx";
+
 import { LargeAvatarTile } from "../../../../shared/ui/layout/LargeAvatarTile.tsx";
 import { CoverImage } from "../../../../shared/ui/common/CoverImage.tsx";
 import { PluginIcon } from "../../PluginIcon.tsx";
-import { Column } from "../../../../shared/ui/Column.tsx";
+
 import { ImageUploader } from "../../../attachments/ImageUploader.tsx";
 import { StyledTextarea } from "../../../../shared/ui/StyledTextarea.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -21,7 +20,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface PluginDetailsSectionProps {
   loading: boolean;
   readOnly: boolean | undefined;
-  _: Translate;
+  translate: Translate;
   pluginTitle: string;
   setPluginTitle: Dispatch<SetStateAction<string>>;
   iconURL: string | undefined;
@@ -34,7 +33,7 @@ interface PluginDetailsSectionProps {
 export function PluginDetailsSection({
   loading,
   readOnly,
-  _,
+  translate,
   pluginTitle,
   setPluginTitle,
   iconURL,
@@ -47,99 +46,86 @@ export function PluginDetailsSection({
       <PluginsEditorSectionToggleButton>
         <SectionChevron />
         <span>
-          <Trans id="vDh3Tu" /* Plugin name & description */ />
+          <Trans id={"Plugin name & description"} />
         </span>
       </PluginsEditorSectionToggleButton>
       <IndentedFormSection>
-        <Stack space="2">
-          <WrappingRow align="baseline" gapX="2">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-baseline gap-x-2">
             <FormLabel htmlFor="plugin-name">
-              <Trans id="OQiR6L" /* Plugin name */ />
+              <Trans id="Plugin name" />
               {" *"}
             </FormLabel>
-            <MutedText as="span">
-              (<Trans id="Cq1WP6" /* 4 words or less recommended */ />)
-            </MutedText>
-          </WrappingRow>
+            <span className="text-sm text-slate-600 dark:text-slate-400">
+              (<Trans id="4 words or less recommended" />)
+            </span>
+          </div>
           <StyledTextInput
             data-element-id="plugins-editor-name-input"
             id="plugin-name"
             disabled={loading || readOnly}
-            placeholder={_({
-              id: "LnnVIT" /* Web Search */,
-            })}
+            placeholder={translate("Web Search")}
             autoComplete="off"
             value={pluginTitle}
             onChange={(event) => setPluginTitle(event.target.value)}
           />
-        </Stack>
-        <Row align="start" gap="4">
+        </div>
+        <div className="flex items-start gap-4">
           <LargeAvatarTile>
             {iconURL ? (
-              <CoverImage
-                src={iconURL}
-                alt={_({
-                  id: "yWuxBW" /* Plugin Icon */,
-                })}
-              />
+              <CoverImage src={iconURL} alt={translate("Plugin Icon")} />
             ) : (
               <PluginIcon size="medium" />
             )}
           </LargeAvatarTile>
-          <Stack minZero grow space="2">
-            <WrappingRow align="baseline" gapX="2">
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex flex-wrap items-baseline gap-x-2">
               <FormLabel htmlFor="plugin-icon-url">
-                <Trans id="bd1Kuw" /* Icon URL */ />
+                <Trans id="Icon URL" />
               </FormLabel>
-              <MutedText as="span">
-                <Trans id="aBx50I" /* (128x128 recommended) */ />
-              </MutedText>
-            </WrappingRow>
-            <Column responsiveRow alignSm="center" gap="2">
+              <span className="text-sm text-slate-600 dark:text-slate-400">
+                <Trans id="(128x128 recommended)" />
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
               <StyledTextInput
                 data-element-id="plugins-editor-icon-url-input"
                 id="plugin-icon-url"
                 disabled={loading || readOnly}
-                placeholder={_({
-                  id: "0X8rUE" /* https://... */,
-                })}
+                placeholder={translate("https://...")}
                 autoComplete="off"
                 value={iconURL}
                 onChange={(event) => setIconURL(event.target.value)}
               />
               <ImageUploader onUploaded={setIconURL} disabled={loading || readOnly} />
-            </Column>
-          </Stack>
-        </Row>
-        <Stack space="2">
+            </div>
+          </div>
+        </div>
+        <div className="space-y-2">
           <div>
-            <WrappingRow align="baseline" gapX="2">
+            <div className="flex flex-wrap items-baseline gap-x-2">
               <FormLabel htmlFor="plugin-overview">
-                <Trans id="6_dCYd" /* Overview */ />
+                <Trans id="Overview" />
               </FormLabel>
-              <MutedText as="span">
-                <Trans id="qz2cv8" /* (Markdown supported) */ />
-              </MutedText>
-            </WrappingRow>
-            <Stack mt="1" tone="body" textSize="sm">
-              <Trans
-                id="i5udnt" /* Describe to the users what your plugin does and how to use it with examples. */
-              />
-            </Stack>
+              <span className="text-sm text-slate-600 dark:text-slate-400">
+                <Trans id="(Markdown supported)" />
+              </span>
+            </div>
+            <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+              <Trans id="Describe to the users what your plugin does and how to use it with examples." />
+            </div>
           </div>
           <StyledTextarea
             data-element-id="plugins-editor-overview-textarea"
             id="plugin-overview"
             disabled={loading || readOnly}
-            placeholder={_({
-              id: "F1uW_d" /* This plugin allows you to search the web... */,
-            })}
+            placeholder={translate("This plugin allows you to search the web...")}
             autoComplete="off"
             value={overviewMarkdown}
             onChange={(event) => setDraftOverview(event.target.value)}
             rows={5}
           />
-        </Stack>
+        </div>
       </IndentedFormSection>
     </PluginsEditorSectionItem>
   );

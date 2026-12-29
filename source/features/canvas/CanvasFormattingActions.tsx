@@ -1,8 +1,6 @@
-import { Row } from "../../shared/ui/Row.tsx";
-import { TextStyleRow, FormattingToolbarEnd } from "./CanvasFormattingToolbarElements.tsx";
 import { TextFormattingMenu } from "./TextFormattingMenu.tsx";
 import { i18n } from "@lingui/core";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { BlockTypeOnSelect } from "./BlockTypeOnSelect.tsx";
 import { toolbarCollapseClasses } from "./canvasHelpers.ts";
 import { ToolbarFormatButton } from "./ToolbarFormatButton.tsx";
@@ -32,8 +30,8 @@ export function CanvasFormattingActions({
   children,
 }: CanvasFormattingActionsProps) {
   return (
-    <Row minZero gap="1" className="@[50rem]/editor-toolbar:gap-2">
-      <TextStyleRow>
+    <div className="flex items-center min-w-0 gap-1 @[50rem]/editor-toolbar:gap-2">
+      <div className="flex items-center min-w-0 flex-1 gap-1 @[50rem]/editor-toolbar:gap-2">
         <TextFormattingMenu
           disabled={disabled}
           symbol={
@@ -42,9 +40,7 @@ export function CanvasFormattingActions({
           }
           sections={[
             {
-              label: i18n._({
-                id: "_fn1Fe" /* Text style */,
-              }),
+              label: i18n._("Text style"),
               actions: blockTypeOptions.map((blockTypeOption) => ({
                 label: blockTypeOption.label,
                 symbol: blockTypeOption.symbol,
@@ -53,30 +49,24 @@ export function CanvasFormattingActions({
               })),
             },
             {
-              label: i18n._({
-                id: "maNyuq" /* Text formatting */,
-              }),
+              label: i18n._("Text formatting"),
               actions: actionGroups.flatMap((item, index) =>
                 hiddenActions.includes(String(index)) ? [] : item,
               ),
             },
             {
-              label: i18n._({
-                id: "HLaotW" /* Rewrite */,
-              }),
+              label: i18n._("Rewrite"),
               actions: hiddenActions.includes("rewrite") ? [] : rewriteActions,
             },
           ]}
         />
-        <Stack hidden noShrink className="@[50rem]/editor-toolbar:block">
+        <div className="hidden shrink-0 @[50rem]/editor-toolbar:block">
           <BlockTypeOnSelect blockType={blockType} onSelect={handleSelect} disabled={disabled} />
-        </Stack>
-        <Row
+        </div>
+        <div
           role="group"
-          aria-label={i18n._({
-            id: "maNyuq" /* Text formatting */,
-          })}
-          noShrink
+          aria-label={i18n._("Text formatting")}
+          className="flex items-center shrink-0"
         >
           {actionGroups.map((item, index) => (
             <div
@@ -101,17 +91,17 @@ export function CanvasFormattingActions({
               ))}
             </div>
           ))}
-        </Row>
-        <Stack
+        </div>
+        <div
           data-formatting-group="rewrite"
-          hidden
-          noShrink
-          className="@[50rem]/editor-toolbar:flex"
+          className="hidden shrink-0 @[50rem]/editor-toolbar:flex"
         >
           {extraFormatting}
-        </Stack>
-      </TextStyleRow>
-      <FormattingToolbarEnd>{children}</FormattingToolbarEnd>
-    </Row>
+        </div>
+      </div>
+      <div className="flex items-center ms-auto shrink-0 gap-1 @[50rem]/editor-toolbar:gap-2">
+        {children}
+      </div>
+    </div>
   );
 }

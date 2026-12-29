@@ -1,32 +1,29 @@
+import type { ComponentProps, ReactNode } from "react";
+
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+
 import { Button } from "../../../shared/ui/Button.tsx";
 import { RelativePaddedHeaderCell } from "../../../shared/ui/common/RelativePaddedHeaderCell.tsx";
 import { TableRowCheckbox } from "../ui/TableRowCheckbox.tsx";
-import { SharedLinksHeaderCell } from "../ui/SharedLinksHeaderCell.tsx";
+
 import { Trans } from "@lingui/react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { RelativeHeaderCell } from "../../../shared/ui/common/RelativeHeaderCell.tsx";
-import type { ReactNode } from "react";
 
-type SortDirectionMarkProps = Omit<TextProps, "active" | "ascending"> & {
+type SortDirectionMarkProps = Omit<ComponentProps<"span">, "active" | "ascending"> & {
   active: string | boolean;
   ascending: boolean;
 };
 
 function SortDirectionMark({ active, ascending, ...props }: SortDirectionMarkProps) {
   return (
-    <Text
-      rounded="base"
-      ms="2"
-      fixedSize
-      className={joinClassNames(
+    <span
+      className={`rounded ms-2 flex-none ${joinClassNames(
         active
           ? "text-gray-700 bg-gray-100 dark:bg-zinc-800 dark:text-white group-hover:bg-gray-200 dark:group-hover:bg-zinc-700"
           : "invisible text-gray-500 group-hover:visible",
         ascending ? "-scale-y-100" : "",
-      )}
+      )}`}
       {...props}
     />
   );
@@ -51,12 +48,14 @@ function SortableHeaderCell({
   changeSort,
 }: SortableHeaderCellProps) {
   return (
-    <SharedLinksHeaderCell scope="col" className={className}>
+    <th
+      className={`text-gray-900 dark:text-white text-sm font-semibold text-start px-3 ${className ?? ""}`}
+      scope="col"
+    >
       <Button
         data-element-id={elementId}
         type="button"
-        layout="inline"
-        group
+        className="inline-flex group"
         onClick={() => changeSort(column)}
       >
         {label}
@@ -67,7 +66,7 @@ function SortableHeaderCell({
           <ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
         </SortDirectionMark>
       </Button>
-    </SharedLinksHeaderCell>
+    </th>
   );
 }
 
@@ -103,7 +102,7 @@ export function ManageSharedLinksTableHeader({
           elementId="manage-shared-links-sort-title-button"
           className="py-3.5"
           column="title"
-          label={<Trans id="MHrjPM" /* Title */ />}
+          label={<Trans id="Title" />}
           sort={sort}
           changeSort={changeSort}
         />
@@ -111,7 +110,7 @@ export function ManageSharedLinksTableHeader({
           elementId="manage-shared-links-sort-created-button"
           className="py-3.5 w-[182px]"
           column="createdAt"
-          label={<Trans id="4DIWvs" /* Shared At */ />}
+          label={<Trans id="Shared At" />}
           sort={sort}
           changeSort={changeSort}
         />

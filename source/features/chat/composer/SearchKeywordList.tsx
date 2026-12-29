@@ -1,6 +1,7 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
 import { Trans } from "@lingui/react";
-import { ConversationActionsRow, ChatSearchKeywordButton } from "./ConversationBodyElements.tsx";
+
 import { GoogleSearchIcon } from "../../plugins/GoogleSearchIcon.tsx";
 import { DuckDuckGoSearchIcon } from "../../plugins/DuckDuckGoSearchIcon.tsx";
 import { BingSearchIcon } from "../../plugins/BingSearchIcon.tsx";
@@ -34,11 +35,11 @@ export function SearchKeywordList({
   searchEngine: string;
 }) {
   return (
-    <Stack textAlign="center" my="4">
-      <Stack textSize="xs" weight="semibold" my="2">
-        <Trans id="50DcYA" /* Search on the internet: */ />
-      </Stack>
-      <ConversationActionsRow>
+    <div className="text-center my-4">
+      <div className="text-xs font-semibold my-2">
+        <Trans id="Search on the internet:" />
+      </div>
+      <div className="flex items-start justify-center flex-wrap gap-2 px-4">
         {messages[messages.length - 1]?.keywords?.map((keyword: string, index: Key) => (
           <ChatSearchKeywordButton
             icon={<SearchEngineIcon searchEngine={searchEngine} />}
@@ -60,7 +61,16 @@ export function SearchKeywordList({
             {keyword}
           </ChatSearchKeywordButton>
         ))}
-      </ConversationActionsRow>
-    </Stack>
+      </div>
+    </div>
+  );
+}
+
+function ChatSearchKeywordButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-full px-3 py-2 text-xs border border-gray-300 hover:bg-gray-50 flex items-center justify-center gap-2 dark:border-gray-500 dark:hover:bg-zinc-700"
+      {...props}
+    />
   );
 }

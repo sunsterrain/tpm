@@ -13,7 +13,7 @@ There were two jobs. The first, recovering readable source from the shipped expo
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2688 files, 0 audit issues, 0 orphans, digest `c099fa1f5951f3d0df1bd696f415995f1f9ebb3e80bcda64f06258eb2807249e`. Section 24 lists what was checked and what still has to be run. |
+| Active application | `source/` | 2463 files, 0 audit issues, 0 orphans, digest `fcb1dca9ee74624f120991ef6c278e25b5598ad726e32534103a37e7940664a7`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -157,7 +157,7 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Build and run every test on `tpm-rebuild-26.zip` with `npm run test-all`.** On `tpm-rebuild-25.zip` all 9 passed.
+1. **Build and run every test on `tpm-rebuild-27.zip` with `npm run test-all`** (after `npm ci --legacy-peer-deps`, the packages changed). On `tpm-rebuild-26.zip` all passed.
 2. **Try by hand what no test covers.** First: add a passkey (account security and the two-factor setup form) and passkey autofill on organisation sign-in, see "Bug fixed" below. Then: folders and swipe in the chat sidebar, agent editor, plugin editor, custom model test and save, canvas toolbar, voice recording, provider settings, licence check at startup, pricing table.
 3. **Functions over 250 lines.** Ten are left on purpose because they only wire pieces together or read well from top to bottom: `ConversationMessages`, `useChatComposerState`, `useWorkspaceSession`, `useChatWorkspaceView`, `ChatComposer`, `useAgentEditorState`, `sync`, `ChatSidebar`, `tools/run`, `useCustomModelForm`.
 4. **Fewer `any`.** Every component is `.tsx` and type-checked. The four files in `source/pages` stay `.jsx` on purpose (see "Components in TypeScript" in section 24). 5,115 uses of `any` are left, from 8,196; 1,531 of 2,684 files have none. Type them from the root, by hand: one good type at the source fixes its users. Good roots for next time: `target` of events, `current` of refs, `activeSession` and `sandbox` in the plugin runner, `selectedArtifact`, `props` in `ContextWindowTruncation`, `runResult` in the plugin toolbox. A "property does not exist" error can be a real mistake of the rebuild: compare with the original before you change the type.
@@ -459,6 +459,28 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
 
+### Styles in place, readable texts, fewer own helpers (2026-12-29, `tpm-rebuild-27.zip`)
+
+The owner approved a plan of seven steps. Steps 1 to 6 keep looks and behaviour. This update holds steps 1, 3 and 4.
+
+| Step | State |
+|---|---|
+| 1. Small leftovers, safe library swaps, duplicates | Done |
+| 2. A real Tailwind build in place of the recovered `styles/site.css` | Next. `tailwind/` reproduces 4,079 of 4,634 rules; 552 of the others are not Tailwind (katex, slick, prism, react-tooltip, animations) |
+| 3. Fold single-use components back in, remove the second styling system | Done |
+| 4. Readable text in the code | Done |
+| 5. Shared state for chat and workspace, then better types and names | To do |
+| 6. Clean up files, setup and tests | To do |
+| 7. Riskier library swaps and upgrades | To do |
+
+- **Styling: write Tailwind classes in `className`.** The props that stood for classes (`gap="2"`, `layout="rowCenter"`) are gone, with `Box`, `Stack`, `Text`, `SvgIcon`, `ordered.ts` and their tables. What is left is a small `variant` on `Button`, `Field` and panels (`buttonLooks.ts`, `fieldLooks.ts`, `panelLooks.ts`). A shared component that sets classes itself merges the caller's with `joinClassNames(own, className)`.
+- **A component used once lives where it is used.** 945 wrappers are written out in place, about 540 moved into the file that uses them. 167 `*Elements.tsx` files became 4.
+- **Texts are their own id:** `<Trans id="Copy Content" />`. All 5,056 places and 16 catalogs changed together. Ten texts with two meanings carry a suffix such as ` (tab)`. New text: write the English sentence as id and add it to the catalogs in `i18n/`.
+- **Icons:** 189 of 224 are made with `shared/icons/createIcon.tsx`.
+- **Libraries in place of own code:** lodash `debounce` and `isEqual`, `structuredClone`, `nanoid`, `tlds`. `react-fast-compare` and `react-slick` are no longer dependencies.
+- **How it was checked:** 1,489 components drawn before and after with made-up props. That found mistakes of the clean-up (classes passed inside option objects in the agent and model selectors, folder menu colours, one icon size, a search label), all fixed. The remaining differences come from props that changed on purpose or from the made-up values.
+- **Known, not changed:** `public/sw.js` compares `url.pathname` on something that already is a pathname, so its offline cache never works. The original has the same bug. Fixing it changes behaviour, so it waits for the owner's OK.
+
 ### Small files merged, and three fixes (2026-12-29, `tpm-rebuild-26.zip`)
 
 - **Three mistakes of the rebuild, fixed.** The type checker pointed at them; each was compared with the original. No test covers them.
@@ -650,7 +672,9 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `c099fa1f5951f3d0df1bd696f415995f1f9ebb3e80bcda64f06258eb2807249e` (`tpm-rebuild-26.zip`). Run: `typecheck` (0 errors), `test-unit` (342 of 342), `audit-source` (2688 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (0 lost), `check-props` (41282 props, 0 lost), `check-missing-props` (3531 components, 0 missing). The whole page was bundled and loaded in Node without an error.
+Digest `fcb1dca9ee74624f120991ef6c278e25b5598ad726e32534103a37e7940664a7` (`tpm-rebuild-27.zip`). Run: `typecheck` (0 errors), `test-unit` (342 of 342), `audit-source` (2463 files, 0 issues), `orphans` (0), `check-architecture` (0), `check-calls` (34175, 0 lost), `check-props` (22965, 0 lost), `check-missing-props` (2368 components, 0 missing). Not run: `build` and the browser tests, those run on the owner's machine.
+
+About `tpm-rebuild-26.zip`:
 
 Merging the small files moved code only: all 6,329 top-level statements are the same before and after. The typing work after the merge changed no running code (2,689 files compared without their types, 0 different). The running code differs from `tpm-rebuild-25.zip` only in the three fixes listed in "Small files merged, and three fixes".
 

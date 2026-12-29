@@ -1,5 +1,4 @@
-import type { ProviderTool } from "../../../shared/types";
-import type { Model } from "../../../shared/types";
+import type { ProviderTool, Model, Message } from "../../../shared/types";
 import { claudeParameterDefinitions } from "./ClaudeRequestAdapter.ts";
 import { applyModelParameters } from "../applyModelParameters.ts";
 import { mergeByName, resolveProviderTools } from "../openai/OpenAIChatCompletionsAdapter.ts";
@@ -10,7 +9,6 @@ import {
 import { findProviderInfo } from "../ProviderCatalog.ts";
 import { createClaudeThinkingTransformers } from "./claudeThinkingTransformers.ts";
 import { addClaudePromptCaching } from "./addClaudePromptCaching.ts";
-import type { Message } from "../../../shared/types";
 
 /**
  * Builds the headers and body of a Claude request, and decides whether it must be streamed.

@@ -1,7 +1,7 @@
+import { type ComponentProps, useMemo } from "react";
 import type { PluginSettingDefinition } from "../../shared/types";
 import { useLingui, Trans } from "@lingui/react";
 import { useProviders } from "./useProviders.ts";
-import { useMemo } from "react";
 import { useGenerator } from "../chat/generation/useGenerator.ts";
 import {
   resolveProviderEndpoints,
@@ -11,33 +11,12 @@ import {
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { ApiKeyEncryption } from "./ApiKeyEncryption.tsx";
 import { ProviderSettingsList } from "./ProviderSettingsList.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
-import { SummaryLine } from "../../shared/ui/SummaryLine.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { List } from "../../shared/ui/List.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
+
 import { useProviderSettings } from "./providerPreferences.ts";
 import { couldNotConnectToApiFromMessage } from "../../shared/constants/errorMessages.ts";
 
-function ProviderApiKeyNote(props: StackProps) {
-  return (
-    <Box
-      padding="2"
-      rounded="md"
-      textSize="xs"
-      my="4"
-      tone="white"
-      fill="green"
-      className="shadow"
-      {...props}
-    />
-  );
-}
-
-function ProviderBillingChecklist(props: StackProps) {
-  return <List space="4" textAlign="start" ps="4" marker="disc" {...props} />;
+function ProviderApiKeyNote(props: ComponentProps<"div">) {
+  return <div className="p-2 rounded-md text-xs my-4 text-white bg-green-500 shadow" {...props} />;
 }
 
 interface HandlePatchSettingsInput {
@@ -109,16 +88,7 @@ export function ProviderSettings({
       });
       await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
-        testModel: ({ modelID }) =>
-          generator.getFirstResponseMessage({
-            model: modelID,
-            historyMessages: [
-              {
-                role: "user",
-                content: "Hello",
-              },
-            ],
-          }),
+        generator,
       });
     } catch (error: any) {
       throw Error(
@@ -150,23 +120,21 @@ export function ProviderSettings({
   };
   return (
     <div>
-      <Stack mb="4">
+      <div className="mb-4">
         {isAPIKeyOptional ? (
           <ProviderApiKeyNote>
             <Trans
-              id="Gnota0"
-              /* <0>Note:</0> Enter API Key is optional. You have access to some free models by default. On... */ components={{
+              id="<0>Note:</0> Enter API Key is optional. You have access to some free models by default. Only enter your API Key if you wish to use your own API Key and pay the cost by yourself."
+              components={{
                 0: <b />,
               }}
             />
           </ProviderApiKeyNote>
         ) : null}
-        <Stack textSize="sm" my="4">
-          <Trans
-            id="YjZITy" /* By default, your API Key is stored locally on your browser and never sent anywhere else. */
-          />
-        </Stack>
-      </Stack>
+        <div className="text-sm my-4">
+          <Trans id="By default, your API Key is stored locally on your browser and never sent anywhere else." />
+        </div>
+      </div>
       <ProviderSettingsList
         providers={visibleProviders}
         providerSettings={providerSettings}
@@ -174,26 +142,26 @@ export function ProviderSettings({
         onTestSettings={handleTestSettings}
         onCompleted={onCompleted}
       />
-      <Stack my="4">
+      <div className="my-4">
         <ApiKeyEncryption />
-      </Stack>
+      </div>
       {hasMatchingProvider ? null : (
         <>
-          <CenteredActions my="2" spaceX="2" />
-          <Stack my="4" textAlign="center" weight="semibold">
+          <div className="text-center flex items-center justify-center my-2 space-x-2" />
+          <div className="my-4 text-center font-semibold">
             <details>
-              <SummaryLine my="4" cursor="pointer" underlineOnHover>
-                <Trans id="1xrXA1" /* API Key not working? Click Here. */ />
-              </SummaryLine>
-              <ProviderBillingChecklist>
+              <summary className="my-4 cursor-pointer hover:underline">
+                <Trans id="API Key not working? Click Here." />
+              </summary>
+              <ul className="space-y-4 text-start ps-4 list-disc">
                 <li>
                   <Trans
-                    id="OpIDIK"
-                    /* Make sure you have your billing info added in <0>OpenAI Billing</0> page. Without billing... */ components={{
+                    id="Make sure you have your billing info added in <0>OpenAI Billing</0> page. Without billing info, your API key will not work."
+                    components={{
                       0: (
-                        <TextLink
+                        <a
                           data-element-id="api-keys-openai-billing-link"
-                          variant="link"
+                          className="hover:underline text-blue-500"
                           target="_blank"
                           rel="noopener noreferrer"
                           href="https://platform.openai.com/account/billing/overview"
@@ -203,24 +171,23 @@ export function ProviderSettings({
                   />
                 </li>
                 <li>
-                  <Trans id="tOO5PC" /* A ChatGPT Plus Subscription is NOT needed. */ />
+                  <Trans id="A ChatGPT Plus Subscription is NOT needed." />
                 </li>
-              </ProviderBillingChecklist>
+              </ul>
             </details>
-          </Stack>
-          <Stack textAlign="center">
-            <TextLink
+          </div>
+          <div className="text-center">
+            <a
               data-element-id="api-keys-openrouter-guide-link"
-              variant="link"
-              weight="semibold"
+              className="hover:underline text-blue-500 font-semibold"
               target="_blank"
               rel="noreferrer"
               href="https://docs.typingmind.com/other-resources/how-tos/how-to-use-open-router-models-on-typing-mind"
             >
               {"→ "}
-              <Trans id="OoaSi5" /* Using Open Router? See instructions here */ />
-            </TextLink>
-          </Stack>
+              <Trans id="Using Open Router? See instructions here" />
+            </a>
+          </div>
         </>
       )}
     </div>

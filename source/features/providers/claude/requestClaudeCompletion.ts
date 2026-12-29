@@ -1,7 +1,8 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
-import type { ProviderTool } from "../../../shared/types";
-import type { Message, Model } from "../../../shared/types";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
+import type { ProviderTool, Message, Model } from "../../../shared/types";
 import { buildClaudeMessages } from "./buildClaudeMessages.ts";
 import { getMessageText } from "../../chat/conversation/messageText.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
@@ -13,7 +14,7 @@ import {
   truncateMessagesToContext,
   reserveContextHeadroom,
 } from "../../chat/generation/ContextWindowTruncation.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import {
   getContainer,
   ensureFirstMessageIsFromUser,
@@ -134,7 +135,7 @@ export async function requestClaudeCompletion({
       messages: ensureFirstMessageIsFromUser(
         conversation.filter((item) => item.role !== "system"),
       ).map((item) =>
-        Lodash.default.pick(item, [
+        lodash.pick(item, [
           "role",
           "content",
           "function_call",

@@ -20,8 +20,8 @@ export function ElevenLabsApiKeyField({
 }: ElevenLabsApiKeyFieldProps) {
   return (
     <SpeechApiKeyField
-      space="1"
-      title={<Trans id="gJaAE1" /* ElevenLabs API Key */ />}
+      className="space-y-1"
+      title={<Trans id="ElevenLabs API Key" />}
       elementIdPrefix="settings-elevenlabs"
       registerUrl="https://beta.elevenlabs.io/"
       apiKey={elevenAPIKey}
@@ -31,9 +31,7 @@ export function ElevenLabsApiKeyField({
       errorMessage={errorMessage}
       isTestSuccessful={isTestSuccessful}
       billingNote={
-        <Trans
-          id="UIpYys" /* Note: You pay for your own API usage directly to ElevenLabs. API requests to ElevenLabs ar... */
-        />
+        <Trans id="Note: You pay for your own API usage directly to ElevenLabs. API requests to ElevenLabs are sent directly from your browser without any intermediate server. No one can see your chat content and audio. Enjoy your privacy!" />
       }
     />
   );

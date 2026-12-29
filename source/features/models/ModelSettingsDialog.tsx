@@ -1,7 +1,9 @@
+import { type ComponentProps, type Dispatch, useEffect, useState } from "react";
+
+import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { InitialSystemInstructionField } from "./InitialSystemInstructionField.tsx";
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.tsx";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.tsx";
-import { useEffect, useState } from "react";
 import { CheckFlatIcon } from "../../shared/icons/libraryIcons.ts";
 import { ModelParametersEditor } from "./ModelParametersEditor.tsx";
 import { ModelSelector } from "./ModelSelector.tsx";
@@ -13,22 +15,15 @@ import { useInstalledModels } from "./useInstalledModels.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { YellowNoticeColumn } from "../../shared/ui/common/YellowNoticeColumn.tsx";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
 import { BlockFieldLabel } from "../../shared/ui/fields/BlockFieldLabel.tsx";
 import { DialogFooterButton } from "../../shared/ui/buttons/DialogFooterButton.tsx";
 import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.tsx";
-import { ChatOnlyChangesNote, SaveModelSettingsButton } from "./ModelSettingsDialogElements.tsx";
+
 import type { Model, ToolCall, ModelParameters } from "../../shared/types";
-import type { SetStateAction, Dispatch } from "react";
 
 interface ModelSettingsDialogProps {
   open: boolean | ToolCall;
@@ -103,55 +98,50 @@ export function ModelSettingsDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <ContainerBox fullWidth>
-        <ResponsiveGrid
-          columns={{
-            base: 1,
-            "@1000": 2,
-          }}
-          gap={6}
-        >
+      <div className="@container w-full">
+        <div className="grid grid-cols-1 @[1000px]:grid-cols-2 gap-6">
           {showHeader ? (
             <div>
-              <DialogHeading data-element-id="model-settings-modal-title">
+              <h2
+                className="text-center text-xl font-semibold"
+                data-element-id="model-settings-modal-title"
+              >
                 <span>
-                  <Trans id="VdtyvK" /* Model Settings */ />
+                  <Trans id="Model Settings" />
                 </span>
-              </DialogHeading>
+              </h2>
               <ChatOnlyChangesNote>
-                <Trans id="P-2e0U" /* Changes are saved only for the current chat */ />
+                <Trans id="Changes are saved only for the current chat" />
               </ChatOnlyChangesNote>
             </div>
           ) : null}
-          <Stack space="4" mt="4">
+          <div className="space-y-4 mt-4">
             {isMultiModelMode ? (
               <WarningConfirmCard>
-                <Row gap="2">
-                  <InfoCircleIcon size="5" noShrink tone="yellow-500" aria-hidden="true" />
+                <div className="flex items-center gap-2">
+                  <InfoCircleIcon className="w-5 h-5 shrink-0 text-yellow-500" aria-hidden="true" />
                   <YellowNoticeColumn>
                     <p>
-                      <Trans
-                        id="5qctn8" /* In multi-model mode, changes here only apply to the models without custom parameter settin... */
-                      />
+                      <Trans id="In multi-model mode, changes here only apply to the models without custom parameter settings." />
                     </p>
                   </YellowNoticeColumn>
-                </Row>
+                </div>
               </WarningConfirmCard>
             ) : null}
             {allowChangeModel ? (
-              <Stack space="2">
-                <SplitRow>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
                   <BlockFieldLabel>
-                    <Trans id="scu3wk" /* Model */ />
+                    <Trans id="Model" />
                   </BlockFieldLabel>
-                </SplitRow>
+                </div>
                 <ModelSelector
                   allModels={installedModels}
                   model={draftModelID}
                   setModel={setDraftModelID}
                   fieldVariant="outlined"
                 />
-              </Stack>
+              </div>
             ) : null}
             {showSystemMessage ? (
               <InitialSystemInstructionField
@@ -164,12 +154,10 @@ export function ModelSettingsDialog({
             ) : null}
             <LabeledToggleSwitch
               data-element-id="model-settings-streaming-toggle"
-              label={i18n._({
-                id: "c7CCr7" /* Stream AI responses word by word */,
-              })}
-              description={i18n._({
-                id: "bW1s55" /* Cost estimation will be less accurate when stream response is enabled. */,
-              })}
+              label={i18n._("Stream AI responses word by word")}
+              description={i18n._(
+                "Cost estimation will be less accurate when stream response is enabled.",
+              )}
               enabled={isStreaming}
               setEnabled={setIsStreaming}
             />
@@ -178,13 +166,12 @@ export function ModelSettingsDialog({
                 <LinkButton
                   data-element-id="model-settings-advanced-toggle-button"
                   onClick={() => setIsAdvancedOpen((previousFlag) => !previousFlag)}
-                  weight="semibold"
-                  cursor="pointer"
+                  className="font-semibold cursor-pointer"
                 >
-                  {isAdvancedOpen ? "⏷" : "⏵"} <Trans id="mGLgVd" /* Advanced Model Parameters */ />
+                  {isAdvancedOpen ? "⏷" : "⏵"} <Trans id="Advanced Model Parameters" />
                 </LinkButton>
                 {isAdvancedOpen ? (
-                  <Stack mt="2">
+                  <div className="mt-2">
                     <ModelParametersEditor
                       modelParameters={draftModelParameters}
                       onPatchModelParameters={(event) =>
@@ -195,18 +182,15 @@ export function ModelSettingsDialog({
                       }
                       supportedParameters={modelInfo?.supportedParameters || parameterGroups.global}
                     />
-                  </Stack>
+                  </div>
                 ) : null}
               </div>
             ) : null}
-          </Stack>
-          {errorMessage ? (
-            <Stack tone="error" textSize="sm" mt="2">
-              {errorMessage}
-            </Stack>
-          ) : null}
-          <CenteredActions gap="2">
-            <SaveModelSettingsButton
+          </div>
+          {errorMessage ? <div className="text-red-500 text-sm mt-2">{errorMessage}</div> : null}
+          <div className="text-center flex items-center justify-center gap-2">
+            <ActionButton
+              className="space-x-1 transition-colors whitespace-nowrap disabled:cursor-default"
               icon={<CheckFlatIcon className="w-4 h-4" />}
               data-element-id="save-model-settings-button"
               onClick={() => {
@@ -214,8 +198,8 @@ export function ModelSettingsDialog({
                 setOpen(false);
               }}
             >
-              <Trans id="5zTU9p" /* Apply for current chat */ />
-            </SaveModelSettingsButton>
+              <Trans id="Apply for current chat" />
+            </ActionButton>
             <DialogFooterButton
               data-element-id="model-settings-cancel-button"
               onClick={() => {
@@ -226,11 +210,20 @@ export function ModelSettingsDialog({
                 setOpen(false);
               }}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </DialogFooterButton>
-          </CenteredActions>
-        </ResponsiveGrid>
-      </ContainerBox>
+          </div>
+        </div>
+      </div>
     </AppDialog>
+  );
+}
+
+function ChatOnlyChangesNote(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center mx-auto px-3 py-1 bg-yellow-300 rounded-full text-xs w-fit text-yellow-900 mt-2"
+      {...props}
+    />
   );
 }

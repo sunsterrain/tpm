@@ -16,7 +16,7 @@ import { useLingui } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { useHostedUser } from "./HostedUserProvider.tsx";
 import { isPasskeySupported } from "../authentication/MfaVerificationForm.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { useMfaStatus } from "./useMfaStatus.ts";
 import { useSecurityViewScroll } from "./useSecurityViewScroll.ts";
 import { useSecurityRequests } from "./useSecurityRequests.ts";
@@ -315,7 +315,7 @@ export function AccountSecuritySection({
     return () => clearTimeout(timeoutID);
   }, [showLoadingPlaceholder]);
   return (
-    <Column ref={divRef} data-element-id="account-settings" gap="6">
+    <div ref={divRef} data-element-id="account-settings" className="flex flex-col gap-6">
       <AccountProfileSection key={`profile-${id}`} />
       {showSecurity ? (
         <AccountSecurity
@@ -325,6 +325,6 @@ export function AccountSecuritySection({
           key={`security-${id}`}
         />
       ) : null}
-    </Column>
+    </div>
   );
 }

@@ -1,17 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function SubscriptionStatusTag(props: StackProps) {
+export function SubscriptionStatusTag({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack
-      caps
-      layout="inlineBlock"
-      rounded="base"
-      textSize="fine"
-      weight="semibold"
-      px="2"
-      py="0.5"
-      tone="white"
+    <div
+      className={`uppercase tracking-wide inline-block rounded text-[11px] font-semibold px-2 py-0.5 text-white ${className ?? ""}`}
       {...props}
     />
   );

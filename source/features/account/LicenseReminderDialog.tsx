@@ -1,34 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { Trans } from "@lingui/react";
 import { LicensePricing } from "../marketing/LicensePricing.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
-
-function LicenseReminderCard(props: StackProps) {
-  return (
-    <Box padding="4" rounded="xl" mb="4" className="border-4 border-red-500 shadow" {...props} />
-  );
-}
-
-function LicenseReminderLaterButton(props: ComponentProps<typeof ActionButton>) {
-  return (
-    <ActionButton
-      variant="field"
-      gap="space1"
-      border
-      className="shadow border-gray-200 dark:border-gray-700"
-      {...props}
-    />
-  );
-}
 
 interface LicenseReminderDialogProps {
   open: boolean;
@@ -69,31 +45,33 @@ export function LicenseReminderDialog({
       }}
       showCloseButton={false}
     >
-      <LicenseReminderCard>
-        <Heading scale="xl" weight="bold">
-          <Trans id="SXr4Up" /* Thank you for using TypingMind */ />
-        </Heading>
-        <Paragraph my="2">
+      <div className="p-4 rounded-xl mb-4 border-4 border-red-500 shadow">
+        <h2 className="text-xl font-bold">
+          <Trans id="Thank you for using TypingMind" />
+        </h2>
+        <p className="my-2">
           <Trans
-            id="Ny0rdk"
-            /* You are using the <0><1>free trial</1></0> version. */ components={{
-              0: <Text tone="error" />,
+            id="You are using the <0><1>free trial</1></0> version."
+            components={{
+              0: <span className="text-red-500" />,
               1: <b />,
             }}
           />
-        </Paragraph>
-        <Paragraph my="4" scale="sm">
+        </p>
+        <p className="my-4 text-sm">
           <b>
             <Trans
-              id="iUALO0"
-              /* <0>Chat history is not saved</0> and other premium features will be limited in the free tr... */ components={{
-                0: <Text tone="error" />,
+              id="<0>Chat history is not saved</0> and other premium features will be limited in the free trial version."
+              components={{
+                0: <span className="text-red-500" />,
               }}
             />
           </b>
-        </Paragraph>
-        <CenteredRow mt="4" spaceX="2">
-          <LicenseReminderLaterButton
+        </p>
+        <div className="flex items-center justify-center mt-4 space-x-2">
+          <ActionButton
+            variant="field"
+            className="space-x-1 border shadow border-gray-200 dark:border-gray-700"
             data-element-id="license-reminder-later-button"
             onClick={() => {
               setOpen(false);
@@ -102,15 +80,15 @@ export function LicenseReminderDialog({
           >
             <span>
               <Trans
-                id="aMPH6M"
-                /* I'll do it later{0} */ values={{
+                id="I'll do it later{0}"
+                values={{
                   0: secondsLeft > 0 ? ` (${secondsLeft})` : "",
                 }}
               />
             </span>
-          </LicenseReminderLaterButton>
-        </CenteredRow>
-      </LicenseReminderCard>
+          </ActionButton>
+        </div>
+      </div>
       <LicensePricing
         onChangeLicenseKey={() => {
           setTimeout(() => {

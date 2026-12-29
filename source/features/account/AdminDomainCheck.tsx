@@ -1,21 +1,11 @@
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function AdminDomainCheckButton(props: ButtonProps) {
   return (
     <Button
-      hoverFill="gray"
-      rounded="full"
-      transition="all"
-      scale="xs"
-      padding="chip"
-      border
-      overflowHidden
-      line="gray500"
-      ms="2"
-      className="py-0 my-0 max-w-[24px] group-hover:max-w-[100px]"
+      className="hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-all text-xs px-2 border overflow-hidden border-gray-500 ms-2 py-0 my-0 max-w-[24px] group-hover:max-w-[100px]"
       {...props}
     />
   );
@@ -32,12 +22,10 @@ export function AdminDomainCheck({ domain }: { domain: string }) {
         window.open(searchURL, "_blank", `width=600,height=500,left=${screenX},top=${screenY}`);
       }}
     >
-      <Text hidden className="group-hover:inline-block" nowrap>
-        <Trans id="1gDRRp" /* Check Domain */ />
-      </Text>
-      <Text tone="captionGray" className="group-hover:hidden" nowrap>
-        ?
-      </Text>
+      <span className="hidden group-hover:inline-block whitespace-nowrap">
+        <Trans id="Check Domain" />
+      </span>
+      <span className="text-gray-500 group-hover:hidden whitespace-nowrap">?</span>
     </AdminDomainCheckButton>
   );
 }

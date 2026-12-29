@@ -1,4 +1,3 @@
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import {
   StopSquareIcon,
@@ -34,14 +33,14 @@ export function WhisperRecorderActions({
   recordingURL,
 }: WhisperRecorderActionsProps) {
   return (
-    <CenteredRow gap="2" wrapItems>
+    <div className="flex items-center justify-center gap-2 flex-wrap">
       {isRecording ? (
         <>
           <ActionButton
             icon={<StopSquareIcon className="w-4 h-4" />}
             data-element-id="whisper-recorder-finish-button"
             variant="danger"
-            gap="2"
+            className="gap-2"
             scale="base"
             onClick={() => {
               stopRecording();
@@ -49,21 +48,21 @@ export function WhisperRecorderActions({
             autoFocus={true}
             data-autofocus={true}
           >
-            <Trans id="JmZ_-d" /* Finish */ />
+            <Trans id="Finish" />
           </ActionButton>
           <RecordingActionButton
             icon={<TrashSolidIcon className="w-4 h-4" />}
             data-element-id="whisper-recorder-cancel-button"
             onClick={onCancel}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </RecordingActionButton>
         </>
       ) : isTranscribing ? null : (
         <ActionButton
           icon={<CircleSolidIcon className="w-4 h-4" />}
           data-element-id="whisper-recorder-start-button"
-          gap="2"
+          className="gap-2"
           scale="base"
           onClick={() => {
             setTranscript("");
@@ -73,15 +72,9 @@ export function WhisperRecorderActions({
           autoFocus={true}
           data-autofocus={true}
         >
-          {transcript || recordingURL
-            ? CoreI18n._({
-                id: "GyaNUA" /* Record Again */,
-              })
-            : CoreI18n._({
-                id: "w80YWM" /* Record */,
-              })}
+          {transcript || recordingURL ? CoreI18n._("Record Again") : CoreI18n._("Record")}
         </ActionButton>
       )}
-    </CenteredRow>
+    </div>
   );
 }

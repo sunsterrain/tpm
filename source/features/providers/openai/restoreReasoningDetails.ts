@@ -1,9 +1,11 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
 import type { ContentPart, Message } from "../../../shared/types";
 import { tryParseJson } from "../../../shared/utils/data.ts";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 
 export const restoreReasoningDetails = async ({
   messages,
@@ -48,7 +50,7 @@ export const restoreReasoningDetails = async ({
             ...message,
             reasoning_details: restoredReasoning,
           }
-        : Lodash.default.omit(message, "reasoning_details");
+        : lodash.omit(message, "reasoning_details");
     }),
   );
 };

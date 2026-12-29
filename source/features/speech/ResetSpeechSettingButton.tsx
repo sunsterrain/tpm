@@ -26,7 +26,7 @@ export function ResetSpeechSettingButton({
           : onSaveValue(defaultValue)
       }
     >
-      <Trans id="qRsPIT" /* Set default */ />
+      <Trans id="Set default" />
     </UnderlineButton>
   );
 }

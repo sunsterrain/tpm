@@ -1,5 +1,5 @@
 import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
-import type { Model } from "../../../../shared/types";
+import type { Model, Agent, MemorySettings } from "../../../../shared/types";
 import {
   getMemoryScopes,
   createMemoryPlugin,
@@ -17,7 +17,6 @@ import {
   buildSkillPluginFunctions,
 } from "../../../agents/skills.ts";
 import { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.ts";
-import type { Agent, MemorySettings } from "../../../../shared/types";
 
 /** Picks the plugins the next reply may use, and sets up the skills and memory that go with them. Reports an error and returns null when too many skills are on. */
 export async function choosePluginsForReply(

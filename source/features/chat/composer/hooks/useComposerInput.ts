@@ -1,5 +1,4 @@
-import type { ModelBranch } from "../../../../shared/types";
-import type { Agent, Message } from "../../../../shared/types";
+import type { ModelBranch, Agent, Message } from "../../../../shared/types";
 import { useCallback, useRef } from "react";
 import { keyboardShortcuts } from "../../../settings/settingsDefaults.ts";
 import { isWideViewport } from "../../../../shared/utils/browser.ts";
@@ -9,7 +8,7 @@ import { attachFiles } from "../actions/attachFiles.ts";
 import { useLingui } from "@lingui/react";
 import { useIsFirstRender } from "../../../../shared/hooks/InteractionHooks.ts";
 import { useRouter } from "next/router";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 
 export function useComposerInput({
   allowUserAPIKey,
@@ -130,8 +129,8 @@ export function useComposerInput({
     lastMessage.type === "tm_multi_responses" &&
     !lastMessage.primaryResponseID &&
     selectedMultimodelIDs.length === lastMessage.responses!.length &&
-    Lodash.default.isEmpty(
-      Lodash.default.xor(
+    lodash.isEmpty(
+      lodash.xor(
         selectedMultimodelIDs,
         lastMessage.responses!.map((response: ModelBranch) => response.model),
       ),

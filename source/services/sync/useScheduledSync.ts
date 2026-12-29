@@ -1,5 +1,4 @@
-import type { Dispatch, SetStateAction } from "react";
-import { useCallback, useEffect, useRef } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useRef } from "react";
 import Cookies from "js-cookie";
 import { startOrQueueSync } from "./startOrQueueSync.ts";
 import { useEventListener } from "../storage/persistedState.ts";

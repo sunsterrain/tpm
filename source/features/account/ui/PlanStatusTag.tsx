@@ -1,8 +1,10 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function PlanStatusTag(props: StackProps) {
+export function PlanStatusTag({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack layout="inlineBlock" rounded="md" textSize="xs" px="2" py="1" tone="white" {...props} />
+    <div
+      className={`inline-block rounded-md text-xs px-2 py-1 text-white ${className ?? ""}`}
+      {...props}
+    />
   );
 }

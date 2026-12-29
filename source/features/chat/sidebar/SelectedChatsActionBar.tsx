@@ -1,35 +1,32 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import { Menu } from "@headlessui/react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+import { type MenuTriggerProps, MenuTrigger } from "../../../shared/ui/MenuTrigger.tsx";
+
 import { BulkActionMenuItem } from "./BulkActionMenuItem.tsx";
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
-import { SidebarBulkActionMenu } from "./SidebarBeginningPartElements.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
+
 import { Trans } from "@lingui/react";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.tsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.tsx";
 import { AccountMenuPanel } from "../../../shared/ui/menus/AccountMenuPanel.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { FolderMoveIcon } from "./FolderMoveIcon.tsx";
 import { ArchiveBoxIcon } from "../../../shared/icons/ArchiveBoxIcon.tsx";
 import { ArchiveDownloadIcon } from "../../../shared/icons/ArchiveDownloadIcon.tsx";
 import { DocumentExportIcon } from "../../../shared/icons/DocumentExportIcon.tsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 function SelectionActionLabel({
   alwaysDark,
   ...props
-}: Omit<TextProps, "alwaysDark"> & { alwaysDark: boolean }) {
+}: Omit<ComponentProps<"span">, "alwaysDark"> & { alwaysDark: boolean }) {
   return (
-    <Text
-      scale="sm"
-      weight="medium"
-      leading="tight"
-      className={
+    <span
+      className={`text-sm font-medium leading-tight ${
         alwaysDark
           ? "group-disabled:text-neutral-500 text-slate-400 "
           : "text-slate-400 group-disabled:text-neutral-300 dark:group-disabled:text-neutral-500 dark:text-slate-400 "
-      }
+      }`}
       {...props}
     />
   );
@@ -65,30 +62,28 @@ export function SelectedChatsActionBar({
   setIsConfirmingBulkDelete,
 }: SelectedChatsActionBarProps) {
   return (
-    <Dropdown position="relative" grow="fill" fullWidth>
+    <Menu as="div" className="relative grow w-full">
       <SidebarBulkActionMenu
         data-element-id="sidebar-bulk-action-menu-button"
         disabled={!selectedChatIDs.length}
-        ps="3.5"
-        leading="tight"
+        className="ps-3.5 leading-tight"
         alwaysDark={resolvedSidebarTheme === "always-dark"}
       >
-        <InlineRow gap="0.5">
-          <Trans id="s68EDj" /* Bulk Action */ />
+        <span className="flex items-center gap-0.5">
+          <Trans id="Bulk Action " />
           <SelectionActionLabel alwaysDark={resolvedSidebarTheme === "always-dark"}>
             ({selectedChatIDs.length})
           </SelectionActionLabel>
-        </InlineRow>
-        <ChevronDownIcon size="18px" shrinkNone aria-hidden="true" />
+        </span>
+        <ChevronDownIcon className="w-[18px] h-[18px] flex-shrink-0" aria-hidden="true" />
       </SidebarBulkActionMenu>
       <PopTransition>
         <AccountMenuPanel
           data-element-id="sidebar-bulk-action-menu"
           modal={false}
-          placement="belowStart"
-          end="0"
+          className="absolute top-full start-0 end-0"
         >
-          <Stack px="1" py="1">
+          <div className="px-1 py-1">
             <BulkActionMenuItem
               icon={FolderMoveIcon}
               data-element-id="sidebar-bulk-move-menu-item"
@@ -104,7 +99,7 @@ export function SelectedChatsActionBar({
                 });
               }}
             >
-              <Trans id="_DMBqC" /* Move To Folder */ />
+              <Trans id="Move To Folder" />
             </BulkActionMenuItem>
             {viewArchivedChats ? (
               <BulkActionMenuItem
@@ -115,7 +110,7 @@ export function SelectedChatsActionBar({
                   stopSelecting();
                 }}
               >
-                <Trans id="5JOLV9" /* Unarchive */ />
+                <Trans id="Unarchive" />
               </BulkActionMenuItem>
             ) : (
               <BulkActionMenuItem
@@ -126,7 +121,7 @@ export function SelectedChatsActionBar({
                   stopSelecting();
                 }}
               >
-                <Trans id="B495Gs" /* Archive */ />
+                <Trans id="Archive" />
               </BulkActionMenuItem>
             )}
             <BulkActionMenuItem
@@ -136,7 +131,7 @@ export function SelectedChatsActionBar({
                 onExportChats(selectedChatIDs);
               }}
             >
-              <Trans id="GS-Mus" /* Export */ />
+              <Trans id="Export" />
             </BulkActionMenuItem>
             <BulkActionMenuItem
               icon={TrashIcon}
@@ -153,15 +148,30 @@ export function SelectedChatsActionBar({
                 }
               }}
             >
-              {isConfirmingBulkDelete ? (
-                <Trans id="Aqw8Kb" /* Sure? */ />
-              ) : (
-                <Trans id="cnGeoo" /* Delete */ />
-              )}
+              {isConfirmingBulkDelete ? <Trans id="Sure?" /> : <Trans id="Delete" />}
             </BulkActionMenuItem>
-          </Stack>
+          </div>
         </AccountMenuPanel>
       </PopTransition>
-    </Dropdown>
+    </Menu>
+  );
+}
+
+function SidebarBulkActionMenu({
+  alwaysDark,
+  ...props
+}: Omit<MenuTriggerProps, "alwaysDark"> & { alwaysDark: boolean }) {
+  return (
+    <MenuTrigger
+      {...props}
+      className={joinClassNames(
+        `flex items-center justify-center rounded-lg font-semibold w-full transition-all text-sm text-center cursor-default border gap-x-1.5 group pe-2.5 h-9 disabled:bg-transparent ${
+          alwaysDark
+            ? "hover:bg-gray-500 disabled:border-neutral-600 disabled:text-neutral-500 border-slate-600 text-white hover:bg-white/20 active:bg-white/25"
+            : "text-slate-900 border-slate-400 hover:bg-slate-900/10 active:bg-slate-900/15 disabled:text-neutral-400 disabled:border-neutral-300 dark:disabled:border-neutral-600 dark:disabled:text-neutral-500 dark:border-slate-600 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
+        }`,
+        props.className,
+      )}
+    />
   );
 }

@@ -4,19 +4,15 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useHostedUser } from "./HostedUserProvider.tsx";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type SubmitEvent } from "react";
 import { toast } from "react-hot-toast";
 
 import { FormTitle } from "../../shared/ui/FormTitle.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { Row } from "../../shared/ui/Row.tsx";
 
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
-import type { ChangeEvent, SubmitEvent } from "react";
 
 const couldntSaveProfileMessage = {
-  id: "E4hqYD" /* Couldn't save your profile. Try again. */,
+  id: "Couldn't save your profile. Try again.",
 };
 
 const PROFILE_FIELDS = ["firstName", "lastName", "aboutMe"];
@@ -104,11 +100,7 @@ export function AccountProfileSection() {
           return;
         }
         await loadUser();
-        toast.success(
-          translate({
-            id: "HwT181" /* Profile saved. */,
-          }),
-        );
+        toast.success(translate("Profile saved."));
       } catch (error) {
         console.error("Error on saving account information", error);
         setUserMessage(i18n._(couldntSaveProfileMessage));
@@ -120,28 +112,31 @@ export function AccountProfileSection() {
   return (
     <section data-element-id="account-profile-section" aria-labelledby="account-profile-title">
       <FormTitle id="account-profile-title">
-        <Trans id="vERlcd" /* Profile */ />
+        <Trans id="Profile" />
       </FormTitle>
       {!user && hasLoadFailed ? (
-        <Row role="alert" align="start" gap="2" mt="3" surface="errorNotice">
+        <div
+          role="alert"
+          className="flex items-start gap-2 mt-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+        >
           <InlineWarningIcon />
-          <Stack minZero grow>
+          <div className="min-w-0 flex-1">
             <div>
-              <Trans id="Soan3g" /* Couldn't load your profile. */ />
+              <Trans id="Couldn't load your profile." />
             </div>
             <ThemedButton
               data-element-id="account-profile-retry-button"
-              mt="2"
+              className="mt-2"
               size="compact"
               theme="light-slate"
               disabled={isRetrying}
               onClick={retryLoadingUser}
             >
               {isRetrying ? <LoadingSpinner /> : null}
-              <Trans id="KDw4GX" /* Try again */ />
+              <Trans id="Try again" />
             </ThemedButton>
-          </Stack>
-        </Row>
+          </div>
+        </div>
       ) : null}
       <ProfileDetailsForm
         handleSubmit={handleSubmit}

@@ -1,28 +1,21 @@
 import type { Translate } from "../../../shared/types";
-import type { ReactNode } from "react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+import type { ReactNode, Dispatch, SetStateAction } from "react";
+
 import { TabBar } from "../../../shared/ui/TabBar.tsx";
 import { CustomModelEditorStack } from "./CustomModelEditorStack.tsx";
 import { CustomModelBasicFields } from "./CustomModelBasicFields.tsx";
 import { OpenRouterApiKeyStep } from "./OpenRouterApiKeyStep.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { TextAreaField } from "../../../shared/ui/TextAreaField.tsx";
 import type { FieldProps } from "../../../shared/ui/Field.tsx";
 import type { useCustomModelForm } from "./useCustomModelForm.ts";
-import type { Dispatch, SetStateAction } from "react";
 
 function CustomModelJsonText(props: FieldProps) {
   return (
     <TextAreaField
       variant="soft10"
       layout="filledInset"
-      rounded="xl"
-      fullWidth
-      text="sm"
-      leading="6"
-      block
-      mono
-      className="p-4 placeholder:opacity-50"
+      className="rounded-xl w-full text-sm leading-6 block font-mono p-4 placeholder:opacity-50"
       {...props}
     />
   );
@@ -31,7 +24,7 @@ function CustomModelJsonText(props: FieldProps) {
 interface CustomModelManualFormProps {
   form: ReturnType<typeof useCustomModelForm>;
   renderCapabilityCheckbox: (args: any[] | Record<string, any>) => ReactNode;
-  _: Translate;
+  translate: Translate;
   formatExample: (example: string) => void;
   renderCostField: (value: { id: string; label: string }) => ReactNode;
   isIconLoading: boolean;
@@ -48,7 +41,7 @@ interface CustomModelManualFormProps {
 export function CustomModelManualForm({
   form,
   renderCapabilityCheckbox,
-  _,
+  translate,
   formatExample,
   renderCostField,
   isIconLoading,
@@ -80,7 +73,7 @@ export function CustomModelManualForm({
   } = form;
 
   return (
-    <Stack pt="2">
+    <div className="pt-2">
       {entryMethodID === "input-manually" ? (
         <form
           data-element-id="custom-model-manual-form"
@@ -91,7 +84,7 @@ export function CustomModelManualForm({
           }}
         >
           <CustomModelBasicFields
-            _={_}
+            translate={translate}
             formatExample={formatExample}
             form={form}
             isIconLoading={isIconLoading}
@@ -101,7 +94,7 @@ export function CustomModelManualForm({
             showIconInput={showIconInput}
             uploadIconAsPublic={uploadIconAsPublic}
           />
-          <Box line="slateGlassStrong" mt="4" borderBottom>
+          <div className="border-slate-200 dark:border-white/20 mt-4 border-b">
             <TabBar
               data-element-id="custom-model-section-tab-list"
               tabList={tabList}
@@ -110,10 +103,10 @@ export function CustomModelManualForm({
               disabled={locked}
               className="border-none -mb-0.5"
             />
-          </Box>
+          </div>
           <CustomModelEditorStack
             renderCapabilityCheckbox={renderCapabilityCheckbox}
-            _={_}
+            translate={translate}
             getExamplePlaceholder={formatExample}
             renderCostField={renderCostField}
             form={form}
@@ -133,7 +126,7 @@ export function CustomModelManualForm({
             submitCustomModel();
           }}
         >
-          <Stack space="4">
+          <div className="space-y-4">
             <CustomModelJsonText
               dir="ltr"
               data-element-id="custom-model-json-textarea"
@@ -141,17 +134,15 @@ export function CustomModelManualForm({
               onChange={(event) => setJsonText(event.target.value)}
               name="json-file"
               id="json-file"
-              placeholder={_({
-                id: "rcutoA" /* Enter your JSON content here */,
-              })}
+              placeholder={translate("Enter your JSON content here")}
               rows={14}
             />
-          </Stack>
+          </div>
         </form>
       ) : null}
       {entryMethodID === "import-openrouter" ? (
         <OpenRouterApiKeyStep
-          _={_}
+          translate={translate}
           importOpenRouterModels={importOpenRouterModels}
           isDisabled={isDisabled}
           models={models}
@@ -161,6 +152,6 @@ export function CustomModelManualForm({
           openRouterAPIKey={openRouterAPIKey}
         />
       ) : null}
-    </Stack>
+    </div>
   );
 }

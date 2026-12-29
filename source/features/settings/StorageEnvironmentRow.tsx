@@ -1,19 +1,27 @@
+import type { ComponentProps, ReactNode } from "react";
+
 import { i18n } from "@lingui/core";
-import { Text } from "../../shared/ui/Text.tsx";
-import { BrowserInfoRow } from "./StorageDebugElements.tsx";
+
 import type { describeEnvironment } from "./storageReport.ts";
-import type { ReactNode } from "react";
 
 function EnvironmentFact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <span>
-      <Text tone="faintGray">{label}</Text> {children}
+      <span className="text-gray-400 dark:text-gray-500">{label}</span> {children}
     </span>
   );
 }
 
 function AvailabilityMark({ isAvailable }: { isAvailable: boolean }) {
-  return <Text tone={isAvailable ? "positive" : "danger"}>{isAvailable ? "✓" : "✗"}</Text>;
+  return (
+    <span
+      className={
+        isAvailable ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
+      }
+    >
+      {isAvailable ? "✓" : "✗"}
+    </span>
+  );
 }
 
 /** One line with the browser, platform, host and which storage works. */
@@ -24,42 +32,27 @@ export function StorageEnvironmentRow({
 }) {
   return (
     <BrowserInfoRow>
-      <EnvironmentFact
-        label={i18n._({
-          id: "jCqIvz" /* Browser: */,
-        })}
-      >
-        {environment.browser}
-      </EnvironmentFact>
-      <EnvironmentFact
-        label={i18n._({
-          id: "Ub5E2C" /* Platform: */,
-        })}
-      >
-        {environment.platform}
-      </EnvironmentFact>
-      <EnvironmentFact
-        label={i18n._({
-          id: "zwE9Td" /* Host: */,
-        })}
-      >
+      <EnvironmentFact label={i18n._("Browser:")}>{environment.browser}</EnvironmentFact>
+      <EnvironmentFact label={i18n._("Platform:")}>{environment.platform}</EnvironmentFact>
+      <EnvironmentFact label={i18n._("Host:")}>
         {environment.hostname}
         {environment.port ? `:${environment.port}` : ""}
       </EnvironmentFact>
-      <EnvironmentFact
-        label={i18n._({
-          id: "eOtMnD" /* LocalStorage: */,
-        })}
-      >
+      <EnvironmentFact label={i18n._("LocalStorage:")}>
         <AvailabilityMark isAvailable={environment.localStorageAvailable} />
       </EnvironmentFact>
-      <EnvironmentFact
-        label={i18n._({
-          id: "bV4ePT" /* IndexedDB: */,
-        })}
-      >
+      <EnvironmentFact label={i18n._("IndexedDB:")}>
         <AvailabilityMark isAvailable={environment.indexedDBAvailable} />
       </EnvironmentFact>
     </BrowserInfoRow>
+  );
+}
+
+function BrowserInfoRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-wrap text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded text-xs gap-x-4 gap-y-1 px-3 py-2"
+      {...props}
+    />
   );
 }

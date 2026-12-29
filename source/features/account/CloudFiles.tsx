@@ -1,3 +1,6 @@
+import type { ComponentProps } from "react";
+import { IconButton } from "../../shared/ui/IconButton.tsx";
+
 import { DeleteAllCloudFilesDialog } from "./DeleteAllCloudFilesDialog.tsx";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
@@ -7,24 +10,14 @@ import { resourceTypes, DATA_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.ts"
 import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
 
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
 
 import { BackButton } from "./ui/BackButton.tsx";
 
 import { AnimatedTabTrack } from "../../shared/ui/layout/AnimatedTabTrack.tsx";
 import { CenteredLoadingArea } from "../../shared/ui/layout/CenteredLoadingArea.tsx";
 
-import {
-  ChatsRow,
-  CloudFilesTypeButton,
-  InfoCircleIconRow,
-  NoResultsSection,
-} from "./CloudFilesElements.tsx";
 import { useCloudFiles } from "./useCloudFiles.ts";
 
 export function CloudFiles({
@@ -80,20 +73,18 @@ export function CloudFiles({
     pageCount,
   } = useCloudFiles({ dataType, serverHostConfig, i18n, scheduleSync });
   return (
-    <ContainerBox layout="column" gapY="4" minHeight="450px">
-      <Column gapY="4">
+    <div className="@container flex flex-col gap-y-4 min-h-[450px]">
+      <div className="flex flex-col gap-y-4">
         <BackButton
           data-element-id="cloud-files-back-button"
           onClick={() => {
             onBackButtonClicked();
           }}
         >
-          <Trans id="h4ON-K" /* Back to Cloud Sync & Backup */ />
+          <Trans id={"Back to Cloud Sync & Backup"} />
         </BackButton>
-        <Heading level={3} scale="xl" weight="bold">
-          {i18n._(DATA_TYPE_LABEL_MESSAGES[dataType])}
-        </Heading>
-      </Column>
+        <h3 className="text-xl font-bold">{i18n._(DATA_TYPE_LABEL_MESSAGES[dataType])}</h3>
+      </div>
       {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
       {isDeleteDialogOpen ? (
         <DeleteAllCloudFilesDialog
@@ -108,35 +99,33 @@ export function CloudFiles({
         />
       ) : null}
       {showsDeletedFiles ? (
-        <ChatsRow>
+        <div className="flex flex-row gap-2 overflow-x-auto custom-scrollbar pb-2">
           {[
             {
-              label: <Trans id="8Q-lLG" /* Chats */ />,
+              label: <Trans id="Chats" />,
               value: "chat",
             },
             {
-              label: <Trans id="uHkL3b" /* AI Agents */ />,
+              label: <Trans id="AI Agents" />,
               value: "agent",
             },
             {
-              label: <Trans id="Qmr3jO" /* Prompts */ />,
+              label: <Trans id="Prompts" />,
               value: "prompt",
             },
             {
-              label: <Trans id="ohUJJM" /* Plugins */ />,
+              label: <Trans id="Plugins" />,
               value: "plugin",
             },
             {
-              label: <Trans id="HSh8u_" /* Folders */ />,
+              label: <Trans id="Folders" />,
               value: "folder",
             },
           ].map((item) => (
             <AnimatedTabTrack
               data-element-id="cloud-files-type-tab"
               data-element-key={item.value}
-              tone={selectedDeletedType === item.value ? "strong" : "label"}
-              fill={selectedDeletedType === item.value ? "slateGlass" : undefined}
-              highlight={selectedDeletedType === item.value ? undefined : "glassSoft"}
+              className={`${selectedDeletedType === item.value ? "text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300"} ${selectedDeletedType === item.value ? "bg-slate-900/10 dark:bg-white/10" : ""} ${selectedDeletedType === item.value ? "" : "hover:bg-slate-900/10 dark:hover:bg-white/10"}`}
               key={item.value}
             >
               <CloudFilesTypeButton
@@ -148,10 +137,10 @@ export function CloudFiles({
               </CloudFilesTypeButton>
             </AnimatedTabTrack>
           ))}
-        </ChatsRow>
+        </div>
       ) : null}
       {totalCount > 0 && !isChangingDeletedType ? (
-        <Stack layout="column" gapY="4">
+        <div className="flex flex-col gap-y-4">
           <CloudFilesToolbar
             showsDeletedFiles={showsDeletedFiles}
             selectedFileCount={selectedFileCount}
@@ -175,11 +164,9 @@ export function CloudFiles({
           />
           {dataType === resourceTypes.BLOB ? (
             <InfoCircleIconRow>
-              <InfoCircleIcon size="5" shrinkNone tone="slate-500" />
+              <InfoCircleIcon className="w-5 h-5 flex-shrink-0 text-slate-500" />
               <span>
-                <Trans
-                  id="n4yjgM" /* These files may be used in your chats, projects, or agents. Deleting a file here will not... */
-                />
+                <Trans id="These files may be used in your chats, projects, or agents. Deleting a file here will not remove the associated chat, but the chat may not display correctly if it references a deleted file." />
               </span>
             </InfoCircleIconRow>
           ) : null}
@@ -208,18 +195,34 @@ export function CloudFiles({
             changePage={changePage}
             pageCount={pageCount}
           />
-        </Stack>
-      ) : isChangingDeletedType || errorMessage ? (
-        errorMessage ? null : (
-          <CenteredLoadingArea>
-            <LoadingSpinner />
-          </CenteredLoadingArea>
-        )
+        </div>
+      ) : errorMessage ? null : isChangingDeletedType ? (
+        <CenteredLoadingArea>
+          <LoadingSpinner />
+        </CenteredLoadingArea>
       ) : (
-        <NoResultsSection>
-          <Trans id="Ev2r9A" /* No results */ />
-        </NoResultsSection>
+        <div className="pb-8 pt-8 text-center text-slate-600 dark:text-slate-400">
+          <Trans id="No results" />
+        </div>
       )}
-    </ContainerBox>
+    </div>
+  );
+}
+
+function CloudFilesTypeButton(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      className="flex-1 flex items-center gap-2 whitespace-nowrap outline-none text-sm font-medium disabled:pointer-events-none"
+      {...props}
+    />
+  );
+}
+
+function InfoCircleIconRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex w-full text-slate-700 dark:text-slate-300 p-3 bg-slate-100 dark:bg-slate-800 rounded-lg gap-2 text-xs"
+      {...props}
+    />
   );
 }

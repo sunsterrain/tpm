@@ -1,13 +1,9 @@
-import { LayoutSwitchButton } from "../../shared/ui/buttons/LayoutSwitchButton.tsx";
 import type { ComponentProps } from "react";
+
+import { LayoutSwitchButton } from "../../shared/ui/buttons/LayoutSwitchButton.tsx";
+
 import { GridIcon } from "../../shared/icons/GridIcon.tsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.tsx";
-
-import { ViewModeSwitch } from "./StaticCategoryNavigationElements.tsx";
-
-function AgentLayoutButton(props: ComponentProps<typeof LayoutSwitchButton>) {
-  return <LayoutSwitchButton padding="listRow" rounded="sm" {...props} />;
-}
 
 const AGENT_LAYOUTS = [
   { id: "list", icon: ListLayoutIcon },
@@ -27,7 +23,8 @@ export function AgentLayoutSwitch({
   return (
     <ViewModeSwitch>
       {AGENT_LAYOUTS.map((item) => (
-        <AgentLayoutButton
+        <LayoutSwitchButton
+          className="px-2 py-1.5 rounded"
           data-element-id="agents-layout-button"
           data-element-key={item.id}
           onClick={() => setCharacterListLayout(item.id)}
@@ -35,8 +32,17 @@ export function AgentLayoutSwitch({
           key={item.id}
         >
           <item.icon className="h-4 w-4 shrink-0" />
-        </AgentLayoutButton>
+        </LayoutSwitchButton>
       ))}
     </ViewModeSwitch>
+  );
+}
+
+function ViewModeSwitch(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hover:bg-gray-100 dark:hover:bg-zinc-700 flex rounded w-fit group text-gray-500 transition-colors pointer-events-none opacity-0 sm:justify-center @[640px]:pointer-events-auto @[640px]:opacity-100"
+      {...props}
+    />
   );
 }

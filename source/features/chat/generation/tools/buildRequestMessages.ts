@@ -3,6 +3,8 @@ import type { Message, Model, Plugin } from "../../../../shared/types";
 import { pipeAsync } from "../../../../shared/utils/asyncTasks.ts";
 import { getAttachmentParameterNames } from "../../../plugins/AttachmentParameterUtilities.ts";
 import { SystemInstructionBuilderView } from "../SystemInstructionBuilder.ts";
+import { createPresignedURLsForAgentTrainingFiles } from "./createPresignedURLsForAgentTrainingFiles.ts";
+import { createPresignedURLsForMessageAttachments } from "./createPresignedURLsForMessageAttachments.ts";
 
 /** Builds the full message list for the model: system instruction, prefilled and training messages, then the conversation. */
 export async function buildRequestMessages(
@@ -92,7 +94,7 @@ export async function buildRequestMessages(
         lastUserMessage,
       },
       modelInfo: effectiveModelInfo,
-      character: await generator._createPresignedURLsForAgentTrainingFiles(effectiveAgent),
+      character: await createPresignedURLsForAgentTrainingFiles(generator, effectiveAgent),
       currentProject: await generator._createPresignedURLsForProjectTrainingFiles(project),
       currentProfile: userProfile,
       plugins,
@@ -120,7 +122,8 @@ export async function buildRequestMessages(
     generator._resolveAttachmentRefs,
     generator._resolveSkillResources,
     generator._filterOutEmptySystemMessage,
-    generator._createPresignedURLsForMessageAttachments,
+    (requestMessages: Message[]) =>
+      createPresignedURLsForMessageAttachments(generator, requestMessages),
     (requestMessages: Message[]) =>
       requestMessages.filter(
         (requestMessage) =>

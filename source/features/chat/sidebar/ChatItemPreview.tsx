@@ -1,16 +1,9 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import {
-  ChatItemTitleArea,
-  ChatItemTagsList,
-  ChatItemTagButton,
-  NoMessagesRow,
-} from "./ChatItemSelectPanelElements.tsx";
-import { Fragment } from "react";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+import { type ComponentProps, Fragment } from "react";
+
 import { nameToHexColor } from "../../../shared/utils/colors.ts";
 import { Trans } from "@lingui/react";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { DateTimeFormatting } from "../../../i18n/DateTimeFormatting.ts";
 import type { Chat } from "../../../shared/types";
 
@@ -28,10 +21,11 @@ export function ChatItemPreview({
   highlightedPreview,
 }: ChatItemPreviewProps) {
   return (
-    <SplitRow gapX="1.5">
+    <div className="flex justify-between items-center gap-x-1.5">
       {chat.tags?.length ? (
-        <ChatItemTitleArea>
-          <ChatItemTagsList
+        <div className="flex-1 w-full min-w-0 h-5">
+          <div
+            className="flex items-center text-xs text-gray-400 font-normal space-x-1 overflow-x-auto"
             data-element-id="chat-item-tags-list"
             style={{
               scrollbarWidth: "none",
@@ -55,32 +49,52 @@ export function ChatItemPreview({
                 </ChatItemTagButton>
               </Fragment>
             ))}
-          </ChatItemTagsList>
-        </ChatItemTitleArea>
+          </div>
+        </div>
       ) : null}
       <NoMessagesRow alwaysDark={resolvedSidebarTheme === "always-dark"}>
         {chat.tags?.length ? null : (
-          <Box truncate className="[unicode-bidi:plaintext]">
+          <div className="truncate [unicode-bidi:plaintext]">
             {highlightedPreview || chat?.preview?.substring?.(0, 100) || (
               <i>
-                <Trans id="LU6cPE" /* No messages */ />
+                <Trans id="No messages" />
               </i>
             )}
-          </Box>
+          </div>
         )}
         {chat?.lastMessageCreatedAt && (
-          <InlineRow justify="end" gapX="0.5">
-            <Text scale="xs" leading="4">
-              •
-            </Text>
+          <span className="flex items-center justify-end gap-x-0.5">
+            <span className="text-xs leading-4">•</span>
             <span>
               {DateTimeFormatting(new Date(chat.lastMessageCreatedAt), {
                 format: "short",
               })}
             </span>
-          </InlineRow>
+          </span>
         )}
       </NoMessagesRow>
-    </SplitRow>
+    </div>
+  );
+}
+
+function ChatItemTagButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded text-xs cursor-default whitespace-nowrap text-white px-1 py-[2px] hover:opacity-70"
+      {...props}
+    />
+  );
+}
+
+type NoMessagesRowProps = Omit<ComponentProps<"div">, "alwaysDark"> & {
+  alwaysDark: boolean;
+};
+
+function NoMessagesRow({ alwaysDark, ...props }: NoMessagesRowProps) {
+  return (
+    <div
+      className={`flex justify-between items-center min-w-0 text-xs font-normal gap-x-0.5 ${alwaysDark ? "text-white/70" : "text-slate-900/70 dark:text-white/70"}`}
+      {...props}
+    />
   );
 }

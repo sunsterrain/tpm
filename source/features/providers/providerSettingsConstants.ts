@@ -11,77 +11,77 @@ export const apiSettingTextMessages = new Map([
   [
     "API Key",
     {
-      id: "yRnk5W" /* API Key */,
+      id: "API Key",
     },
   ],
   [
     "Org ID",
     {
-      id: "-WAhpv" /* Org ID */,
+      id: "Org ID",
     },
   ],
   [
     "Optional OpenAI organization ID used to scope requests to your org.",
     {
-      id: "xlrGHY" /* Optional OpenAI organization ID used to scope requests to your org. */,
+      id: "Optional OpenAI organization ID used to scope requests to your org.",
     },
   ],
   [
     "Chat Completions Endpoint",
     {
-      id: "6ooUjO" /* Chat Completions Endpoint */,
+      id: "Chat Completions Endpoint",
     },
   ],
   [
     "API endpoint used for OpenAI Chat Completion requests. If you use a customized endpoint, the endpoint must be 100% compatible with OpenAI's Chat Completion endpoint; otherwise, the app functionalities may not work properly.",
     {
-      id: "nquHd3" /* API endpoint used for OpenAI Chat Completion requests. If you use a customized endpoint, t... */,
+      id: "API endpoint used for OpenAI Chat Completion requests. If you use a customized endpoint, the endpoint must be 100% compatible with OpenAI's Chat Completion endpoint; otherwise, the app functionalities may not work properly.",
     },
   ],
   [
     "Responses API Endpoint",
     {
-      id: "3_2Ug_" /* Responses API Endpoint */,
+      id: "Responses API Endpoint",
     },
   ],
   [
     "Whisper Endpoint",
     {
-      id: "8uuCpi" /* Whisper Endpoint */,
+      id: "Whisper Endpoint",
     },
   ],
   [
     "Endpoint",
     {
-      id: "FCKppt" /* Endpoint */,
+      id: "Endpoint",
     },
   ],
   [
     "OpenAI Chat Completions Endpoint",
     {
-      id: "RazEn3" /* OpenAI Chat Completions Endpoint */,
+      id: "OpenAI Chat Completions Endpoint",
     },
   ],
   [
     "Route requests via TypingMind Cloud",
     {
-      id: "7aE5UL" /* Route requests via TypingMind Cloud */,
+      id: "Route requests via TypingMind Cloud",
     },
   ],
   [
     "Anthropic Messages API Endpoint",
     {
-      id: "CbuJhI" /* Anthropic Messages API Endpoint */,
+      id: "Anthropic Messages API Endpoint",
     },
   ],
   [
     "API endpoint used for Alibaba Cloud OpenAI-compatible Responses API requests. If using a custom endpoint, make sure it is a proxy server that already handles CORS requests.",
     {
-      id: "Lei8TB" /* API endpoint used for Alibaba Cloud OpenAI-compatible Responses API requests. If using a c... */,
+      id: "API endpoint used for Alibaba Cloud OpenAI-compatible Responses API requests. If using a custom endpoint, make sure it is a proxy server that already handles CORS requests.",
     },
   ],
 ]);
 
 export const unableToSaveProviderSettingsMessage = {
-  id: "m-zVUp" /* Unable to save provider settings. Please try again. */,
+  id: "Unable to save provider settings. Please try again.",
 };

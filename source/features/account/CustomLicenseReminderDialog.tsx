@@ -1,33 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { KeyAngledIcon } from "../../shared/icons/KeyAngledIcon.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { PrimaryDialogButton } from "../../shared/ui/buttons/PrimaryDialogButton.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { Dispatch, SetStateAction } from "react";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function CustomLicenseReminderBuyButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="inlineRow"
-      gap="space1"
-      focusRing
-      scale="sm"
-      padding="md"
-      border
-      tone="white"
-      line="transparent"
-      fill="greenStrong"
-      shadow="sm"
-      className="hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
+      className="rounded-md font-medium inline-flex items-center space-x-1 focus:outline-none focus:ring-2 focus:ring-offset-2 text-sm px-4 py-2 border text-white border-transparent bg-green-600 shadow-sm hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
       {...props}
     />
   );
@@ -70,20 +53,20 @@ export function CustomLicenseReminderDialog({
       }}
       showCloseButton={false}
     >
-      <DialogHeading weight="bold">
-        <Trans id="R0g4gG" /* You are using a preview version. */ />
-      </DialogHeading>
-      <Paragraph my="4" scale="sm" layout="center">
+      <h2 className="text-center text-xl font-bold">
+        <Trans id="You are using a preview version." />
+      </h2>
+      <p className="my-4 text-sm text-center">
         <b>
           <Trans
-            id="pKmr0j"
-            /* <0>Chat history is not saved</0> and other premium features will be limited soon in the fr... */ components={{
-              0: <Text tone="error" />,
+            id="<0>Chat history is not saved</0> and other premium features will be limited soon in the free trial version."
+            components={{
+              0: <span className="text-red-500" />,
             }}
           />
         </b>
-      </Paragraph>
-      <CenteredActions my="4" wrapItems gap="2">
+      </p>
+      <div className="text-center flex items-center justify-center my-4 flex-wrap gap-2">
         <CustomLicenseReminderBuyButton
           data-element-id="custom-license-reminder-buy-button"
           onClick={() => {
@@ -97,14 +80,14 @@ export function CustomLicenseReminderDialog({
         >
           <span>
             {"→ "}
-            <Trans id="5B9kHs" /* Buy a License Key */ />
+            <Trans id=" Buy a License Key" />
           </span>
         </CustomLicenseReminderBuyButton>
-      </CenteredActions>
-      <Paragraph mt="4" scale="xs" layout="center">
-        <Trans id="Wkdy65" /* Already purchased? */ />
-      </Paragraph>
-      <CenteredActions my="2" wrapItems gap="2">
+      </div>
+      <p className="mt-4 text-xs text-center">
+        <Trans id="Already purchased?" />
+      </p>
+      <div className="text-center flex items-center justify-center my-2 flex-wrap gap-2">
         <PrimaryDialogButton
           icon={<KeyAngledIcon className="w-4 h-4" />}
           data-element-id="custom-license-reminder-enter-key-button"
@@ -117,10 +100,10 @@ export function CustomLicenseReminderDialog({
             }, 1);
           }}
         >
-          <Trans id="IRwH-C" /* Enter License Key */ />
+          <Trans id="Enter License Key" />
         </PrimaryDialogButton>
-      </CenteredActions>
-      <CenteredActions mt="4" spaceX="2">
+      </div>
+      <div className="text-center flex items-center justify-center mt-4 space-x-2">
         <ActionButton
           data-element-id="custom-license-reminder-later-button"
           onClick={() => {
@@ -131,18 +114,18 @@ export function CustomLicenseReminderDialog({
           }}
           disabled={secondsLeft > 0}
           variant="field"
-          gap="space1"
+          className="space-x-1"
         >
           <span>
             <Trans
-              id="aMPH6M"
-              /* I'll do it later{0} */ values={{
+              id="I'll do it later{0}"
+              values={{
                 0: secondsLeft > 0 ? ` (${secondsLeft})` : "",
               }}
             />
           </span>
         </ActionButton>
-      </CenteredActions>
+      </div>
     </AppDialog>
   );
 }

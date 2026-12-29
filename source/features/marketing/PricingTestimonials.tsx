@@ -1,36 +1,24 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import {
-  HappyCustomersSection,
-  PricingLightBackground,
-  PricingDarkBackground,
-  ShowLessSection,
-  ShowLessRow,
-} from "./LicensePricingElements.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ReviewRatings } from "./ReviewRatings.tsx";
 import { customerReviews } from "./customerReviews.tsx";
 import { TestimonialCard } from "./TestimonialCard.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { ArrowDownIcon } from "../../shared/icons/ArrowDownIcon.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 function TestimonialsFadeFrame({
   shortened,
   ...props
-}: Omit<StackProps, "shortened"> & { shortened: boolean }) {
+}: Omit<ComponentProps<"div">, "shortened"> & { shortened: boolean }) {
   return (
-    <Box
-      position="relative"
-      layer="10"
-      className={
+    <div
+      className={`relative z-10 ${
         shortened
           ? "max-h-[80rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
           : ""
-      }
+      }`}
       {...props}
     />
   );
@@ -46,18 +34,18 @@ export function PricingTestimonials({
   setShowAllTestimonials,
 }: PricingTestimonialsProps) {
   return (
-    <HappyCustomersSection as="section">
+    <section className="mt-12 relative -mx-4 sm:-mx-6 overflow-hidden">
       <PricingLightBackground aria-hidden="true" />
       <PricingDarkBackground aria-hidden="true" />
-      <Column position="relative" px="6" gap="8">
-        <DialogHeading scale="xl2" textSizeSm="3xl">
-          <Trans id="fq0Gc0" /* Loved by 20,641+ happy customers */ />
-          <Text inlineBlock>
-            <Trans id="jkbHit" /* around the world */ />
-          </Text>
-        </DialogHeading>
+      <div className="flex flex-col relative px-6 gap-8">
+        <h2 className="text-center text-2xl font-semibold sm:text-3xl">
+          <Trans id="Loved by 20,641+ happy customers " />
+          <span className="inline-block">
+            <Trans id="around the world" />
+          </span>
+        </h2>
         <ReviewRatings />
-        <ShowLessSection>
+        <div className="mx-auto w-full min-w-0 flow-root">
           <TestimonialsFadeFrame shortened={!showAllTestimonials && customerReviews.length > 8}>
             <div className="columns-1 sm:columns-2 gap-4">
               {(showAllTestimonials ? customerReviews : customerReviews.slice(0, 10)).map(
@@ -68,29 +56,41 @@ export function PricingTestimonials({
             </div>
           </TestimonialsFadeFrame>
           {customerReviews.length > 8 ? (
-            <ShowLessRow>
+            <div className="flex mt-4 relative z-10 justify-center">
               <ThemedButton
                 data-element-id="pricing-testimonials-toggle-button"
                 theme="transparent"
-                text="sm"
+                className="!text-sm"
                 aria-expanded={showAllTestimonials}
                 onClick={() => setShowAllTestimonials((wasExpanded) => !wasExpanded)}
               >
-                {showAllTestimonials ? (
-                  <Trans id="6lGV3K" /* Show less */ />
-                ) : (
-                  <Trans id="EBL9TK" /* Show more reviews */ />
-                )}
+                {showAllTestimonials ? <Trans id="Show less" /> : <Trans id="Show more reviews" />}
                 <ArrowDownIcon
-                  size="4"
-                  transition="transform"
-                  turn={showAllTestimonials ? "180" : undefined}
+                  className={`w-4 h-4 transition-transform ${showAllTestimonials ? "rotate-180" : ""}`}
                 />
               </ThemedButton>
-            </ShowLessRow>
+            </div>
           ) : null}
-        </ShowLessSection>
-      </Column>
-    </HappyCustomersSection>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PricingLightBackground(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="absolute inset-0 bg-[url('/assets/landing-page/hero-bg.webp')] bg-cover bg-center -scale-y-100 dark:hidden"
+      {...props}
+    />
+  );
+}
+
+function PricingDarkBackground(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="absolute inset-0 bg-[url('/assets/marketing/dark-hero-bg.webp')] bg-cover bg-center -scale-y-100 dark:block hidden"
+      {...props}
+    />
   );
 }

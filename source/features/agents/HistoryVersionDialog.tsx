@@ -1,14 +1,15 @@
-import type { Model } from "../../shared/types"; import { Box } from "../../shared/ui/Box.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+import type { Model, Agent } from "../../shared/types";
+
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { AgentDetails } from "./AgentDetails.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { SaveAiCharacterChangesButton } from "./ui/SaveAiCharacterChangesButton.tsx";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
-import { AgentsHistoryVersionCancelButton } from "./AgentLibraryElements.tsx";
-import type { Agent } from "../../shared/types";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface HistoryVersionDialogProps {
@@ -52,15 +53,15 @@ export function HistoryVersionDialog({
       }}
       showCloseButton={false}
     >
-      <Box minScreen>
+      <div className="min-h-screen">
         {matchingCharacterVersion ? (
-          <Column gap="4">
+          <div className="flex flex-col gap-4">
             <AgentDetails
               character={matchingCharacterVersion.data}
               showKnowledgeBaseSection={true}
               allModels={allModels}
             />
-            <Row gap="2" justify="center" align="none">
+            <div className="flex gap-2 justify-center">
               {matchingCharacterVersion.id === historyVersions[0]?.id ? (
                 <SaveAiCharacterChangesButton
                   onClick={() => {
@@ -68,7 +69,7 @@ export function HistoryVersionDialog({
                   }}
                 >
                   <span>
-                    <Trans id="yz7wBu" /* Close */ />
+                    <Trans id="Close" />
                   </span>
                 </SaveAiCharacterChangesButton>
               ) : (
@@ -102,14 +103,14 @@ export function HistoryVersionDialog({
                       setEditingCharacter(null);
                       setMatchingCharacterVersion(null);
                       toast.success(
-                        CoreI18n._({
-                          id: "sRepeD" /* Successfully rolled back to the previous version of the AI agent */,
-                        }),
+                        CoreI18n._(
+                          "Successfully rolled back to the previous version of the AI agent",
+                        ),
                       );
                     }}
                   >
                     <span>
-                      <Trans id="vHfdKp" /* Rollback */ />
+                      <Trans id="Rollback" />
                     </span>
                   </SaveAiCharacterChangesButton>
                   <AgentsHistoryVersionCancelButton
@@ -119,15 +120,24 @@ export function HistoryVersionDialog({
                     }}
                   >
                     <span>
-                      <Trans id="dEgA5A" /* Cancel */ />
+                      <Trans id="Cancel" />
                     </span>
                   </AgentsHistoryVersionCancelButton>
                 </>
               )}
-            </Row>
-          </Column>
+            </div>
+          </div>
         ) : null}
-      </Box>
+      </div>
     </AppDialog>
+  );
+}
+
+function AgentsHistoryVersionCancelButton(props: ButtonProps) {
+  return (
+    <Button
+      className="inline-flex items-center text-gray-900 dark:text-white rounded-md font-medium gap-1 transition-colors text-sm p-2 aspect-square whitespace-nowrap border disabled:cursor-not-allowed border-transparent -me-2 sm:me-0 h-fit sm:h-auto sm:aspect-auto sm:px-4 sm:py-2 sm:bg-gray-200 hover:bg-gray-300 dark:sm:bg-gray-700 dark:hover:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 dark:focus-visible:ring-offset-black"
+      {...props}
+    />
   );
 }

@@ -1,15 +1,14 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
+
 import { RelativePaddedCell } from "../../../shared/ui/common/RelativePaddedCell.tsx";
 import { TableRowCheckbox } from "../ui/TableRowCheckbox.tsx";
 import { GrayTableCell } from "../../../shared/ui/common/GrayTableCell.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { NarrowTableCell } from "../../../shared/ui/common/NarrowTableCell.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { ManageSharedLinksItemOpenLink } from "./ManageSharedLinksElements.tsx";
+
 import { getSharedResourceURL } from "../../backup/dataTypes.ts";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { LoadingOverlay } from "../../../shared/ui/layout/LoadingOverlay.tsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
@@ -17,14 +16,10 @@ import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
 function SharedLinkRowFrame({
   selected,
   ...props
-}: Omit<StackProps, "selected"> & { selected: boolean }) {
+}: Omit<ComponentProps<"tr">, "selected"> & { selected: boolean }) {
   return (
-    <Box
-      as="tr"
-      cursor="pointer"
-      className={
-        selected ? "bg-blue-50 dark:bg-gray-900" : "hover:bg-gray-50 dark:hover:bg-zinc-900"
-      }
+    <tr
+      className={`cursor-pointer ${selected ? "bg-blue-50 dark:bg-gray-900" : "hover:bg-gray-50 dark:hover:bg-zinc-900"}`}
       {...props}
     />
   );
@@ -71,24 +66,25 @@ export function ManageSharedLinkRow({
             />
           </RelativePaddedCell>
           <GrayTableCell>
-            <Paragraph tone="grayStrong" weight="medium">
-              {item.title}
-            </Paragraph>
+            <p className="text-gray-900 dark:text-white font-medium">{item.title}</p>
           </GrayTableCell>
-          <GrayTableCell nowrap>{new Date(item.createdAt).toLocaleString()}</GrayTableCell>
+          <GrayTableCell className="whitespace-nowrap">
+            {new Date(item.createdAt).toLocaleString()}
+          </GrayTableCell>
           <NarrowTableCell>
-            <Row justify="end" spaceX="4">
+            <div className="flex items-center justify-end space-x-4">
               <div>
-                <ManageSharedLinksItemOpenLink
+                <a
+                  className="flex items-center text-blue-500 font-semibold gap-1 justify-center hover:underline"
                   data-element-id="manage-shared-links-item-open-link"
                   href={getSharedResourceURL(shareType, item)}
                   target="_blank"
                   onClick={(event) => event.stopPropagation()}
                 >
-                  <Trans id="LuXP9q" /* Access */ />
-                </ManageSharedLinksItemOpenLink>
+                  <Trans id="Access" />
+                </a>
               </div>
-              <Stack position="relative">
+              <div className="relative">
                 {deletingItemID === item.id && (
                   <LoadingOverlay>
                     <LoadingSpinner />
@@ -97,9 +93,7 @@ export function ManageSharedLinkRow({
                 <ConfirmationButton
                   data-element-id="manage-shared-links-item-delete-button"
                   variant="linkStrong"
-                  tone="error"
-                  opacity={deletingItemID === item.id ? "none" : undefined}
-                  className="min-w-[44px]"
+                  className={`text-red-500 min-w-[44px] ${deletingItemID === item.id ? "opacity-0" : ""}`}
                   onConfirmed={async () => {
                     setDeletingItemID(item.id);
                     await deleteSharedLinks({
@@ -108,10 +102,10 @@ export function ManageSharedLinkRow({
                     setDeletingItemID(null);
                   }}
                 >
-                  <Trans id="cnGeoo" /* Delete */ />
+                  <Trans id="Delete" />
                 </ConfirmationButton>
-              </Stack>
-            </Row>
+              </div>
+            </div>
           </NarrowTableCell>
         </SharedLinkRowFrame>
       ))}

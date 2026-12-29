@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import type { ComponentProps } from "react";
 
 type FileDropButtonProps = Omit<ComponentProps<"button">, "onFilesDropped" | "disabled"> & {
   onFilesDropped: (files: FileList) => void;

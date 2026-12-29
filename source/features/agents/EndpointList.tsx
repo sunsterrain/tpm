@@ -8,13 +8,10 @@ import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
 
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
-import { Text } from "../../shared/ui/Text.tsx";
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.tsx";
 import { EndpointMethodBadge } from "./ui/EndpointMethodBadge.tsx";
 import { GrowingTextColumn } from "../../shared/ui/text/GrowingTextColumn.tsx";
@@ -44,7 +41,7 @@ export function EndpointList({
   disabled = false,
   additionalVariables,
 }: EndpointListProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [isEditing, setIsEditing] = useState(false);
   const [isTesting, setIsTesting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<
@@ -81,8 +78,8 @@ export function EndpointList({
     setIsTesting(false);
   };
   const renderMutedText = () => (
-    <MutedText>
-      <Trans id="TJCWpw" /* Available variables */ />
+    <div className="text-sm text-slate-600 dark:text-slate-400">
+      <Trans id="Available variables" />
       {":"}{" "}
       {[
         "lastUserMessage",
@@ -91,17 +88,18 @@ export function EndpointList({
         ...(isOrgAdmin ? ["userID"] : []),
         ...(additionalVariables || []),
       ].map((item) => (
-        <Text as="code" look="inlineCode" mx="0.5" key={item}>{`{${item}}`}</Text>
+        <code
+          className="rounded bg-slate-900/10 dark:bg-white/10 px-1 py-0.5 text-xs mx-0.5"
+          key={item}
+        >{`{${item}}`}</code>
       ))}
-    </MutedText>
+    </div>
   );
   return isEditing ? (
-    <Stack
+    <div
       data-element-id="dynamic-context-endpoint-item"
       data-element-key={endpoint.id}
-      space="4"
-      padding="4"
-      surface="borderedCard"
+      className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10"
     >
       <EndpointHeader
         endpoint={endpoint}
@@ -109,25 +107,23 @@ export function EndpointList({
         disabled={disabled}
         onDelete={onDelete}
       />
-      <Stack space="2">
+      <div className="space-y-2">
         <FormLabel as="div">
-          <Trans id="tbb3wK" /* Context Name */ />
+          <Trans id="Context Name" />
         </FormLabel>
         <StyledTextInput
           data-element-id="dynamic-context-endpoint-name-input"
-          placeholder={_({
-            id: "L61QFT" /* Special instructions, latest data from API, etc. */,
-          })}
+          placeholder={translate("Special instructions, latest data from API, etc.")}
           value={endpoint.name}
           onChange={(event) => {
             onFieldChange("name", event.target.value);
           }}
           disabled={isTesting || disabled}
         />
-      </Stack>
-      <Stack space="2">
+      </div>
+      <div className="space-y-2">
         <FormLabel as="div">
-          <Trans id="rLpb3A" /* Context Source */ />
+          <Trans id="Context Source" />
         </FormLabel>
         <PrefixedSelect
           data-element-id="dynamic-context-endpoint-source-select"
@@ -139,27 +135,21 @@ export function EndpointList({
           options={[
             {
               value: "http",
-              label: _({
-                id: "TUtaJT" /* Read from HTTP endpoint */,
-              }),
+              label: translate("Read from HTTP endpoint"),
             },
             {
               value: "static",
-              label: _({
-                id: "rj0ayr" /* Text prompt (with variables) */,
-              }),
+              label: translate("Text prompt (with variables)"),
             },
           ]}
         />
-      </Stack>
+      </div>
       {endpoint.source === "static" ? (
-        <Stack space="2">
+        <div className="space-y-2">
           {renderMutedText()}
           <StyledTextarea
             data-element-id="dynamic-context-endpoint-static-content-textarea"
-            placeholder={_({
-              id: "ZMHXQC" /* Enter your prompt here... */,
-            })}
+            placeholder={translate("Enter your prompt here...")}
             rows={3}
             value={endpoint.staticContent}
             onChange={(event) => {
@@ -167,7 +157,7 @@ export function EndpointList({
             }}
             disabled={isTesting || disabled}
           />
-        </Stack>
+        </div>
       ) : (
         <EndpointFields
           showLoadingSpinner={isTesting}
@@ -179,26 +169,24 @@ export function EndpointList({
           errorMessage={errorMessage}
         />
       )}
-    </Stack>
+    </div>
   ) : (
     <DynamicContextEndpointEditButton
       data-element-id="dynamic-context-endpoint-edit-button"
       data-element-key={endpoint.id}
       onClick={() => setIsEditing(true)}
-      line="slateGlass"
-      rounded="xl"
-      border
+      className="border-slate-200 dark:border-white/10 rounded-xl border"
     >
       {endpoint.source === "static" ? (
         <>
           <EndpointMethodBadge theme="default-light">
-            <Trans id="xeiujy" /* Text */ />
+            <Trans id="Text" />
           </EndpointMethodBadge>
           <GrowingTextColumn>
             <TruncatedTitle>{endpoint.name}</TruncatedTitle>
-            <Text scale="xs" tone="soft" truncate>
+            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {(endpoint.staticContent || "").substring(0, 100)}
-            </Text>
+            </span>
           </GrowingTextColumn>
         </>
       ) : (
@@ -206,9 +194,9 @@ export function EndpointList({
           <EndpointMethodBadge theme="default-light">{endpoint.method}</EndpointMethodBadge>
           <GrowingTextColumn>
             <TruncatedTitle>{endpoint.name}</TruncatedTitle>
-            <Text scale="xs" tone="soft" truncate>
+            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {endpoint.url}
-            </Text>
+            </span>
           </GrowingTextColumn>
         </>
       )}

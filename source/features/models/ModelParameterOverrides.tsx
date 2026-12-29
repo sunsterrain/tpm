@@ -5,9 +5,7 @@ import { defaultModelParameters, parameterGroups } from "./modelDefaults.ts";
 import { defaultSystemPrompt } from "../chat/generation/prompts.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useReducer, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { NewSystemInstruction } from "./ui/NewSystemInstruction.tsx";
 import { StrongSettingHeading } from "./ui/StrongSettingHeading.tsx";
@@ -26,7 +24,7 @@ export function ModelParameterOverrides({
   onUpdate,
   overrideGlobalParamsMessage,
 }: ModelParameterOverridesProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [overrideGlobalParams, setOverrideGlobalParams] = useState(
     modelSettings?.overrideGlobalParams ?? false,
   );
@@ -57,30 +55,23 @@ export function ModelParameterOverrides({
   }, [modelParameters, overrideGlobalParams]);
   if (modelInfo) {
     return (
-      <Stack textSize="sm">
+      <div className="text-sm">
         <div>
           <ConfigurableToggleSwitch
             data-element-id="model-settings-override-global-toggle"
-            label={
-              overrideGlobalParamsMessage || (
-                <Trans id="ulC6II" /* Override Global Model Parameters */ />
-              )
-            }
+            label={overrideGlobalParamsMessage || <Trans id="Override Global Model Parameters" />}
             labelOrder="last"
             enabled={overrideGlobalParams}
             setEnabled={(enabled) => setOverrideGlobalParams(enabled)}
           />
         </div>
-        <Stack
-          space="4"
-          mt="6"
-          clickThrough={!overrideGlobalParams}
-          opacity={!overrideGlobalParams ? "30" : undefined}
+        <div
+          className={`space-y-4 mt-6 ${!overrideGlobalParams ? "pointer-events-none" : ""} ${!overrideGlobalParams ? "opacity-30" : ""}`}
         >
-          <Column gap="2">
-            <SplitRow wrapItems>
+          <div className="flex flex-col gap-2">
+            <div className="flex justify-between items-center flex-wrap">
               <StrongSettingHeading>
-                <Trans id="WUMeSt" /* System instruction */ />{" "}
+                <Trans id="System instruction" />{" "}
                 <LinkButton
                   data-element-id="model-settings-system-instruction-reset-button"
                   onClick={() =>
@@ -89,16 +80,14 @@ export function ModelParameterOverrides({
                     })
                   }
                   variant="linkAuto"
-                  scale="xs"
+                  className="text-xs"
                 >
-                  (<Trans id="L-rMC9" /* Reset to default */ />)
+                  (<Trans id="Reset to default" />)
                 </LinkButton>
               </StrongSettingHeading>
-            </SplitRow>
+            </div>
             <NewSystemInstruction
-              placeholder={_({
-                id: "rHUldn" /* You are a helpful AI assistant. */,
-              })}
+              placeholder={translate("You are a helpful AI assistant.")}
               value={modelParameters.systemMessage}
               onChange={(event) =>
                 setModelParameters({
@@ -107,16 +96,14 @@ export function ModelParameterOverrides({
               }
               rows={3}
             />
-          </Column>
+          </div>
           <ConfigurableToggleSwitch
             data-element-id="model-settings-streaming-toggle"
             labelOrder="last"
-            label={_({
-              id: "c7CCr7" /* Stream AI responses word by word */,
-            })}
-            description={_({
-              id: "bW1s55" /* Cost estimation will be less accurate when stream response is enabled. */,
-            })}
+            label={translate("Stream AI responses word by word")}
+            description={translate(
+              "Cost estimation will be less accurate when stream response is enabled.",
+            )}
             enabled={modelParameters.streaming}
             setEnabled={(streaming) =>
               setModelParameters({
@@ -132,8 +119,8 @@ export function ModelParameterOverrides({
             }
             allowCustomParams={true}
           />
-        </Stack>
-      </Stack>
+        </div>
+      </div>
     );
   }
   return null;

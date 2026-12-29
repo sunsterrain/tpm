@@ -1,8 +1,7 @@
+import type { ComponentProps } from "react";
 import { joinClassNames } from "../utils/joinClassNames.ts";
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
-type RadialSpinnerIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type RadialSpinnerIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: number | string;
   height?: number | string;
@@ -15,7 +14,8 @@ export function RadialSpinnerIcon({
   ...rest
 }: RadialSpinnerIconProps) {
   return (
-    <SvgIcon
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
       {...rest}
       className={joinClassNames("loader-spin", className)}
       width={width}
@@ -86,6 +86,6 @@ export function RadialSpinnerIcon({
           <rect width="16" height="16" fill="white" />
         </clipPath>
       </defs>
-    </SvgIcon>
+    </svg>
   );
 }

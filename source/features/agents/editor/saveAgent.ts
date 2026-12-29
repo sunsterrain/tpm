@@ -1,15 +1,19 @@
-import type { AssignedLimit } from "../../../shared/types";
+import type {
+  AssignedLimit,
+  ContentPart,
+  DynamicContextEndpoint,
+  Translate,
+} from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 import type { I18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { networkTroubleMessage } from "../../../shared/constants/errorMessages.ts";
 import { isRuleMissingUserTags } from "../agentsPageHelpers.ts";
-import type { ContentPart, DynamicContextEndpoint, Translate } from "../../../shared/types";
+import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls.ts";
 
 export async function saveAgent({
-  _,
+  translate,
   getTrainingFiles,
-  releaseBlobURLs,
   dynamicContextEndpoints,
   i18n,
   limits,
@@ -26,9 +30,8 @@ export async function saveAgent({
   avatarURL,
   instruction,
 }: {
-  _: Translate;
+  translate: Translate;
   getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: ContentPart[] }>;
-  releaseBlobURLs: (items: ContentPart[]) => void;
   dynamicContextEndpoints: DynamicContextEndpoint[];
   i18n: I18n;
   limits: AssignedLimit[];
@@ -46,27 +49,15 @@ export async function saveAgent({
   instruction: string;
 }) {
   if (!agentTitle || !instruction) {
-    toast.error(
-      _({
-        id: "Q9vh8b" /* Title and System instruction cannot be empty! */,
-      }),
-    );
+    toast.error(translate("Title and System instruction cannot be empty!"));
     return;
   }
   if (limits.some(isRuleMissingUserTags)) {
-    toast.error(
-      _({
-        id: "nNcJGb" /* Select at least one user group for each usage limit. */,
-      }),
-    );
+    toast.error(translate("Select at least one user group for each usage limit."));
     return;
   }
   if (avatarURL && !avatarURL.startsWith("http://") && !avatarURL.startsWith("https://")) {
-    toast.error(
-      _({
-        id: "NI0r0N" /* Profile picture URL must starts with http:// or https:// */,
-      }),
-    );
+    toast.error(translate("Profile picture URL must starts with http:// or https://"));
     return;
   }
   if (
@@ -76,11 +67,7 @@ export async function saveAgent({
         (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
     )
   ) {
-    toast.error(
-      _({
-        id: "NdMF3Q" /* All Dynamic Context Endpoints must have a name and a URL */,
-      }),
-    );
+    toast.error(translate("All Dynamic Context Endpoints must have a name and a URL"));
     return;
   }
   try {
@@ -88,7 +75,7 @@ export async function saveAgent({
     await onAdd(payload, {
       throwOnError: true,
     });
-    releaseBlobURLs(memoryBlobURLs);
+    revokeBlobUrls(memoryBlobURLs);
     setAgentTitle("");
     setAvatarURL("");
     setCharacterDescription("");

@@ -1,5 +1,4 @@
-import type { Model } from "../../shared/types";
-import type { CustomModel } from "../../shared/types";
+import type { Model, CustomModel } from "../../shared/types";
 import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { useCallback, useMemo } from "react";
 import { suggestedModelIds, defaultModelId } from "./modelDefaults.ts";

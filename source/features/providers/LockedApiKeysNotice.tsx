@@ -1,24 +1,16 @@
+import type { ComponentProps } from "react";
 import type { PluginSettingDefinition } from "../../shared/types";
 import { UnlockSolidIcon } from "../../shared/icons/libraryIcons.ts";
 import { useProviders } from "./useProviders.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { MiniActionButton } from "../../shared/ui/buttons/MiniActionButton.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function ApiKeysAreLockedRow(props: StackProps) {
+import { MiniActionButton } from "../../shared/ui/buttons/MiniActionButton.tsx";
+
+function ApiKeysAreLockedRow(props: ComponentProps<"div">) {
   return (
-    <CenteredRow
-      tone="white"
-      className="bg-red-900"
-      padding="2"
-      textSize="xs"
-      weight="medium"
-      gap="2"
-      extraClassName="border-white/20"
-      borderTop
+    <div
+      className="flex items-center justify-center text-white bg-red-900 p-2 text-xs font-medium gap-2 border-white/20 border-t"
       {...props}
     />
   );
@@ -55,18 +47,18 @@ export function LockedApiKeysNotice({
   ) {
     return (
       <ApiKeysAreLockedRow>
-        <Stack textAlign="start">
-          <Trans id="HXdJo7" /* API keys are locked */ />
-        </Stack>
+        <div className="text-start">
+          <Trans id="API keys are locked" />
+        </div>
         <MiniActionButton
           icon={<UnlockSolidIcon className="w-4 h-4" />}
           data-element-id="api-keys-unlock-button"
           onClick={() => {
             setOpenDecrypt(true);
           }}
-          shrinkNone
+          className="flex-shrink-0"
         >
-          <Trans id="tUYydg" /* Unlock Now */ />
+          <Trans id="Unlock Now" />
         </MiniActionButton>
       </ApiKeysAreLockedRow>
     );

@@ -15,6 +15,7 @@ import {
   $isRangeSelection,
   $createParagraphNode,
   FORMAT_TEXT_COMMAND,
+  type LexicalEditor,
 } from "lexical";
 import { $findMatchingParent } from "@lexical/utils";
 import { $isLinkNode } from "@lexical/link";
@@ -28,7 +29,6 @@ import {
 import { $setBlocksType } from "@lexical/selection";
 import { $createQuoteNode } from "@lexical/rich-text";
 import { $createCodeNode } from "@lexical/code";
-import type { LexicalEditor } from "lexical";
 
 /** The groups of formatting buttons, each with its active state and what it does when clicked. */
 export function createToolbarActionGroups({
@@ -51,39 +51,29 @@ export function createToolbarActionGroups({
   const actionGroups = [
     [
       {
-        label: i18n._({
-          id: "KmydK6" /* Bold */,
-        }),
+        label: i18n._("Bold"),
         format: "bold",
         icon: BoldIcon,
       },
       {
-        label: i18n._({
-          id: "pzutoc" /* Italic */,
-        }),
+        label: i18n._("Italic"),
         format: "italic",
         icon: ItalicIcon,
       },
       {
-        label: i18n._({
-          id: "YyXtnN" /* Underline */,
-        }),
+        label: i18n._("Underline"),
         format: "underline",
         icon: UnderlineIcon,
       },
       {
-        label: i18n._({
-          id: "WhOsNE" /* Strikethrough */,
-        }),
+        label: i18n._("Strikethrough"),
         format: "strikethrough",
         icon: StrikethroughIcon,
       },
     ],
     [
       {
-        label: i18n._({
-          id: "p0Iq25" /* Insert link */,
-        }),
+        label: i18n._("Insert link"),
         active: toolbarState.link,
         onClick: () => {
           lexicalComposerContext.getEditorState().read(() => {
@@ -101,39 +91,29 @@ export function createToolbarActionGroups({
     ],
     [
       {
-        label: i18n._({
-          id: "upFPtm" /* Numbered List */,
-        }),
+        label: i18n._("Numbered List"),
         block: "number",
         icon: NumberedListIcon,
       },
       {
-        label: i18n._({
-          id: "s1c0ja" /* Bullet List */,
-        }),
+        label: i18n._("Bullet List"),
         block: "bullet",
         icon: BulletListIcon,
       },
     ],
     [
       {
-        label: i18n._({
-          id: "ZhhOwV" /* Quote */,
-        }),
+        label: i18n._("Quote"),
         block: "quote",
         icon: BlockQuoteIcon,
       },
       {
-        label: i18n._({
-          id: "OX2Neh" /* Inline code */,
-        }),
+        label: i18n._("Inline code"),
         format: "code",
         icon: CodeFileIcon,
       },
       {
-        label: i18n._({
-          id: "4A3Yzu" /* Code block */,
-        }),
+        label: i18n._("Code block"),
         block: "code",
         icon: CodeBlockIcon,
       },

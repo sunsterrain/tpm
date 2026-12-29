@@ -1,20 +1,18 @@
 import type { Plugin, PluginSettingDefinition } from "../../shared/types";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { McpConnectorDialog } from "./McpConnectorDialog.tsx";
 import { TabBar } from "../../shared/ui/TabBar.tsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.tsx";
 import { PluginOverview, PluginOAuthCredentialsForm } from "./PluginOAuthCredentialsForm.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.tsx";
 import { PluginSettingTranslations } from "./PluginSettingTranslations.ts";
 import { McpToolsList } from "./McpToolsList.tsx";
-import { PluginFunctionsSummary } from "./PluginDetailsAndSettingsElements.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
 import { documentFormatByFunctionID } from "./documentFormatByFunctionID.ts";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { DocumentFormatIcon } from "./documentFormatFeatures.tsx";
 import { McpConnectorSettings, McpConnectorCredentialsForm } from "./McpConnectorSettings.tsx";
 import { getOAuthCallbackURL } from "./pluginConnections.ts";
@@ -52,8 +50,8 @@ export function PluginSettingsTabs({
 }: PluginSettingsTabsProps) {
   const { i18n } = useLingui();
   return (
-    <Column fullHeight minHeightZero>
-      <Stack noShrink>
+    <div className="flex flex-col h-full min-h-0">
+      <div className="shrink-0">
         {plugin.mcpHttpPlugin ? <McpConnectorDialog connectionID={plugin.id} /> : null}
         <TabBar
           data-element-id="plugins-settings-tab"
@@ -62,22 +60,20 @@ export function PluginSettingsTabs({
           setSelectedTab={(selectedTab: any) => setSelectedTabID(selectedTab.id)}
           indicatorClassname="absolute top-[20px] end-0.5 bg-red-600 dark:bg-red-400 w-2 h-2 rounded-full"
         />
-      </Stack>
-      <ScrollingPane mt="4">
+      </div>
+      <ScrollingPane className="mt-4">
         {selectedTabID === "Overview" ? (
           <div>
             {plugin.overviewMarkdown ? (
               <PluginOverview plugin={plugin} />
             ) : plugin.mcpDetails?.generated ? (
-              <Paragraph scale="sm" tone="soft" px="4" py="10" layout="center">
-                <Trans
-                  id="yZ96aI" /* This plugin is powered by MCP (Model Context Protocol). Open the MCP settings to see more... */
-                />
-              </Paragraph>
+              <p className="text-sm text-slate-500 dark:text-slate-400 px-4 py-10 text-center">
+                <Trans id="This plugin is powered by MCP (Model Context Protocol). Open the MCP settings to see more details." />
+              </p>
             ) : (
-              <Paragraph layout="row" justify="center" tone="soft" padding="4" italic>
-                <Trans id="LQLgsn" /* Plugin overview not available */ />
-              </Paragraph>
+              <p className="flex items-center justify-center text-slate-500 dark:text-slate-400 p-4 italic">
+                <Trans id="Plugin overview not available" />
+              </p>
             )}
           </div>
         ) : null}
@@ -123,31 +119,29 @@ export function PluginSettingsTabs({
           </>
         ) : null}
         {selectedTabID === "Functions" ? (
-          <PluginFunctionsSummary>
-            <Stack mb="4" textSize="sm">
+          <div className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl mt-2">
+            <div className="mb-4 text-sm">
               <Trans
-                id="8fB6mm"
-                /* This plugin has {0} function(s) */ values={{
+                id="This plugin has {0} function(s)"
+                values={{
                   0: pluginFunctions.length,
                 }}
               />
-            </Stack>
+            </div>
             {pluginFunctions.map((pluginFunction) => (
-              <Row mt="2" justify="start" gap="2" key={pluginFunction.id}>
+              <div className="flex items-center mt-2 justify-start gap-2" key={pluginFunction.id}>
                 {plugin.uuid === TOOLBOX_PLUGIN.uuid &&
                 documentFormatByFunctionID[pluginFunction.id] ? (
-                  <CenteredRow box="8" noShrink>
+                  <div className="flex items-center justify-center h-8 w-8 shrink-0">
                     <DocumentFormatIcon name={documentFormatByFunctionID[pluginFunction.id]} />
-                  </CenteredRow>
+                  </div>
                 ) : (
                   <McpConnectorSettings type={pluginFunction.implementationType} />
                 )}
-                <Stack weight="medium" textSize="sm">
-                  {pluginFunction.name}
-                </Stack>
-              </Row>
+                <div className="font-medium text-sm">{pluginFunction.name}</div>
+              </div>
             ))}
-          </PluginFunctionsSummary>
+          </div>
         ) : null}
         {selectedTabID === "MCP Connector" ? (
           <div>
@@ -171,17 +165,17 @@ export function PluginSettingsTabs({
           </div>
         ) : null}
         {selectedTabID === "Auth" ? (
-          <Column gap="4">
+          <div className="flex flex-col gap-4">
             {plugin.authenticationType !== "AUTH_TYPE_OAUTH" || plugin.isServerPlugin ? null : (
               <>
-                <Paragraph scale="xs" tone="soft">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   <Trans
-                    id="18Bc3l"
-                    /* <0>OAuth Notes:</0> TypingMind is a static web app intended for single user uses, which me... */ components={{
+                    id="<0>OAuth Notes:</0> TypingMind is a static web app intended for single user uses, which means you will need to provide your own OAuth client and the authorization/authentication flows are all performed in the client side."
+                    components={{
                       0: <b />,
                     }}
                   />
-                </Paragraph>
+                </p>
                 <PluginOAuthCredentialsForm
                   getCallbackURL={getOAuthCallbackURL}
                   oauthCredentials={{
@@ -202,9 +196,9 @@ export function PluginSettingsTabs({
               </>
             )}
             <PluginOAuthAuthentication plugin={plugin} />
-          </Column>
+          </div>
         ) : null}
       </ScrollingPane>
-    </Column>
+    </div>
   );
 }

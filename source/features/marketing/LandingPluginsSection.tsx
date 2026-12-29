@@ -1,19 +1,13 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  LandingPageHeading,
-  LandingFooterCallRow,
-  LandingCheckGrid,
-  LandingCheckRow,
-} from "./LandingPageElements.tsx";
+import type { ElementType, ComponentProps, MouseEvent } from "react";
+
 import { Trans, useLingui } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { WidgetsIcon } from "../../shared/icons/WidgetsIcon.tsx";
 import { PanelLayoutIcon } from "../../shared/icons/PanelLayoutIcon.tsx";
 import { SparkleQuillIcon } from "../../shared/icons/SparkleQuillIcon.tsx";
 import { ShareIcon } from "../../shared/icons/ShareIcon.tsx";
 import { WebSearchDemo } from "./WebSearchDemo.tsx";
 import { LandingBuyLicenseButton } from "./LandingBuyLicenseButton.tsx";
-import type { MouseEvent } from "react";
 
 interface LandingPluginsSectionProps {
   ctaText: boolean | undefined;
@@ -21,77 +15,72 @@ interface LandingPluginsSectionProps {
 }
 
 export function LandingPluginsSection({ ctaText, onBuyClick }: LandingPluginsSectionProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Stack space="10" mx="auto">
-      <LandingPageHeading>
+    <div className="space-y-10 mx-auto">
+      <h2 className="px-4 sm:px-6 lg:px-8 mx-auto text-center text-5xl sm:text-6xl font-semibold">
         <Trans
-          id="s_zDAe"
-          /* Use plugins or <0> build your own</0> */ components={{
-            0: <Text inlineBlock />,
+          id="Use plugins or <0> build your own</0>"
+          components={{
+            0: <span className="inline-block" />,
           }}
         />
-      </LandingPageHeading>
+      </h2>
       <LandingFooterCallRow>
-        <LandingCheckGrid
-          as="ul"
-          columns={{
-            base: 2,
-            md: 4,
-          }}
-        >
+        <ul className="grid grid-cols-2 md:grid-cols-4 gap-4 mx-auto w-fit sm:mx-0 sm:w-full">
           {[
             {
-              text: _({
-                id: "dftmgu" /* Multiple plugins available */,
-              }),
-              shorterText: _({
-                id: "B94Hx2" /* Pre-built plugins */,
-              }),
+              text: translate("Multiple plugins available"),
+              shorterText: translate("Pre-built plugins"),
               icon: WidgetsIcon,
             },
             {
-              text: _({
-                id: "65XUfL" /* Create any plugins */,
-              }),
-              shorterText: _({
-                id: "65XUfL" /* Create any plugins */,
-              }),
+              text: translate("Create any plugins"),
+              shorterText: translate("Create any plugins"),
               icon: PanelLayoutIcon,
             },
             {
-              text: _({
-                id: "gJ_REq" /* Fully customizable outputs */,
-              }),
-              shorterText: _({
-                id: "40XiIe" /* Customizable outputs */,
-              }),
+              text: translate("Fully customizable outputs"),
+              shorterText: translate("Customizable outputs"),
               icon: SparkleQuillIcon,
             },
             {
-              text: _({
-                id: "1D-V-f" /* Flexible to any integration */,
-              }),
-              shorterText: _({
-                id: "LG2e24" /* Easy integration */,
-              }),
+              text: translate("Flexible to any integration"),
+              shorterText: translate("Easy integration"),
               icon: ShareIcon,
             },
           ].map((item, index) => (
             <LandingCheckRow as="li" key={index}>
               <item.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
-              <Text from="small" hidden>
-                {item.text}
-              </Text>
-              <Text block from="onlyPhone">
-                {item.shorterText}
-              </Text>
+              <span className="sm:block hidden">{item.text}</span>
+              <span className="block sm:hidden">{item.shorterText}</span>
             </LandingCheckRow>
           ))}
-        </LandingCheckGrid>
+        </ul>
       </LandingFooterCallRow>
       <WebSearchDemo />
       <LandingBuyLicenseButton placement="plugins" ctaText={ctaText} onClick={onBuyClick} />
-    </Stack>
+    </div>
+  );
+}
+
+function LandingFooterCallRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center px-4 sm:px-6 lg:px-8 w-full max-w-none xl:max-w-5xl mx-auto"
+      {...props}
+    />
+  );
+}
+
+function LandingCheckRow({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="flex text-start md:text-center md:items-center md:justify-center gap-2 text-sm font-medium"
+      {...props}
+    />
   );
 }

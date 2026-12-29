@@ -1,19 +1,17 @@
+import { type ComponentProps, useCallback, useEffect, useRef, useState } from "react";
+import { Description, DialogTitle } from "@headlessui/react";
+
 import { LoadingSpinner } from "../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../shared/ui/ThemedButton.tsx";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "../shared/ui/Dialog.tsx";
 import { useServerHostConfig } from "../services/api/serverHostConfig.ts";
-import { useCallback, useEffect, useRef, useState } from "react";
 import SharedEnvironment from "../services/api/SharedEnvironment.ts";
 import {
   emitStaleVersionBanner,
   hasActiveGenerations,
   subscribeToGenerating,
 } from "../features/chat/generation/ChatGenerationEvents.ts";
-import { Column } from "../shared/ui/Column.tsx";
-import { Text } from "../shared/ui/Text.tsx";
-import { DialogTitleText } from "../shared/ui/DialogTitleText.tsx";
-import { StaleVersionText, UpdateRequiredSection } from "./StaleVersionReloadDialogElements.tsx";
 
 const isReleasedVersion = (text: string) =>
   typeof text == "string" && text !== "" && text !== "DEV";
@@ -279,26 +277,28 @@ function StaleVersionReloadDialog() {
       showCloseButton={false}
       customZ="z-[400]"
     >
-      <UpdateRequiredSection ref={setDialogElement} tabIndex={-1}>
-        <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
-          <Trans id="zBrSTo" /* Update required */ />
-        </DialogTitleText>
+      <div
+        className="mb-5 space-y-0.5 text-center outline-none"
+        ref={setDialogElement}
+        tabIndex={-1}
+      >
+        <DialogTitle as="h2" className="text-xl font-semibold text-slate-900 dark:text-white">
+          <Trans id="Update required" />
+        </DialogTitle>
         <StaleVersionText>
-          <Text block>
-            <Trans
-              id="dFIPb8" /* This version of TypingMind is out of date. Reload the page to keep using it. */
-            />
-          </Text>
-          <Text block aria-live="polite">
+          <span className="block">
+            <Trans id="This version of TypingMind is out of date. Reload the page to keep using it." />
+          </span>
+          <span className="block" aria-live="polite">
             {isReloading ? (
-              <Trans id="zdoxn9" /* You can reload when the response finishes. */ />
+              <Trans id="You can reload when the response finishes." />
             ) : (
-              <Trans id="vBdqsN" /* You won't lose your chats or settings. */ />
+              <Trans id="You won't lose your chats or settings." />
             )}
-          </Text>
+          </span>
         </StaleVersionText>
-      </UpdateRequiredSection>
-      <Column>
+      </div>
+      <div className="flex flex-col">
         <ThemedButton
           ref={themedButtonRef}
           data-element-id="stale-version-reload-button"
@@ -312,13 +312,9 @@ function StaleVersionReloadDialog() {
           {isReloading || hasReloadFailed ? (
             <LoadingSpinner className="h-4 w-4" aria-hidden="true" />
           ) : null}
-          {hasReloadFailed ? (
-            <Trans id="zfx4nP" /* Reloading… */ />
-          ) : (
-            <Trans id="tF5Smn" /* Reload page */ />
-          )}
+          {hasReloadFailed ? <Trans id="Reloading…" /> : <Trans id="Reload page" />}
         </ThemedButton>
-      </Column>
+      </div>
     </AppDialog>
   );
 }
@@ -326,3 +322,12 @@ function StaleVersionReloadDialog() {
 export const StaleVersionReloadDialogApi = {
   default: StaleVersionReloadDialog,
 };
+
+function StaleVersionText(props: ComponentProps<typeof Description>) {
+  return (
+    <Description
+      className="space-y-2 text-sm font-normal text-slate-600 dark:text-slate-400"
+      {...props}
+    />
+  );
+}

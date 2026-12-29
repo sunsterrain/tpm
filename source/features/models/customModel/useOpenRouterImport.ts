@@ -1,18 +1,17 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction, useState } from "react";
 import type { Model, Translate } from "../../../shared/types";
 import type { I18n } from "@lingui/core";
 import { getResponseError } from "../../../services/api/responseError.ts";
-import { useState } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 import { mapOpenRouterModel } from "../modelsHelpers.ts";
 
 /** The list of models an OpenRouter account offers, and which of them are picked for import. */
 export function useOpenRouterImport({
-  _,
+  translate,
   i18n,
   setErrorMessage,
 }: {
-  _: Translate;
+  translate: Translate;
   i18n: I18n;
   setErrorMessage: Dispatch<SetStateAction<string>>;
 }) {
@@ -33,11 +32,7 @@ export function useOpenRouterImport({
         },
       });
       if (response.status === 401 || response.status === 403) {
-        setErrorMessage(
-          _({
-            id: "zEycHG" /* Invalid API key. Please check your API key and try again. */,
-          }),
-        );
+        setErrorMessage(translate("Invalid API key. Please check your API key and try again."));
         return;
       }
       const responseError = await getResponseError({ i18n, response, translate: false });

@@ -1,19 +1,13 @@
+import { type ComponentProps, useState } from "react";
+
 import { Button } from "../../shared/ui/Button.tsx";
-import { useState } from "react";
 import { ClipboardCheckIcon } from "../../shared/icons/ClipboardCheckIcon.tsx";
 import { ClipboardIcon } from "../../shared/icons/ClipboardIcon.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ModelJsonView } from "./ModelDetailsCardElements.tsx";
+
 import type { Model, Translate } from "../../shared/types";
 
 // The model's full definition as JSON, with a copy button.
-export function ModelJson({
-  modelInfo,
-  translate,
-}: {
-  modelInfo: Model;
-  translate: Translate;
-}) {
+export function ModelJson({ modelInfo, translate }: { modelInfo: Model; translate: Translate }) {
   const [isCopied, setIsCopied] = useState(false);
   const json = JSON.stringify(modelInfo, null, 2);
   const copyJson = () => {
@@ -22,22 +16,29 @@ export function ModelJson({
     setTimeout(() => setIsCopied(false), 2000);
   };
   return (
-    <Stack mt="2" position="relative">
+    <div className="mt-2 relative">
       <Button
         data-element-id="models-detail-copy-json-button"
         onClick={copyJson}
-        position="absolute"
-        edge="top2"
-        end="2"
-        aria-label={translate({ id: "kjMqSj" /* Copy JSON */ })}
+        className="absolute top-2 end-2"
+        aria-label={translate("Copy JSON")}
       >
         {isCopied ? (
-          <ClipboardCheckIcon size="5" className="text-green-600 dark:text-green-500" />
+          <ClipboardCheckIcon className="w-5 h-5 text-green-600 dark:text-green-500" />
         ) : (
-          <ClipboardIcon size="5" />
+          <ClipboardIcon className="w-5 h-5" />
         )}
       </Button>
       <ModelJsonView>{json}</ModelJsonView>
-    </Stack>
+    </div>
+  );
+}
+
+function ModelJsonView(props: ComponentProps<"pre">) {
+  return (
+    <pre
+      className="bg-slate-900/10 dark:bg-white/10 text-xs rounded-xl p-3 w-full overflow-auto whitespace-pre-wrap"
+      {...props}
+    />
   );
 }

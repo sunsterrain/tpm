@@ -1,16 +1,13 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  ArtifactsPanelColumn,
-  PluginViewHint,
-  ArtifactsPanelViewInChatButton,
-} from "./ArtifactsPanelElements.tsx";
+import type { ComponentProps, MouseEvent, ReactNode } from "react";
+
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.tsx";
 import { MathRenderer } from "../../shared/ui/MathRenderer.tsx";
 import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../chat/conversation/MessageRendering.ts";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.tsx";
 import { Trans } from "@lingui/react";
 import type { createMarkdownComponents } from "../chat/conversation/markdown/createMarkdownComponents.tsx";
-import type { MouseEvent, ReactNode } from "react";
 
 interface SelectedArtifactPreviewProps {
   selectedArtifact: any;
@@ -34,8 +31,8 @@ export function SelectedArtifactPreview({
   isSelectedArtifactMissing,
 }: SelectedArtifactPreviewProps) {
   return (
-    <ArtifactsPanelColumn>
-      <Box isolate>
+    <div className="flex flex-col h-full max-h-screen px-4 max-lg:pt-4 max-lg:[--artifact-panel-top-padding:1rem] overflow-auto relative">
+      <div className="isolate">
         {selectedArtifact!.format === "html" ||
         selectedArtifact!.pluginResponse?.type === "render_html" ||
         selectedArtifact!.pluginResponse?.type === "html" ? (
@@ -72,20 +69,39 @@ export function SelectedArtifactPreview({
             )}
           </MathRenderer>
         ) : null}
-      </Box>
+      </div>
       {isSelectedArtifactMissing ? (
         <PluginViewHint>
-          <Box maxWidth="lg">
+          <div className="max-w-lg">
             <FeatureUpgradeNotice />
-          </Box>
+          </div>
           <ArtifactsPanelViewInChatButton
             data-element-id="artifacts-panel-view-in-chat-button"
             onClick={onUnpinArtifacts}
           >
-            <Trans id="xZykeZ" /* View plugin in chat */ />
+            <Trans id="View plugin in chat" />
           </ArtifactsPanelViewInChatButton>
         </PluginViewHint>
       ) : null}
-    </ArtifactsPanelColumn>
+    </div>
+  );
+}
+
+function PluginViewHint(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col items-center justify-center gap-2 w-full absolute p-4 text-center h-full top-0 start-0 bg-white/20 z-10 dark:bg-black/20 backdrop-blur-sm"
+      {...props}
+    />
+  );
+}
+
+function ArtifactsPanelViewInChatButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="primaryFlat"
+      className="rounded-md font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 text-sm px-2 py-1 border inline-flex border-transparent shadow-sm justify-center sm:text-sm focus:ring-blue-500"
+      {...props}
+    />
   );
 }

@@ -13,9 +13,7 @@ import {
   classifyPreviewFormat,
   FILE_FORMAT,
 } from "../../attachments/FileFormatAndMimeUtilities.ts";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
+
 import { AttachmentClipIcon } from "../ui/AttachmentClipIcon.tsx";
 import { AttachmentNameLabel } from "../ui/AttachmentNameLabel.tsx";
 import { MessageVideo } from "./MessageVideo.tsx";
@@ -55,7 +53,7 @@ export function ImageBlock({
   block: ContentPart;
   allowPreview?: boolean;
 }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const { getImageProps }: any = useViewableImageProps();
   if (!block) return null;
   const renderImg = ({ alt, src, width, height }: RenderImgInput) => (
@@ -79,24 +77,19 @@ export function ImageBlock({
     />
   );
   return (
-    <Stack fullWidth>
+    <div className="w-full">
       {block.type === "image_url" ? (
-        <Stack fullWidth>
+        <div className="w-full">
           {renderImg({
             src: block.image_url?.url!,
-            alt:
-              block.metadata?.alt ||
-              block.metadata?.name ||
-              _({
-                id: "msjSlw" /* Image Attachment */,
-              }),
+            alt: block.metadata?.alt || block.metadata?.name || translate("Image Attachment"),
             width: block.metadata?.width,
             height: block.metadata?.height,
           })}
-        </Stack>
+        </div>
       ) : block.type === "tm_image_file" ? (
-        <Stack
-          fullWidth
+        <div
+          className="w-full"
           style={
             block.metadata?.width && block.metadata?.height
               ? getImageSizeStyle({
@@ -109,19 +102,14 @@ export function ImageBlock({
           <AttachmentBlobUrlHook attachment={block}>
             {({ blobURL }: { blobURL?: string }) =>
               renderImg({
-                alt:
-                  block.metadata?.alt ||
-                  block.metadata?.name ||
-                  _({
-                    id: "msjSlw" /* Image Attachment */,
-                  }),
+                alt: block.metadata?.alt || block.metadata?.name || translate("Image Attachment"),
                 src: blobURL || (block.metadata?.base64 as string),
                 width: block.metadata?.width,
                 height: block.metadata?.height,
               })
             }
           </AttachmentBlobUrlHook>
-        </Stack>
+        </div>
       ) : (
         <AttachmentAndImageViewer
           showPasteAsText={false}
@@ -129,7 +117,7 @@ export function ImageBlock({
           allowPreview={allowPreview}
         />
       )}
-    </Stack>
+    </div>
   );
 }
 
@@ -165,16 +153,14 @@ export function ImageContentBlock({
             : undefined
         }
       >
-        <InlineRow aria-hidden="true" noShrink>
+        <span aria-hidden="true" className="flex items-center shrink-0">
           {attachment ? (
             <AttachmentTypeIcon attachment={attachment} className="h-3.5 w-3.5" />
           ) : (
-            <PaperclipIcon size="3.5" />
+            <PaperclipIcon className="w-3.5 h-3.5" />
           )}
-        </InlineRow>
-        <Text minZero truncate>
-          {name}
-        </Text>
+        </span>
+        <span className="min-w-0 truncate">{name}</span>
       </FileChip>
     );
   }

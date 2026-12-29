@@ -1,3 +1,4 @@
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
 import { usePluginFunctionDraft } from "./usePluginFunctionDraft.ts";
 import { PLUGIN_FUNCTION_OUTPUT_TYPES } from "./pluginFunctionOutputTypes.ts";
 import { PluginFunctionHeader } from "./PluginFunctionHeader.tsx";
@@ -18,15 +19,14 @@ import { useState } from "react";
 import { McpServerConfigField } from "./McpServerConfigField.tsx";
 
 import { PluginHttpActionEditor } from "./PluginHttpActionEditor.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.tsx";
 import { GrowingTextColumn } from "../../shared/ui/text/GrowingTextColumn.tsx";
 import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.tsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.tsx";
-import { PluginsFunctionExpandButton } from "./PluginFunctionsElements.tsx";
+
 import type { HttpAction } from "../../shared/types";
 
 interface PluginFunctionsProps {
@@ -101,13 +101,13 @@ export function PluginFunctions({
       <McpConnectorSettings type={pluginFunction.implementationType} />
       <GrowingTextColumn>
         <TruncatedTitle>{pluginFunction.name}</TruncatedTitle>
-        <Text scale="xs" tone="soft">
+        <span className="text-xs text-slate-500 dark:text-slate-400">
           {
             implementationTypeOptions.find(
               (item) => item.value === pluginFunction.implementationType,
             )?.label
           }
-        </Text>
+        </span>
       </GrowingTextColumn>
       <CollapsedChevron />
     </PluginsFunctionExpandButton>
@@ -123,37 +123,35 @@ export function PluginFunctions({
         onCollapse={() => setIsCollapsed(true)}
         onDelete={onDelete}
       />
-      <Stack space="4">
-        <Stack space="2">
+      <div className="space-y-4">
+        <div className="space-y-2">
           <FieldHeading
             label={
               <>
-                <Trans id="AHOl4W" /* Function name */ />
+                <Trans id="Function name" />
                 {" *"}
               </>
             }
-            hint={<Trans id="fK6jx0" /* Human readable name for the function */ />}
+            hint={<Trans id="Human readable name for the function" />}
           />
           <StyledTextInput
             dir="ltr"
             data-element-id="plugins-function-name-input"
             disabled={disabled}
-            placeholder={translate({
-              id: "YoxD8i" /* Add your JS code here... */,
-            })}
+            placeholder={translate("Add your JS code here...")}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
-        </Stack>
-        <Stack space="2">
+        </div>
+        <div className="space-y-2">
           <FieldHeading
             label={
               <>
-                <Trans id="N4OVNn" /* Implementation */ />
+                <Trans id="Implementation" />
                 {" *"}
               </>
             }
-            hint={<Trans id="LUiMR7" /* Choose how the function will be run. */ />}
+            hint={<Trans id="Choose how the function will be run." />}
           />
           <PrefixedSelect
             data-element-id="plugins-function-implementation-select"
@@ -162,7 +160,7 @@ export function PluginFunctions({
             disabled={disabled}
             options={implementationTypeOptions}
           />
-        </Stack>
+        </div>
         {type === "mcp" ? (
           <div>
             <McpServerConfigField
@@ -210,12 +208,21 @@ export function PluginFunctions({
             options={outputTypeOptions}
           />
         )}
-      </Stack>
+      </div>
       {hasUnsavedChanges ? (
         <WarningNotice>
-          <Trans id="L6Mhe6" /* You have unsaved changes! */ />
+          <Trans id="You have unsaved changes!" />
         </WarningNotice>
       ) : null}
     </OutlinedFormGroup>
+  );
+}
+
+function PluginsFunctionExpandButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-xl flex items-center w-full transition-colors px-4 text-start border border-slate-200 dark:border-white/10 hover:bg-slate-900/5 dark:hover:bg-white/10 gap-3 py-3"
+      {...props}
+    />
   );
 }

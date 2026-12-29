@@ -1,8 +1,7 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
 type NetworkNodesFilledIconProps = Omit<
-  SvgIconProps,
+  ComponentProps<"svg">,
   "fill" | "secondaryfill" | "width" | "height"
 > & {
   fill?: string;
@@ -20,7 +19,13 @@ export const NetworkNodesFilledIcon = function ({
 }: NetworkNodesFilledIconProps) {
   secondaryfill = secondaryfill || fill;
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill={fill}>
         <path
           d="M9 1C7.48079 1 6.25 2.23079 6.25 3.75C6.25 5.26921 7.48079 6.5 9 6.5C10.1247 6.5 11.0914 5.82539 11.5176 4.85858C12.7917 5.51622 13.7764 6.65755 14.228 8.03861C14.3568 8.4323 14.7803 8.64709 15.174 8.51835C15.5677 8.38961 15.7825 7.96609 15.6537 7.57239C15.0216 5.63925 13.5721 4.07776 11.7126 3.2951C11.4959 1.9925 10.3642 1 9 1Z"
@@ -38,6 +43,6 @@ export const NetworkNodesFilledIcon = function ({
           fillRule="evenodd"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

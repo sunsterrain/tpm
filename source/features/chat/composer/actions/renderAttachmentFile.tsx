@@ -1,10 +1,9 @@
-import type { ChatFeatures } from "../../chatFeatures.ts";
+import { type ChatFeatures, isChatFeatureEnabled } from "../../chatFeatures.ts";
 import type { RefObject } from "react";
 import { AttachmentAndImageViewer } from "../../../attachments/AttachmentAndImageViewer.tsx";
 import { fetchPresignedText } from "../../../attachments/PresignedResourceFetch.ts";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
-import { isChatFeatureEnabled } from "../../chatFeatures.ts";
 import type { Model, Attachment } from "../../../../shared/types";
 
 interface RenderAttachmentFileInput {
@@ -77,11 +76,7 @@ export function renderAttachmentFile(
             attachmentFileText = await fetchPresignedText(attachmentFile.sync.url);
           } catch (error) {
             console.error("error fetching attachment", error);
-            toast.error(
-              i18n._({
-                id: "RR2vNF" /* Error pasting attachment as text */,
-              }),
-            );
+            toast.error(i18n._("Error pasting attachment as text"));
             return;
           } finally {
             setPendingUploads((previousState) => {

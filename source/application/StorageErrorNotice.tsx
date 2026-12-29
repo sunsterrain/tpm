@@ -1,39 +1,19 @@
-import { Component } from "react";
+import { type ComponentProps, Component } from "react";
 import { isStorageQuotaError } from "./appProvidersHelpers.ts";
 import { StorageDebug } from "../features/settings/StorageDebug.tsx";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import { AppCrashReloadButton } from "./AppCrashReloadButton.tsx";
-import { Stack } from "../shared/ui/Stack.tsx";
-import { Column } from "../shared/ui/Column.tsx";
-import { Box } from "../shared/ui/Box.tsx";
-import { SummaryLine } from "../shared/ui/SummaryLine.tsx";
+
 import { ErrorCodeBlock } from "../shared/ui/text/ErrorCodeBlock.tsx";
-import type { StackProps } from "../shared/ui/Stack.tsx";
 
-function UnexpectedStorageErrorSection(props: StackProps) {
-  return <Stack textSize="xl" textAlign="center" weight="semibold" tone="red" {...props} />;
-}
-
-function StorageErrorExplanation(props: StackProps) {
+function StorageErrorExplanation(props: ComponentProps<"div">) {
   return (
-    <Box
-      line="yellowSoft"
-      fill="yellowSoft"
-      fullWidth
-      padding="3"
-      rounded="base"
-      textSize="sm"
-      textAlign="start"
-      bordered
-      className="text-yellow-900 dark:text-yellow-100"
+    <div
+      className="border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-900/20 w-full p-3 rounded text-sm text-start border text-yellow-900 dark:text-yellow-100"
       {...props}
     />
   );
-}
-
-function StorageErrorAdvice(props: StackProps) {
-  return <Stack mt="1" textSize="xs" tone="warningInk" space="2" {...props} />;
 }
 
 function findLargestLocalStorageKeys() {
@@ -97,75 +77,59 @@ export class StorageErrorNotice extends Component<any, any> {
     }
     if (this.state.storageQuotaExceeded) {
       return (
-        <Column align="center" gap="4" padding="4" mx="auto" maxWidth="4xl" minScreen>
-          <Box textSize="5xl">📦</Box>
-          <UnexpectedStorageErrorSection>
-            {i18n._({
-              id: "I95uOr" /* Unexpected Storage Error */,
-            })}
-          </UnexpectedStorageErrorSection>
+        <div className="flex flex-col items-center gap-4 p-4 mx-auto max-w-4xl min-h-screen">
+          <div className="text-5xl">📦</div>
+          <div className="text-xl text-center font-semibold text-red-600">
+            {i18n._("Unexpected Storage Error")}
+          </div>
           <StorageErrorExplanation>
-            <StorageErrorAdvice>
+            <div className="mt-1 text-xs text-yellow-800 dark:text-yellow-200 space-y-2">
               <p>
-                {i18n._({
-                  id: "nIDxP7" /* Your browser has a strict storage limit. Please follow these steps to move your data to a... */,
-                })}
+                {i18n._(
+                  "Your browser has a strict storage limit. Please follow these steps to move your data to a supported browser:",
+                )}
               </p>
-              <Box as="ol" space="1" ms="1" marker="decimal" className="list-inside">
-                <li>
-                  {i18n._({
-                    id: "cm__Lf" /* Export and delete large chats or files below to free up space. */,
-                  })}
-                </li>
-                <li>
-                  {i18n._({
-                    id: "f5DL0A" /* Refresh the page to ensure the app is working again. */,
-                  })}
-                </li>
-                <li>
-                  {i18n._({
-                    id: "XdLV2d" /* Contact support if you need further assistance. */,
-                  })}
-                </li>
-              </Box>
-            </StorageErrorAdvice>
+              <ol className="space-y-1 ms-1 list-decimal list-inside">
+                <li>{i18n._("Export and delete large chats or files below to free up space.")}</li>
+                <li>{i18n._("Refresh the page to ensure the app is working again.")}</li>
+                <li>{i18n._("Contact support if you need further assistance.")}</li>
+              </ol>
+            </div>
           </StorageErrorExplanation>
-          <Stack fullWidth>
+          <div className="w-full">
             <StorageDebug />
-          </Stack>
-        </Column>
+          </div>
+        </div>
       );
     }
     return (
-      <Column align="center" justify="center" padding="4" minScreen>
-        <Box textSize="7xl">💥</Box>
-        <Box weight="semibold" tone="error">
-          {i18n._({
-            id: "2a1XZX" /* Oops! The app has been corrupted due to an unexpected error. Opening the console log may r... */,
-          })}
-        </Box>
+      <div className="flex flex-col items-center justify-center p-4 min-h-screen">
+        <div className="text-7xl">💥</div>
+        <div className="font-semibold text-red-500">
+          {i18n._(
+            "Oops! The app has been corrupted due to an unexpected error. Opening the console log may reveal more information.",
+          )}
+        </div>
         {this.state.error && (
-          <Box mx="auto" maxWidth="2xl">
-            <Box as="details" layout="block" fullWidth mt="10">
-              <SummaryLine cursor="pointer" underlineOnHover>
-                {i18n._({
-                  id: "sdqPbk" /* View Technical Details */,
-                })}
-              </SummaryLine>
-              <ErrorCodeBlock weight="semibold">{this.state.error.message}</ErrorCodeBlock>
+          <div className="mx-auto max-w-2xl">
+            <details className="block w-full mt-10">
+              <summary className="cursor-pointer hover:underline">
+                {i18n._("View Technical Details")}
+              </summary>
+              <ErrorCodeBlock className="font-semibold">{this.state.error.message}</ErrorCodeBlock>
               <ErrorCodeBlock
-                preLine
+                className="whitespace-pre-line"
                 style={{
                   height: 300,
                 }}
               >
                 {this.state.error.stack}
               </ErrorCodeBlock>
-            </Box>
-          </Box>
+            </details>
+          </div>
         )}
         <AppCrashReloadButton />
-      </Column>
+      </div>
     );
   }
 }

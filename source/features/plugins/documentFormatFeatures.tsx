@@ -1,7 +1,9 @@
+import type { ComponentProps } from "react";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { DataAnalysisIcon } from "../../shared/icons/DataAnalysisIcon.tsx";
 import { options } from "./pluginOAuthCredentialsFormConstants.ts";
-import { FormatIconFrame } from "./PluginOAuthCredentialsFormElements.tsx";
+
 import { StackedCopyIcon } from "../../shared/icons/StackedCopyIcon.tsx";
 import { TableIcon } from "../../shared/icons/TableIcon.tsx";
 import { ImageIcon } from "../../shared/icons/ImageIcon.tsx";
@@ -22,44 +24,53 @@ export function DocumentFormatIcon({ name }: { name: string }) {
 export const documentFormatFeatures = [
   {
     title: {
-      id: "FRtN8o" /* Documents & PDFs */,
+      id: "Documents & PDFs",
     },
     icon: StackedCopyIcon,
     badges: ["Word", "Excel", "PowerPoint", "PDF"],
   },
   {
     title: {
-      id: "DVdUTQ" /* CSV, JSON & XML files */,
+      id: "CSV, JSON & XML files",
     },
     icon: TableIcon,
     badges: ["CSV", "JSON", "XML"],
   },
   {
     title: {
-      id: "swe_zN" /* Images, video & audio */,
+      id: "Images, video & audio",
     },
     icon: ImageIcon,
     badges: ["PNG, JPG & GIF", "FFmpeg"],
   },
   {
     title: {
-      id: "kV3Y_p" /* Data analysis tools */,
+      id: "Data analysis tools",
     },
     icon: DataAnalysisIcon,
     badges: ["pandas", "NumPy", "Matplotlib", "SQLite"],
   },
   {
     title: {
-      id: "n37gFc" /* Visualizations & reports */,
+      id: "Visualizations & reports",
     },
     icon: PieChartIcon,
     badges: ["Plotly", "Bokeh", "Jinja2"],
   },
   {
     title: {
-      id: "0mLdy5" /* Python & JavaScript runtimes */,
+      id: "Python & JavaScript runtimes",
     },
     icon: CodeFileIcon,
     badges: ["Python", "JavaScript"],
   },
 ];
+
+function FormatIconFrame(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="flex items-center h-6 w-6 shrink-0 rounded-full bg-white justify-center ring-1 ring-slate-200/70"
+      {...props}
+    />
+  );
+}

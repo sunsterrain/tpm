@@ -1,12 +1,10 @@
 import type { Model } from "../../../shared/types";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { i18n } from "@lingui/core";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { HeaderMenuTrigger } from "../../../shared/ui/buttons/HeaderMenuTrigger.tsx";
 import { MenuChevronDown } from "../../../shared/ui/icons/MenuChevronDown.tsx";
 import { ModelAndProviderIcons } from "../ModelAndProviderIcons.tsx";
-import { PickerButtonLabel } from "./ModelPickerElements.tsx";
 
 interface ModelPickerTriggerProps {
   isOpen: boolean;
@@ -23,9 +21,7 @@ export function ModelPickerTrigger({
   return (
     <HeaderMenuTrigger
       data-element-id="model-picker-menu-button"
-      aria-label={i18n._({
-        id: "tZk12G" /* Choose model */,
-      })}
+      aria-label={i18n._("Choose model")}
       variant={isOpen ? "highlighted" : "toolbar"}
     >
       {selectedModels.length <= 1 ? (
@@ -36,28 +32,28 @@ export function ModelPickerTrigger({
             defaultURL={selectedModels[0]?.iconUrl || fallbackModelIcon}
           />
           {selectedModels[0]?.title ? (
-            <PickerButtonLabel>{selectedModels[0].title}</PickerButtonLabel>
+            <span className="text-slate-900 dark:text-white text-sm truncate hidden @[430px]/chat-composer:block @[430px]/chat-composer:max-w-[110px] @[500px]/chat-composer:max-w-[150px] @[1500px]/chat-composer:max-w-[200px] leading-tight">
+              {selectedModels[0].title}
+            </span>
           ) : null}
           <MenuChevronDown />
         </>
       ) : (
-        <CenteredRow ps="4" gapX="1.5">
+        <div className="flex items-center justify-center ps-4 gap-x-1.5">
           {selectedModels.slice(0, 3).map((selectedModel) => (
-            <Box ms="-4" key={selectedModel.id}>
+            <div className="-ms-4" key={selectedModel.id}>
               <ModelAndProviderIcons
                 size="size6"
                 model={selectedModel.id}
                 defaultURL={selectedModel.iconUrl || fallbackModelIcon}
               />
-            </Box>
+            </div>
           ))}
           {selectedModels.length > 3 ? (
-            <Text weight="normal" scale="sm">
-              +{selectedModels.length - 3}
-            </Text>
+            <span className="font-normal text-sm">+{selectedModels.length - 3}</span>
           ) : null}
           <MenuChevronDown />
-        </CenteredRow>
+        </div>
       )}
     </HeaderMenuTrigger>
   );

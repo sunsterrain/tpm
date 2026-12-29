@@ -1,4 +1,3 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { useState } from "react";
 import { AgentLibrary } from "./AgentLibrary.tsx";
 import type { Agent } from "../../shared/types";
@@ -20,7 +19,7 @@ function Agents({ onCharacterSelected, systemCharacters, onShare }: AgentsProps)
   const [showAddCharacter, setShowAddCharacter] = useState(false);
   const [editingCharacter, setEditingCharacter] = useState<any>(null);
   return (
-    <Box overflow="auto" h="calc(100svh-var(--workspace-height))" hSm="100svh">
+    <div className="overflow-auto h-[calc(100svh-var(--workspace-height))] sm:h-[100svh]">
       <AgentLibrary
         onCharacterSelected={onCharacterSelected}
         systemCharacters={systemCharacters}
@@ -30,7 +29,7 @@ function Agents({ onCharacterSelected, systemCharacters, onShare }: AgentsProps)
         editingCharacter={editingCharacter}
         setEditingCharacter={setEditingCharacter}
       />
-    </Box>
+    </div>
   );
 }
 

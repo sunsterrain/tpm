@@ -1,8 +1,7 @@
 import { DialogSectionHeading } from "../../../shared/ui/DialogSectionHeading.tsx";
-import { Trans } from "@lingui/react";
+import { Trans, useLingui } from "@lingui/react";
 import { UserSecurityPasskeyNameForm } from "../UserSecurityPasskeyNameForm.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { useLingui } from "@lingui/react";
+
 import type { MouseEvent, ReactNode } from "react";
 
 interface RenamePasskeyPanelProps {
@@ -24,19 +23,15 @@ export function RenamePasskeyPanel({
   const { _: translate } = useLingui();
   return (
     <div data-element-id="user-security-rename-passkey-panel">
-      <Stack space="0.5" mb="4">
+      <div className="space-y-0.5 mb-4">
         <DialogSectionHeading>
-          <Trans id="0pUIUu" /* Rename passkey */ />
+          <Trans id="Rename passkey" />
         </DialogSectionHeading>
-      </Stack>
+      </div>
       <UserSecurityPasskeyNameForm
         initialName={name}
-        submitLabel={translate({
-          id: "Acf6vF" /* Save name */,
-        })}
-        cancelLabel={translate({
-          id: "dEgA5A" /* Cancel */,
-        })}
+        submitLabel={translate("Save name")}
+        cancelLabel={translate("Cancel")}
         readOnly={loading}
         error={error}
         onSubmit={onSubmit}

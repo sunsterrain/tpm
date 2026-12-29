@@ -1,6 +1,14 @@
-import { Column } from "../../../shared/ui/Column.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps, ElementType } from "react";
 
-export function SecuritySettingRow(props: StackProps) {
-  return <Column gap="1" responsiveRow alignSm="center" justifySm="between" gapSm="4" {...props} />;
+export function SecuritySettingRow({
+  as: Tag = "div",
+  className,
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className={`flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

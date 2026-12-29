@@ -1,7 +1,7 @@
 import { AttachmentBlobUrlHook } from "../../attachments/AttachmentBlobUrlHook.tsx";
 import { isImageAttachment } from "../../attachments/FileFormatAndMimeUtilities.ts";
 import { CoverImage } from "../../../shared/ui/common/CoverImage.tsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.tsx";
 import type { Attachment } from "../../../shared/types";
 
@@ -40,9 +40,9 @@ export function ImageFileThumbnail({
         blobURL && !error ? (
           <CoverImage src={blobURL} alt={attachment.metadata?.name || ""} />
         ) : (
-          <CenteredRow fullWidth fullHeight>
+          <div className="flex items-center justify-center w-full h-full">
             <AttachmentTypeIcon attachment={attachment} className={iconClassName} />
-          </CenteredRow>
+          </div>
         )
       }
     </AttachmentBlobUrlHook>

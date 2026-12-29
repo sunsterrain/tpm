@@ -1,5 +1,4 @@
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
+import { Menu } from "@headlessui/react";
 import { MenuTrigger } from "../../../shared/ui/MenuTrigger.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { Trans } from "@lingui/react";
@@ -26,52 +25,52 @@ export function ChatSelectionMenu({
   onInvertSelections,
 }: ChatSelectionMenuProps) {
   return (
-    <Row gap="2">
-      <Dropdown position="relative">
+    <div className="flex items-center gap-2">
+      <Menu as="div" className="relative">
         <MenuTrigger
           data-element-id="chat-select-mode-selection-menu-button"
           as={ThemedButton}
           theme="transparent"
-          truncate
+          className="truncate"
         >
           <Trans
-            id="6XtCKk"
-            /* {selectedCount} selected */ values={{
+            id="{selectedCount, plural, one {# selected} other {# selected}}"
+            values={{
               selectedCount,
             }}
           />
-          <ChevronDownIcon size="4" />
+          <ChevronDownIcon className="w-4 h-4" />
         </MenuTrigger>
         <PopTransition>
           <SelectionMenuPanel
             data-element-id="chat-select-mode-selection-menu"
             anchor="top start"
-            width="48"
+            className="w-48"
           >
             <SelectionMenuItem
               icon={CheckIcon}
               data-element-id="chat-select-mode-select-all-menu-item"
               onClick={onSelectAll}
             >
-              <Trans id="wgNoIs" /* Select all */ />
+              <Trans id="Select all" />
             </SelectionMenuItem>
             <SelectionMenuItem
               icon={CloseIcon}
               data-element-id="chat-select-mode-deselect-all-menu-item"
               onClick={onDeselectAll}
             >
-              <Trans id="U-R4tW" /* Deselect all */ />
+              <Trans id="Deselect all" />
             </SelectionMenuItem>
             <SelectionMenuItem
               icon={ShuffleIcon}
               data-element-id="chat-select-mode-invert-menu-item"
               onClick={onInvertSelections}
             >
-              <Trans id="IikikE" /* Invert selections */ />
+              <Trans id="Invert selections" />
             </SelectionMenuItem>
           </SelectionMenuPanel>
         </PopTransition>
-      </Dropdown>
-    </Row>
+      </Menu>
+    </div>
   );
 }

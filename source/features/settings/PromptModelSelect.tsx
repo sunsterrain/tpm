@@ -22,7 +22,7 @@ export function PromptModelSelect({
   return (
     <InsetSelectField
       data-element-id={elementId}
-      mt="1"
+      className="mt-1"
       value={modelTitlesByID[modelID!] ? modelID : ""}
       onChange={(event) => onModelChange(event.target.value)}
     >

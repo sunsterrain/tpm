@@ -41,11 +41,8 @@ export function AgentListPopup({
         onSelected={(event) => {
           if (event.id === fallbackCharacter?.id)
             toast.success(
-              i18n._({
-                id: "4cp8tX" /* {0} is already selected */,
-                values: {
-                  0: fallbackCharacter.title,
-                },
+              i18n._("{0} is already selected", {
+                0: fallbackCharacter.title,
               }),
             );
           else {

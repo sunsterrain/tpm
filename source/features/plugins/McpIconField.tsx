@@ -1,11 +1,9 @@
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { ImageUploader } from "../attachments/ImageUploader.tsx";
 import { useLingui, Trans } from "@lingui/react";
 
-import { Row } from "../../shared/ui/Row.tsx";
-
 import { RemoveTextButton } from "../../shared/ui/buttons/RemoveTextButton.tsx";
-import { McpIconLabel, McpIconPreview } from "./McpConnectionFormElements.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface McpIconFieldProps {
   iconURL: string;
@@ -17,18 +15,17 @@ interface McpIconFieldProps {
 export function McpIconField({ iconURL, setIconURL, disabled }: McpIconFieldProps) {
   const { _: translate } = useLingui();
   return (
-    <Row direction="row" gap="2">
-      <Row gap="4">
+    <div className="flex items-center flex-row gap-2">
+      <div className="flex items-center gap-4">
         {iconURL ? (
-          <McpIconPreview
+          <img
+            className="w-14 h-14 rounded-lg object-cover border border-slate-900/20 dark:border-white/20"
             src={iconURL}
-            alt={translate({
-              id: "pt2SOV" /* Connection icon */,
-            })}
+            alt={translate("Connection icon")}
           />
         ) : (
           <McpIconLabel>
-            <Trans id="wwu18a" /* Icon */ />
+            <Trans id="Icon" />
           </McpIconLabel>
         )}
         <ImageUploader onUploaded={setIconURL} onLoadingStateChanged={() => {}} />
@@ -39,10 +36,19 @@ export function McpIconField({ iconURL, setIconURL, disabled }: McpIconFieldProp
             onClick={() => setIconURL("")}
             disabled={disabled}
           >
-            <Trans id="t_YqKh" /* Remove */ />
+            <Trans id="Remove" />
           </RemoveTextButton>
         )}
-      </Row>
-    </Row>
+      </div>
+    </div>
+  );
+}
+
+function McpIconLabel(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-600 dark:text-slate-400 p-4 rounded-lg text-sm border border-dashed border-slate-900/20 dark:border-white/20"
+      {...props}
+    />
   );
 }

@@ -1,41 +1,33 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { type MenuPanelProps, MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+
 import { Button } from "../../shared/ui/Button.tsx";
 import { ArtifactVersionNavigation } from "./ArtifactVersionNavigation.tsx";
 
 import { SelectedArtifactPreview } from "./SelectedArtifactPreview.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 
-import { MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 
 import { i18n } from "@lingui/core";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { PluginIdentity } from "../plugins/PluginIdentity.ts";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, type MouseEventHandler } from "react";
 import { createMarkdownComponents } from "../chat/conversation/markdown/createMarkdownComponents.tsx";
 
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 
-import { Row } from "../../shared/ui/Row.tsx";
 import { MenuTrigger } from "../../shared/ui/MenuTrigger.tsx";
 import { PopTransition } from "../../shared/ui/PopTransition.tsx";
 import { MutedChevronDown } from "../../shared/ui/icons/MutedChevronDown.tsx";
 import { SmallCheckIcon } from "./ui/SmallCheckIcon.tsx";
-import {
-  ArtifactMenuLabel,
-  ArtifactTitleDropdown,
-  ArtifactTitleText,
-  ArtifactsPanelGroup,
-} from "./ArtifactsPanelElements.tsx";
+
 import type { Message, PluginFunction } from "../../shared/types";
-import type { MouseEventHandler } from "react";
 
 const IMAGE_PLUGIN_IDS = ["image_generation_via_dalle_3"];
 
 const getTitle = (pluginFunction: PluginFunction, selectedArtifact: Message | undefined) =>
-  pluginFunction?.title ||
-  selectedArtifact!.name ||
-  i18n._({
-    id: "xdkqLV" /* Artifact */,
-  });
+  pluginFunction?.title || selectedArtifact!.name || i18n._("Artifact");
 
 function getHTMLArtifactFromToolMessage({
   message,
@@ -154,27 +146,23 @@ function ArtifactsPanel({
   );
   if (selectedVersionIndex === -1) return null;
   const artifactMenu = selectedPluginFunction?.hideUsageInUserConversation ? null : (
-    <ArtifactTitleDropdown>
+    <Menu as="div" className="sm:relative z-30 antialiased min-w-0">
       <MenuTrigger
         data-element-id="artifacts-panel-group-menu-button"
-        fullWidth
-        px="2.5"
+        className="w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20"
         variant="tabBase"
         tabState="idle"
-        className="data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20"
       >
-        <ArtifactTitleText>{getTitle(selectedPluginFunction, selectedArtifact)}</ArtifactTitleText>
+        <span className="block font-semibold text-sm truncate min-w-0">
+          {getTitle(selectedPluginFunction, selectedArtifact)}
+        </span>
         <MutedChevronDown />
       </MenuTrigger>
       <PopTransition>
         <ArtifactsPanelGroup
           data-element-id="artifacts-panel-group-menu"
           modal={false}
-          maxHeight="calc(100svh-100px)"
-          start="4"
-          end="4"
-          endSm="auto"
-          startSm="0"
+          className="max-h-[calc(100svh-100px)] start-4 end-4 sm:end-auto sm:start-0"
         >
           {artifactOptions.map((artifactOption) => {
             const isSelected = artifactOption.groupKey === selectedArtifactGroupID;
@@ -186,14 +174,16 @@ function ArtifactsPanel({
                   type="button"
                   aria-current={isSelected ? "true" : undefined}
                   variant="menuRow"
-                  weight={isSelected ? "medium" : undefined}
+                  className={`${isSelected ? "font-medium" : ""}`}
                   onClick={() => {
                     if (!isSelected) {
                       selectArtifact!(artifactOption.latestArtifactUUID);
                     }
                   }}
                 >
-                  <ArtifactMenuLabel>{artifactOption.label}</ArtifactMenuLabel>
+                  <span className="block flex-1 whitespace-nowrap text-start">
+                    {artifactOption.label}
+                  </span>
                   {isSelected ? <SmallCheckIcon /> : null}
                 </Button>
               </MenuItem>
@@ -201,7 +191,7 @@ function ArtifactsPanel({
           })}
         </ArtifactsPanelGroup>
       </PopTransition>
-    </ArtifactTitleDropdown>
+    </Menu>
   );
   const versionNumber = selectedVersionIndex + 1;
   const versionCount = artifactsGroup.length;
@@ -221,10 +211,10 @@ function ArtifactsPanel({
     ) : null;
   const navbarItem =
     artifactMenu || versionNavigation ? (
-      <Row minZero gap="1">
+      <div className="flex items-center min-w-0 gap-1">
         {artifactMenu}
         {versionNavigation}
-      </Row>
+      </div>
     ) : null;
   const isSelectedArtifactMissing =
     artifactsNeedUpgrade && !IMAGE_PLUGIN_IDS.includes(selectedArtifact!.name!);
@@ -232,16 +222,13 @@ function ArtifactsPanel({
     <Button
       data-element-id="artifacts-panel-close-button"
       type="button"
-      aria-label={i18n._({
-        id: "CFUwAU" /* Close artifact panel */,
-      })}
+      aria-label={i18n._("Close artifact panel")}
       onClick={onClose}
       variant="tabBase"
       tabState="idle"
-      noShrink
-      w="9"
+      className="shrink-0 w-9"
     >
-      <CloseIcon size="5" />
+      <CloseIcon className="w-5 h-5" />
     </Button>
   );
   return (
@@ -261,3 +248,16 @@ function ArtifactsPanel({
 export const ArtifactsPanelApi = {
   default: ArtifactsPanel,
 };
+
+function ArtifactsPanelGroup(props: MenuPanelProps) {
+  return (
+    <MenuPanel
+      surface="popupPlain"
+      {...props}
+      className={joinClassNames(
+        "rounded-xl p-2 absolute mt-2 z-10 origin-top-right overflow-auto",
+        props.className,
+      )}
+    />
+  );
+}

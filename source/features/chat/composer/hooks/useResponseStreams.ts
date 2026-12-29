@@ -1,10 +1,8 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Dispatch, SetStateAction } from "react";
-import type { Agent, Plugin } from "../../../../shared/types";
-import { useCallback } from "react";
+import { type Dispatch, type SetStateAction, useCallback } from "react";
+import type { Agent, Plugin, Folder, MemorySettings } from "../../../../shared/types";
 import { generateMultiResponse as runMultiResponse } from "../actions/generateMultiResponse.ts";
 import { subscribeToGenerator as listenToGenerator } from "../actions/subscribeToGenerator.ts";
-import type { Folder, MemorySettings } from "../../../../shared/types";
 
 /** Start several answers at once, and follow an answer while it is written. */
 export function useResponseStreams({

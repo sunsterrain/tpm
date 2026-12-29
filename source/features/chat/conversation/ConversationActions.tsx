@@ -1,6 +1,7 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { type ComponentProps, memo } from "react";
 import type { Chat, Agent } from "../../../shared/types";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { memo } from "react";
 import { useShortcutRenderer } from "../useShortcutRenderer.ts";
 import { messageActionLabels } from "./messageActionLabels.ts";
 import { useKeyboardShortcuts } from "../../settings/appPreferences.ts";
@@ -11,71 +12,24 @@ import { keyboardShortcuts } from "../../settings/settingsDefaults.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { useLingui } from "@lingui/react";
 import { useKeyboardShortcut } from "../useKeyboardShortcut.ts";
-import { Button } from "../../../shared/ui/Button.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
-
-function MessageActionsRow(props: ComponentProps<typeof Row>) {
-  return <Row textAlign="center" fullWidth justify="end" gap="1" {...props} />;
-}
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 function ItemDataElementIdItemIdButton(props: ButtonProps) {
   return (
     <Button
-      rounded="lg"
-      weight="semibold"
-      layout="inlineCenter"
-      transition="all"
-      scale="xs"
-      wrap="nowrap"
-      noShrink
-      group
-      h="9"
       {...props}
+      className={joinClassNames(
+        "rounded-lg font-semibold inline-flex items-center justify-center transition-all text-xs whitespace-nowrap shrink-0 group h-9",
+        props.className,
+      )}
     />
   );
 }
 
-function MessageActionIconSlot(props: TextProps) {
+function MessageActionLabel(props: ComponentProps<"span">) {
   return (
-    <Text
-      layout="row"
-      w="9"
-      justify="center"
-      squareAspect
-      className="@[640px]/chat-composer:hidden"
-      {...props}
-    />
-  );
-}
-
-function MessageActionIcon(props: TextProps) {
-  return (
-    <Text
-      hidden
-      ps="2.5"
-      w="auto"
-      justify="center"
-      alignItems="center"
-      className="pe-3.5 aspect-auto @[640px]/chat-composer:flex"
-      {...props}
-    />
-  );
-}
-
-function MessageActionLabel(props: TextProps) {
-  return (
-    <Text
-      inlineBlock
-      antialiased
-      ms="1.5"
-      layout="center"
-      scale="sm"
-      weight="semibold"
-      extraClassName="leading-5"
+    <span
+      className="inline-block antialiased ms-1.5 text-center text-sm font-semibold leading-5"
       {...props}
     />
   );
@@ -192,7 +146,10 @@ export const ConversationActions = memo(function ConversationActions({
     .sort((left, right) => (left.id === "regenerate" ? 1 : right.id === "regenerate" ? -1 : 0));
   if (!isChatFeatureEnabled("actionButtons", chatFeatures) || messages.length <= 1) return null;
   return (
-    <MessageActionsRow id="elements-in-action-buttons">
+    <div
+      className="flex items-center text-center w-full justify-end gap-1"
+      id="elements-in-action-buttons"
+    >
       {visibleActions.map((item) => (
         <ItemDataElementIdItemIdButton
           aria-label={i18n._(messageActionLabels[item.label])}
@@ -205,7 +162,8 @@ export const ConversationActions = memo(function ConversationActions({
           }
           key={item.id}
         >
-          <MessageActionIconSlot
+          <span
+            className="flex items-center w-9 justify-center aspect-square @[640px]/chat-composer:hidden"
             {...tooltip(
               i18n._(messageActionLabels[item.label]) +
                 (shortcuts[shortcutNames[item.id]]
@@ -214,13 +172,13 @@ export const ConversationActions = memo(function ConversationActions({
             )}
           >
             <item.icon className="w-[18px] h-[18px] transition-all" />
-          </MessageActionIconSlot>
-          <MessageActionIcon>
+          </span>
+          <span className="hidden ps-2.5 w-auto justify-center items-center pe-3.5 aspect-auto @[640px]/chat-composer:flex">
             <item.icon className="w-[18px] h-[18px] transition-all" />
             <MessageActionLabel>{i18n._(messageActionLabels[item.label])}</MessageActionLabel>
-          </MessageActionIcon>
+          </span>
         </ItemDataElementIdItemIdButton>
       ))}
-    </MessageActionsRow>
+    </div>
   );
 });

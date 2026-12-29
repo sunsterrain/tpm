@@ -1,10 +1,7 @@
-import { Box } from "../../../shared/ui/Box.tsx";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { ChangelogSection } from "../WorkspaceLayoutElements.tsx";
+
 import { Trans } from "@lingui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { TextLink } from "../../../shared/ui/TextLink.tsx";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface ChangelogDialogProps {
@@ -21,33 +18,32 @@ export function ChangelogDialog({ isChangelogOpen, setIsChangelogOpen }: Changel
       open={isChangelogOpen}
       setOpen={setIsChangelogOpen}
     >
-      <Stack mb="4" textAlign="center">
-        <ChangelogSection>
-          <Trans id="CWe7wB" /* Changelog */ />
-        </ChangelogSection>
-        <Text as="div" scale="sm" tone="captionGray">
-          <Trans id="5sQUqJ" /* New features, improvements, and bug fixes. */ />
-        </Text>
-      </Stack>
-      <Stack textAlign="end" mb="2">
-        <TextLink
+      <div className="mb-4 text-center">
+        <div className="text-2xl font-semibold mb-2 text-center">
+          <Trans id="Changelog" />
+        </div>
+        <div className="text-sm text-gray-500">
+          <Trans id="New features, improvements, and bug fixes." />
+        </div>
+      </div>
+      <div className="text-end mb-2">
+        <a
           data-element-id="changelog-full-page-link"
           target="_blank"
           rel="noreferrer"
           href="https://www.typingmind.com/changelog"
-          variant="link"
+          className="hover:underline text-blue-500"
         >
-          <Trans id="wc9o2P" /* Open Full Page → */ />
-        </TextLink>
-      </Stack>
+          <Trans id="Open Full Page →" />
+        </a>
+      </div>
       {isChangelogOpen ? (
-        <Box
-          as="iframe"
+        <iframe
           src="https://www.typingmind.com/changelog"
           style={{
             height: 600,
           }}
-          fullWidth
+          className="w-full"
         />
       ) : null}
     </AppDialog>

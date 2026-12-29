@@ -1,3 +1,8 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import type { ComponentProps } from "react";
+
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
 import { EditChatTitleDialog } from "./EditChatTitleDialog.tsx";
 import { PromotionButton } from "./PromotionButton.tsx";
 import {
@@ -19,13 +24,6 @@ import { i18n } from "@lingui/core";
 
 import { ProjectInfo } from "../sidebar/ProjectInfo.tsx";
 import { ChatTitleMenuContainer } from "../conversation/ChatTitleMenuContainer.tsx";
-
-import {
-  BreadcrumbSlash,
-  ChatOpenSidebar,
-  OpenSidebarCard,
-  OpenSidebarSection,
-} from "./ChatHeaderElements.tsx";
 
 export function ChatHeader() {
   const {
@@ -83,22 +81,17 @@ export function ChatHeader() {
   const { dialogs, isChatInfoOpen, handleMessageSelected } = useChatPanels();
 
   return (
-    <OpenSidebarCard>
+    <div className="relative z-50 hide-when-print bg-white/30 dark:bg-[--main-dark-color]">
       <OpenSidebarSection>
         {isChatFeatureEnabled("navBar", chatFeatures) ? (
           <ChatOpenSidebar
             data-element-id="chat-open-sidebar-button"
-            aria-label={i18n._({
-              id: "OdnLE4" /* Open sidebar */,
-            })}
-            padding="2.5"
-            displayMd={
-              isChatFeatureEnabled("showWorkspaceBar", chatFeatures) ? "hidden" : undefined
-            }
+            aria-label={i18n._("Open sidebar")}
+            className={`p-2.5 ${isChatFeatureEnabled("showWorkspaceBar", chatFeatures) ? "md:hidden" : ""}`}
             onClick={onSidebarMenuClick}
             onTouchEnd={onSidebarMenuClick}
           >
-            <IndentListIcon size="6" noShrink turn={sidebarOpen ? undefined : "180"} />
+            <IndentListIcon className={`w-6 h-6 shrink-0 ${sidebarOpen ? "" : "rotate-180"}`} />
           </ChatOpenSidebar>
         ) : null}
         {currentFolder && isWideViewport() ? (
@@ -117,7 +110,7 @@ export function ChatHeader() {
                 onCreateNewChatInFolder(currentFolder);
               }}
             />
-            <BreadcrumbSlash>/</BreadcrumbSlash>
+            <span className="px-1 text-base text-slate-400 dark:text-slate-600">/</span>
           </>
         ) : null}
         {isWideViewport() && (!isNewChat || persisted) ? (
@@ -191,6 +184,28 @@ export function ChatHeader() {
           onToggleSelectMode={canSelectMessages ? toggleSelectMode : undefined}
         />
       ) : null}
-    </OpenSidebarCard>
+    </div>
+  );
+}
+
+function OpenSidebarSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="top-0 start-0 flex items-center justify-center absolute z-50 ps-2 bottom-0"
+      {...props}
+    />
+  );
+}
+
+function ChatOpenSidebar(props: ButtonProps) {
+  return (
+    <Button
+      variant="toolbarLight"
+      {...props}
+      className={joinClassNames(
+        "inline-flex items-center justify-center text-slate-900 dark:text-white rounded-xl w-full transition-colors aspect-square cursor-default z-40 focus-visible:outline-blue-600",
+        props.className,
+      )}
+    />
   );
 }

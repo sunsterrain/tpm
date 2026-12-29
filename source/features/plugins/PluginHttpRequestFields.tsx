@@ -1,6 +1,5 @@
 import { JsonTextField } from "../../shared/ui/fields/JsonTextField.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
@@ -8,18 +7,9 @@ import { StyledTextarea } from "../../shared/ui/StyledTextarea.tsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
 import { requestBodyFormatOptions, responseTransformOptions } from "./pluginsHelpers.ts";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
+
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import type { HttpAction } from "../../shared/types";
-
-function ProcessingEngineColumn(props: StackProps) {
-  return <Column responsiveRow align="stretch" className="sm:items-start" gap="3" {...props} />;
-}
-
-function ProcessingEngineSection(props: StackProps) {
-  return <Stack noShrink fullWidth className="sm:w-64" space="2" {...props} />;
-}
 
 interface PluginHttpRequestFieldsProps {
   httpAction: HttpAction;
@@ -41,8 +31,8 @@ export function PluginHttpRequestFields({
 }: PluginHttpRequestFieldsProps) {
   const { i18n } = useLingui();
   return (
-    <Stack space="4">
-      <WrappingRow align="center" gapX="6" gapY="2">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <LabeledCheckbox
           data-element-id="plugins-action-headers-checkbox"
           checked={!!httpAction.hasHeaders}
@@ -51,7 +41,7 @@ export function PluginHttpRequestFields({
           }}
           disabled={isDisabled || readOnly}
           labelClassName="text-sm"
-          label={<Trans id="Ghn0ZA" /* Add Request Headers */ />}
+          label={<Trans id="Add Request Headers" />}
         />
         {methodHasBody(httpAction.method) ? (
           <LabeledCheckbox
@@ -62,7 +52,7 @@ export function PluginHttpRequestFields({
             }}
             disabled={isDisabled || readOnly}
             labelClassName="text-sm"
-            label={<Trans id="KVJGUP" /* Add Request Body */ />}
+            label={<Trans id="Add Request Body" />}
           />
         ) : null}
         <LabeledCheckbox
@@ -79,13 +69,13 @@ export function PluginHttpRequestFields({
           }}
           disabled={isDisabled || readOnly}
           labelClassName="text-sm"
-          label={<Trans id="QGP6it" /* Add Post-Processing */ />}
+          label={<Trans id="Add Post-Processing" />}
         />
-      </WrappingRow>
+      </div>
       {httpAction.hasHeaders ? (
         <JsonTextField
           elementId="plugins-action-headers-textarea"
-          label={<Trans id="ArNNAV" /* Request Headers (JSON) */ />}
+          label={<Trans id="Request Headers (JSON)" />}
           placeholder={`{
   "Content-Type": "application/json"
 }`}
@@ -97,7 +87,7 @@ export function PluginHttpRequestFields({
       {httpAction.hasBody ? (
         <JsonTextField
           elementId="plugins-action-body-textarea"
-          label={<Trans id="yWOswz" /* Request Body (JSON) */ />}
+          label={<Trans id="Request Body (JSON)" />}
           placeholder={`{
   "userID": "{userID}"
 }`}
@@ -107,16 +97,14 @@ export function PluginHttpRequestFields({
         />
       ) : null}
       {httpAction.hasBody ? (
-        <Stack space="2">
+        <div className="space-y-2">
           <div>
             <FormLabel as="div">
-              <Trans id="dZjnSE" /* Request Body Format */ />
+              <Trans id="Request Body Format" />
             </FormLabel>
-            <Stack mt="1" tone="body" textSize="sm">
-              <Trans
-                id="Ffcffi" /* If 'FormData' is selected, the request body JSON will be converted to FormData. */
-              />
-            </Stack>
+            <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+              <Trans id="If 'FormData' is selected, the request body JSON will be converted to FormData." />
+            </div>
           </div>
           <PrefixedSelect
             data-element-id="plugins-action-body-format-select"
@@ -127,29 +115,29 @@ export function PluginHttpRequestFields({
             disabled={isDisabled || readOnly}
             options={requestBodyFormatOptions}
           />
-        </Stack>
+        </div>
       ) : null}
       {httpAction.hasResultTransform ? (
-        <Stack space="2">
+        <div className="space-y-2">
           <div>
             <FormLabel as="div">
-              <Trans id="gF9SeK" /* Post-Processing */ />
+              <Trans id="Post-Processing" />
             </FormLabel>
-            <Stack mt="1" tone="body" textSize="sm">
-              <Trans id="EuE1GI" /* Note: Post-Processing only works with JSON responses. */ />{" "}
+            <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+              <Trans id="Note: Post-Processing only works with JSON responses." />{" "}
               <InlineLink
                 data-element-id="plugins-action-post-processing-docs-link"
                 href="/plugins-docs"
                 target="_blank"
               >
-                <Trans id="zwWKhA" /* Learn more */ />
+                <Trans id="Learn more" />
               </InlineLink>
-            </Stack>
+            </div>
           </div>
-          <ProcessingEngineColumn>
-            <ProcessingEngineSection>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3">
+            <div className="shrink-0 w-full sm:w-64 space-y-2">
               <FormLabel as="div">
-                <Trans id="k-M-xc" /* Processing Engine: */ />
+                <Trans id="Processing Engine:" />
               </FormLabel>
               <PrefixedSelect
                 data-element-id="plugins-action-engine-select"
@@ -166,11 +154,11 @@ export function PluginHttpRequestFields({
                   label: i18n._(responseTransformOption.label),
                 }))}
               />
-            </ProcessingEngineSection>
+            </div>
             {httpAction.resultTransform?.engine === "jmes" ? (
-              <Stack fullWidth minZero space="2">
+              <div className="w-full min-w-0 space-y-2">
                 <FormLabel>
-                  <Trans id="JToDwi" /* Expression: */ />
+                  <Trans id="Expression:" />
                 </FormLabel>
                 <StyledTextInput
                   data-element-id="plugins-action-expression-input"
@@ -184,11 +172,11 @@ export function PluginHttpRequestFields({
                   }}
                   disabled={isDisabled || readOnly}
                 />
-              </Stack>
+              </div>
             ) : httpAction.resultTransform?.engine === "handlebars" ? (
-              <Stack fullWidth minZero space="2">
+              <div className="w-full min-w-0 space-y-2">
                 <FormLabel>
-                  <Trans id="lHk6rb" /* Template: */ />
+                  <Trans id="Template:" />
                 </FormLabel>
                 <StyledTextarea
                   data-element-id="plugins-action-template-textarea"
@@ -203,11 +191,11 @@ export function PluginHttpRequestFields({
                   }}
                   disabled={isDisabled || readOnly}
                 />
-              </Stack>
+              </div>
             ) : null}
-          </ProcessingEngineColumn>
-        </Stack>
+          </div>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

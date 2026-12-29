@@ -1,8 +1,8 @@
 import { ShareDoneHeading } from "../ui/ShareDoneHeading.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
+
 import { i18n as CoreI18n } from "@lingui/core";
 import { RaisedTextField } from "../../../shared/ui/fields/RaisedTextField.tsx";
 import { BoldErrorMessage } from "../../../shared/ui/layout/BoldErrorMessage.tsx";
@@ -32,45 +32,35 @@ export function CloudShareResult({
   return (
     <div className={""}>
       <ShareDoneHeading>
-        <Trans id="Uautv5" /* 🎉 It's done! */ />
+        <Trans id="🎉 It's done!" />
       </ShareDoneHeading>
       {showManageSharedLinks ? (
-        <Stack my="4" textAlign="start">
+        <div className="my-4 text-start">
           <Trans
-            id="V5qHtW"
-            /* Please make a copy of the links below, you can also manage all previous shared links in <0... */ components={{
+            id="Please make a copy of the links below, you can also manage all previous shared links in <0>Manage Shared Links</0>"
+            components={{
               0: (
                 <LinkButton
                   data-element-id="cloud-share-manage-links-button"
                   onClick={onOpenManageSharedLinks}
-                  weight="semibold"
-                  layout="inlineCenter"
-                  gap="1"
+                  className="font-semibold inline-flex items-center justify-center gap-1"
                 />
               ),
             }}
           />
-        </Stack>
+        </div>
       ) : (
-        <Stack my="4" textAlign="center">
-          <Trans
-            id="36Sd6M" /* Please make a copy of the links below, they will not be shown again. */
-          />
-        </Stack>
+        <div className="my-4 text-center">
+          <Trans id="Please make a copy of the links below, they will not be shown again." />
+        </div>
       )}
-      <Stack my="4">
-        <SplitRow>
-          <Stack textSize="sm" weight="semibold" my="2">
-            <Trans id="uYL3GC" /* Your Public Link: (tap below to copy) */ />
-          </Stack>
-          <div>
-            {isShareLinkCopied
-              ? CoreI18n._({
-                  id: "PiH3UR" /* Copied! */,
-                })
-              : ""}
+      <div className="my-4">
+        <div className="flex justify-between items-center">
+          <div className="text-sm font-semibold my-2">
+            <Trans id="Your Public Link: (tap below to copy)" />
           </div>
-        </SplitRow>
+          <div>{isShareLinkCopied ? CoreI18n._("Copied!") : ""}</div>
+        </div>
         <RaisedTextField
           data-element-id="cloud-share-share-link-input"
           onClick={() => {
@@ -80,20 +70,14 @@ export function CloudShareResult({
           value={apiOrigin + responseData.shareLink}
           readOnly={true}
         />
-      </Stack>
-      <Stack my="4">
-        <SplitRow>
+      </div>
+      <div className="my-4">
+        <div className="flex justify-between items-center">
           <BoldErrorMessage>
-            <Trans id="J5C0cq" /* To delete the link above, go here: */ />
+            <Trans id="To delete the link above, go here:" />
           </BoldErrorMessage>
-          <div>
-            {isDeleteLinkCopied
-              ? CoreI18n._({
-                  id: "PiH3UR" /* Copied! */,
-                })
-              : ""}
-          </div>
-        </SplitRow>
+          <div>{isDeleteLinkCopied ? CoreI18n._("Copied!") : ""}</div>
+        </div>
         <RaisedTextField
           data-element-id="cloud-share-delete-link-input"
           onClick={() => {
@@ -103,7 +87,7 @@ export function CloudShareResult({
           value={apiOrigin + responseData.deleteLink}
           readOnly={true}
         />
-      </Stack>
+      </div>
     </div>
   );
 }

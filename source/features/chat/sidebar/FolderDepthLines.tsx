@@ -1,20 +1,15 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
+
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
 
 function FolderDepthLine({
   alwaysDark,
   ...props
-}: Omit<StackProps, "alwaysDark"> & { alwaysDark: boolean }) {
+}: Omit<ComponentProps<"div">, "alwaysDark"> & { alwaysDark: boolean }) {
   return (
-    <Box
-      position="absolute"
-      mt="-2"
-      insetTo="top"
-      w="px"
-      bottom="0"
-      className={alwaysDark ? "bg-gray-700" : "bg-slate-300 dark:bg-gray-700"}
+    <div
+      className={`absolute -mt-2 top-0 w-px bottom-0 ${alwaysDark ? "bg-gray-700" : "bg-slate-300 dark:bg-gray-700"}`}
       {...props}
     />
   );

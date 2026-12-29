@@ -1,29 +1,16 @@
+import { type ComponentProps, Fragment, useEffect, useRef } from "react";
 import { useSession } from "../../services/sync/Session.ts";
 import { useHostedUser } from "../account/HostedUserProvider.tsx";
 import { Transition, TransitionChild, Dialog, DialogPanel } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { Fragment, useEffect, useRef } from "react";
 import { InitialSync } from "./InitialSync.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function FirstSyncBackdrop(props: StackProps) {
-  return <Box position="fixed" fill="white" edges="all" {...props} />;
-}
-
-function SignedInAsCard(props: StackProps) {
+function SignedInAsCard(props: ComponentProps<"div">) {
   return (
-    <Box
-      tone="grayMuted"
-      textSize="xs"
-      textAlign="center"
-      mt="8"
-      pt="4"
-      borderTop
-      line="grayFaint"
-      className="dark:border-gray-800"
+    <div
+      className="text-gray-500 dark:text-gray-400 text-xs text-center mt-8 pt-4 border-t border-gray-100 dark:border-gray-800"
       {...props}
     />
   );
@@ -70,10 +57,10 @@ export function FirstSyncScreen({ open }: { open: boolean }) {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <FirstSyncBackdrop fillSm="gray-50 | gray-900" className="dark:bg-gray-950" />
+            <div className="fixed bg-white inset-0 sm:bg-gray-50 sm:dark:bg-gray-900 dark:bg-gray-950" />
           </TransitionChild>
-          <Box position="fixed" overflow="yAuto" edges="all">
-            <CenteredRow minHeight="full" padding="4" paddingSm="6">
+          <div className="fixed overflow-y-auto inset-0">
+            <div className="flex items-center justify-center min-h-full p-4 sm:p-6">
               <TransitionChild
                 as={Fragment}
                 enter="transition duration-300 ease-out"
@@ -90,17 +77,15 @@ export function FirstSyncScreen({ open }: { open: boolean }) {
                   <InitialSync
                     active={open}
                     failedHint={
-                      <Trans
-                        id="UGe6Kl" /* Your workspace opens as soon as your data is synced to this device. */
-                      />
+                      <Trans id="Your workspace opens as soon as your data is synced to this device." />
                     }
                     footer={
                       email || hasSyncError ? (
                         <SignedInAsCard>
                           {email ? (
                             <Trans
-                              id="fLuooo"
-                              /* Signed in as {signedInEmail} */ values={{
+                              id="Signed in as {signedInEmail}"
+                              values={{
                                 signedInEmail: email,
                               }}
                             />
@@ -112,9 +97,9 @@ export function FirstSyncScreen({ open }: { open: boolean }) {
                               type="button"
                               onClick={logout}
                               variant="linkSoft"
-                              weight="medium"
+                              className="font-medium"
                             >
-                              <Trans id="FgAxTj" /* Log out */ />
+                              <Trans id="Log out" />
                             </LinkButton>
                           ) : null}
                         </SignedInAsCard>
@@ -123,8 +108,8 @@ export function FirstSyncScreen({ open }: { open: boolean }) {
                   />
                 </DialogPanel>
               </TransitionChild>
-            </CenteredRow>
-          </Box>
+            </div>
+          </div>
         </Dialog>
       </Transition>
     </>

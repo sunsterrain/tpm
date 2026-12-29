@@ -1,5 +1,4 @@
-import { Field } from "./Field.tsx";
-import type { FieldProps } from "./Field.tsx";
+import { Field, type FieldProps } from "./Field.tsx";
 
 // A drop-down list.
 // Every other prop goes to Field.

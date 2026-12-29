@@ -14,21 +14,21 @@ const SETTING_TRANSLATIONS: Record<string, any> = {
     label: {
       source: "Network access",
       message: {
-        id: "d02jS3" /* Network access */,
+        id: "Network access",
       },
     },
     description: {
       source: "Allow Toolbox to make network requests. Disabled by default.",
       message: {
-        id: "G1qnej" /* Allow Toolbox to make network requests. Disabled by default. */,
+        id: "Allow Toolbox to make network requests. Disabled by default.",
       },
     },
     valueLabels: {
       Disabled: {
-        id: "E_QGRL" /* Disabled */,
+        id: "Disabled",
       },
       Enabled: {
-        id: "RxzN1M" /* Enabled */,
+        id: "Enabled",
       },
     },
   },

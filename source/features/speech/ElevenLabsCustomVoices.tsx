@@ -1,10 +1,8 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { Trans, useLingui } from "@lingui/react";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { v4 as uuidv4 } from "uuid";
 import { PlusSolidIcon } from "../../shared/icons/libraryIcons.ts";
@@ -26,27 +24,25 @@ export function ElevenLabsCustomVoices({
   setElevenVoice,
   voices,
 }: ElevenLabsCustomVoicesProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Stack space="1">
-      <FieldLabel weight="semibold" fixed>
-        <Trans id="_xJLUo" /* Custom Voices: */ />
-      </FieldLabel>
+    <div className="space-y-1">
+      <label className="font-semibold shrink-0">
+        <Trans id="Custom Voices:" />
+      </label>
       {elevenCustomVoices.map((elevenCustomVoice, index) => (
-        <CenteredRow
+        <div
           data-element-id="settings-elevenlabs-custom-voice-item"
           data-element-key={elevenCustomVoice.id}
-          gap="2"
+          className="flex items-center justify-center gap-2"
           key={elevenCustomVoice.id}
         >
           <RaisedTextField
             data-element-id="settings-elevenlabs-custom-voice-name-input"
             data-element-key={elevenCustomVoice.id}
             type="text"
-            placeholder={_({
-              id: "6YtxFj" /* Name */,
-            })}
-            lineColor="dark gray-500"
+            placeholder={translate("Name")}
+            className="dark:border-gray-500"
             autoComplete="off"
             disabled={isDisabled}
             value={elevenCustomVoice.name}
@@ -61,9 +57,7 @@ export function ElevenLabsCustomVoices({
             data-element-id="settings-elevenlabs-custom-voice-id-input"
             data-element-key={elevenCustomVoice.id}
             type="text"
-            placeholder={_({
-              id: "3BQnyB" /* Voice ID */,
-            })}
+            placeholder={translate("Voice ID")}
             autoComplete="off"
             disabled={isDisabled}
             value={elevenCustomVoice.voice_id}
@@ -75,9 +69,7 @@ export function ElevenLabsCustomVoices({
           />
           <ConfirmationButton
             data-element-id="settings-elevenlabs-custom-voice-remove-button"
-            weight="semibold"
-            tone="error"
-            className="min-w-[55px]"
+            className="font-semibold text-red-500 min-w-[55px]"
             onConfirmed={() => {
               const elevenCustomVoicesCopy = [...elevenCustomVoices];
               elevenCustomVoicesCopy.splice(index, 1);
@@ -87,11 +79,11 @@ export function ElevenLabsCustomVoices({
               }
             }}
           >
-            <Trans id="t_YqKh" /* Remove */ />
+            <Trans id="Remove" />
           </ConfirmationButton>
-        </CenteredRow>
+        </div>
       ))}
-      <Row justify="start" gap="2" mt="2">
+      <div className="flex items-center justify-start gap-2 mt-2">
         <LinkButton
           data-element-id="settings-elevenlabs-add-custom-voice-button"
           onClick={() => {
@@ -104,16 +96,14 @@ export function ElevenLabsCustomVoices({
               },
             ]);
           }}
-          weight="semibold"
-          layout="rowStart"
-          gap="2"
+          className="font-semibold flex items-center justify-start gap-2"
         >
           <PlusSolidIcon className="w-4 h-4" />{" "}
           <span>
-            <Trans id="JRnw1i" /* Add Custom Voice */ />
+            <Trans id="Add Custom Voice" />
           </span>
         </LinkButton>
-      </Row>
-    </Stack>
+      </div>
+    </div>
   );
 }

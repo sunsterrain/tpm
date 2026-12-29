@@ -1,5 +1,5 @@
 import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
-import type { Message, Provider } from "../../../../shared/types";
+import type { Message, Provider, MemorySettings } from "../../../../shared/types";
 import { loadRequestedPlugins } from "./loadRequestedPlugins.ts";
 import { choosePluginsForReply } from "./choosePluginsForReply.ts";
 import { buildToolDefinitions } from "./buildToolDefinitions.ts";
@@ -15,10 +15,12 @@ import {
 } from "../ModelResponse.ts";
 import { getTrainingDataQuery } from "../../../knowledge/knowledgeSources.ts";
 import { getToolCallsFromMessage } from "../../conversation/messages.ts";
-import type { MemorySettings } from "../../../../shared/types";
+import { checkAndExecuteTools } from "./checkAndExecuteTools.ts";
+import { pollBackgroundMessageResult } from "./pollBackgroundMessageResult.ts";
+import { processMessageResult } from "./processMessageResult.ts";
 
 export async function run(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   {
     model,
     agentID,
@@ -60,40 +62,42 @@ export async function run(
   } = {},
 ) {
   try {
-    this._sendEvent("started");
-    this._memoryProjectID = project?.id || null;
-    this._memoryChatID = contextVariables?.chatID || null;
-    this._memoryScopes = [];
-    this._memoryAllowedScopes = [];
-    this._memoryRuntimePlugin = null;
-    this._memoryAgentID = null;
-    this._memoryStore = null;
-    const modelInfo = await this.getModelByID(model || (await this.getDefaultSystemModel?.())!);
+    generator._sendEvent("started");
+    generator._memoryProjectID = project?.id || null;
+    generator._memoryChatID = contextVariables?.chatID || null;
+    generator._memoryScopes = [];
+    generator._memoryAllowedScopes = [];
+    generator._memoryRuntimePlugin = null;
+    generator._memoryAgentID = null;
+    generator._memoryStore = null;
+    const modelInfo = await generator.getModelByID(
+      model || (await generator.getDefaultSystemModel?.())!,
+    );
     if (!modelInfo) {
       console.error("Model not found", model);
-      this._sendEvent("error", {
+      generator._sendEvent("error", {
         code: "model_not_found",
         message: "Model not found: " + model,
       });
       return;
     }
     const isOrgRemoteModel = !!modelInfo.isOrgRemoteModel;
-    const agent = agentID ? await this.getAgentByID!(agentID) : null;
-    this._rehydrateActivatedSkillsFromHistory(historyMessages);
+    const agent = agentID ? await generator.getAgentByID!(agentID) : null;
+    generator._rehydrateActivatedSkillsFromHistory(historyMessages);
     if (agentID && !agent) {
-      this._sendEvent("error", {
+      generator._sendEvent("error", {
         code: "agent_not_found",
         message: `Agent requested but not found (${agentID}). This could be because of the agent has been deleted by your admin or your data hasn't been synced to the server yet. Please try to manually sync all of your data and try again or contact support. You can also remove the AI agent from the chat to continue sending messages.`,
       });
       return;
     }
-    const prefillMessages = (await this.getPrefillMessages?.()) || [];
-    const postMessageReminder = await this.getPostMessageReminder?.();
-    this.remainingQueuedMessages = [...(queuedMessages || [])];
-    if (this.remainingQueuedMessages.length) {
-      this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
+    const prefillMessages = (await generator.getPrefillMessages?.()) || [];
+    const postMessageReminder = await generator.getPostMessageReminder?.();
+    generator.remainingQueuedMessages = [...(queuedMessages || [])];
+    if (generator.remainingQueuedMessages.length) {
+      generator._sendEvent("queuedMessagesChanged", generator.remainingQueuedMessages);
     }
-    const requestedPlugins = await loadRequestedPlugins(this, pluginUUIDs);
+    const requestedPlugins = await loadRequestedPlugins(generator, pluginUUIDs);
     if (!requestedPlugins) return;
     const fullNameByShortName: Record<string, any> = {};
     let newMessages: any[] = [];
@@ -103,8 +107,8 @@ export async function run(
       let responseMessage;
       if (count++ >= MAX_EXECUTION_COUNT) {
         console.error("Max execution count reached");
-        this.abortController.abort();
-        this._sendEvent("error", {
+        generator.abortController.abort();
+        generator._sendEvent("error", {
           code: "max_execution_reached",
           message:
             "This generation has reached the maximum execution count and has been stopped to avoid potential infinity loop. Click continue if you want to resume the generation.",
@@ -118,11 +122,11 @@ export async function run(
         agent: agent!,
         modelInfo,
         lastUserMessage: message,
-        getAgentByID: this.getAgentByID!,
-        getModelByID: this.getModelByID,
+        getAgentByID: generator.getAgentByID!,
+        getModelByID: generator.getModelByID,
       });
       const characterID = effectiveAgent?.id || null;
-      const providerInfo = this.getProviderWithSettingsByID(effectiveModelInfo.providerID);
+      const providerInfo = generator.getProviderWithSettingsByID(effectiveModelInfo.providerID);
       if (!!effectiveModelInfo.isOrgRemoteModel !== isOrgRemoteModel)
         throw Error(
           "Model source mismatch. Client-side models and server-side models cannot be mixed in the same conversation.",
@@ -133,10 +137,10 @@ export async function run(
       const isKnowledgeBaseActive = enableKnowledgeBase && shouldQueryTrainingData;
       if (
         isKnowledgeBaseActive &&
-        (!this.getKnowledgeBaseIndex || !this.getKnowledgeBaseQueryResult)
+        (!generator.getKnowledgeBaseIndex || !generator.getKnowledgeBaseQueryResult)
       )
         throw Error("Knowledge base is enabled but not provided with the required functions.");
-      const pluginChoice = await choosePluginsForReply(this, {
+      const pluginChoice = await choosePluginsForReply(generator, {
         requestedPlugins,
         effectiveAgent,
         effectiveModelInfo,
@@ -147,14 +151,14 @@ export async function run(
       if (!pluginChoice) return;
       const { plugins, availableAttachments, hasToolboxPlugin } = pluginChoice;
       const { providerTools, pluginToolSets, functions, functionNamePluginMap } =
-        await buildToolDefinitions(this, {
+        await buildToolDefinitions(generator, {
           plugins,
           effectiveModelInfo,
           contextVariables,
           fullNameByShortName,
         });
       const { messages, activeMessages, priorityModelParams, promptCachingSupported } =
-        await buildRequestMessages(this, {
+        await buildRequestMessages(generator, {
           allMessages,
           availableAttachments,
           contextVariables,
@@ -177,12 +181,12 @@ export async function run(
       const lastRequestMessage = messages[messages.length - 1];
       if (getToolCallsFromMessage(lastRequestMessage).length) {
         if (pluginDeadlineAt && Date.now() >= new Date(pluginDeadlineAt).getTime()) {
-          this._sendEvent("continuationRequired", {
+          generator._sendEvent("continuationRequired", {
             lastMessage: allMessages.at(-1),
           });
           return;
         }
-        const toolExecution = await this._checkAndExecuteTools({
+        const toolExecution = await checkAndExecuteTools(generator, {
           message: lastRequestMessage,
           plugins,
           agent: effectiveAgent,
@@ -195,14 +199,14 @@ export async function run(
           },
         });
         if (toolExecution.state === "executed") {
-          this._sendEvent("messagesAdded", toolExecution.messages);
+          generator._sendEvent("messagesAdded", toolExecution.messages);
           newMessages = [...newMessages, ...toolExecution.messages];
           continue;
         }
         if (toolExecution.state === "wait_user_input" || toolExecution.state === "cancelled") break;
         throw Error("Unknown tool execution state");
       }
-      const { summaryMessage, shouldStop } = await summarizeContextIfNeeded(this, {
+      const { summaryMessage, shouldStop } = await summarizeContextIfNeeded(generator, {
         messages,
         effectiveModelInfo,
         providerInfo: providerInfo as Provider,
@@ -214,7 +218,7 @@ export async function run(
       }
       if (shouldStop) break;
       try {
-        reply = await requestModelReply(this, {
+        reply = await requestModelReply(generator, {
           characterID,
           effectiveModelInfo,
           functions,
@@ -233,18 +237,18 @@ export async function run(
         throw error;
       }
       if (!reply) {
-        this._sendEvent("streamTextChunk", null);
-        this._sendEvent("aborted");
+        generator._sendEvent("streamTextChunk", null);
+        generator._sendEvent("aborted");
         return;
       }
       if (reply.error) {
-        this._sendEvent("streamTextChunk", null);
+        generator._sendEvent("streamTextChunk", null);
         if (reply.code === "client_fetch_error") {
-          this._sendEvent("clientFetchFailed", {
+          generator._sendEvent("clientFetchFailed", {
             modelID: effectiveModelInfo.id,
           });
         }
-        this._sendEvent("error", {
+        generator._sendEvent("error", {
           code: reply.code || "model_provider_error",
           message: reply.error,
           providerStatus: reply.status,
@@ -252,9 +256,9 @@ export async function run(
         return;
       }
       if (reply.backgroundRequestID) {
-        this._sendEvent("streamTextChunk", null);
-        this.stateful = true;
-        this.backgroundRequest = {
+        generator._sendEvent("streamTextChunk", null);
+        generator.stateful = true;
+        generator.backgroundRequest = {
           id: reply.backgroundRequestID,
           modelID: effectiveModelInfo.id,
           characterID,
@@ -262,29 +266,29 @@ export async function run(
           inlineCharacterInfo,
           functionNamePluginMap,
         };
-        this._sendEvent("backgroundModeStateChanged");
-        await this._pollBackgroundMessageResult();
+        generator._sendEvent("backgroundModeStateChanged");
+        await pollBackgroundMessageResult(generator);
         return;
       }
       try {
-        responseMessage = await this._processMessageResult(reply, {
+        responseMessage = await processMessageResult(generator, reply, {
           modelInfo: effectiveModelInfo,
           characterID,
           inlineCharacterInfo,
           functionNamePluginMap,
         });
       } finally {
-        this._sendEvent("streamTextChunk", null);
+        generator._sendEvent("streamTextChunk", null);
       }
       newMessages = [...newMessages, responseMessage];
       if (effectiveAgent?.isEnforceSpeechSettings && effectiveAgent.speechSettings?.autoSpeech) {
-        this._sendEvent("playAudioRequested", {
+        generator._sendEvent("playAudioRequested", {
           messageUUID: responseMessage.uuid,
         });
       }
       if (!getToolCallsFromMessage(responseMessage).length) {
-        if (this.remainingQueuedMessages.length) {
-          const queuedMessage = await sendNextQueuedMessage(this, queueDelaySeconds);
+        if (generator.remainingQueuedMessages.length) {
+          const queuedMessage = await sendNextQueuedMessage(generator, queueDelaySeconds);
           newMessages = [...newMessages, queuedMessage];
           continue;
         }
@@ -292,12 +296,12 @@ export async function run(
       }
     }
     await Promise.all([]);
-    this._sendEvent("finished", {
+    generator._sendEvent("finished", {
       reason: "success",
     });
   } catch (error: any) {
-    reportGenerationError(this, error);
+    reportGenerationError(generator, error);
   } finally {
-    this._close();
+    generator._close();
   }
 }

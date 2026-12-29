@@ -1,22 +1,17 @@
+import type { ComponentProps, Key, MouseEvent } from "react";
+
 import type { PlanChange } from "../../../shared/types";
 import { PlanChangeCostSummary } from "./PlanChangeCostSummary.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { Trans } from "@lingui/react";
-import {
-  LoadingPreviewRow,
-  PlanChangeDetailsColumn,
-  UpdatedPlanColumn,
-  TaxRow,
-} from "../PaddleSubscriptionCardElements.tsx";
+
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { MediumSlateParagraph } from "../ui/MediumSlateParagraph.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
+
 import { formatPaddleAmount } from "../accountHelpers.ts";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
-import type { Key, MouseEvent } from "react";
 
 interface PlanChangePreviewStepProps {
   isPreviewLoading: boolean;
@@ -43,8 +38,8 @@ export function PlanChangePreviewStep({
   planChangeError,
 }: PlanChangePreviewStepProps) {
   return (
-    <Column
-      gap="3"
+    <div
+      className="flex flex-col gap-3"
       style={
         isPreviewLoading
           ? {
@@ -53,60 +48,56 @@ export function PlanChangePreviewStep({
           : undefined
       }
     >
-      <Paragraph scale="sm" weight="medium">
-        <Trans id="aOa8yK" /* Review changes */ />
-      </Paragraph>
+      <p className="text-sm font-medium">
+        <Trans id="Review changes" />
+      </p>
       {isPreviewLoading ? (
-        <LoadingPreviewRow>
+        <div className="flex items-center justify-center flex-1 gap-2 text-xs text-slate-500 dark:text-slate-400">
           <LoadingSpinner />
-          <Trans id="WdmJIX" /* Loading preview... */ />
-        </LoadingPreviewRow>
+          <Trans id="Loading preview..." />
+        </div>
       ) : null}
-      {previewError ? (
-        <Text as="div" scale="sm" tone="error">
-          {previewError}
-        </Text>
-      ) : null}
+      {previewError ? <div className="text-sm text-red-500">{previewError}</div> : null}
       {planChange ? (
-        <PlanChangeDetailsColumn>
+        <div className="flex flex-col gap-2 p-3 rounded-lg bg-slate-50 dark:bg-white/5 text-sm">
           {planChange.immediateTransaction ? (
-            <Column gap="1" textSize="xs" tone="bodyLight">
+            <div className="flex flex-col gap-1 text-xs text-slate-600 dark:text-slate-300">
               <MediumSlateParagraph>
-                <Trans id="2qsVHx" /* Plan change details: */ />
+                <Trans id="Plan change details:" />
               </MediumSlateParagraph>
               {planChange.immediateTransaction.lineItems?.map((lineItem: any, index: Key) => (
-                <SplitRow key={index} align="none">
+                <div key={index} className="flex justify-between">
                   <span>
                     {lineItem.productName}
                     {lineItem.quantity > 1 ? ` x ${lineItem.quantity}` : null}
                     {lineItem.proration ? (
-                      <Text tone="faint">
+                      <span className="text-slate-400 dark:text-slate-500">
                         {" "}
                         {"("}
                         {lineItem.proration.billingPeriod ? (
                           `${new Date(lineItem.proration.billingPeriod.startsAt).toLocaleDateString(i18nLocale)} – ${new Date(lineItem.proration.billingPeriod.endsAt).toLocaleDateString(i18nLocale)}`
                         ) : (
-                          <Trans id="ZqIqFk" /* prorated */ />
+                          <Trans id="prorated" />
                         )}
                         )
-                      </Text>
+                      </span>
                     ) : null}
                   </span>
                   <span>
                     {formatPaddleAmount(lineItem.totals.total, lineItem.totals.currencyCode)}
                   </span>
-                </SplitRow>
+                </div>
               ))}
-            </Column>
+            </div>
           ) : null}
           {planChange.recurringTransactionDetails ? (
             <UpdatedPlanColumn>
               <MediumSlateParagraph>
-                <Trans id="sgT9iy" /* Updated plan: */ />
+                <Trans id="Updated plan:" />
               </MediumSlateParagraph>
               {planChange.recurringTransactionDetails.lineItems?.map(
                 (lineItem: any, index: Key) => (
-                  <SplitRow key={index} align="none">
+                  <div key={index} className="flex justify-between">
                     <span>
                       {lineItem.productName}
                       {lineItem.quantity > 1 ? ` x ${lineItem.quantity}` : null}
@@ -114,14 +105,14 @@ export function PlanChangePreviewStep({
                     <span>
                       {formatPaddleAmount(lineItem.totals.subtotal, lineItem.totals.currencyCode)}
                     </span>
-                  </SplitRow>
+                  </div>
                 ),
               )}
               {planChange.recurringTransactionDetails.totals ? (
                 <>
-                  <TaxRow>
+                  <div className="flex justify-between border-t border-slate-200 dark:border-white/10 pt-1 mt-1">
                     <span>
-                      <Trans id="JpohL9" /* Tax */ />
+                      <Trans id="Tax" />
                     </span>
                     <span>
                       {formatPaddleAmount(
@@ -129,10 +120,10 @@ export function PlanChangePreviewStep({
                         planChange.recurringTransactionDetails.totals.currencyCode,
                       )}
                     </span>
-                  </TaxRow>
-                  <SplitRow weight="medium" align="none">
+                  </div>
+                  <div className="flex justify-between font-medium">
                     <span>
-                      <Trans id="aQchvP" /* Total per billing cycle */ />
+                      <Trans id="Total per billing cycle" />
                     </span>
                     <span>
                       {formatPaddleAmount(
@@ -140,19 +131,19 @@ export function PlanChangePreviewStep({
                         planChange.recurringTransactionDetails.totals.currencyCode,
                       )}
                     </span>
-                  </SplitRow>
+                  </div>
                 </>
               ) : null}
             </UpdatedPlanColumn>
           ) : null}
           {planChange.updateSummary ? <PlanChangeCostSummary planChange={planChange} /> : null}
-          <Row justify="end" gap="2" mt="2">
+          <div className="flex items-center justify-end gap-2 mt-2">
             <ThemedButton
               data-element-id="cloud-sync-subscription-plan-back-button"
               theme="transparent"
               onClick={onBack}
             >
-              <Trans id="iH8pgl" /* Back */ />
+              <Trans id="Back" />
             </ThemedButton>
             <ThemedButton
               data-element-id="cloud-sync-subscription-confirm-plan-button"
@@ -160,16 +151,21 @@ export function PlanChangePreviewStep({
               disabled={isUpdating}
             >
               {isUpdating ? <LoadingSpinner /> : null}
-              <Trans id="7-Ik_w" /* Confirm change plan */ />
+              <Trans id="Confirm change plan" />
             </ThemedButton>
-          </Row>
-          {planChangeError ? (
-            <Text as="div" scale="sm" tone="error">
-              {planChangeError}
-            </Text>
-          ) : null}
-        </PlanChangeDetailsColumn>
+          </div>
+          {planChangeError ? <div className="text-sm text-red-500">{planChangeError}</div> : null}
+        </div>
       ) : null}
-    </Column>
+    </div>
+  );
+}
+
+function UpdatedPlanColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col gap-1 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-200 dark:border-white/10 pt-2 mt-1"
+      {...props}
+    />
   );
 }

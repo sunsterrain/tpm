@@ -1,5 +1,4 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import {
   postMessageToIframe,
   VIEWER_READY_EVENT,
@@ -9,7 +8,6 @@ import {
   VIEWER_PAGE_EVENT,
 } from "../documentPreviewHelpers.ts";
 import { getDocumentPreviewLabels } from "./getDocumentPreviewLabels.ts";
-import type { RefObject, Ref } from "react";
 
 function getViewerMessage(messageData: any) {
   switch (messageData?.type) {
@@ -119,16 +117,12 @@ export const DocumentPreviewView = forwardRef(function DocumentPreviewView(
     };
   }, [isViewerReady, blob, onError]);
   return (
-    <Box
-      as="iframe"
+    <iframe
       ref={iframeRef}
       title={title}
       sandbox="allow-scripts"
       src={src}
-      fullWidth
-      grow
-      minHeightZero
-      borderWidth="0"
+      className="w-full flex-1 min-h-0 border-0"
     />
   );
 });

@@ -1,11 +1,9 @@
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { FileTableCell } from "../../shared/ui/common/FileTableCell.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Button } from "../../shared/ui/Button.tsx";
@@ -32,18 +30,18 @@ export function CloudFileRowActions({
   restoreFiles,
 }: CloudFileRowActionsProps) {
   return (
-    <FileTableCell minWidth="160px">
-      <Row justify="end" gap="3">
-        <Stack position="relative">
+    <FileTableCell className="min-w-[160px]">
+      <div className="flex items-center justify-end gap-3">
+        <div className="relative">
           {deletingItemID === item.id ? (
-            <CenteredRow>
+            <div className="flex items-center justify-center">
               <LoadingSpinner />
-            </CenteredRow>
+            </div>
           ) : (
             <ConfirmationButton
               data-element-id="cloud-files-permanent-delete-button"
               variant="linkStrong"
-              tone="danger"
+              className="text-red-600 dark:text-red-400"
               disabled={isBusy}
               onConfirmed={async () => {
                 setDeletingItemID(item.id);
@@ -51,34 +49,28 @@ export function CloudFileRowActions({
                 setDeletingItemID(null);
               }}
               confirmText={() => (
-                <Text
-                  {...tooltip(
-                    i18n._({
-                      id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
-                    }),
-                  )}
-                  tone="danger"
-                  weight="semibold"
-                  underlineOnHover
+                <span
+                  {...tooltip(i18n._("This action is not undoable. Click again to confirm."))}
+                  className="text-red-600 dark:text-red-400 font-semibold hover:underline"
                 >
-                  <Trans id="Aqw8Kb" /* Sure? */ />
-                </Text>
+                  <Trans id="Sure?" />
+                </span>
               )}
             >
-              <Trans id="cnGeoo" /* Delete */ />
+              <Trans id="Delete" />
             </ConfirmationButton>
           )}
-        </Stack>
-        <Stack position="relative">
+        </div>
+        <div className="relative">
           {pendingFileID === item.id ? (
-            <CenteredRow>
+            <div className="flex items-center justify-center">
               <LoadingSpinner />
-            </CenteredRow>
+            </div>
           ) : (
             <Button
               data-element-id="cloud-files-restore-button"
               variant="linkStrong"
-              tone="positive"
+              className="text-green-600 dark:text-green-400"
               disabled={isBusy}
               onClick={async (event) => {
                 event.stopPropagation();
@@ -87,11 +79,11 @@ export function CloudFileRowActions({
                 setPendingFileID(null);
               }}
             >
-              <Trans id="yKu_3Y" /* Restore */ />
+              <Trans id="Restore" />
             </Button>
           )}
-        </Stack>
-      </Row>
+        </div>
+      </div>
     </FileTableCell>
   );
 }

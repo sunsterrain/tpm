@@ -1,6 +1,5 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useInView } from "react-intersection-observer";
-import type { CSSProperties, ReactNode } from "react";
 
 interface LazyRenderInViewProps {
   children: ReactNode;

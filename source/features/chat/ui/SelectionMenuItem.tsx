@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
 import { CompactMenuButton } from "./CompactMenuButton.tsx";
 import type { ButtonProps } from "../../../shared/ui/Button.tsx";
@@ -14,10 +15,13 @@ export function SelectionMenuItem({ icon: Icon, children, ...props }: SelectionM
     <MenuItem>
       {({ focus }) => (
         <CompactMenuButton
-          gap="2"
           variant={focus ? "highlighted" : undefined}
-          tone={focus ? undefined : "strong"}
           {...props}
+          className={joinClassNames(
+            "gap-2",
+            props.className,
+            focus ? "" : "text-slate-900 dark:text-white",
+          )}
         >
           <Icon className="w-4 h-4" />
           {children}

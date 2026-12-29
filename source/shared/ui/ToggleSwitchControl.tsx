@@ -23,12 +23,7 @@ function OutlinedKnob({ enabled, size }: { enabled?: boolean; size?: string }) {
     <ToggleKnob
       aria-hidden="true"
       style={{ transform: enabled ? "translateX(19px)" : "translateX(3px)" }}
-      box={size === "small" ? "4" : "6"}
-      ring="0"
-      duration="200"
-      ease="in-out"
-      fill={enabled ? "white" : "slate-600 | slate-400"}
-      className="transform"
+      className={`ring-0 duration-200 ease-in-out transform ${size === "small" ? "h-4 w-4" : "h-6 w-6"} ${enabled ? "bg-white" : "bg-slate-600 dark:bg-slate-400"}`}
     />
   );
 }
@@ -37,19 +32,12 @@ const filledKnobOffset: Record<string, any> = { small: "translate-x-3", medium: 
 
 function FilledKnob({ enabled, size }: { enabled?: boolean; size?: any }) {
   return (
-    <ToggleKnob
+    <span
       aria-hidden="true"
-      fill="white"
-      transition="some"
-      box={size === "small" ? "3" : "5"}
-      shadow="base"
-      ring="0"
-      duration="200"
-      ease="in-out"
-      className={joinClassNames(
+      className={`rounded-full inline-block transition pointer-events-none bg-white shadow ring-0 duration-200 ease-in-out ${size === "small" ? "h-3 w-3" : "h-5 w-5"} ${joinClassNames(
         "transform",
         enabled ? (filledKnobOffset[size] ?? filledKnobOffset.medium) : "translate-x-0",
-      )}
+      )}`}
     />
   );
 }

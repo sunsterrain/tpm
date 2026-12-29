@@ -1,9 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { I18n } from "@lingui/core";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { toast } from "react-hot-toast";
-import { i18n as CoreI18n } from "@lingui/core";
 import { startAuthentication } from "@simplewebauthn/browser";
 import { captureException } from "@sentry/browser";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
@@ -32,11 +31,7 @@ export function createCloudPasskeySignIn({
         { method: "POST" },
       );
       if (!response.ok) {
-        toast.error(
-          CoreI18n._({
-            id: "ayDRyv" /* Failed to initiate passkey login. */,
-          }),
-        );
+        toast.error(CoreI18n._("Failed to initiate passkey login."));
         setIsSubmitting(false);
         return;
       }
@@ -49,17 +44,9 @@ export function createCloudPasskeySignIn({
         console.error("passkey login failed", error.name);
         setIsSubmitting(false);
         if (error.name === "InvalidStateError")
-          toast.error(
-            CoreI18n._({
-              id: "EhM3Oo" /* No passkey found for this account. Please use email login. */,
-            }),
-          );
+          toast.error(CoreI18n._("No passkey found for this account. Please use email login."));
         else if (!(error.name === "NotAllowedError")) {
-          toast.error(
-            CoreI18n._({
-              id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
-            }),
-          );
+          toast.error(CoreI18n._("Unable to login with passkey. Please try other options."));
           captureException(error);
         }
         return;
@@ -80,10 +67,7 @@ export function createCloudPasskeySignIn({
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) ||
-            CoreI18n._({
-              id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
-            }),
+          }) || CoreI18n._("Unable to login with passkey. Please try other options."),
         );
         setIsSubmitting(false);
         return;
@@ -96,11 +80,7 @@ export function createCloudPasskeySignIn({
       await changeLocale(responseData.locale);
       onLoggedIn?.();
     } catch (error: any) {
-      toast.error(
-        CoreI18n._({
-          id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
-        }),
-      );
+      toast.error(CoreI18n._("Unable to login with passkey. Please try other options."));
       setIsSubmitting(false);
       captureException(error);
     }

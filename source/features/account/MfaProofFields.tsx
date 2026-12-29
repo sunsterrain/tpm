@@ -1,21 +1,18 @@
 import { SubmitButtonRow } from "../../shared/ui/SubmitButtonRow.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import { useState } from "react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import {
   MfaCodeForm,
   authenticateWithPasskey,
   getMfaErrorMessage,
 } from "../authentication/MfaVerificationForm.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
-import type { MouseEvent, ReactNode } from "react";
 
 interface MfaProofFieldsProps {
   submitLabel: string | undefined;
@@ -91,24 +88,22 @@ export function MfaProofFields({
   };
   if (!canUsePasskey && !showCodeField)
     return (
-      <Column data-element-id={elementID} gap="3">
+      <div data-element-id={elementID} className="flex flex-col gap-3">
         <WarningAlert>
-          <Stack minZero grow>
-            {unavailableMessage}
-          </Stack>
+          <div className="min-w-0 flex-1">{unavailableMessage}</div>
         </WarningAlert>
         {onCancel ? (
-          <Row justify="end" align="none">
+          <div className="flex justify-end">
             <ThemedButton
               data-element-id="mfa-proof-cancel-button"
               theme="light-slate"
               onClick={onCancel}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ThemedButton>
-          </Row>
+          </div>
         ) : null}
-      </Column>
+      </div>
     );
   if (method === "code" || !canUsePasskey)
     return (
@@ -132,11 +127,11 @@ export function MfaProofFields({
             <TextLinkButton
               type="button"
               data-element-id="mfa-use-passkey-button"
-              padding="y1"
+              className="py-1"
               disabled={loading || disabled}
               onClick={() => chooseMethod("passkey")}
             >
-              <Trans id="IPYRha" /* Use a passkey instead */ />
+              <Trans id="Use a passkey instead" />
             </TextLinkButton>
           ) : null
         }
@@ -145,40 +140,40 @@ export function MfaProofFields({
   const isDisabled = loading || isAuthenticating;
   const displayedError = errorMessage || visibleError;
   return (
-    <Column data-element-id={elementID} gap="2">
+    <div data-element-id={elementID} className="flex flex-col gap-2">
       {showHelp ? (
-        <MutedText as="p">
-          <Trans
-            id="5gGH3B" /* Confirm it's you with your passkey. Your browser will ask for your fingerprint, face, scre... */
-          />
-        </MutedText>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="Confirm it's you with your passkey. Your browser will ask for your fingerprint, face, screen lock or a security key." />
+        </p>
       ) : null}
       {showCodeField ? (
-        <Column align="start">
+        <div className="flex flex-col items-start">
           <TextLinkButton
             type="button"
             data-element-id="mfa-use-code-button"
-            py="2.5"
-            my="-2.5"
+            className="py-2.5 -my-2.5"
             disabled={isDisabled || disabled}
             onClick={() => chooseMethod("code")}
           >
             {hasAuthenticator ? (
-              <Trans id="ThpfvJ" /* Use your authenticator app instead */ />
+              <Trans id="Use your authenticator app instead" />
             ) : (
-              <Trans id="8wYUzl" /* Use a recovery code instead */ />
+              <Trans id="Use a recovery code instead" />
             )}
           </TextLinkButton>
-        </Column>
+        </div>
       ) : null}
       {displayedError ? (
-        <Row role="alert" align="start" gap="2" mt="2" surface="errorNotice">
+        <div
+          role="alert"
+          className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+        >
           <InlineWarningIcon />
-          <Stack minZero grow>
+          <div className="min-w-0 flex-1">
             <div>{displayedError}</div>
-            {errorAction && !errorMessage ? <Stack mt="2">{errorAction}</Stack> : null}
-          </Stack>
-        </Row>
+            {errorAction && !errorMessage ? <div className="mt-2">{errorAction}</div> : null}
+          </div>
+        </div>
       ) : null}
       <SubmitButtonRow fullWidth={fullWidthSubmit}>
         {onCancel && !fullWidthSubmit ? (
@@ -188,15 +183,14 @@ export function MfaProofFields({
             onClick={onCancel}
             disabled={isDisabled}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </ThemedButton>
         ) : null}
         <ThemedButton
           data-element-id="mfa-proof-passkey-button"
           theme={submitTheme}
           disabled={isDisabled || disabled}
-          fullWidth={fullWidthSubmit}
-          height={fullWidthSubmit ? "11" : undefined}
+          className={`${fullWidthSubmit ? "w-full" : ""} ${fullWidthSubmit ? "!h-11" : ""}`}
           onClick={verifyWithPasskey}
         >
           {isDisabled ? <LoadingSpinner /> : null}
@@ -206,15 +200,14 @@ export function MfaProofFields({
           <ThemedButton
             data-element-id="mfa-proof-cancel-button"
             theme="transparent"
-            fullWidth
-            height="11"
+            className="w-full !h-11"
             onClick={onCancel}
             disabled={isDisabled}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </ThemedButton>
         ) : null}
       </SubmitButtonRow>
-    </Column>
+    </div>
   );
 }

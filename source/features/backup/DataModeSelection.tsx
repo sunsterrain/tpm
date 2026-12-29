@@ -1,4 +1,3 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { LocalOnlyModeStep } from "./LocalOnlyModeStep.tsx";
 
 import { CloudLoginForm } from "../authentication/CloudLoginForm.tsx";
@@ -6,66 +5,19 @@ import { DevicesIcon } from "../../shared/icons/DevicesIcon.tsx";
 import { CloudIcon } from "../../shared/icons/libraryIcons.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { useEffect, useState } from "react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import { useEffect, useState, type ComponentProps } from "react";
+
 import { BulletList } from "./ui/BulletList.tsx";
 
 import { CheckCircleIcon } from "@heroicons/react/20/solid";
 import { Radio, RadioGroup } from "@headlessui/react";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
+
 import type { LicensePayload } from "../../shared/types";
-
-type DataModeListRadioGroupProps = Omit<ComponentProps<typeof RadioGroup>, "onChange"> & {
-  onChange?: (...args: any[]) => void;
-};
-
-function DataModeListRadioGroup(props: DataModeListRadioGroupProps) {
-  return (
-    <RadioGroup className="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4" {...props} />
-  );
-}
 
 function DataModeItemRadio(props: ComponentProps<typeof Radio>) {
   return (
     <Radio
       className="group relative flex cursor-pointer rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm focus:outline-none data-[focus]:border-blue-600 data-[focus]:ring-2 data-[focus]:ring-blue-600"
-      {...props}
-    />
-  );
-}
-
-function DataModeTitle(props: TextProps) {
-  return <Text layout="rowStart" gap="2" scale="sm" weight="medium" tone="grayStrong" {...props} />;
-}
-
-function RecommendedText(props: TextProps) {
-  return <Text scale="xs" weight="semibold" mt="1" tone="accentLight" {...props} />;
-}
-
-function AvailableOnThisDeviceText(props: TextProps) {
-  return <Text scale="xs" weight="semibold" mt="1" tone="warning" {...props} />;
-}
-
-function DataModeCheckIcon(props: { "aria-hidden"?: boolean | "true" | "false" }) {
-  return (
-    <CheckCircleIcon
-      className="h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"
-      {...props}
-    />
-  );
-}
-
-function DataModeOutline(props: TextProps) {
-  return (
-    <Text
-      rounded="lg"
-      position="absolute"
-      line="transparent"
-      clickThrough
-      className="-inset-px border-2 group-data-[focus]:border group-data-[checked]:border-blue-600"
       {...props}
     />
   );
@@ -97,23 +49,15 @@ export function DataModeSelection({
   const dataModes = [
     {
       id: "cloud",
-      title: i18n._({
-        id: "Bp_aCq" /* Cloud Sync */,
-      }),
-      description: i18n._({
-        id: "1cw311" /* Store and sync your data on TypingMind Cloud */,
-      }),
+      title: i18n._("Cloud Sync"),
+      description: i18n._("Store and sync your data on TypingMind Cloud"),
       recommended: true,
       icon: () => <CloudIcon className="h-6 w-6 text-blue-500" />,
     },
     {
       id: "local",
-      title: i18n._({
-        id: "dTa89z" /* Local Only */,
-      }),
-      description: i18n._({
-        id: "pGz_fI" /* Only store your data on this device */,
-      }),
+      title: i18n._("Local Only"),
+      description: i18n._("Only store your data on this device"),
       icon: () => <DevicesIcon className="h-6 w-6 text-red-500" />,
     },
   ];
@@ -140,10 +84,11 @@ export function DataModeSelection({
   return (
     <div>
       <fieldset>
-        <Text as="legend" scale="lg" weight="bold" layout="center">
-          <Trans id="KrokRF" /* Choose how your data is stored */ />
-        </Text>
-        <DataModeListRadioGroup
+        <legend className="text-lg font-bold text-center">
+          <Trans id="Choose how your data is stored" />
+        </legend>
+        <RadioGroup
+          className="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4"
           data-element-id="data-mode-list"
           value={dataMode}
           onChange={setDataMode}
@@ -157,77 +102,80 @@ export function DataModeSelection({
               aria-description={`${item.description}`}
               key={item.id}
             >
-              <Text flex grow>
-                <Text flex column>
-                  <DataModeTitle>
+              <span className="flex flex-1">
+                <span className="flex flex-col">
+                  <span className="flex items-center justify-start gap-2 text-sm font-medium text-gray-900 dark:text-white">
                     {item.icon()}
                     <span>{item.title}</span>
-                  </DataModeTitle>
-                  <InlineRow mt="1" scale="sm" tone="captionGray">
+                  </span>
+                  <span className="flex items-center mt-1 text-sm text-gray-500">
                     {item.description}
-                  </InlineRow>
+                  </span>
                   {item.recommended ? (
-                    <RecommendedText>
-                      <Trans id="WEYdDv" /* Recommended */ />
+                    <span className="text-xs font-semibold mt-1 text-blue-500">
+                      <Trans id="Recommended" />
                       {" ⋅ "}
-                      <Trans id="E4xoys" /* 50 MB Free */ />
-                    </RecommendedText>
+                      <Trans id="50 MB Free" />
+                    </span>
                   ) : null}
                   {item.id === "local" && availableBytes !== null ? (
-                    <AvailableOnThisDeviceText>
-                      {formatBytes(availableBytes)}{" "}
-                      <Trans id="4jM5os" /* available on this device */ />
-                    </AvailableOnThisDeviceText>
+                    <span className="text-xs font-semibold mt-1 text-orange-500">
+                      {formatBytes(availableBytes)} <Trans id="available on this device" />
+                    </span>
                   ) : null}
-                </Text>
-              </Text>
-              <DataModeCheckIcon aria-hidden="true" />
-              <DataModeOutline aria-hidden="true" />
+                </span>
+              </span>
+              <CheckCircleIcon
+                className="h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"
+                aria-hidden="true"
+              />
+              <span
+                className="rounded-lg absolute border-transparent pointer-events-none -inset-px border-2 group-data-[focus]:border group-data-[checked]:border-blue-600"
+                aria-hidden="true"
+              />
             </DataModeItemRadio>
           ))}
-        </DataModeListRadioGroup>
+        </RadioGroup>
       </fieldset>
       {dataMode?.id === "cloud" ? (
-        <Stack py="4">
+        <div className="py-4">
           <CloudLoginForm
             showPasskeyOption={false}
             defaultEmail={licensePayload?.payload?.email}
-            customLabel={i18n._({
-              id: "Xyoped" /* To get started, we need to verify your email: */,
-            })}
+            customLabel={i18n._("To get started, we need to verify your email:")}
             onLoggedIn={() => {
               handleDeleteSearchParams();
               onCloudSyncDone();
             }}
           />
-          <Box as="hr" line="gray" my="4" />
+          <hr className="border-gray-200 dark:border-gray-700 my-4" />
           <BulletList>
             <li>
               <Trans
-                id="6wedmD"
-                /* <0>Automatic Backup/Sync</0>: Your data is securely stored on TypingMind Cloud and automat... */ components={{
+                id="<0>Automatic Backup/Sync</0>: Your data is securely stored on TypingMind Cloud and automatically synced between devices."
+                components={{
                   0: <b />,
                 }}
               />
             </li>
             <li>
               <Trans
-                id="hTVRJV"
-                /* <0>Easy login with email</0>: Login to your account on any device using your registered em... */ components={{
+                id="<0>Easy login with email</0>: Login to your account on any device using your registered email address. No need to re-enter your license key every time."
+                components={{
                   0: <b />,
                 }}
               />
             </li>
             <li>
               <Trans
-                id="XsUTSS"
-                /* <0>50 MB free storage</0>: Enough to sync thousands of text chats. Upgrades are available... */ components={{
+                id="<0>50 MB free storage</0>: Enough to sync thousands of text chats. Upgrades are available for more storage. If you exceed this limit, you can still use the app but you won't be able to sync new data."
+                components={{
                   0: <b />,
                 }}
               />
             </li>
           </BulletList>
-        </Stack>
+        </div>
       ) : dataMode?.id === "local" ? (
         <LocalOnlyModeStep
           savedLicenseKey={savedLicenseKey}
@@ -238,9 +186,9 @@ export function DataModeSelection({
           isContinuing={isContinuing}
         />
       ) : (
-        <Stack padding="4" textAlign="center" tone="captionGray">
-          <Trans id="uvUq-_" /* Select a mode to continue */ />
-        </Stack>
+        <div className="p-4 text-center text-gray-500">
+          <Trans id="Select a mode to continue" />
+        </div>
       )}
     </div>
   );

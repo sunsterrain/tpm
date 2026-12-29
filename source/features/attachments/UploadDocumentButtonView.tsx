@@ -2,7 +2,16 @@ import type { Attachment } from "../../shared/types";
 import { ComposerIconButton } from "../../shared/ui/buttons/ComposerIconButton.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { forwardRef, memo, useImperativeHandle, useRef, useState } from "react";
+import {
+  forwardRef,
+  memo,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type ComponentProps,
+  type Ref,
+} from "react";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.tsx";
 import { saveBlob } from "../../services/storage/ChatStorage.ts";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
@@ -11,7 +20,6 @@ import { filesToAttachments } from "./AttachmentContentBuilders.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.tsx";
-import type { ChangeEvent, ComponentProps, RefObject, Ref } from "react";
 
 /** Small gray paperclip button, used outside the main message box. */
 function PlainUploadButton({
@@ -47,7 +55,7 @@ export const UploadDocumentButtonView = memo(
     forwardedRef: Ref<any>,
   ) {
     const UploadButton = look === "composer" ? ComposerIconButton : PlainUploadButton;
-    const { i18n, _ } = useLingui();
+    const { i18n, _: translate } = useLingui();
     const [isUploading, setIsUploading] = useState(false);
     const inputRef = useRef<HTMLElement | null>(null);
     useImperativeHandle(forwardedRef, () => ({
@@ -68,11 +76,8 @@ export const UploadDocumentButtonView = memo(
         if (errorMessages.length) {
           const errorText = errorMessages.join(", ");
           toast.error(
-            _({
-              id: "n8MJ9m" /* Unsupported files: {unsupportedFileNames} */,
-              values: {
-                unsupportedFileNames: errorText,
-              },
+            translate("Unsupported files: {unsupportedFileNames}", {
+              unsupportedFileNames: errorText,
             }),
           );
         }
@@ -84,11 +89,8 @@ export const UploadDocumentButtonView = memo(
           message: error.message,
         });
         toast.error(
-          _({
-            id: "Uhcg5w" /* Error: {errorMessage} */,
-            values: {
-              errorMessage,
-            },
+          translate("Error: {errorMessage}", {
+            errorMessage,
           }),
         );
       } finally {
@@ -100,22 +102,16 @@ export const UploadDocumentButtonView = memo(
       <UploadButton
         data-element-id="upload-document-button"
         type="button"
-        aria-label={_({
-          id: "xfXHtn" /* Upload images/documents */,
-        })}
+        aria-label={translate("Upload images/documents")}
         hidden={isHidden ? "always" : (undefined as any)}
         isBusy={isUploading}
         onClick={() => {
           onTrack?.();
           inputRef.current?.click();
         }}
-        {...tooltip(
-          _({
-            id: "xfXHtn" /* Upload images/documents */,
-          }),
-        )}
+        {...tooltip(translate("Upload images/documents"))}
       >
-        {isUploading ? <LoadingSpinner /> : <PaperclipIcon size="5" />}
+        {isUploading ? <LoadingSpinner /> : <PaperclipIcon className="w-5 h-5" />}
         <HiddenInput
           data-element-id="upload-document-file-input"
           ref={inputRef}

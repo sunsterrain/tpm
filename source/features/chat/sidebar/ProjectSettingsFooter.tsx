@@ -1,4 +1,3 @@
-import { Row } from "../../../shared/ui/Row.tsx";
 import { OrangeSmallNote } from "../../../shared/ui/common/OrangeSmallNote.tsx";
 import { Trans } from "@lingui/react";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
@@ -20,41 +19,25 @@ export function ProjectSettingsFooter({
   saveProjectSettings,
 }: ProjectSettingsFooterProps) {
   return (
-    <Row justify="end" gap="2">
+    <div className="flex items-center justify-end gap-2">
       {hasUnsavedChanges ? (
         <OrangeSmallNote>
-          <Trans id="TKppIR" /* You have unsaved changes. */ />
+          <Trans id="You have unsaved changes." />
         </OrangeSmallNote>
       ) : null}
       {hasUnsavedChanges ? (
         <ConfirmationButton
           data-element-id="project-settings-discard-button"
           onConfirmed={discardChanges}
-          hoverFill="redPressed"
-          rounded="xl"
-          weight="semibold"
-          scale="sm"
-          padding="wide"
-          wrap="nowrap"
-          antialiased
-          tone="white"
-          fill="redStrong"
-          h="10"
-          scaleSm="base"
+          className="hover:bg-red-600/80 active:bg-red-600/75 rounded-xl font-semibold text-sm px-4 whitespace-nowrap antialiased text-white bg-red-600 h-10 sm:text-base"
           confirmText={() => (
-            <span
-              {...tooltip(
-                i18n._({
-                  id: "GdhD7H" /* Click again to confirm */,
-                }),
-              )}
-            >
-              <Trans id="Aqw8Kb" /* Sure? */ />
+            <span {...tooltip(i18n._("Click again to confirm"))}>
+              <Trans id="Sure?" />
             </span>
           )}
         >
           <span>
-            <Trans id="3EbjfR" /* Discard changes */ />
+            <Trans id="Discard changes" />
           </span>
         </ConfirmationButton>
       ) : null}
@@ -65,9 +48,9 @@ export function ProjectSettingsFooter({
         size="size10"
       >
         <span>
-          <Trans id="tfDRzk" /* Save */ />
+          <Trans id="Save" />
         </span>
       </ThemedButton>
-    </Row>
+    </div>
   );
 }

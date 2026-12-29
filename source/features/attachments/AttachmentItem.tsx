@@ -1,4 +1,19 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
+import type {
+  ComponentProps,
+  Dispatch,
+  ElementType,
+  FocusEvent,
+  KeyboardEvent,
+  MouseEventHandler,
+  ReactNode,
+  RefObject,
+  SetStateAction,
+} from "react";
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { AttachmentDescription } from "./AttachmentDescription.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
@@ -9,32 +24,12 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 
 import { AttachmentTypeIcon } from "./AttachmentTypeIcon.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { AttachmentRemoveButton } from "./AttachmentRemoveButton.tsx";
 import { AttachmentChevron } from "../../shared/ui/icons/AttachmentChevron.tsx";
 import { CardTitle } from "../../shared/ui/text/CardTitle.tsx";
-import {
-  AttachmentDownloadButton,
-  AttachmentFileTile,
-  AttachmentItemFrame,
-  AttachmentNameInput,
-  AttachmentPasteAsText,
-  AttachmentRenameButton,
-  AttachmentViewButton,
-  AttachmentWarningMark,
-} from "./AttachmentItemElements.tsx";
+
 import type { AttachmentMetadata, Translate } from "../../shared/types";
-import type {
-  Dispatch,
-  ElementType,
-  FocusEvent,
-  KeyboardEvent,
-  MouseEventHandler,
-  ReactNode,
-  RefObject,
-  SetStateAction,
-} from "react";
 
 interface AttachmentThumbnailProps {
   loading: boolean | undefined;
@@ -52,17 +47,13 @@ function AttachmentThumbnail({
   attachmentFile,
 }: AttachmentThumbnailProps) {
   if (loading) return <LoadingSpinner className="h-5 w-5" />;
-  if (error) return <WarningTriangleIcon size="5" className="text-amber-500" />;
+  if (error) return <WarningTriangleIcon className="w-5 h-5 text-amber-500" />;
   if (thumbnailSrc)
     return (
-      <Box
-        as="img"
+      <img
         src={thumbnailSrc}
         alt={""}
-        fullWidth
-        fullHeight
-        fit={isImageAttachmentResult ? "cover" : "contain"}
-        padding={isImageAttachmentResult ? undefined : "1"}
+        className={`w-full h-full ${isImageAttachmentResult ? "object-cover" : "object-contain"} ${isImageAttachmentResult ? "" : "p-1"}`}
       />
     );
   return <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />;
@@ -78,7 +69,7 @@ interface AttachmentItemProps {
   ProgressNameView: ElementType<any>;
   uploadProgress: any;
   attachmentName: string;
-  _: Translate;
+  translate: Translate;
   onViewAttachment: (value: {
     attachment: string | { metadata?: { memoryBlobURL?: string } | null };
   }) => void;
@@ -116,7 +107,7 @@ export function AttachmentItem({
   ProgressNameView,
   uploadProgress,
   attachmentName,
-  _,
+  translate,
   onViewAttachment,
   error,
   thumbnailSrc,
@@ -145,8 +136,7 @@ export function AttachmentItem({
     <AttachmentItemFrame
       data-element-id="attachment-item"
       data-element-key={attachmentFile.id || metadata.localBlobID}
-      fullWidth={fullWidth}
-      w={fullWidth ? undefined : "72"}
+      className={`${fullWidth ? "w-full" : ""} ${fullWidth ? "" : "w-72"}`}
       isViewable={isViewable}
     >
       {loading && hasProgress ? (
@@ -156,11 +146,8 @@ export function AttachmentItem({
         <AttachmentViewButton
           data-element-id="attachment-view-button"
           type="button"
-          aria-label={_({
-            id: "9_euHO" /* View {name} */,
-            values: {
-              name: attachmentName,
-            },
+          aria-label={translate("View {name}", {
+            name: attachmentName,
           })}
           onClick={() =>
             onViewAttachment({
@@ -178,17 +165,15 @@ export function AttachmentItem({
           attachmentFile={attachmentFile}
         />
       </AttachmentFileTile>
-      <Stack minZero grow>
-        <Row minZero gap="1">
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center min-w-0 gap-1">
           {isRenaming ? (
             <AttachmentNameInput
               data-element-id="attachment-name-input"
               ref={inputRef}
               value={metadataName}
               type="text"
-              aria-label={_({
-                id: "wjocwa" /* Attachment name */,
-              })}
+              aria-label={translate("Attachment name")}
               onChange={(event) => setMetadataName(event.target.value)}
               onBlur={handleBlur}
               onKeyDown={handleKeyDown}
@@ -201,20 +186,15 @@ export function AttachmentItem({
               data-element-id="attachment-rename-button"
               type="button"
               onClick={startRenaming}
-              aria-label={_({
-                id: "GHIVqM" /* Rename attachment */,
-              })}
-              {...tooltip(
-                _({
-                  id: "2wxgft" /* Rename */,
-                }),
-              )}
+              aria-label={translate("Rename attachment")}
+              {...tooltip(translate("Rename"))}
             >
-              <EditPencilIcon size="3.5" />
+              <EditPencilIcon className="w-3.5 h-3.5" />
             </AttachmentRenameButton>
           ) : null}
           {showDownload ? (
-            <AttachmentDownloadButton
+            <Button
+              className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors shrink-0 ms-1"
               data-element-id="attachment-download-button"
               type="button"
               onClick={() =>
@@ -222,17 +202,11 @@ export function AttachmentItem({
                   blobURL,
                 })
               }
-              aria-label={_({
-                id: "ueLv9s" /* Download attachment */,
-              })}
-              {...tooltip(
-                _({
-                  id: "mzI_c-" /* Download */,
-                }),
-              )}
+              aria-label={translate("Download attachment")}
+              {...tooltip(translate("Download"))}
             >
-              <DownloadIcon size="4" />
-            </AttachmentDownloadButton>
+              <DownloadIcon className="w-4 h-4" />
+            </Button>
           ) : null}
           {showPasteAsText && onPasteAsText && metadata.source === "clipboard" && !isRenaming ? (
             <AttachmentPasteAsText
@@ -240,31 +214,28 @@ export function AttachmentItem({
               type="button"
               onClick={onPasteAsText}
             >
-              <Trans id="U42vrt" /* Paste as text */ />
+              <Trans id="Paste as text" />
             </AttachmentPasteAsText>
           ) : null}
-        </Row>
+        </div>
         <AttachmentDescription
           error={error!}
           errorContent={errorContent}
           fileTypeLabel={fileTypeLabel}
           isImageAttachmentResult={isImageAttachmentResult}
-          _={_}
+          translate={translate}
           metadata={metadata}
           showEstimatedCost={showEstimatedCost}
           estimatedCost={estimatedCost}
         />
-      </Stack>
+      </div>
       {showError ? (
-        <AttachmentWarningMark
-          {...tooltip(
-            _({
-              id: "YAbrGo" /* This attachment is not synced to the cloud */,
-            }),
-          )}
+        <span
+          className="relative z-20 shrink-0 text-amber-500"
+          {...tooltip(translate("This attachment is not synced to the cloud"))}
         >
-          <WarningTriangleIcon size="4" />
-        </AttachmentWarningMark>
+          <WarningTriangleIcon className="w-4 h-4" />
+        </span>
       ) : isViewable ? (
         <AttachmentChevron />
       ) : null}
@@ -272,16 +243,78 @@ export function AttachmentItem({
         <AttachmentRemoveButton
           type="button"
           onClick={onRemove}
-          aria-label={_({
-            id: "HLazKQ" /* Remove {name} */,
-            values: {
-              name: attachmentName,
-            },
+          aria-label={translate("Remove {name}", {
+            name: attachmentName,
           })}
         >
-          <CloseIcon size="3.5" />
+          <CloseIcon className="w-3.5 h-3.5" />
         </AttachmentRemoveButton>
       ) : null}
     </AttachmentItemFrame>
+  );
+}
+
+function AttachmentItemFrame({
+  isViewable,
+  className,
+  ...props
+}: Omit<ComponentProps<"div">, "isViewable"> & { isViewable: boolean }) {
+  return (
+    <div
+      className={`text-slate-900 dark:text-white bg-white dark:bg-white/5 flex items-center gap-3 relative p-2 rounded-xl border border-slate-200 transition-colors max-w-full isolate ${
+        joinClassNames(
+          "group/attachment dark:border-white/15",
+          isViewable &&
+            "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
+        ) || ""
+      } ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function AttachmentViewButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-xl absolute focus-visible:outline-offset-2 focus-visible:outline z-10 inset-0 focus-visible:outline-blue-500 focus-visible:outline-2"
+      {...props}
+    />
+  );
+}
+
+function AttachmentFileTile(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/10 flex items-center justify-center shrink-0 rounded-lg overflow-hidden h-11 w-11"
+      {...props}
+    />
+  );
+}
+
+function AttachmentNameInput(props: FieldProps) {
+  return (
+    <Field
+      className="rounded w-full text-sm bg-transparent min-w-0 border-slate-300 border px-1 py-0.5 outline-none focus:border-blue-500 dark:border-slate-600"
+      {...props}
+    />
+  );
+}
+
+function AttachmentRenameButton(props: ButtonProps) {
+  return (
+    <Button
+      className="hover:bg-slate-900/10 dark:hover:bg-white/10 rounded p-1 shrink-0 relative z-20 text-slate-400 hover:text-slate-700 dark:hover:text-white"
+      {...props}
+    />
+  );
+}
+
+function AttachmentPasteAsText(props: ComponentProps<typeof LinkButton>) {
+  return (
+    <LinkButton
+      variant="linkSoft"
+      className="font-medium text-xs whitespace-nowrap shrink-0 relative z-20"
+      {...props}
+    />
   );
 }

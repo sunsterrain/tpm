@@ -1,6 +1,5 @@
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function EditorGroupCaption(props: TextProps) {
-  return <Paragraph px="2" scale="sm" weight="semibold" tone="slateMuted" {...props} />;
+export function EditorGroupCaption(props: ComponentProps<"p">) {
+  return <p className="px-2 text-sm font-semibold text-slate-500" {...props} />;
 }

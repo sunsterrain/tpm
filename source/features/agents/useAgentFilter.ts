@@ -68,9 +68,7 @@ export function useAgentFilter({
           [
             {
               id: UNCATEGORIZED_CATEGORY,
-              title: CoreI18n._({
-                id: "b2vAoQ" /* Uncategorized */,
-              }),
+              title: CoreI18n._("Uncategorized"),
               data: [],
             },
           ],

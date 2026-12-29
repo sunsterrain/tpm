@@ -22,17 +22,8 @@ export const memoryScopeStyles: Record<string, any> = {
 };
 
 export const getMemoryScopeLabel = (scope: any) => {
-  if (scope === "global")
-    return i18n._({
-      id: "2GT3Hf" /* Global */,
-    });
-  if (scope === "agent")
-    return i18n._({
-      id: "iEQQyu" /* Agent */,
-    });
-  if (scope === "project")
-    return i18n._({
-      id: "e0NrBM" /* Project */,
-    });
+  if (scope === "global") return i18n._("Global");
+  if (scope === "agent") return i18n._("Agent");
+  if (scope === "project") return i18n._("Project");
   return scope;
 };

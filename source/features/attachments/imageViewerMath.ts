@@ -4,7 +4,7 @@ export const INITIAL_VIEW = {
   y: 0,
 };
 
-export const clamp = (value: number, minimum: number, maximum: number) =>
+const clamp = (value: number, minimum: number, maximum: number) =>
   Math.min(maximum, Math.max(minimum, value));
 
 export function zoomAtPoint({

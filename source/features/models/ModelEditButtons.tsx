@@ -3,7 +3,7 @@ import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.tsx";
 import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIcon.tsx";
 import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import type { ComponentProps, ElementType, Key, MouseEventHandler } from "react";
@@ -41,33 +41,32 @@ export function ModelEditButtons({
   translate,
 }: ModelEditButtonsProps) {
   return (
-    <Row gap="1">
+    <div className="flex items-center gap-1">
       <ModelIconButton
         data-element-id="models-detail-edit-button"
         type="submit"
         icon={EditPencilIcon}
-        label={translate({ id: "ePK91l" /* Edit */ })}
+        label={translate("Edit")}
         onClick={onEdit}
         disabled={disabled}
       />
       <ModelIconButton
         data-element-id="models-detail-duplicate-button"
         icon={OverlappingSquaresIcon}
-        label={translate({ id: "euc6Ns" /* Duplicate */ })}
+        label={translate("Duplicate")}
         onClick={onDuplicate}
         disabled={disabled}
       />
       <ConfirmationButton
         data-element-id="models-detail-delete-button"
         type="submit"
-        px="2.5"
-        className={editButtonClasses}
+        className={joinClassNames("px-2.5", editButtonClasses)}
         onConfirmed={onDelete}
         disabled={disabled}
-        {...tooltip(translate({ id: "cnGeoo" /* Delete */ }))}
+        {...tooltip(translate("Delete"))}
       >
-        <TrashIcon size="5" />
+        <TrashIcon className="w-5 h-5" />
       </ConfirmationButton>
-    </Row>
+    </div>
   );
 }

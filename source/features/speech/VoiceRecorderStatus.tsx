@@ -1,5 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import type { ComponentProps, MouseEventHandler } from "react";
+
 import { RecordingControlPill } from "./ui/RecordingControlPill.tsx";
 import {
   MicrophoneSolidIcon,
@@ -7,18 +7,12 @@ import {
   TrashSolidIcon,
   CircleSolidIcon,
 } from "../../shared/icons/libraryIcons.ts";
-import {
-  VoiceRecordingTextIndicatorCard,
-  VoiceInputUnsupportedNote,
-  VoiceLanguageArea,
-  StartTalkingCard,
-} from "./VoiceRecordingIconIndicatorViewElements.tsx";
+
 import { Trans } from "@lingui/react";
 import { VoiceLanguageSelectView } from "./RecordingControls.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { RecordingActionButton } from "./ui/RecordingActionButton.tsx";
-import type { MouseEventHandler } from "react";
 
 interface VoiceRecorderStatusProps {
   isListening: boolean;
@@ -39,46 +33,47 @@ export function VoiceRecorderStatus({
 }: VoiceRecorderStatusProps) {
   return (
     <div>
-      <Stack textAlign="center" my="2">
+      <div className="text-center my-2">
         <RecordingControlPill data-element-id="voice-recording-icon-indicator">
           <MicrophoneSolidIcon className={"w-8 h-8 " + (isListening ? "animate-listening" : "")} />
         </RecordingControlPill>
         {isListening ? (
-          <VoiceRecordingTextIndicatorCard data-element-id="voice-recording-text-indicator">
-            <Trans id="95r17U" /* Listening... */ />
-          </VoiceRecordingTextIndicatorCard>
+          <div
+            className="text-base my-2 whitespace-nowrap animate-listening"
+            data-element-id="voice-recording-text-indicator"
+          >
+            <Trans id="Listening..." />
+          </div>
         ) : null}
-      </Stack>
+      </div>
       {isRecognitionUnavailable ? (
-        <VoiceInputUnsupportedNote>
-          <Trans
-            id="04ofk2" /* Sorry, your browser/device does not support Speech-to-Text API. Please select another Spee... */
-          />
-        </VoiceInputUnsupportedNote>
+        <div className="my-2 text-red-500 font-semibold text-center">
+          <Trans id="Sorry, your browser/device does not support Speech-to-Text API. Please select another Speech-to-Text service." />
+        </div>
       ) : (
         <div>
-          <VoiceLanguageArea>
+          <div className="my-4 px-2 max-w-[250px] mx-auto">
             <VoiceLanguageSelectView />
-          </VoiceLanguageArea>
+          </div>
           {isListening ? (
             <StartTalkingCard>
               {interimText || finalText ? (
                 <div>{interimText || finalText}</div>
               ) : (
-                <Box tone="captionGray" italic>
-                  <Trans id="hYlkID" /* Start talking... */ />
-                </Box>
+                <div className="text-gray-500 italic">
+                  <Trans id="Start talking..." />
+                </div>
               )}
             </StartTalkingCard>
           ) : null}
-          <CenteredRow gap="2">
+          <div className="flex items-center justify-center gap-2">
             {isListening ? (
               <>
                 <ActionButton
                   icon={<StopSquareIcon className="w-4 h-4" />}
                   data-element-id="finish-voice-record-button"
                   variant="danger"
-                  gap="2"
+                  className="gap-2"
                   scale="base"
                   onClick={() => {
                     stopListening(false);
@@ -86,34 +81,43 @@ export function VoiceRecorderStatus({
                   autoFocus={true}
                   data-autofocus={true}
                 >
-                  <Trans id="JmZ_-d" /* Finish */ />
+                  <Trans id="Finish" />
                 </ActionButton>
                 <RecordingActionButton
                   icon={<TrashSolidIcon className="w-4 h-4" />}
                   data-element-id="cancel-voice-record-button"
                   onClick={() => stopListening(true)}
                 >
-                  <Trans id="dEgA5A" /* Cancel */ />
+                  <Trans id="Cancel" />
                 </RecordingActionButton>
               </>
             ) : (
-              <Stack textAlign="center" my="2">
+              <div className="text-center my-2">
                 <ActionButton
                   icon={<CircleSolidIcon className="w-4 h-4" />}
                   data-element-id="voice-recorder-start-button"
                   onClick={startListening}
-                  gap="2"
+                  className="gap-2"
                   scale="base"
                   autoFocus={true}
                   data-autofocus={true}
                 >
-                  <Trans id="w80YWM" /* Record */ />
+                  <Trans id="Record" />
                 </ActionButton>
-              </Stack>
+              </div>
             )}
-          </CenteredRow>
+          </div>
         </div>
       )}
     </div>
+  );
+}
+
+function StartTalkingCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 p-2 rounded-md text-sm my-4 border whitespace-pre-line"
+      {...props}
+    />
   );
 }

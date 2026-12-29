@@ -1,21 +1,19 @@
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { EmptyStateText } from "./ui/EmptyStateText.tsx";
 import { Trans } from "@lingui/react";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+
 import { StoreItemCard } from "./ui/StoreItemCard.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { PluginIcon } from "./PluginIcon.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { OauthText } from "./PluginCatalogElements.tsx";
+
 import { TwoLineDescription } from "../../shared/ui/layout/TwoLineDescription.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { InstalledMark } from "./ui/InstalledMark.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { StoreInstallButton } from "./ui/StoreInstallButton.tsx";
 import { AddToStoreCardButton } from "./PluginStoreElements.tsx";
-import type { Dispatch, SetStateAction } from "react";
+import { toggleInList } from "../../shared/utils/toggleSelection.ts";
 
 interface PluginCatalogResultsProps {
   activeQuery: string;
@@ -47,21 +45,15 @@ export function PluginCatalogResults({
   locked,
 }: PluginCatalogResultsProps) {
   return (
-    <ContainerBox overflow="auto">
+    <div className="@container overflow-auto">
       {activeQuery && catalogItems.length === 0 ? (
         <EmptyStateText>
-          <Trans id="DRof3a" /* No plugins found for */ />"{activeQuery}"
+          <Trans id="No plugins found for " />"{activeQuery}"
         </EmptyStateText>
       ) : null}
-      <ResponsiveGrid
+      <div
         data-element-id="plugins-store-list"
-        columns={{
-          base: 1,
-          "@750": 2,
-          "@1000": 3,
-          "@1500": 4,
-        }}
-        gap={4}
+        className="grid grid-cols-1 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4 gap-4"
       >
         {catalogItems.map((plugin) => (
           <StoreItemCard
@@ -82,27 +74,25 @@ export function PluginCatalogResults({
             }}
             key={plugin.uuid}
           >
-            <SplitRow overflow="hidden" gap="4">
-              <Row justify="start" gap="4" fullWidth>
-                <Stack shrinkNone>
+            <div className="flex justify-between items-center overflow-hidden gap-4">
+              <div className="flex items-center justify-start gap-4 w-full">
+                <div className="flex-shrink-0">
                   <PluginIcon plugin={plugin} size="medium" />
-                </Stack>
-                <Stack fullWidth space="1">
-                  <Row justify="start" gap="1" wrapItems>
-                    <Paragraph scale="sm" weight="semibold" lineClamp="2">
-                      {plugin.title}
-                    </Paragraph>
-                    <Paragraph layout="rowStart" gap="1">
+                </div>
+                <div className="w-full space-y-1">
+                  <div className="flex items-center justify-start gap-1 flex-wrap">
+                    <p className="text-sm font-semibold line-clamp-2">{plugin.title}</p>
+                    <p className="flex items-center justify-start gap-1">
                       {plugin.authenticationType === "AUTH_TYPE_OAUTH" ? (
                         <OauthText data-tooltip-id="client-plugin-tooltip">OAuth</OauthText>
                       ) : null}
-                    </Paragraph>
-                  </Row>
+                    </p>
+                  </div>
                   <TwoLineDescription>
                     {(plugin.overviewMarkdown || "").replace(/^#(#?) .*\n/, "").substring(0, 100)}
                   </TwoLineDescription>
-                </Stack>
-              </Row>
+                </div>
+              </div>
               {isSelectingMultiple ? (
                 <div
                   data-element-id="plugins-store-item-select-panel"
@@ -112,23 +102,17 @@ export function PluginCatalogResults({
                     data-element-id="plugins-store-item-checkbox"
                     checked={selectedUUIDs.includes(plugin.uuid)}
                     onChange={() => {
-                      if (selectedUUIDs.includes(plugin.uuid)) {
-                        setSelectedUUIDs((previousUUIDs) =>
-                          previousUUIDs.filter((pluginUUID) => pluginUUID !== plugin.uuid),
-                        );
-                      } else {
-                        setSelectedUUIDs((previousUUIDs) => [...previousUUIDs, plugin.uuid]);
-                      }
+                      setSelectedUUIDs((previousItems) => toggleInList(previousItems, plugin.uuid));
                     }}
                   />
                 </div>
               ) : null}
-            </SplitRow>
+            </div>
             {isSelectingMultiple ? null : (
               <div>
                 {installedUUIDs.includes(plugin.uuid) ? (
                   <InstalledMark>
-                    <CheckIcon size="4" />
+                    <CheckIcon className="w-4 h-4" />
                   </InstalledMark>
                 ) : (
                   <StoreInstallButton
@@ -142,7 +126,7 @@ export function PluginCatalogResults({
                       openPluginDetail(null);
                     }}
                   >
-                    <Trans id="TKQ7K-" /* Install */ />
+                    <Trans id="Install" />
                   </StoreInstallButton>
                 )}
               </div>
@@ -155,10 +139,19 @@ export function PluginCatalogResults({
             onClick={onAddNew}
             disabled={locked}
           >
-            <Trans id="ajKGnB" /* Add new plugin */ />
+            <Trans id="Add new plugin" />
           </AddToStoreCardButton>
         ) : null}
-      </ResponsiveGrid>
-    </ContainerBox>
+      </div>
+    </div>
+  );
+}
+
+function OauthText(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-xs px-1.5 py-0.5 bg-slate-900/20 rounded-md text-slate-900 dark:text-white dark:bg-white/20"
+      {...props}
+    />
   );
 }

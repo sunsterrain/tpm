@@ -1,16 +1,15 @@
-import { MenuPanel } from "../MenuPanel.tsx";
-import type { MenuPanelProps } from "../MenuPanel.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { MenuPanel, type MenuPanelProps } from "../MenuPanel.tsx";
 
 export function AccountMenuPanel(props: MenuPanelProps) {
   return (
     <MenuPanel
       surface="light"
-      rowLines
-      rounded="md"
-      offset="2"
-      layer="40"
-      grow="topEnd"
       {...props}
+      className={joinClassNames(
+        "divide-y divide-gray-100 rounded-md mt-2 z-40 origin-top-right",
+        props.className,
+      )}
     />
   );
 }

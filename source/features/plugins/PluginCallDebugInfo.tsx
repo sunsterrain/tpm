@@ -1,14 +1,13 @@
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { OutlinedPanelSection } from "./ui/OutlinedPanelSection.tsx";
 import { PreviewSectionButton } from "./ui/PreviewSectionButton.tsx";
 import { ExpandedChevron } from "./ui/ExpandedChevron.tsx";
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.tsx";
 import { Trans } from "@lingui/react";
 import { IndentedFormSection } from "./ui/IndentedFormSection.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { CodeOutput } from "./ui/CodeOutput.tsx";
-import { PluginErrorDetails, PreviewSettingsHint } from "./PluginPreviewElements.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface PluginCallDebugInfoProps {
   setIsDebugInfoOpen: Dispatch<SetStateAction<boolean>>;
@@ -31,28 +30,28 @@ export function PluginCallDebugInfo({
         icon={isDebugInfoOpen ? <ExpandedChevron /> : <CollapsedChevron />}
         data-element-id="plugins-preview-debug-button"
         onClick={() => setIsDebugInfoOpen((previousFlag) => !previousFlag)}
-        fullWidth
+        className="w-full"
       >
-        <Trans id="a5Zg1q" /* Debug info */ />
+        <Trans id="Debug info" />
       </PreviewSectionButton>
       {isDebugInfoOpen ? (
         calledFunction ? (
           <IndentedFormSection>
             {calledFunction.functionArguments ? (
-              <Stack space="2">
-                <Text as="div" scale="sm" tone="strong" weight="semibold">
-                  <Trans id="lw9tGO" /* Input: */ />
-                </Text>
+              <div className="space-y-2">
+                <div className="text-sm text-slate-900 dark:text-white font-semibold">
+                  <Trans id="Input:" />
+                </div>
                 <CodeOutput>
                   <code>{JSON.stringify(calledFunction.functionArguments, null, 2)}</code>
                 </CodeOutput>
-              </Stack>
+              </div>
             ) : null}
             {calledFunction.error ? (
-              <Stack space="2">
-                <Text as="div" scale="sm" tone="danger" weight="semibold">
-                  <Trans id="4BITzH" /* Error: */ />
-                </Text>
+              <div className="space-y-2">
+                <div className="text-sm text-red-600 dark:text-red-400 font-semibold">
+                  <Trans id="Error:" />
+                </div>
                 <PluginErrorDetails>
                   <code>
                     {typeof calledFunction.error == "string"
@@ -60,13 +59,13 @@ export function PluginCallDebugInfo({
                       : JSON.stringify(calledFunction.error, null, 2)}
                   </code>
                 </PluginErrorDetails>
-              </Stack>
+              </div>
             ) : null}
             {calledFunction.toolResponse ? (
-              <Stack space="2">
-                <Text as="div" scale="sm" tone="strong" weight="semibold">
-                  <Trans id="xmmt-l" /* Output: */ />
-                </Text>
+              <div className="space-y-2">
+                <div className="text-sm text-slate-900 dark:text-white font-semibold">
+                  <Trans id="Output:" />
+                </div>
                 <CodeOutput>
                   <code>
                     {typeof calledFunction.toolResponse == "string"
@@ -74,17 +73,24 @@ export function PluginCallDebugInfo({
                       : JSON.stringify(calledFunction.toolResponse, null, 2)}
                   </code>
                 </CodeOutput>
-              </Stack>
+              </div>
             ) : null}
           </IndentedFormSection>
         ) : (
-          <PreviewSettingsHint>
-            <Trans
-              id="PLLAHC" /* Click on a plugin call in the chat message to see debug info. */
-            />
-          </PreviewSettingsHint>
+          <div className="text-slate-500 dark:text-slate-400 text-sm pb-2 pt-2 ps-7 pe-2">
+            <Trans id="Click on a plugin call in the chat message to see debug info." />
+          </div>
         )
       ) : null}
     </OutlinedPanelSection>
+  );
+}
+
+function PluginErrorDetails(props: ComponentProps<"pre">) {
+  return (
+    <pre
+      className="text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-500/10 whitespace-pre-wrap break-words text-xs rounded-xl p-3 overflow-auto max-h-[400px]"
+      {...props}
+    />
   );
 }

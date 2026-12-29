@@ -1,6 +1,5 @@
 import { Button } from "../../shared/ui/Button.tsx";
-import { CloudFilesPaginationRow, FileActionLinks } from "./CloudFilesTableElements.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
 import { TextButton } from "./ui/TextButton.tsx";
 import { DoubleChevronLeftIcon } from "../../shared/icons/DoubleChevronLeftIcon.tsx";
@@ -23,36 +22,36 @@ export function CloudFilesPagination({
   pageCount,
 }: CloudFilesPaginationProps) {
   return (
-    <CloudFilesPaginationRow>
-      <Text as="p" scale="sm" tone="bodyLight">
+    <div className="flex flex-wrap gap-2 items-center justify-between p-3 border-t border-slate-900/10 dark:border-white/10">
+      <p className="text-sm text-slate-600 dark:text-slate-300">
         <Trans
-          id="pRcxFW"
-          /* Showing <0>{0}</0> to <1>{1}</1> of <2>{totalResult}</2> results */ values={{
+          id="Showing <0>{0}</0> to <1>{1}</1> of <2>{totalResult}</2> results"
+          values={{
             0: Math.min(50 * pageIndex + 1, totalCount),
             1: Math.min((pageIndex + 1) * 50, totalCount),
             totalResult: totalCount,
           }}
           components={{
-            0: <Text weight="medium" />,
-            1: <Text weight="medium" />,
-            2: <Text weight="medium" />,
+            0: <span className="font-medium" />,
+            1: <span className="font-medium" />,
+            2: <span className="font-medium" />,
           }}
         />
-      </Text>
-      <FileActionLinks>
+      </p>
+      <div className="text-slate-600 dark:text-slate-300 flex gap-x-5 ms-auto">
         <TextButton
           data-element-id="cloud-files-first-page-button"
           onClick={() => changePage(0)}
           disabled={pageIndex < 1}
         >
-          <DoubleChevronLeftIcon size="3.5" noShrink />
+          <DoubleChevronLeftIcon className="w-3.5 h-3.5 shrink-0" />
         </TextButton>
         <TextButton
           data-element-id="cloud-files-previous-page-button"
           onClick={() => changePage(pageIndex - 1)}
           disabled={pageIndex < 1}
         >
-          <ChevronLeftIcon size="3" noShrink />
+          <ChevronLeftIcon className="w-3 h-3 shrink-0" />
         </TextButton>
         {range(
           Math.max(0, Math.min(pageCount - 4, pageIndex - 2)),
@@ -61,10 +60,7 @@ export function CloudFilesPagination({
           <Button
             data-element-id="cloud-files-page-button"
             data-element-key={item}
-            scale="sm"
-            underlineOnHover
-            weight={pageIndex === item ? "bold" : undefined}
-            className="text-gray-600 dark:text-white"
+            className={`text-sm hover:underline text-gray-600 dark:text-white ${pageIndex === item ? "font-bold" : ""}`}
             onClick={() => changePage(item)}
             key={item}
           >
@@ -76,16 +72,16 @@ export function CloudFilesPagination({
           onClick={() => changePage(pageIndex + 1)}
           disabled={pageIndex > pageCount - 1}
         >
-          <ChevronRightIcon size="3" noShrink />
+          <ChevronRightIcon className="w-3 h-3 shrink-0" />
         </TextButton>
         <TextButton
           data-element-id="cloud-files-last-page-button"
           onClick={() => changePage(pageCount)}
           disabled={pageIndex > pageCount - 1}
         >
-          <DoubleChevronRightIcon size="3.5" noShrink />
+          <DoubleChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
         </TextButton>
-      </FileActionLinks>
-    </CloudFilesPaginationRow>
+      </div>
+    </div>
   );
 }

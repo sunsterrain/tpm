@@ -1,13 +1,12 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { ConfirmPhraseField } from "./ConfirmPhraseField.tsx";
 import { WarningConfirmCard } from "../../shared/ui/layout/WarningConfirmCard.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ConfirmWarningIcon } from "./ui/ConfirmWarningIcon.tsx";
 import { YellowNoticeColumn } from "../../shared/ui/common/YellowNoticeColumn.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { RESOURCE_TYPE_LABEL_MESSAGES } from "../backup/dataTypes.ts";
 import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ConfirmCancelButton } from "./ui/ConfirmCancelButton.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -35,14 +34,14 @@ export function DeleteAllCloudFilesDialog({
 }: DeleteAllCloudFilesDialogProps) {
   const { i18n } = useLingui();
   return (
-    <WarningConfirmCard opacity={isBusy || isDeleting ? "muted" : undefined}>
-      <Row align="start" gap="3">
+    <WarningConfirmCard className={isBusy || isDeleting ? "opacity-70" : ""}>
+      <div className="flex items-start gap-3">
         <ConfirmWarningIcon aria-hidden="true" />
         <YellowNoticeColumn>
           <p>
             <Trans
-              id="GVmPdt"
-              /* Are you sure you want to delete all {0}? This will delete every item of this type from clo... */ values={{
+              id="Are you sure you want to delete all {0}? This will delete every item of this type from cloud storage and the corresponding local data as well. To prevent data loss, consider using Manual Backup to export your data into a file."
+              values={{
                 0: i18n._(RESOURCE_TYPE_LABEL_MESSAGES[dataType]),
               }}
             />
@@ -51,8 +50,8 @@ export function DeleteAllCloudFilesDialog({
             elementId="cloud-files-delete-all-confirm-input"
             instructions={
               <Trans
-                id="hUL_8-"
-                /* To confirm, type <0>"{deleteAllConfirmPhrase}"</0> in the box below: */ values={{
+                id={'To confirm, type <0>"{deleteAllConfirmPhrase}"</0> in the box below:'}
+                values={{
                   deleteAllConfirmPhrase,
                 }}
                 components={{
@@ -64,7 +63,7 @@ export function DeleteAllCloudFilesDialog({
             onValueChange={setConfirmText}
             disabled={isBusy || isDeleting}
           />
-          <Row gap="2">
+          <div className="flex items-center gap-2">
             <DestructiveConfirmButton
               data-element-id="cloud-files-delete-all-confirm-button"
               type="button"
@@ -73,13 +72,13 @@ export function DeleteAllCloudFilesDialog({
                 isBusy || isDeleting || confirmText.trim().toLowerCase() !== deleteAllConfirmPhrase
               }
             >
-              <Text opacity={isDeleting ? "none" : undefined}>
-                <Trans id="XHovrD" /* Yes, Delete all */ />
-              </Text>
+              <span className={isDeleting ? "opacity-0" : ""}>
+                <Trans id="Yes, Delete all" />
+              </span>
               {isDeleting ? (
-                <Box edges="center" position="absolute">
+                <div className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 absolute">
                   <LoadingSpinner />
-                </Box>
+                </div>
               ) : null}
             </DestructiveConfirmButton>
             <ConfirmCancelButton
@@ -91,11 +90,11 @@ export function DeleteAllCloudFilesDialog({
               }}
               disabled={isBusy || isDeleting}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ConfirmCancelButton>
-          </Row>
+          </div>
         </YellowNoticeColumn>
-      </Row>
+      </div>
     </WarningConfirmCard>
   );
 }

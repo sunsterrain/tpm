@@ -6,8 +6,6 @@ import { SecretInput } from "../../../shared/ui/SecretInput.tsx";
 import { formLabelClasses, modelInputClasses, defaultApiEndpoints } from "../modelsHelpers.ts";
 import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
 
 import { RequiredLabel } from "../ui/RequiredLabel.tsx";
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.tsx";
@@ -63,7 +61,7 @@ interface ModelApiOptionsProps {
   endpoint: string;
   setEndpoint: Dispatch<SetStateAction<string>>;
   authType: string;
-  _: Translate;
+  translate: Translate;
   authHeaderRows: any[];
 }
 
@@ -80,7 +78,7 @@ export function ModelApiOptions({
   endpoint,
   setEndpoint,
   authType,
-  _,
+  translate,
   authHeaderRows,
 }: ModelApiOptionsProps) {
   const getAuthHeaderValue = (headerKey: string) =>
@@ -91,24 +89,16 @@ export function ModelApiOptions({
     );
 
   return (
-    <Stack space="5">
+    <div className="space-y-5">
       <div>
         <RequiredLabel className={formLabelClasses}>
-          <Trans id="KHn76P" /* API Type */ />
+          <Trans id="API Type" />
         </RequiredLabel>
         <Field
           as="select"
           data-element-id="custom-model-api-type-select"
           variant="inset"
-          rounded="xl"
-          padding="x4"
-          fullWidth
-          text="sm"
-          borderless
-          h="11"
-          focusRing="2"
-          disabledCursor="default"
-          placeholderOpacity="50"
+          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
           value={apiType}
           onChange={(event) => {
             const inputValue = event.target.value;
@@ -160,7 +150,7 @@ export function ModelApiOptions({
       {apiType !== "bedrock-claude" ? (
         <div>
           <ModelFieldLabel>
-            <Trans id="T3juzf" /* Endpoint URL */ /> <Text tone="error">*</Text>
+            <Trans id="Endpoint URL" /> <span className="text-red-500">*</span>
           </ModelFieldLabel>
           <Field
             data-element-id="custom-model-endpoint-input"
@@ -172,15 +162,7 @@ export function ModelApiOptions({
                 : "http://localhost:8080/v1/completions",
             )}
             variant="inset"
-            rounded="xl"
-            padding="x4"
-            fullWidth
-            text="sm"
-            borderless
-            h="11"
-            focusRing="2"
-            disabledCursor="default"
-            placeholderOpacity="50"
+            className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
             value={endpoint}
             autoComplete="off"
             onChange={(event) => setEndpoint(event.target.value)}
@@ -190,14 +172,14 @@ export function ModelApiOptions({
           {defaultApiEndpoints[apiType] ? (
             <MutedHintRow>
               <InlineHelpIcon />
-              <Text as="p" breakAll>
+              <p className="break-all">
                 <Trans
-                  id="nE7Ohu"
-                  /* Endpoint must be compatible with {0} API format */ values={{
+                  id="Endpoint must be compatible with {0} API format"
+                  values={{
                     0: defaultApiEndpoints[apiType],
                   }}
                 />
-              </Text>
+              </p>
             </MutedHintRow>
           ) : null}
         </div>
@@ -207,7 +189,7 @@ export function ModelApiOptions({
         setAuthType={setAuthType}
         setAuthHeaderRows={setAuthHeaderRows}
         locked={locked}
-        _={_}
+        translate={translate}
       />
       {authType === "api-key-header" ? (
         <AuthHeaderFields
@@ -218,9 +200,9 @@ export function ModelApiOptions({
         />
       ) : null}
       {authType === "aws-credentials" ? (
-        <Stack space="4">
+        <div className="space-y-4">
           <AwsCredentialField
-            label={<Trans id="J-3vI0" /* AWS Access Key */ />}
+            label={<Trans id="AWS Access Key" />}
             elementId="custom-model-aws-access-key-input"
             type="text"
             placeholder={getExamplePlaceholder("AKIAIOSFODNN7EXAMPLE")}
@@ -229,7 +211,7 @@ export function ModelApiOptions({
             disabled={locked}
           />
           <AwsCredentialField
-            label={<Trans id="e6pKjo" /* AWS Secret Key */ />}
+            label={<Trans id="AWS Secret Key" />}
             elementId="custom-model-aws-secret-key-input"
             placeholder={getExamplePlaceholder("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
             value={getAuthHeaderValue("awsSecretKey")}
@@ -237,7 +219,7 @@ export function ModelApiOptions({
             disabled={locked}
           />
           <AwsCredentialField
-            label={<Trans id="EcVjJr" /* AWS Region */ />}
+            label={<Trans id="AWS Region" />}
             elementId="custom-model-aws-region-input"
             type="text"
             placeholder={getExamplePlaceholder("us-east-1")}
@@ -245,8 +227,8 @@ export function ModelApiOptions({
             onValueChange={(value) => setAuthHeaderValue("awsRegion", value)}
             disabled={locked}
           />
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

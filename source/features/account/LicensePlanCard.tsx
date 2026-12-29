@@ -1,29 +1,20 @@
+import type { ComponentProps, MouseEventHandler } from "react";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { GemIcon } from "../../shared/icons/GemIcon.tsx";
 import { AlertTriangleIcon } from "../../shared/icons/AlertTriangleIcon.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { LicensePayload } from "../../shared/types";
-import type { MouseEventHandler, ComponentProps } from "react";
 
-function PlanSection(props: StackProps) {
+import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.tsx";
+
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
+
+import type { LicensePayload } from "../../shared/types";
+
+function PlanSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      tone="whiteSoft"
-      weight="semibold"
-      layout="inline"
-      align="center"
-      justify="start"
-      gap="2"
-      wrapItems
+    <div
+      className="text-white/80 font-semibold inline-flex items-center justify-start gap-2 flex-wrap"
       {...props}
     />
   );
@@ -32,37 +23,16 @@ function PlanSection(props: StackProps) {
 function LicensePlanCardFrame(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="semibold"
-      layout="rowCenter"
-      gap="1"
-      transition="colors"
-      scale="xs"
-      padding="chip"
-      cursor="default"
-      className="bg-green-700 py-0.5 hover:bg-green-600"
+      className="rounded-md font-semibold flex items-center justify-center gap-1 transition-colors text-xs px-2 cursor-default bg-green-700 py-0.5 hover:bg-green-600"
       {...props}
     />
   );
 }
 
-function UpgradeGemIcon(props: ComponentProps<typeof GemIcon>) {
-  return <GemIcon className="w-3.5 h-3.5 inline text-green-500 -ms-1" {...props} />;
-}
-
-function DataLostWarningRow(props: StackProps) {
+function DataLostWarningRow(props: ComponentProps<"div">) {
   return (
-    <CenteredRow
-      textSize="xs"
-      weight="semibold"
-      className="bg-red-700"
-      rounded="md"
-      px="2"
-      py="0.5"
-      cursor="default"
-      extraClassName="hover:bg-red-600 transition-colors"
-      gap="1"
-      truncate
+    <div
+      className="flex items-center justify-center text-xs font-semibold bg-red-700 rounded-md px-2 py-0.5 cursor-default hover:bg-red-600 transition-colors gap-1 truncate"
       {...props}
     />
   );
@@ -82,56 +52,54 @@ export function LicensePlanCard({
   return (
     <div>
       <PlanSection>
-        <Row justify="start" gap="2">
+        <div className="flex items-center justify-start gap-2">
           {licensePayload?.payload?.plan ? (
-            <Stack truncate>
+            <div className="truncate">
               <CapitalizedText>{licensePayload?.payload?.plan || "free"}</CapitalizedText>{" "}
-              <Trans id="GdgCoi" /* Plan */ />{" "}
-            </Stack>
+              <Trans id="Plan" />{" "}
+            </div>
           ) : (
             <div>
-              <Trans id="O1wAlQ" /* Guest */ />
+              <Trans id="Guest" />
             </div>
           )}
           {licensePayload?.payload?.plan ? (
             <>
               {licensePayload?.payload?.plan !== "premium" ? (
                 <LicensePlanCardFrame
-                  icon={<GemIcon size="3.5" shown="inline" ms="-1" />}
+                  icon={<GemIcon className="w-3.5 h-3.5 inline -ms-1" />}
                   data-element-id="license-user-upgrade-button"
                   onClick={onUpgradeClick}
                 >
-                  <Trans id="kwkhPe" /* Upgrade */ />
+                  <Trans id="Upgrade" />
                 </LicensePlanCardFrame>
               ) : (
-                <UpgradeGemIcon />
+                <GemIcon className="w-3.5 h-3.5 inline text-green-500 -ms-1" />
               )}
             </>
           ) : null}
-        </Row>
+        </div>
         {cloudTokenPayload?.user ? null : (
           <DataLostWarningRow
             {...tooltip(
-              i18n._({
-                id: "F9qZ24" /* Your data is stored locally on this device and not synced to the cloud. You will lose all... */,
-              }),
+              i18n._(
+                "Your data is stored locally on this device and not synced to the cloud. You will lose all of your data and settings when your browser cache, storage, or cookies is cleared.",
+              ),
             )}
           >
             <AlertTriangleIcon className="w-3 h-3 inline -ms-1" />
             <span>
-              <Trans id="xFL27l" /* Data Lost Warning */ />
+              <Trans id="Data Lost Warning" />
             </span>
           </DataLostWarningRow>
         )}
       </PlanSection>
       {cloudTokenPayload?.user ? (
-        <Box textSize="xs" tone="whiteFaint" breakAll>
-          {cloudTokenPayload?.user?.email}
-        </Box>
+        <div className="text-xs text-white/50 break-all">{cloudTokenPayload?.user?.email}</div>
       ) : (
-        <Box textSize="xs" tone="whiteFaint">
-          <Trans id="rpu3w-" /* Login to sync your data across devices */ />
-        </Box>
+        <div className="text-xs text-white/50">
+          <Trans id="Login to sync your data across devices" />
+        </div>
       )}
     </div>
   );

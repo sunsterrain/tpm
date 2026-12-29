@@ -1,12 +1,13 @@
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { createEmptyHeaderRow } from "./useMcpConnectionForm.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { ConnectionField } from "./ui/ConnectionField.tsx";
 import { ConnectionSecretInput } from "./ui/ConnectionSecretInput.tsx";
 import { RemoveTextButton } from "../../shared/ui/buttons/RemoveTextButton.tsx";
 import { Trans, useLingui } from "@lingui/react";
-import { McpNewHeaderAddButton } from "./McpConnectionFormElements.tsx";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface McpCustomHeadersFieldsProps {
@@ -28,29 +29,23 @@ export function McpCustomHeadersFields({
 }: McpCustomHeadersFieldsProps) {
   const { _: translate } = useLingui();
   return (
-    <Stack space="3">
+    <div className="space-y-3">
       <ConfigurableToggleSwitch
         data-element-id="mcp-new-headers-toggle"
         enabled={hasCustomHeaders}
         setEnabled={setHasCustomHeaders}
-        label={translate({
-          id: "rH18EA" /* Custom HTTP headers */,
-        })}
-        description={translate({
-          id: "OxTGZu" /* Add custom HTTP headers to send with requests to the MCP server. */,
-        })}
+        label={translate("Custom HTTP headers")}
+        description={translate("Add custom HTTP headers to send with requests to the MCP server.")}
         locked={locked}
         labelOrder="last"
       />
       {hasCustomHeaders && (
-        <Stack space="2">
+        <div className="space-y-2">
           {headerRows.map((headerRow, index) => (
-            <Column
+            <div
               data-element-id="mcp-new-header-item"
               data-element-key={headerRow.id}
-              responsiveRow
-              gap="2"
-              alignSm="center"
+              className="flex flex-col sm:flex-row gap-2 sm:items-center"
               key={headerRow.id}
             >
               <ConnectionField
@@ -58,9 +53,7 @@ export function McpCustomHeadersFields({
                 type="text"
                 value={headerRow.key}
                 onChange={(event) => updateHeaderRow(index, "key", event.target.value)}
-                placeholder={translate({
-                  id: "HUk3sK" /* Header name */,
-                })}
+                placeholder={translate("Header name")}
                 disabled={locked}
               />
               <ConnectionSecretInput
@@ -68,9 +61,7 @@ export function McpCustomHeadersFields({
                 type="text"
                 value={headerRow.value}
                 onChange={(event) => updateHeaderRow(index, "value", event)}
-                placeholder={translate({
-                  id: "odaos8" /* Header value */,
-                })}
+                placeholder={translate("Header value")}
                 disabled={locked}
               />
               {headerRows.length > 1 && (
@@ -80,17 +71,17 @@ export function McpCustomHeadersFields({
                   onClick={() => {
                     setHeaderRows(headerRows.filter((row, rowIndex) => rowIndex !== index));
                   }}
-                  padding="cozy"
-                  alignSelf="start"
-                  alignSelfSm="auto"
+                  className="px-3 py-2 self-start sm:self-auto"
                   disabled={locked}
                 >
-                  <Trans id="t_YqKh" /* Remove */ />
+                  <Trans id="Remove" />
                 </RemoveTextButton>
               )}
-            </Column>
+            </div>
           ))}
-          <McpNewHeaderAddButton
+          <LinkButton
+            variant="linkHover"
+            className="text-sm dark:hover:text-blue-300 focus:outline-none"
             data-element-id="mcp-new-header-add-button"
             type="button"
             onClick={() => {
@@ -98,10 +89,10 @@ export function McpCustomHeadersFields({
             }}
             disabled={locked}
           >
-            <Trans id="zB4Ej1" /* + Add header */ />
-          </McpNewHeaderAddButton>
-        </Stack>
+            <Trans id="+ Add header" />
+          </LinkButton>
+        </div>
       )}
-    </Stack>
+    </div>
   );
 }

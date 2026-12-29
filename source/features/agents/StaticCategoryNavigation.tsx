@@ -1,3 +1,5 @@
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { AgentCard } from "./AgentCard.tsx";
 import { AgentCategoryNavigation } from "./AgentCategoryNavigation.tsx";
 import { AgentLayoutSwitch } from "./AgentLayoutSwitch.tsx";
@@ -7,22 +9,14 @@ import { PinAgentButton } from "./PinAgentButton.tsx";
 
 import { FolderSearchIcon } from "../../shared/icons/FolderSearchIcon.tsx";
 import { v4 as uuidv4 } from "uuid";
-import { cloneValue } from "../../shared/utils/data.ts";
 
 import { sortAgents } from "./BuiltInAgentRegistry.ts";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { EmptyAgentLibrary } from "./EmptyAgentLibrary.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
 
-import { CategoryTabsRow, NoAgentsFoundColumn } from "./StaticCategoryNavigationElements.tsx";
 import type { Agent } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface StaticCategoryNavigationProps {
   mustSignIn: boolean;
@@ -45,7 +39,11 @@ interface StaticCategoryNavigationProps {
   ) => void;
   deleteAllCharacterVersions: (characterID?: string) => void;
   characterSettings: Record<string, any>;
-  setCharacterSettings: (nextStateOrUpdater: Record<string, any> | ((previousState: Record<string, any>) => Record<string, any>)) => void;
+  setCharacterSettings: (
+    nextStateOrUpdater:
+      | Record<string, any>
+      | ((previousState: Record<string, any>) => Record<string, any>),
+  ) => void;
   saveCharacter: (character: Agent) => void;
   pinnedCharacterOrder: string[] | null;
   setPinnedCharacterOrder: (
@@ -89,17 +87,14 @@ export function StaticCategoryNavigation({
 }: StaticCategoryNavigationProps) {
   const cloneAgent = (agent: Agent) => {
     const clonedAgent = {
-      ...cloneValue(agent),
+      ...structuredClone(agent),
       syncedAt: undefined,
-      title: i18n._({
-        id: "d3xB1J" /* {originalTitle} (New Copy) */,
-        values: { originalTitle: agent.title },
-      }),
+      title: i18n._("{originalTitle} (New Copy)", { originalTitle: agent.title }),
       id: "a-" + uuidv4(),
       type: "user",
       sourceID: undefined,
     };
-    toast.success(i18n._({ id: "jrFXIj" /* Agent cloned successfully */ }));
+    toast.success(i18n._("Agent cloned successfully"));
     setUserCharacters([...(userCharacters || []), clonedAgent]);
     scheduleSync();
   };
@@ -116,7 +111,7 @@ export function StaticCategoryNavigation({
     onCharacterSelected(agent);
   };
   return (
-    <CategoryTabsRow>
+    <div className="flex relative w-full pt-2 pb-8">
       {mustSignIn || !showAgents || filteredAgents.length === 0 ? null : (
         <AgentCategoryNavigation
           agentCategories={filteredAgents}
@@ -124,12 +119,12 @@ export function StaticCategoryNavigation({
           onSelect={handleSelectAgent}
         />
       )}
-      <Box growWide psLg="48" msLg="5">
+      <div className="flex-grow lg:ps-48 lg:ms-5">
         {showAgents ? (
-          <ContainerBox px="6">
+          <div className="@container px-6">
             {filteredAgents?.length > 0 ? (
               <>
-                <Row justify="end" spaceX="4" mb="2">
+                <div className="flex items-center justify-end space-x-4 mb-2">
                   <AgentLayoutSwitch
                     characterListLayout={characterListLayout}
                     setCharacterListLayout={setCharacterListLayout}
@@ -138,26 +133,19 @@ export function StaticCategoryNavigation({
                     value={characterListSortBy}
                     onSortChange={setCharacterListSortBy}
                   />
-                </Row>
-                <Stack space="10" spaceMd="12">
+                </div>
+                <div className="space-y-10 md:space-y-12">
                   {filteredAgents.map((category) => (
                     <div
                       className="scroll-mt-32 md:scroll-mt-[7.3rem]"
                       id={category.id}
                       key={category.id}
                     >
-                      <Row group mb="4">
-                        <Box textSize="2xl" weight="semibold">
-                          {category.title}
-                        </Box>
-                      </Row>
-                      <Stack
-                        layout="grid"
-                        gap="4"
-                        columns="1"
-                        columnsAt1000={characterListLayout === "list" ? undefined : "3"}
-                        columnsAt640={characterListLayout === "list" ? undefined : "2"}
-                        columnsAt1400={characterListLayout === "list" ? undefined : "4"}
+                      <div className="flex items-center group mb-4">
+                        <div className="text-2xl font-semibold">{category.title}</div>
+                      </div>
+                      <div
+                        className={`grid gap-4 grid-cols-1 ${characterListLayout === "list" ? "" : "@[1000px]:grid-cols-3"} ${characterListLayout === "list" ? "" : "@[640px]:grid-cols-2"} ${characterListLayout === "list" ? "" : "@[1400px]:grid-cols-4"}`}
                       >
                         {sortAgents(category.data, characterListSortBy).map((character) => (
                           <AgentCard
@@ -189,37 +177,46 @@ export function StaticCategoryNavigation({
                             />
                           </AgentCard>
                         ))}
-                      </Stack>
+                      </div>
                     </div>
                   ))}
-                </Stack>
+                </div>
               </>
             ) : null}
-          </ContainerBox>
+          </div>
         ) : null}
-      </Box>
+      </div>
       {showAgents && filteredAgents?.length === 0 ? (
         <NoAgentsFoundColumn>
           {debouncedValue ? (
             <>
-              <FolderSearchIcon size="10" tone="gray-400" />
+              <FolderSearchIcon className="w-10 h-10 text-gray-400" />
               <Trans
-                id="ypvWKm"
-                /* No AI agents found for "{debouncedSearch}" */ values={{
+                id={'No AI agents found for "{debouncedSearch}"'}
+                values={{
                   debouncedSearch: debouncedValue,
                 }}
               />
             </>
           ) : (
-            <CenteredRow minHeight="70vh" py="8">
+            <div className="flex items-center justify-center min-h-[70vh] py-8">
               <EmptyAgentLibrary
                 canAddNew={canAddNew}
                 onCreateClick={() => setShowAddCharacter(true)}
               />
-            </CenteredRow>
+            </div>
           )}
         </NoAgentsFoundColumn>
       ) : null}
-    </CategoryTabsRow>
+    </div>
+  );
+}
+
+function NoAgentsFoundColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col -ms-[50%] pt-10 w-full mx-auto items-center justify-center gap-2 text-gray-600 dark:text-gray-300"
+      {...props}
+    />
   );
 }

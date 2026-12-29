@@ -1,6 +1,5 @@
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import type { FieldLabelProps } from "../../../shared/ui/FieldLabel.tsx";
+import type { ComponentProps } from "react";
 
-export function ProviderCardLabel(props: FieldLabelProps) {
-  return <FieldLabel className="min-w-0" truncate scale="sm" weight="semibold" {...props} />;
+export function ProviderCardLabel(props: ComponentProps<"label">) {
+  return <label className="min-w-0 truncate text-sm font-semibold" {...props} />;
 }

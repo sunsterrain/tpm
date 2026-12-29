@@ -1,15 +1,9 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LandingFrostedBackdrop(props: StackProps) {
+export function LandingFrostedBackdrop(props: ComponentProps<"div">) {
   return (
-    <Box
-      fullWidth
-      position="absolute"
-      fullHeight
-      fill="whiteGlassStrong"
-      edges="all"
-      className="-z-0 aspect-[1420/1080]"
+    <div
+      className="w-full absolute h-full bg-white/20 inset-0 -z-0 aspect-[1420/1080]"
       {...props}
     />
   );

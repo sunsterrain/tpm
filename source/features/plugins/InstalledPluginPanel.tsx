@@ -8,7 +8,6 @@ import { SkillResourcesTree } from "../agents/SkillResourcesTree.tsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.tsx";
 
 import { isSkillPlugin } from "../agents/skills.ts";
-import { cloneValue } from "../../shared/utils/data.ts";
 
 import { getOAuthClientMetadata } from "./pluginConnections.ts";
 
@@ -19,15 +18,10 @@ import { PluginCatalog } from "./PluginCatalog.tsx";
 import { SkillStore } from "./SkillStore.tsx";
 import { McpStore } from "./McpStore.tsx";
 import { PluginEditor } from "./PluginEditor.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
 
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.tsx";
 import { WideScreenPlaceholder } from "../../shared/ui/layout/WideScreenPlaceholder.tsx";
-import { BackBox } from "./BackBox.tsx";
+
 import type { Plugin } from "../../shared/types";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
@@ -93,27 +87,27 @@ export function InstalledPluginPanel({
   showUpgradeNotice,
 }: InstalledPluginPanelProps) {
   return (
-    <BackBox>
+    <div className="w-full sm:h-full sm:flex sm:flex-col sm:min-h-0">
       {!selectedUUID || isEditMode || preSelectedPlugin ? null : (
-        <Box mb="2" from="onlyPhone">
+        <div className="mb-2 sm:hidden">
           <ThemedButton
-            icon={<ArrowRightIcon size="4" turn="180" />}
+            icon={<ArrowRightIcon className="w-4 h-4 rotate-180" />}
             data-element-id="plugins-manager-back-button"
             onClick={returnToStore}
             theme="transparent"
           >
-            <Trans id="iH8pgl" /* Back */ />
+            <Trans id="Back" />
           </ThemedButton>
-        </Box>
+        </div>
       )}
       {selectedUUID || showPluginsStore ? null : (
-        <WideScreenPlaceholder mt="20" column displaySm="flex">
-          <Box squareAspect w="20" opacity="dark 80">
+        <WideScreenPlaceholder className="mt-20 flex-col sm:flex">
+          <div className="aspect-square w-20 dark:opacity-80">
             <img src="/assets/modellist-icon.webp" />
-          </Box>
-          <Paragraph tone="soft" scale="xs" antialiased>
-            <Trans id="DDexfM" /* Select a plugin to view its settings */ />
-          </Paragraph>
+          </div>
+          <p className="text-slate-500 dark:text-slate-400 text-xs antialiased">
+            <Trans id="Select a plugin to view its settings" />
+          </p>
         </WideScreenPlaceholder>
       )}
       {selectedUUID === "STORE" && showPluginsStore ? (
@@ -160,7 +154,7 @@ export function InstalledPluginPanel({
         />
       ) : null}
       {plugin ? (
-        <Column fullHeight minHeightZero>
+        <div className="flex flex-col h-full min-h-0">
           {isEditMode ? (
             <ScrollingPane>
               <PluginEditor
@@ -172,7 +166,7 @@ export function InstalledPluginPanel({
                   setInstalledPlugins((previousInstalledPlugins: Plugin[]) => [
                     ...previousInstalledPlugins,
                     {
-                      ...cloneValue(plugin),
+                      ...structuredClone(plugin),
                       system: false,
                       title: `${plugin.title} (Copy)`,
                       sourceUUID: null,
@@ -220,21 +214,21 @@ export function InstalledPluginPanel({
                 handleConfirmed={deletePlugin}
               />
               {showUpgradeNotice ? (
-                <Stack my="4" noShrink>
+                <div className="my-4 shrink-0">
                   <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
-                </Stack>
+                </div>
               ) : null}
-              <Stack grow minHeightZero>
+              <div className="flex-1 min-h-0">
                 {isSkillPlugin(plugin) ? (
                   <SkillResourcesTree openedSkill={plugin} key={selectedUUID} />
                 ) : (
                   <PluginDetailsAndSettings plugin={plugin} key={selectedUUID} />
                 )}
-              </Stack>
+              </div>
             </>
           )}
-        </Column>
+        </div>
       ) : null}
-    </BackBox>
+    </div>
   );
 }

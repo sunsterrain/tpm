@@ -1,9 +1,8 @@
 import { ModelPrice } from "./ModelPrice.tsx";
-import { PricingGrid } from "./ModelDetailsCardElements.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import { PricingGrid } from "./PricingGrid.tsx";
+
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import type { Model, Translate } from "../../shared/types";
 
 interface ModelPricingDetailsProps {
@@ -19,25 +18,23 @@ export function ModelPricingDetails({
 }: ModelPricingDetailsProps) {
   return (
     <PricingGrid>
-      <Paragraph tone="body" spanCols="1">
-        <Trans id="aHCEmh" /* Pricing */ />
-        <Text scale="fine">
+      <p className="text-slate-600 dark:text-slate-400 col-span-1">
+        <Trans id="Pricing" />
+        <span className="text-[11px]">
           {" "}
           <span dir="auto">
-            <Trans id="QRzxq5" /* /1M tokens */ />
+            <Trans id="/1M tokens" />
           </span>
-        </Text>
-      </Paragraph>
-      <Text as="div" tone="strong" weight="medium">
+        </span>
+      </p>
+      <div className="text-slate-900 dark:text-white font-medium">
         {modelInfo?.source ? (
           modelPricingEntry?.prompt || modelPricingEntry?.completion ? (
-            <Row gap="4">
+            <div className="flex items-center gap-4">
               {modelPricingEntry?.prompt ? (
                 <ModelPrice
                   kind="input_price"
-                  label={translate({
-                    id: "jEYe4x" /* Input price */,
-                  })}
+                  label={translate("Input price")}
                   price={(1000 * modelPricingEntry.prompt).toLocaleString()}
                   note={modelPricingEntry?.prompt_tooltip}
                 />
@@ -45,9 +42,7 @@ export function ModelPricingDetails({
               {modelPricingEntry?.completion ? (
                 <ModelPrice
                   kind="output_price"
-                  label={translate({
-                    id: "EgVu-4" /* Output price */,
-                  })}
+                  label={translate("Output price")}
                   price={(1000 * modelPricingEntry.completion).toLocaleString()}
                   note={modelPricingEntry?.completion_tooltip}
                 />
@@ -55,9 +50,7 @@ export function ModelPricingDetails({
               {modelPricingEntry?.cache_creation ? (
                 <ModelPrice
                   kind="cache_creation_price"
-                  label={translate({
-                    id: "apmNUd" /* Cache creation price */,
-                  })}
+                  label={translate("Cache creation price")}
                   price={(1000 * modelPricingEntry.cache_creation).toLocaleString()}
                   note={modelPricingEntry?.cache_creation_tooltip}
                 />
@@ -65,50 +58,44 @@ export function ModelPricingDetails({
               {modelPricingEntry?.cache_read ? (
                 <ModelPrice
                   kind="cache_read_price"
-                  label={translate({
-                    id: "YCXpaX" /* Cache read price */,
-                  })}
+                  label={translate("Cache read price")}
                   price={(1000 * modelPricingEntry.cache_read).toLocaleString()}
                   note={modelPricingEntry?.cache_read_tooltip}
                 />
               ) : null}
-            </Row>
+            </div>
           ) : (
-            <Trans id="OJx3wK" /* Not available */ />
+            <Trans id="Not available" />
           )
         ) : (
           <>
             {modelInfo?.pricePerMillionTokens?.prompt === 0 &&
             modelInfo?.pricePerMillionTokens?.completion === 0 ? (
-              <Trans id="2POOFK" /* Free */ />
+              <Trans id="Free" />
             ) : modelInfo?.pricePerMillionTokens?.prompt ||
               modelInfo?.pricePerMillionTokens?.completion ? (
-              <Row gap="4">
+              <div className="flex items-center gap-4">
                 {modelInfo?.pricePerMillionTokens?.prompt ? (
                   <ModelPrice
                     kind="input_price"
-                    label={translate({
-                      id: "jEYe4x" /* Input price */,
-                    })}
+                    label={translate("Input price")}
                     price={modelInfo?.pricePerMillionTokens.prompt?.toLocaleString()}
                   />
                 ) : null}
                 {modelInfo?.pricePerMillionTokens?.completion ? (
                   <ModelPrice
                     kind="output_price"
-                    label={translate({
-                      id: "EgVu-4" /* Output price */,
-                    })}
+                    label={translate("Output price")}
                     price={modelInfo.pricePerMillionTokens.completion?.toLocaleString()}
                   />
                 ) : null}
-              </Row>
+              </div>
             ) : (
-              <Trans id="OJx3wK" /* Not available */ />
+              <Trans id="Not available" />
             )}
           </>
         )}
-      </Text>
+      </div>
     </PricingGrid>
   );
 }

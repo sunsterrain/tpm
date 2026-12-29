@@ -1,4 +1,4 @@
-import type { Chat } from "../../../shared/types"; import { Box } from "../../../shared/ui/Box.tsx";
+import type { Chat } from "../../../shared/types";
 import { useDraggable } from "@dnd-kit/core";
 import { useMemo } from "react";
 
@@ -32,9 +32,9 @@ export function DraggableItem({ id, data, children, customHandlePosition }: Drag
       {...(customHandlePosition ? undefined : attributes)}
       className="min-w-0 w-full"
     >
-      <Box unselectable selectLg="auto" className="touch-manipulation">
+      <div className="select-none lg:select-auto touch-manipulation">
         {customHandlePosition ? children!(dragHandle) : children}
-      </Box>
+      </div>
     </div>
   );
 }

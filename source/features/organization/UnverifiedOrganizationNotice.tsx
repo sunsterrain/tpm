@@ -1,7 +1,5 @@
-import { Text } from "../../shared/ui/Text.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
 import { MailIcon } from "../../shared/icons/MailIcon.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
@@ -19,45 +17,47 @@ export function UnverifiedOrganizationNotice({
   isSubmitting,
 }: UnverifiedOrganizationNoticeProps) {
   return (
-    <Row role="alert" align="start" gap="2" my="3" surface="warningNotice">
-      <MailIcon size="4" noShrink mt="0.5" />
-      <Stack minZero grow>
+    <div
+      role="alert"
+      className="flex items-start gap-2 my-3 rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400"
+    >
+      <MailIcon className="w-4 h-4 shrink-0 mt-0.5" />
+      <div className="min-w-0 flex-1">
         {unverifiedOrg.verificationEmailSent ? (
           <Trans
-            id="A1e7aR"
-            /* A new verification email has been sent to <0>{0}</0>. Please check your inbox (and spam fo... */ values={{
+            id="A new verification email has been sent to <0>{0}</0>. Please check your inbox (and spam folder) and click the link to verify."
+            values={{
               0: unverifiedOrg.maskedAdminEmail,
             }}
             components={{
-              0: <Text as="strong" breakWords />,
+              0: <strong className="break-words" />,
             }}
           />
         ) : (
           <>
             <Trans
-              id="5hlKro"
-              /* The admin email for this workspace (<0>{0}</0>) has not been verified yet. Check your inbo... */ values={{
+              id="The admin email for this workspace (<0>{0}</0>) has not been verified yet. Check your inbox for the verification link, or request a new one."
+              values={{
                 0: unverifiedOrg.maskedAdminEmail,
               }}
               components={{
-                0: <Text as="strong" breakWords />,
+                0: <strong className="break-words" />,
               }}
             />
-            <Stack mt="2">
+            <div className="mt-2">
               <ThemedButton
                 data-element-id="org-login-resend-verification-button"
-                text="sm"
-                height="10"
+                className="!text-sm !h-10"
                 onClick={onResendVerification}
                 disabled={isSubmitting}
               >
                 {isSubmitting ? <LoadingSpinner /> : null}
-                <Trans id="IN-NvY" /* Send verification email */ />
+                <Trans id="Send verification email" />
               </ThemedButton>
-            </Stack>
+            </div>
           </>
         )}
-      </Stack>
-    </Row>
+      </div>
+    </div>
   );
 }

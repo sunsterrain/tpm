@@ -1,11 +1,16 @@
-import type { Folder } from "../../shared/types";
-import type { Agent, Chat, ContentPart } from "../../shared/types";
+import type {
+  Folder,
+  Agent,
+  Chat,
+  ContentPart,
+  AttachmentMetadata,
+  BlobSyncState,
+} from "../../shared/types";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import * as Jszip from "jszip";
 import { v4 as uuidv4 } from "uuid";
 import { collectSyncedBlobs } from "../../services/storage/ChatStorage.ts";
 import { getBlobPresignTokens } from "../attachments/getBlobPresignTokens.ts";
-import type { AttachmentMetadata, BlobSyncState } from "../../shared/types";
 
 export const mcpServersConfigExample = `{
   "mcpServers": {
@@ -163,13 +168,7 @@ export class ZipBatchWriter {
       },
     );
   }
-  async download({
-    filename,
-    onProgress,
-  }: {
-    filename: boolean;
-    onProgress: () => void;
-  }) {
+  async download({ filename, onProgress }: { filename: boolean; onProgress: () => void }) {
     const blob = await this.generateZipStreaming(onProgress);
     downloadBlob({ blob, fileName: filename || this.filename, revokeDelay: 1000 });
   }

@@ -1,6 +1,3 @@
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { ProjectFieldTitle } from "./ProjectSettingsElements.tsx";
 import type { ReactNode } from "react";
 
 /** Name and explanation above a field of the project settings. */
@@ -11,10 +8,8 @@ export const ProjectFieldHeading = ({
   title: ReactNode;
   description: string;
 }) => (
-  <Column gap="1" antialiased>
-    <ProjectFieldTitle>{title}</ProjectFieldTitle>
-    <Paragraph tone="body" scale="xs">
-      {description}
-    </Paragraph>
-  </Column>
+  <div className="flex flex-col gap-1 antialiased">
+    <p className="text-sm font-semibold leading-6 text-slate-900 dark:text-white">{title}</p>
+    <p className="text-slate-600 dark:text-slate-400 text-xs">{description}</p>
+  </div>
 );

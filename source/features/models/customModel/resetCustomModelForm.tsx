@@ -1,6 +1,5 @@
 import type { ModelApiType } from "../../../shared/types/model";
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 import { v4 as uuidv4 } from "uuid";
 import type { BodyRow } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
@@ -12,17 +11,11 @@ function EntryMethodButton({
   return (
     <Button
       type="button"
-      rounded="md"
-      weight="medium"
-      transition="colors"
-      scale="sm"
-      padding="compact"
-      wrap="nowrap"
-      className={
+      className={`rounded-md font-medium transition-colors text-sm px-3 py-1.5 whitespace-nowrap ${
         selected
           ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-50 shadow-sm"
           : "text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50"
-      }
+      }`}
       {...props}
     />
   );

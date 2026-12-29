@@ -5,7 +5,7 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
 import { RefreshIcon } from "../../../shared/icons/RefreshIcon.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { RegenerateTitleButton } from "../ui/RegenerateTitleButton.tsx";
 
 interface ChatTitleRegenerationProps {
@@ -37,32 +37,28 @@ export function ChatTitleRegeneration({
           "antialiased text-sm font-semibold flex items-center justify-start gap-2",
       )}
     >
-      <Text
-        opacity={isRegenerating ? "half" : undefined}
-        pulse={isRegenerating}
-        className="[unicode-bidi:plaintext]"
+      <span
+        className={`[unicode-bidi:plaintext] ${isRegenerating ? "opacity-50" : ""} ${isRegenerating ? "animate-pulse" : ""}`}
       >
         {chatTitle || (
           <i>
-            <Trans id="q2-WzE" /* New Chat */ />
+            <Trans id="New Chat" />
           </i>
         )}
-      </Text>
+      </span>
       <RegenerateTitleButton
         data-element-id="chat-header-regenerate-title-button"
-        aria-label={i18n._({
-          id: "X6WaFo" /* Regenerate title */,
-        })}
-        {...tooltip(
-          i18n._({
-            id: "X6WaFo" /* Regenerate title */,
-          }),
-        )}
+        aria-label={i18n._("Regenerate title")}
+        {...tooltip(i18n._("Regenerate title"))}
         onClick={regenerateTitle}
         disabled={isRegenerating}
         aria-busy={isRegenerating}
       >
-        {isRegenerating ? <LoadingSpinner className="w-4 h-4" /> : <RefreshIcon size="4" />}
+        {isRegenerating ? (
+          <LoadingSpinner className="w-4 h-4" />
+        ) : (
+          <RefreshIcon className="w-4 h-4" />
+        )}
       </RegenerateTitleButton>
     </div>
   );

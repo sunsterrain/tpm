@@ -1,6 +1,6 @@
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { AgentsCardPinButton } from "./StaticCategoryNavigationElements.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { isAgentPinned } from "./agents.ts";
 import { i18n } from "@lingui/core";
@@ -10,9 +10,9 @@ import type { Agent } from "../../shared/types";
 
 function AgentPinToggle({ pinned, ...props }: Omit<ButtonProps, "pinned"> & { pinned: boolean }) {
   return (
-    <AgentsCardPinButton
+    <Button
       className={joinClassNames(
-        "disabled:select-none",
+        "p-1.5 focus-visible:outline-offset-2 disabled:cursor-not-allowed focus-visible:outline-blue-500 disabled:text-gray-200 disabled:select-none",
         pinned
           ? "text-blue-500 opacity-100"
           : "text-gray-400 hover:text-black dark:hover:text-white",
@@ -90,33 +90,25 @@ export function PinAgentButton({
           character,
           characterSettings,
         })
-          ? i18n._({
-              id: "Vl0t8k" /* Unpin this AI agent on the main page */,
-            })
-          : i18n._({
-              id: "NGcwCb" /* Pin this AI agent on the main page */,
-            }),
+          ? i18n._("Unpin this AI agent on the main page")
+          : i18n._("Pin this AI agent on the main page"),
       )}
       aria-label={
         isAgentPinned({
           character,
           characterSettings,
         })
-          ? i18n._({
-              id: "Vl0t8k" /* Unpin this AI agent on the main page */,
-            })
-          : i18n._({
-              id: "NGcwCb" /* Pin this AI agent on the main page */,
-            })
+          ? i18n._("Unpin this AI agent on the main page")
+          : i18n._("Pin this AI agent on the main page")
       }
     >
       {isAgentPinned({
         character,
         characterSettings,
       }) ? (
-        <PinFilledIcon size="18px" />
+        <PinFilledIcon className="w-[18px] h-[18px]" />
       ) : (
-        <PinOutlineIcon size="18px" />
+        <PinOutlineIcon className="w-[18px] h-[18px]" />
       )}
     </AgentPinToggle>
   );

@@ -1,5 +1,4 @@
-import type { ModelBranch } from "../../../shared/types";
-import type { Message, MessageThread, ToolCall } from "../../../shared/types";
+import type { ModelBranch, Message, MessageThread, ToolCall } from "../../../shared/types";
 import { hiddenToolCallStates } from "./hiddenToolCallStates.ts";
 import { hasProviderToolCalls } from "../../providers/ProviderToolConstants.ts";
 import {

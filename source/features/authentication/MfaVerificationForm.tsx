@@ -1,21 +1,26 @@
+import {
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { SubmitButtonRow } from "../../shared/ui/SubmitButtonRow.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useId, useRef, useState } from "react";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
 import { i18n } from "@lingui/core";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import { isInIframe } from "../../shared/utils/browser.ts";
 import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
-import { MfaCodeInput } from "./MfaVerificationFormElements.tsx";
-import type { MouseEvent, ReactNode } from "react";
 
 let json: any = null;
 function normalizeOtpCode(text: string) {
@@ -99,18 +104,11 @@ export function detectBrowserName() {
     ["Linux", /Linux/],
   ].find(([, pattern]: any) => pattern.test(userAgent))?.[0];
   return browser && system
-    ? i18n._({
-        id: "TvSdiT" /* {browser} on {system} */,
-        values: {
-          browser,
-          system,
-        },
+    ? i18n._("{browser} on {system}", {
+        browser,
+        system,
       })
-    : browser ||
-        system ||
-        i18n._({
-          id: "FGSN4s" /* Passkey */,
-        });
+    : browser || system || i18n._("Passkey");
 }
 
 export const MfaVerificationForm = () => json;
@@ -119,95 +117,59 @@ export function getMfaErrorMessage({ json, method }: { json: any; method?: strin
   switch (json?.error) {
     case "invalid_code":
       return method === "recovery_code"
-        ? i18n._({
-            id: "82cEKV" /* That recovery code didn't work. Check it and try again, or use another one. */,
-          })
-        : i18n._({
-            id: "Mm8NAu" /* That code didn't work. Enter the current code from your authenticator app. */,
-          });
+        ? i18n._("That recovery code didn't work. Check it and try again, or use another one.")
+        : i18n._("That code didn't work. Enter the current code from your authenticator app.");
     case "setup_expired":
-      return i18n._({
-        id: "yHIFj7" /* This setup has expired. Start over to get a new QR code. */,
-      });
+      return i18n._("This setup has expired. Start over to get a new QR code.");
     case "mfa_challenge_expired":
-      return i18n._({
-        id: "eAAYfy" /* Your login has expired. Start over to get a new email code. */,
-      });
+      return i18n._("Your login has expired. Start over to get a new email code.");
     case "rate_limited": {
       const minutes = Math.max(1, Math.ceil((json.retryAfterSeconds || 900) / 60));
       return minutes === 1
-        ? i18n._({
-            id: "_k24Ze" /* There were too many wrong codes. Try again in 1 minute. */,
-          })
-        : i18n._({
-            id: "j28dae" /* There were too many wrong codes. Try again in {minutes} minutes. */,
-            values: {
-              minutes,
-            },
+        ? i18n._("There were too many wrong codes. Try again in 1 minute.")
+        : i18n._("There were too many wrong codes. Try again in {minutes} minutes.", {
+            minutes,
           });
     }
     case "mfa_already_enabled":
-      return i18n._({
-        id: "m73Kww" /* Your account already has an authenticator app. Refresh the page. */,
-      });
+      return i18n._("Your account already has an authenticator app. Refresh the page.");
     case "code_required":
-      return i18n._({
-        id: "Dce2in" /* Confirm it's you with your passkey, a code from your authenticator app or a recovery code. */,
-      });
+      return i18n._(
+        "Confirm it's you with your passkey, a code from your authenticator app or a recovery code.",
+      );
     case "authenticator_code_required":
-      return i18n._({
-        id: "sacXeJ" /* Confirm it's you with your passkey or a code from your authenticator app. You can't turn o... */,
-      });
+      return i18n._(
+        "Confirm it's you with your passkey or a code from your authenticator app. You can't turn off 2FA with a recovery code.",
+      );
     case "authenticator_not_enabled":
-      return i18n._({
-        id: "xEuWX1" /* The authenticator app was already removed. Refresh the page. */,
-      });
+      return i18n._("The authenticator app was already removed. Refresh the page.");
     case "last_factor":
-      return i18n._({
-        id: "pB6f13" /* This is your only two-factor method. Add another one before you remove it. */,
-      });
+      return i18n._("This is your only two-factor method. Add another one before you remove it.");
     case "passkey_limit_reached":
-      return i18n._({
-        id: "ZR-0ef" /* You can have up to 10 passkeys. Remove one to add another. */,
-      });
+      return i18n._("You can have up to 10 passkeys. Remove one to add another.");
     case "passkey_unavailable_here":
-      return i18n._({
-        id: "BOjwFg" /* None of your passkeys work at this web address. Use another method. */,
-      });
+      return i18n._("None of your passkeys work at this web address. Use another method.");
     case "passkey_not_verified":
-      return i18n._({
-        id: "jJKrv7" /* That passkey didn't work. Try again, or use another method. */,
-      });
+      return i18n._("That passkey didn't work. Try again, or use another method.");
     case "passkey_already_registered":
-      return i18n._({
-        id: "AwEveD" /* This device or security key already has a passkey for your account. Use a different device... */,
-      });
+      return i18n._(
+        "This device or security key already has a passkey for your account. Use a different device or security key.",
+      );
     case "passkey_not_found":
-      return i18n._({
-        id: "juBu7K" /* This passkey was already removed. */,
-      });
+      return i18n._("This passkey was already removed.");
     case "invalid_passkey_name":
-      return i18n._({
-        id: "FLy73o" /* Enter a name, up to 64 characters. */,
-      });
+      return i18n._("Enter a name, up to 64 characters.");
     case "passkey_cancelled":
-      return i18n._({
-        id: "Nlk2T3" /* Your browser's passkey window was closed or timed out. Try again. */,
-      });
+      return i18n._("Your browser's passkey window was closed or timed out. Try again.");
     case "mfa_not_enabled":
-      return i18n._({
-        id: "e-wF4J" /* Two-factor authentication is off for your account. Refresh the page and set it up again. */,
-      });
+      return i18n._(
+        "Two-factor authentication is off for your account. Refresh the page and set it up again.",
+      );
     case "network_error":
-      return i18n._({
-        id: "I842-s" /* Couldn't reach TypingMind. Check your connection and try again. */,
-      });
+      return i18n._("Couldn't reach TypingMind. Check your connection and try again.");
     default:
       return (
-        json?.userMessage ||
-        i18n._({
-          id: "UFv3pa" /* Something went wrong on our side. Try again in a minute. */,
-        })
+        json?.userMessage || i18n._("Something went wrong on our side. Try again in a minute.")
       );
   }
 }
@@ -230,15 +192,10 @@ export function formatRecoveryCodesText({
   codes: any[];
 }) {
   return [
-    i18n._({
-      id: "H0yPRM" /* Recovery codes for {accountName} */,
-      values: {
-        accountName: entryName || "TypingMind",
-      },
+    i18n._("Recovery codes for {accountName}", {
+      accountName: entryName || "TypingMind",
     }),
-    i18n._({
-      id: "Be4zXU" /* Each code lets you log in once. */,
-    }),
+    i18n._("Each code lets you log in once."),
     "",
     ...codes,
     "",
@@ -308,8 +265,7 @@ export function MfaCodeForm({
     }
   }, [error]);
   return (
-    <Column
-      as="form"
+    <form
       data-element-id={formElementID}
       onSubmit={(event) => {
         event.preventDefault();
@@ -321,23 +277,23 @@ export function MfaCodeForm({
         }
       }}
       noValidate={true}
-      gap="2"
+      className="flex flex-col gap-2"
     >
       <FormLabel htmlFor={id}>
         {usesRecoveryCode ? (
-          <Trans id="K-6_le" /* Recovery code */ />
+          <Trans id="Recovery code" />
         ) : (
-          <Trans id="6fd56r" /* Code from your authenticator app */ />
+          <Trans id="Code from your authenticator app" />
         )}
       </FormLabel>
       {showHelp ? (
-        <MutedText id={helpID}>
+        <div className="text-sm text-slate-600 dark:text-slate-400" id={helpID}>
           {usesRecoveryCode ? (
-            <Trans id="qMF0D3" /* Enter one of your recovery codes. */ />
+            <Trans id="Enter one of your recovery codes." />
           ) : (
-            <Trans id="EoU6br" /* Enter the 6-digit code that the app shows now. */ />
+            <Trans id="Enter the 6-digit code that the app shows now." />
           )}
-        </MutedText>
+        </div>
       ) : null}
       <MfaCodeInput
         data-element-id="mfa-code-input"
@@ -363,15 +319,13 @@ export function MfaCodeForm({
         }
       />
       {canSwitchMethod || extraMethodAction ? (
-        <Column align="start">
+        <div className="flex flex-col items-start">
           {extraMethodAction}
           {canSwitchMethod ? (
             <TextLinkButton
               type="button"
               data-element-id="mfa-switch-method-button"
-              padding={extraMethodAction ? "y1" : undefined}
-              py={extraMethodAction ? undefined : "2.5"}
-              my={extraMethodAction ? undefined : "-2.5"}
+              className={`${extraMethodAction ? "py-1" : ""} ${extraMethodAction ? "" : "py-2.5"} ${extraMethodAction ? "" : "-my-2.5"}`}
               onClick={() => {
                 const nextMethod = usesRecoveryCode ? "totp" : "recovery_code";
                 setNextMethod(nextMethod);
@@ -381,23 +335,27 @@ export function MfaCodeForm({
               disabled={loading || disabled}
             >
               {usesRecoveryCode ? (
-                <Trans id="ThpfvJ" /* Use your authenticator app instead */ />
+                <Trans id="Use your authenticator app instead" />
               ) : (
-                <Trans id="8wYUzl" /* Use a recovery code instead */ />
+                <Trans id="Use a recovery code instead" />
               )}
             </TextLinkButton>
           ) : null}
-        </Column>
+        </div>
       ) : null}
       <div>
         {error ? (
-          <Row id={errorID} role="alert" align="start" gap="2" mt="2" surface="errorNotice">
+          <div
+            id={errorID}
+            role="alert"
+            className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+          >
             <InlineWarningIcon />
-            <Stack minZero grow>
+            <div className="min-w-0 flex-1">
               <div>{error}</div>
-              {errorAction ? <Stack mt="2">{errorAction}</Stack> : null}
-            </Stack>
-          </Row>
+              {errorAction ? <div className="mt-2">{errorAction}</div> : null}
+            </div>
+          </div>
         ) : null}
       </div>
       <SubmitButtonRow fullWidth={fullWidthSubmit}>
@@ -408,10 +366,7 @@ export function MfaCodeForm({
             onClick={onCancel}
             disabled={loading}
           >
-            {cancelLabel ||
-              translate({
-                id: "dEgA5A" /* Cancel */,
-              })}
+            {cancelLabel || translate("Cancel")}
           </ThemedButton>
         ) : null}
         <ThemedButton
@@ -419,8 +374,7 @@ export function MfaCodeForm({
           type="submit"
           theme={submitTheme}
           disabled={loading || disabled || !isCodeComplete}
-          fullWidth={fullWidthSubmit}
-          height={fullWidthSubmit ? "11" : undefined}
+          className={`${fullWidthSubmit ? "w-full" : ""} ${fullWidthSubmit ? "!h-11" : ""}`}
         >
           {loading ? <LoadingSpinner /> : null}
           {submitLabel}
@@ -429,18 +383,23 @@ export function MfaCodeForm({
           <ThemedButton
             data-element-id="mfa-cancel-button"
             theme="transparent"
-            fullWidth
-            height="11"
+            className="w-full !h-11"
             onClick={onCancel}
             disabled={loading}
           >
-            {cancelLabel ||
-              translate({
-                id: "dEgA5A" /* Cancel */,
-              })}
+            {cancelLabel || translate("Cancel")}
           </ThemedButton>
         ) : null}
       </SubmitButtonRow>
-    </Column>
+    </form>
+  );
+}
+
+function MfaCodeInput(props: ComponentProps<"input">) {
+  return (
+    <StyledTextInput
+      className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full font-mono text-base tracking-widest"
+      {...props}
+    />
   );
 }

@@ -1,65 +1,17 @@
+import { type ComponentProps, useEffect, useState } from "react";
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.tsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.tsx";
-import { useEffect, useState } from "react";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { DemoMessageBubble } from "./ui/DemoMessageBubble.tsx";
 import { DemoTextColumn } from "../../shared/ui/text/DemoTextColumn.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
 
-function UserPromptBubble(props: TextProps) {
+function AssistantLogo(props: ComponentProps<"span">) {
   return (
-    <InlineRow
-      gap="2"
-      padding="3"
-      fill="accent"
-      transition="all"
-      className="h-fit rounded-2xl"
+    <span
+      className="p-0.5 h-7 w-7 bg-white rounded-full overflow-hidden shrink-0 block"
       {...props}
     />
   );
-}
-
-function DemoUserAvatar(props: TextProps) {
-  return <Text box="7" overflowHidden rounded="full" noShrink block {...props} />;
-}
-
-function PromptSkeletonLine(props: TextProps) {
-  return <Text rounded="xl" transition="all" pulse className="h-2 bg-white/80" {...props} />;
-}
-
-function PromptSkeletonLineShort(props: TextProps) {
-  return <Text rounded="xl" transition="all" pulse className="h-2 bg-white/90" {...props} />;
-}
-
-function AssistantNameRow(props: TextProps) {
-  return (
-    <InlineRow gap="1" tone="slateStrong" align="start" scale="sm" weight="semibold" {...props} />
-  );
-}
-
-function AssistantLogo(props: TextProps) {
-  return (
-    <Text
-      padding="0.5"
-      box="7"
-      fill="white"
-      rounded="full"
-      extraClassName="overflow-hidden"
-      noShrink
-      block
-      {...props}
-    />
-  );
-}
-
-function ReplySkeletonLineFaint(props: TextProps) {
-  return <Text skeleton rounded="full" fill="inkFaint" className="h-2" {...props} />;
-}
-
-function ReplySkeletonLine(props: TextProps) {
-  return <Text skeleton rounded="full" fill="inkSoft" className="h-2" {...props} />;
 }
 
 export const AlternatingArrows = () => {
@@ -71,52 +23,44 @@ export const AlternatingArrows = () => {
     return () => clearInterval(intervalID);
   }, []);
   return (
-    <CenteredRow fullWidth fullHeight padding="6">
+    <div className="flex items-center justify-center w-full h-full p-6">
       <DemoTextColumn>
-        <UserPromptBubble w={side === "left" ? "2/3" : "1/2"}>
-          <DemoUserAvatar>
+        <span
+          className={`flex items-center gap-2 p-3 bg-blue-600 transition-all h-fit rounded-2xl ${side === "left" ? "w-2/3" : "w-1/2"}`}
+        >
+          <span className="h-7 w-7 overflow-hidden rounded-full shrink-0 block">
             <img
               loading="lazy"
               decoding="async"
               src="https://custom.typingmind.com/assets/testimonials/tonydinh.png"
             />
-          </DemoUserAvatar>
-          <DemoTextColumn gap="1">
-            <PromptSkeletonLine
-              w={side === "left" ? "2/3" : undefined}
-              fullWidth={!(side === "left")}
+          </span>
+          <span className="flex flex-col gap-1 w-full">
+            <span
+              className={`rounded-xl transition-all animate-pulse h-2 bg-white/80 ${side === "left" ? "w-2/3" : ""} ${!(side === "left") ? "w-full" : ""}`}
             />
-            <PromptSkeletonLineShort
-              fullWidth={side === "left"}
-              w={side === "left" ? undefined : "1/2"}
+            <span
+              className={`rounded-xl transition-all animate-pulse h-2 bg-white/90 ${side === "left" ? "w-full" : ""} ${side === "left" ? "" : "w-1/2"}`}
             />
-          </DemoTextColumn>
-        </UserPromptBubble>
-        <AssistantNameRow>
-          <Text
-            rounded="full"
-            padding="1"
-            transition="all"
-            fill={side === "left" ? "inkMid" : "white"}
-            pulse={side === "left"}
+          </span>
+        </span>
+        <span className="flex items-center gap-1 text-slate-900 text-start text-sm font-semibold">
+          <span
+            className={`rounded-full p-1 transition-all ${side === "left" ? "bg-slate-900/20" : "bg-white"} ${side === "left" ? "animate-pulse" : ""}`}
           >
-            <ChevronLeftIcon size="4" />
-          </Text>
+            <ChevronLeftIcon className="w-4 h-4" />
+          </span>
           <span>
             {side === "left" ? 1 : 2}
             {" / 2"}
           </span>
-          <Text
-            rounded="full"
-            padding="1"
-            transition="all"
-            fill={side === "right" ? "inkMid" : "white"}
-            pulse={side === "right"}
+          <span
+            className={`rounded-full p-1 transition-all ${side === "right" ? "bg-slate-900/20" : "bg-white"} ${side === "right" ? "animate-pulse" : ""}`}
           >
-            <ChevronRightIcon size="4" />
-          </Text>
-        </AssistantNameRow>
-        <DemoMessageBubble mt="2">
+            <ChevronRightIcon className="w-4 h-4" />
+          </span>
+        </span>
+        <DemoMessageBubble className="mt-2">
           <AssistantLogo>
             <img
               loading="lazy"
@@ -125,26 +69,19 @@ export const AlternatingArrows = () => {
               alt="Mistral"
             />
           </AssistantLogo>
-          <DemoTextColumn layout="start">
-            <ReplySkeletonLineFaint
-              w={side === "left" ? "2/3" : undefined}
-              fullWidth={!(side === "left")}
+          <DemoTextColumn className="text-start">
+            <span
+              className={`animate-pulse duration-500 transition-all rounded-full bg-slate-900/5 h-2 ${side === "left" ? "w-2/3" : ""} ${!(side === "left") ? "w-full" : ""}`}
             />
-            <ReplySkeletonLine
-              fullWidth={side === "left"}
-              w={side === "left" ? undefined : "1/2"}
+            <span
+              className={`animate-pulse duration-500 transition-all rounded-full bg-slate-900/10 h-2 ${side === "left" ? "w-full" : ""} ${side === "left" ? "" : "w-1/2"}`}
             />
-            <Text
-              skeleton
-              rounded="full"
-              fill="inkFaint"
-              h="2"
-              w={side === "left" ? "3/4" : undefined}
-              fullWidth={!(side === "left")}
+            <span
+              className={`animate-pulse duration-500 transition-all rounded-full bg-slate-900/5 h-2 ${side === "left" ? "w-3/4" : ""} ${!(side === "left") ? "w-full" : ""}`}
             />{" "}
           </DemoTextColumn>
         </DemoMessageBubble>
       </DemoTextColumn>
-    </CenteredRow>
+    </div>
   );
 };

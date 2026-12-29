@@ -1,26 +1,14 @@
 import { Trans } from "@lingui/react";
-import { useRef, useState } from "react";
+import { useRef, useState, type ComponentProps } from "react";
 import { ErrorCircleIcon } from "../../../shared/icons/libraryIcons.ts";
 import { IsHttpUrl } from "../../../shared/utils/IsHttpUrl.ts";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Anchor } from "../../../shared/ui/Anchor.tsx";
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
 
-function ImageAltText(props: TextProps) {
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
+
+function ImageAltText(props: ComponentProps<"span">) {
   return (
-    <Text
-      tone="white"
-      scale="sm"
-      block
-      padding="4"
-      position="absolute"
-      layer="10"
-      edges="all"
-      scroll="auto"
-      className="bg-black/90"
+    <span
+      className="text-white text-sm block p-4 absolute z-10 inset-0 overflow-auto bg-black/90"
       {...props}
     />
   );
@@ -29,37 +17,16 @@ function ImageAltText(props: TextProps) {
 function ImageAltTextToggleFrame(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="semibold"
-      transition="colors"
-      scale="xs"
-      padding="mini"
-      position="absolute"
-      tone="white"
-      layer="20"
-      edge="start2"
-      className="bg-gray-500/50 bottom-2 hover:bg-gray-500 active:bg-gray-600"
+      className="rounded-md font-semibold transition-colors text-xs px-2 py-1 absolute text-white z-20 start-2 bg-gray-500/50 bottom-2 hover:bg-gray-500 active:bg-gray-600"
       {...props}
     />
   );
 }
 
-function ImageOpenLink(props: TextProps) {
+function ImageOpenLink(props: ComponentProps<"a">) {
   return (
-    <Anchor
-      layout="row"
-      tone="captionGray"
-      scale="xs"
-      weight="medium"
-      gap="1"
-      rounded="md"
-      my="4"
-      px="4"
-      transition="colors"
-      align="center"
-      justify="center"
-      cursor="pointer"
-      className="py-8 bg-black/5 flex-wrap hover:bg-black/10 active:bg-black/20"
+    <a
+      className="flex items-center text-gray-500 text-xs font-medium gap-1 rounded-md my-4 px-4 transition-colors text-center justify-center cursor-pointer py-8 bg-black/5 flex-wrap hover:bg-black/10 active:bg-black/20"
       {...props}
     />
   );
@@ -70,7 +37,7 @@ export function ImageAltTextToggle({ ...rest }: ComponentProps<"img">) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [hasLoadFailed, setHasLoadFailed] = useState(false);
   return (
-    <Text block position="relative">
+    <span className="block relative">
       {rest.alt ? (
         <>
           {isAltTextShown ? <ImageAltText>{rest.alt}</ImageAltText> : null}
@@ -78,7 +45,7 @@ export function ImageAltTextToggle({ ...rest }: ComponentProps<"img">) {
             data-element-id="image-alt-text-toggle-button"
             onClick={() => setIsAltTextShown(!isAltTextShown)}
           >
-            <Trans id="u2HO_d" /* ALT */ />
+            <Trans id="ALT" />
           </ImageAltTextToggleFrame>
         </>
       ) : null}
@@ -91,7 +58,7 @@ export function ImageAltTextToggle({ ...rest }: ComponentProps<"img">) {
         >
           <ErrorCircleIcon className="w-4 h-4 text-red-500" />
           <span>
-            <Trans id="nL-HHD" /* Image failed to load */ />
+            <Trans id="Image failed to load" />
           </span>
         </ImageOpenLink>
       ) : (
@@ -104,6 +71,6 @@ export function ImageAltTextToggle({ ...rest }: ComponentProps<"img">) {
           {...rest}
         />
       )}
-    </Text>
+    </span>
   );
 }

@@ -1,16 +1,7 @@
-import { Heading } from "../Heading.tsx";
 import type { ComponentProps } from "react";
 
-export function ImportLoadingHeading(props: ComponentProps<typeof Heading>) {
+export function ImportLoadingHeading(props: ComponentProps<"h2">) {
   return (
-    <Heading
-      scale="lg"
-      align="center"
-      my="10"
-      layout="row"
-      extraClassName="justify-center"
-      gap="2"
-      {...props}
-    />
+    <h2 className="text-lg text-center my-10 flex items-center justify-center gap-2" {...props} />
   );
 }

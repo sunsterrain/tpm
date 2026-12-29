@@ -1,6 +1,6 @@
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { getResponseError } from "../../services/api/responseError.ts";
-import { useState } from "react";
+import { useState, type MouseEventHandler } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { JsonFileIcon, CloudIcon } from "../../shared/icons/libraryIcons.ts";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.tsx";
@@ -9,14 +9,10 @@ import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { JsonExportView } from "../chat/conversation/JsonExportView.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { BoldCenteredError } from "../../shared/ui/layout/BoldCenteredError.tsx";
 import type { Plugin } from "../../shared/types";
-import type { MouseEventHandler } from "react";
 
 function PluginJsonExport({ plugin }: { plugin: Plugin }) {
   const getRestJSON = () => {
@@ -26,7 +22,7 @@ function PluginJsonExport({ plugin }: { plugin: Plugin }) {
   if (plugin) {
     return (
       <JsonExportView
-        title={<Trans id="zTGSja" /* Here is your plugin in JSON: */ />}
+        title={<Trans id="Here is your plugin in JSON:" />}
         elementIdPrefix="plugins-share-json"
         getText={getRestJSON}
         fileName={`plugin-${plugin.uuid}.json`}
@@ -91,14 +87,14 @@ export function SharePluginPanel({
   };
   return (
     <div>
-      <DialogHeading>
+      <h2 className="text-center text-xl font-semibold">
         <Trans
-          id="_9EVpH"
-          /* Share Plugin: {0} */ values={{
+          id="Share Plugin: {0}"
+          values={{
             0: plugin?.title,
           }}
         />
-      </DialogHeading>
+      </h2>
       {link ? (
         <PublicShareLinkPanel
           onOpenManageSharedLinks={onOpenManageSharedLinks}
@@ -111,46 +107,46 @@ export function SharePluginPanel({
       ) : (
         <div>
           {needsUpgrade ? (
-            <Stack mt="2">
+            <div className="mt-2">
               <FeatureUpgradeNotice />
-            </Stack>
+            </div>
           ) : (
-            <Stack textSize="lg" weight="semibold" textAlign="center">
-              <Trans id="2_52pb" /* How do you want to share this plugin? */ />
-            </Stack>
+            <div className="text-lg font-semibold text-center">
+              <Trans id="How do you want to share this plugin?" />
+            </div>
           )}
-          <Stack my="4">
-            <ResponsiveGrid columns={2} gap={4} align="center">
-              <Row justify="end">
+          <div className="my-4">
+            <div className="grid grid-cols-2 gap-4 items-center">
+              <div className="flex items-center justify-end">
                 <ActionButton
                   icon={<CloudIcon className="h-5 w-5" />}
                   data-element-id="plugins-share-link-button"
                   disabled={isSharingLink || needsUpgrade}
                   onClick={createShareLink}
-                  gap="space1"
+                  className="space-x-1"
                 >
-                  <Trans id="WNypG5" /* Secret Link */ />
+                  <Trans id="Secret Link" />
                 </ActionButton>
-              </Row>
-              <div>
-                <Trans id="xGQeda" /* This plugin can be installed by anyone who has the link. */ />
               </div>
-              <Row justify="end">
+              <div>
+                <Trans id="This plugin can be installed by anyone who has the link." />
+              </div>
+              <div className="flex items-center justify-end">
                 <ActionButton
                   icon={<JsonFileIcon className="h-5 w-5" />}
                   data-element-id="plugins-share-json-button"
                   disabled={isSharingLink || needsUpgrade}
                   onClick={() => setIsSharingJSON(true)}
-                  gap="space1"
+                  className="space-x-1"
                 >
-                  <Trans id="B2Zb_F" /* JSON */ />
+                  <Trans id="JSON" />
                 </ActionButton>
-              </Row>
-              <div>
-                <Trans id="nntTLt" /* Share & download as a JSON file */ />
               </div>
-            </ResponsiveGrid>
-          </Stack>
+              <div>
+                <Trans id={"Share & download as a JSON file"} />
+              </div>
+            </div>
+          </div>
         </div>
       )}
       {errorMessage ? <BoldCenteredError>{errorMessage}</BoldCenteredError> : null}

@@ -1,9 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { Trans } from "@lingui/react";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { LanguageButton } from "../settings/LanguageButton.tsx";
 import { DarkModeButton } from "../settings/DarkModeButton.tsx";
@@ -11,10 +7,10 @@ import type { HostConfig } from "../../shared/types";
 
 export function UserPanelLinks({ hostConfig }: { hostConfig: HostConfig }) {
   return (
-    <Stack padding="4">
-      <SplitRow gap="2">
-        <Box textSize="fine" leading="4">
-          <Stack tone="whiteFaint" weight="normal" textAlign="start">
+    <div className="p-4">
+      <div className="flex justify-between items-center gap-2">
+        <div className="text-[11px] leading-4">
+          <div className="text-white/50 font-normal text-start">
             {hostConfig.hosted ? (
               hostConfig.brand
             ) : (
@@ -27,152 +23,151 @@ export function UserPanelLinks({ hostConfig }: { hostConfig: HostConfig }) {
             {hostConfig.hosted ? null : (
               <>
                 {" | "}
-                <TextLink
+                <a
                   data-element-id="user-panel-contact-link"
-                  variant="hoverUnderline"
-                  className="font-normal"
+                  className="hover:underline font-normal"
                   href="/contact"
                   target="_blank"
                 >
-                  <Trans id="jfC_xh" /* Contact */ />
-                </TextLink>
+                  <Trans id="Contact" />
+                </a>
               </>
             )}
-          </Stack>
+          </div>
           {hostConfig.hosted ? (
-            <Box tone="whiteFaint">
-              <TextLink
+            <div className="text-white/50">
+              <a
                 data-element-id="user-panel-privacy-link"
-                variant="hoverUnderline"
+                className="hover:underline"
                 href={hostConfig?.links?.privacy || "#"}
                 target="_blank"
               >
-                <Trans id="rjGI_Q" /* Privacy */ />
-              </TextLink>
+                <Trans id="Privacy" />
+              </a>
               {" | "}
-              <TextLink
+              <a
                 data-element-id="user-panel-terms-link"
-                variant="hoverUnderline"
+                className="hover:underline"
                 href={hostConfig?.links?.terms || "#"}
                 target="_blank"
               >
-                <Trans id="4Y5H-g" /* Terms */ />
-              </TextLink>
+                <Trans id="Terms" />
+              </a>
               {hostConfig?.links?.faqs ? (
                 <>
                   {" | "}
-                  <TextLink
+                  <a
                     data-element-id="user-panel-faqs-link"
-                    variant="hoverUnderline"
+                    className="hover:underline"
                     href={hostConfig?.links?.faqs || "#"}
                     target="_blank"
                   >
-                    <Trans id="aJ4pMe" /* FAQs */ />
-                  </TextLink>
+                    <Trans id="FAQs" />
+                  </a>
                 </>
               ) : null}
               {hostConfig?.links?.docs ? (
                 <>
                   {" | "}
-                  <TextLink
+                  <a
                     data-element-id="user-panel-docs-link"
-                    variant="hoverUnderline"
+                    className="hover:underline"
                     href={hostConfig?.links?.docs || "#"}
                     target="_blank"
                   >
-                    <Trans id="TbjyhA" /* Docs */ />
-                  </TextLink>
+                    <Trans id="Docs" />
+                  </a>
                 </>
               ) : null}
               {hostConfig?.links?.contact ? (
                 <>
                   {" | "}
-                  <TextLink
+                  <a
                     data-element-id="user-panel-contact-link"
-                    variant="hoverUnderline"
+                    className="hover:underline"
                     href={hostConfig?.links?.contact || "#"}
                     target="_blank"
                   >
-                    <Trans id="jfC_xh" /* Contact */ />
-                  </TextLink>
+                    <Trans id="Contact" />
+                  </a>
                 </>
               ) : null}
               {hostConfig?.links?.about ? (
                 <>
                   {" | "}
-                  <TextLink
+                  <a
                     data-element-id="user-panel-about-link"
-                    variant="hoverUnderline"
+                    className="hover:underline"
                     href={hostConfig?.links?.about || "#"}
                     target="_blank"
                   >
-                    <Trans id="uyJsf6" /* About */ />
-                  </TextLink>
+                    <Trans id="About" />
+                  </a>
                 </>
               ) : null}
               {hostConfig.managed ? (
                 hostConfig?.links?.admin === false ? null : (
                   <>
                     {" | "}
-                    <TextLink
+                    <a
                       data-element-id="user-panel-admin-link"
-                      variant="hoverUnderline"
+                      className="hover:underline"
                       href="/admin"
                       target="_blank"
                     >
-                      <Trans id="U3pytU" /* Admin */ />
-                    </TextLink>
+                      <Trans id="Admin" />
+                    </a>
                   </>
                 )
               ) : null}
-            </Box>
+            </div>
           ) : (
-            <Stack tone="whiteFaint" textAlign="start" weight="normal">
-              <TextLink
+            <div className="text-white/50 text-start font-normal">
+              <a
                 data-element-id="user-panel-privacy-link"
-                variant="hoverUnderline"
+                className="hover:underline"
                 href="/privacy"
                 target="_blank"
               >
-                <Trans id="rjGI_Q" /* Privacy */ />
-              </TextLink>
+                <Trans id="Privacy" />
+              </a>
               {" | "}
-              <TextLink
+              <a
                 data-element-id="user-panel-terms-link"
-                variant="hoverUnderline"
+                className="hover:underline"
                 href="/terms"
                 target="_blank"
               >
-                <Trans id="4Y5H-g" /* Terms */ />
-              </TextLink>
+                <Trans id="Terms" />
+              </a>
               {" | "}
-              <TextLink
+              <a
                 data-element-id="user-panel-faqs-link"
-                variant="hoverUnderline"
+                className="hover:underline"
                 href="/faqs"
                 target="_blank"
               >
-                <Trans id="aJ4pMe" /* FAQs */ />
-              </TextLink>
+                <Trans id="FAQs" />
+              </a>
               {" | "}
-              <TextLink
+              <a
                 data-element-id="user-panel-docs-link"
-                variant="hoverUnderline"
+                className="hover:underline"
                 href="https://docs.typingmind.com"
                 target="_blank"
               >
-                <Trans id="TbjyhA" /* Docs */ />
-              </TextLink>
-            </Stack>
+                <Trans id="Docs" />
+              </a>
+            </div>
           )}
-        </Box>
-        <CenteredRow gap="2">
+        </div>
+        <div className="flex items-center justify-center gap-2">
           {isChatFeatureEnabled("changeUILanguage", hostConfig.chatFeatures) ? (
             <LanguageButton />
           ) : null}
           <DarkModeButton />
-        </CenteredRow>
-      </SplitRow>
-    </Stack>
+        </div>
+      </div>
+    </div>
   );
 }

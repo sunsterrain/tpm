@@ -17,10 +17,9 @@ import {
 import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { Box } from "../../shared/ui/Box.tsx";
 
 export function UpgradeLicenseButton() {
-  const { i18n, _ }: any = useLingui();
+  const { i18n, _: translate }: any = useLingui();
   const [licenseKey] = useLicenseKey("");
   const [isStartingUpgrade, setIsStartingUpgrade] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -54,9 +53,9 @@ export function UpgradeLicenseButton() {
           eventCallback: function (event: any) {
             if (event.name === "checkout.completed") {
               window.alert(
-                _({
-                  id: "AuQKQz" /* Thank you for upgrading! The Premium plan will be applied to your current license key with... */,
-                }),
+                translate(
+                  "Thank you for upgrading! The Premium plan will be applied to your current license key within a few minutes. Refresh the app to see your new plan. If you have any questions, please contact support@typingmind.com",
+                ),
               );
             }
           },
@@ -64,12 +63,12 @@ export function UpgradeLicenseButton() {
         if (!isOwnAppUrl(window.location.origin)) {
           const normalizedIndividualAppUrl = getNormalizedIndividualAppUrl();
           window.alert(
-            _({
-              id: "KSJ7kd" /* Checkout can only be opened from the official website. Please visit {appOrigin} to upgrade... */,
-              values: {
+            translate(
+              "Checkout can only be opened from the official website. Please visit {appOrigin} to upgrade your license.",
+              {
                 appOrigin: normalizedIndividualAppUrl,
               },
-            }),
+            ),
           );
           setIsStartingUpgrade(false);
           return;
@@ -117,18 +116,14 @@ export function UpgradeLicenseButton() {
         data-element-id="upgrade-license-button"
         onClick={startLicenseUpgrade}
         disabled={isStartingUpgrade}
-        text="sm"
+        className="!text-sm"
       >
         <span>
-          <Trans id="XZFk-E" /* Upgrade to Premium */ />
+          <Trans id="Upgrade to Premium" />
         </span>
-        {isStartingUpgrade ? <LoadingSpinner /> : <ArrowRightIcon size="4" />}
+        {isStartingUpgrade ? <LoadingSpinner /> : <ArrowRightIcon className="w-4 h-4" />}
       </ThemedButton>
-      {errorMessage && (
-        <Box tone="danger" textSize="sm">
-          {errorMessage}
-        </Box>
-      )}
+      {errorMessage && <div className="text-red-600 dark:text-red-400 text-sm">{errorMessage}</div>}
     </div>
   );
 }

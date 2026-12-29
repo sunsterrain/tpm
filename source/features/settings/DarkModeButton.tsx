@@ -2,23 +2,12 @@ import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useTheme } from "../../application/useTheme.ts";
 import { MoonIcon, SunFlatIcon, SystemThemeIcon } from "../../shared/icons/libraryIcons.ts";
 import { i18n } from "@lingui/core";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function DarkModeButtonFrame(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      layout="rowCenter"
-      transition="all"
-      scale="xs"
-      padding="mini"
-      cursor="default"
-      tone="white"
-      fill="whiteGlassStrong"
-      group
-      spaceX="2"
-      className="hover:bg-white/40"
+      className="rounded-md flex items-center justify-center transition-all text-xs px-2 py-1 cursor-default text-white bg-white/20 group space-x-2 hover:bg-white/40"
       {...props}
     />
   );
@@ -26,38 +15,11 @@ function DarkModeButtonFrame(props: ButtonProps) {
 
 function ThemeModeIcon({ themeMode }: { themeMode: string }) {
   if (themeMode === "dark")
-    return (
-      <MoonIcon
-        {...tooltip(
-          i18n._({
-            id: "WhnWdJ" /* Theme: Dark Mode */,
-          }),
-        )}
-        className="h-4 w-4"
-      />
-    );
+    return <MoonIcon {...tooltip(i18n._("Theme: Dark Mode"))} className="h-4 w-4" />;
   if (themeMode === "light")
-    return (
-      <SunFlatIcon
-        {...tooltip(
-          i18n._({
-            id: "yTmIDf" /* Theme: Light Mode */,
-          }),
-        )}
-        className="w-4 h-4"
-      />
-    );
+    return <SunFlatIcon {...tooltip(i18n._("Theme: Light Mode"))} className="w-4 h-4" />;
   if (themeMode === "system")
-    return (
-      <SystemThemeIcon
-        {...tooltip(
-          i18n._({
-            id: "ide_cZ" /* Theme: System Setting */,
-          }),
-        )}
-        className="w-4 h-4"
-      />
-    );
+    return <SystemThemeIcon {...tooltip(i18n._("Theme: System Setting"))} className="w-4 h-4" />;
   return null;
 }
 

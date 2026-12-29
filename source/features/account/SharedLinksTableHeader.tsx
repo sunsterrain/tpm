@@ -1,9 +1,10 @@
+import { SortIndicator } from "./ui/SortIndicator.tsx";
 import { RelativePaddedHeaderCell } from "../../shared/ui/common/RelativePaddedHeaderCell.tsx";
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.tsx";
 import { SemiboldHeaderCell } from "./ui/SemiboldHeaderCell.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
 import { Trans } from "@lingui/react";
-import { HeaderSortIndicator } from "./ui/HeaderSortIndicator.tsx";
+
 import { RelativeHeaderCell } from "../../shared/ui/common/RelativeHeaderCell.tsx";
 import type { ReactNode } from "react";
 
@@ -29,12 +30,12 @@ function SortableHeaderCell({
       <Button
         data-element-id={elementId}
         type="button"
-        layout="inlineRow"
-        gap="2"
+        className="inline-flex items-center gap-2"
         onClick={() => onSortChange(sortKey)}
       >
         {label}
-        <HeaderSortIndicator
+        <SortIndicator
+          className="ms-2 flex-none rounded"
           active={sort.sortBy === sortKey && sort.order}
           inactiveClassName={inactiveClassName}
           ascending={sort.order === "asc"}
@@ -66,7 +67,7 @@ export function SharedLinksTableHeader({
           <CheckboxField
             data-element-id="shared-links-select-all-checkbox"
             type="checkbox"
-            centered
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
             checked={selectedCount === links.length}
             onChange={(event) => {
               selectAll(event.target.checked);
@@ -76,7 +77,7 @@ export function SharedLinksTableHeader({
         <SortableHeaderCell
           elementId="shared-links-sort-title-button"
           sortKey="title"
-          label={<Trans id="MHrjPM" /* Title */ />}
+          label={<Trans id="Title" />}
           inactiveClassName="invisible"
           sort={sort}
           onSortChange={changeSort}
@@ -84,7 +85,7 @@ export function SharedLinksTableHeader({
         <SortableHeaderCell
           elementId="shared-links-sort-date-button"
           sortKey="createdAt"
-          label={<Trans id="4DIWvs" /* Shared At */ />}
+          label={<Trans id="Shared At" />}
           inactiveClassName="invisible text-gray-500"
           sort={sort}
           onSortChange={changeSort}

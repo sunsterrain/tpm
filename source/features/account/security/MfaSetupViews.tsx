@@ -57,7 +57,7 @@ export function MfaSetupViews({
             finishSetup({
               codes: recoveryCodes,
               name: entryName,
-              message: translate({ id: "EkBBhW" /* Authenticator app added. */ }),
+              message: translate("Authenticator app added."),
             })
           }
         />
@@ -73,7 +73,7 @@ export function MfaSetupViews({
           onAdded={({ recoveryCodes }) =>
             finishSetup({
               codes: recoveryCodes,
-              message: translate({ id: "vX10em" /* Passkey added. */ }),
+              message: translate("Passkey added."),
             })
           }
         />
@@ -95,9 +95,7 @@ export function MfaSetupViews({
               return;
             }
             showOverviewWithMessage({
-              message: translate({
-                id: "vX10em" /* Passkey added. */,
-              }),
+              message: translate("Passkey added."),
             });
           }}
         />

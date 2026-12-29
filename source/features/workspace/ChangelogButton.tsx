@@ -1,3 +1,7 @@
+import { type PopoverTriggerProps, PopoverTrigger } from "../../shared/ui/PopoverTrigger.tsx";
+import { type PopoverCardProps, PopoverCard } from "../../shared/ui/PopoverCard.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LAST_VERSION_DATE_KEY } from "./changelogConstants.ts";
 import { CHANGELOG_URL } from "./changelogFeed.ts";
@@ -14,15 +18,9 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { CenteredPopover } from "./ui/CenteredPopover.tsx";
 import { PingRing } from "../../shared/ui/text/PingRing.tsx";
-import {
-  ChangelogDot,
-  ChangelogDotFrame,
-  WorkspaceChangelogButton,
-  WorkspaceChangelogPanel,
-} from "./ChangelogButtonElements.tsx";
 
 function useNewVersionAvailable(vercelGitSHA: any) {
   const [isStale, setIsStale] = useState(false);
@@ -147,12 +145,8 @@ export function ChangelogButton({
   });
   if (!showChangelog && !newVersionAvailable) return null;
   const label = newVersionAvailable
-    ? CoreI18n._({
-        id: "XXMPw3" /* New update available! */,
-      })
-    : CoreI18n._({
-        id: "3ePd3I" /* What's new */,
-      });
+    ? CoreI18n._("New update available!")
+    : CoreI18n._("What's new");
   const beforeEnter = showChangelog ? loadUpdates : undefined;
   return (
     <CenteredPopover>
@@ -167,12 +161,12 @@ export function ChangelogButton({
             open={open}
             alwaysDark={resolvedSidebarTheme === "always-dark"}
           >
-            <RocketIcon size="18px" noShrink />
+            <RocketIcon className="w-[18px] h-[18px] shrink-0" />
             {newVersionAvailable ? (
-              <ChangelogDotFrame>
+              <span className="h-2 w-2 flex absolute bottom-1.5 end-1.5">
                 <PingRing className="bg-blue-500 motion-reduce:animate-none" />
-                <ChangelogDot />
-              </ChangelogDotFrame>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
+              </span>
             ) : null}
           </WorkspaceChangelogButton>
           <Transition
@@ -188,8 +182,7 @@ export function ChangelogButton({
             <WorkspaceChangelogPanel
               data-element-id="workspace-changelog-panel"
               anchor={isWideViewport() ? "right end" : "top end"}
-              w="calc(100vw-16px)"
-              wSm="380px"
+              className="w-[calc(100vw-16px)] sm:w-[380px]"
               small={small}
             >
               {showChangelog ? (
@@ -202,14 +195,57 @@ export function ChangelogButton({
                   newVersionAvailable={newVersionAvailable}
                 />
               ) : (
-                <Stack padding="1.5">
+                <div className="p-1.5">
                   <NewVersionAlert />
-                </Stack>
+                </div>
               )}
             </WorkspaceChangelogPanel>
           </Transition>
         </>
       )}
     </CenteredPopover>
+  );
+}
+
+function getColors({ open, alwaysDark }: { open: boolean; alwaysDark: boolean }) {
+  if (alwaysDark) {
+    return open ? "text-white bg-white/20" : "text-white/70 sm:hover:bg-white/20";
+  }
+  return open
+    ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
+    : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20";
+}
+
+type WorkspaceChangelogButtonProps = Omit<PopoverTriggerProps, "open" | "alwaysDark"> & {
+  open: boolean;
+  alwaysDark: boolean;
+};
+
+function WorkspaceChangelogButton({ open, alwaysDark, ...props }: WorkspaceChangelogButtonProps) {
+  return (
+    <PopoverTrigger
+      className={joinClassNames(
+        "flex items-center justify-center h-9 w-9 rounded-[10px] transition-colors cursor-default shrink-0 relative focus:outline-0",
+        getColors({ open, alwaysDark }),
+      )}
+      {...props}
+    />
+  );
+}
+
+function WorkspaceChangelogPanel({
+  small,
+  ...props
+}: Omit<PopoverCardProps, "small"> & { small: boolean }) {
+  return (
+    <PopoverCard
+      surface="popup"
+      {...props}
+      className={joinClassNames(
+        "flex flex-col rounded-2xl z-[70] [--anchor-gap:20px] [--anchor-padding:8px]",
+        small ? "md:[--anchor-gap:15px]" : "md:[--anchor-gap:25px]",
+        props.className,
+      )}
+    />
   );
 }

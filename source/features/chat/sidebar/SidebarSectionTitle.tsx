@@ -1,16 +1,15 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps, ElementType } from "react";
 
 /** Heading of a sidebar section; white when the sidebar is `alwaysDark`. */
 export function SidebarSectionTitle({
   alwaysDark,
+  as: Tag = "span",
+  className,
   ...props
-}: Omit<TextProps, "alwaysDark"> & { alwaysDark: boolean }) {
+}: Omit<ComponentProps<"span"> & { as?: ElementType }, "alwaysDark"> & { alwaysDark: boolean }) {
   return (
-    <Text
-      weight="semibold"
-      px="2"
-      className={alwaysDark ? "text-white" : "dark:text-slate-300 text-slate-900"}
+    <Tag
+      className={`font-semibold px-2 ${alwaysDark ? "text-white" : "dark:text-slate-300 text-slate-900"} ${className ?? ""}`}
       {...props}
     />
   );

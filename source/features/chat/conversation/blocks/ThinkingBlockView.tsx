@@ -1,39 +1,15 @@
-import { Box } from "../../../../shared/ui/Box.tsx";
+import { type ComponentProps, type Key, type ReactNode, useRef, useState } from "react";
 import { ChevronDownIcon } from "../../../../shared/icons/ChevronDownIcon.tsx";
-import { useRef, useState } from "react";
 import { getMessageText } from "../messageText.ts";
 import { Trans } from "@lingui/react";
-import { Text } from "../../../../shared/ui/Text.tsx";
+
 import { ThinkingSummary } from "../../ui/ThinkingSummary.tsx";
 import { Button } from "../../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../../shared/ui/Button.tsx";
-import type { StackProps } from "../../../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../../../shared/ui/Text.tsx";
-import type { Key, ReactNode } from "react";
 
-function ThinkingText(props: StackProps) {
-  return <Box tone="body" position="relative" ps="4" italic sideLine="startThick" {...props} />;
-}
-
-function ThinkingBlockCollapseButton(props: ButtonProps) {
+function ThinkingSideLine(props: ComponentProps<"span">) {
   return (
-    <Button
-      cursor="pointer"
-      position="absolute"
-      edges="row"
-      className="group/thinking-border -start-2.5 w-4"
-      {...props}
-    />
-  );
-}
-
-function ThinkingSideLine(props: TextProps) {
-  return (
-    <Text
-      position="absolute"
-      edges="row"
-      transition="colors"
-      className="start-2 w-0.5 group-hover/thinking-border:bg-gray-400 dark:group-hover/thinking-border:bg-gray-500"
+    <span
+      className="absolute inset-y-0 transition-colors start-2 w-0.5 group-hover/thinking-border:bg-gray-400 dark:group-hover/thinking-border:bg-gray-500"
       {...props}
     />
   );
@@ -54,16 +30,13 @@ export function ThinkingBlockView({
   renderTextContent,
 }: ThinkingBlockViewProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const detailsRef = useRef<HTMLElement | null>(null);
+  const detailsRef = useRef<HTMLDetailsElement | null>(null);
   return (
-    <Box
-      as="details"
+    <details
       ref={detailsRef}
       open={isOpen}
       data-element-id="thinking-block"
-      tone="strong"
-      mb="4"
-      className="scroll-mt-32"
+      className="text-slate-900 dark:text-white mb-4 scroll-mt-32"
     >
       <ThinkingSummary
         data-element-id="thinking-block-toggle-button"
@@ -71,30 +44,31 @@ export function ThinkingBlockView({
           event.preventDefault();
           setIsOpen((previousIsOpen) => !previousIsOpen);
         }}
-        scale="sm"
+        className="text-sm"
       >
-        <Text underlineOnHover layout="rowStart" gap="2">
+        <span className="hover:underline flex items-center justify-start gap-2">
           {durationSeconds ? (
             <span>
               <Trans
-                id="p-qZe4"
-                /* Thought for {durationSeconds} seconds */ values={{
+                id="{durationSeconds, plural, one {Thought for # second} other {Thought for # seconds}}"
+                values={{
                   durationSeconds,
                 }}
               />
             </span>
           ) : (
             <span>
-              <Trans id="cDuld0" /* Thought for a while */ />
+              <Trans id="Thought for a while" />
             </span>
           )}
-        </Text>
-        <Text transition="transform" rotate={isOpen ? "0" : "-90"} className="transform">
-          <ChevronDownIcon size="4" />
-        </Text>
+        </span>
+        <span className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}>
+          <ChevronDownIcon className="w-4 h-4" />
+        </span>
       </ThinkingSummary>
-      <ThinkingText>
-        <ThinkingBlockCollapseButton
+      <div className="text-slate-600 dark:text-slate-400 relative ps-4 italic border-s-2">
+        <Button
+          className="cursor-pointer absolute inset-y-0 group/thinking-border -start-2.5 w-4"
           data-element-id="thinking-block-collapse-button"
           type="button"
           tabIndex={-1}
@@ -109,9 +83,9 @@ export function ThinkingBlockView({
           }}
         >
           <ThinkingSideLine />
-        </ThinkingBlockCollapseButton>
+        </Button>
         {renderTextContent(getMessageText(content))}
-      </ThinkingText>
-    </Box>
+      </div>
+    </details>
   );
 }

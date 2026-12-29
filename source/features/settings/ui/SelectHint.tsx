@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function SelectHint(props: StackProps) {
-  return <Stack mt="1" tone="soft" textSize="xs" fullWidth {...props} />;
+export function SelectHint(props: ComponentProps<"div">) {
+  return <div className="mt-1 text-slate-500 dark:text-slate-400 text-xs w-full" {...props} />;
 }

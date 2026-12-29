@@ -1,9 +1,9 @@
 import type { Model } from "../../shared/types";
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { SortAZSection } from "./ModelListElements.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SortDescendingIcon } from "../../shared/icons/SortDescendingIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -25,7 +25,7 @@ export function ModelSortButtons({
 }: ModelSortButtonsProps) {
   const { _: translate } = useLingui();
   return (
-    <SortAZSection>
+    <div className="flex items-stretch justify-end gap-2">
       <ThemedButton
         data-element-id="models-list-sort-by-name-button"
         onClick={() => {
@@ -44,10 +44,10 @@ export function ModelSortButtons({
         theme="light-slate"
         className="me-auto"
       >
-        <SortDescendingIcon size="5" noShrink />
-        <Text nowrap>
-          <Trans id="1_ytlt" /* Sort A–Z */ />
-        </Text>
+        <SortDescendingIcon className="w-5 h-5 shrink-0" />
+        <span className="whitespace-nowrap">
+          <Trans id="Sort A–Z" />
+        </span>
       </ThemedButton>
       <ConfirmationButton
         data-element-id="models-list-sort-reset-button"
@@ -55,27 +55,14 @@ export function ModelSortButtons({
           setOpenedModelOrder(null);
           setShowHandle(false);
         }}
-        hoverFill="redPressed"
-        rounded="xl"
-        weight="semibold"
-        padding="wide"
-        antialiased
-        tone="white"
-        fill="redStrong"
-        h="10"
+        className="hover:bg-red-600/80 active:bg-red-600/75 rounded-xl font-semibold px-4 antialiased text-white bg-red-600 h-10"
         confirmText={() => (
-          <span
-            {...tooltip(
-              translate({
-                id: "GdhD7H" /* Click again to confirm */,
-              }),
-            )}
-          >
-            <Trans id="Aqw8Kb" /* Sure? */ />
+          <span {...tooltip(translate("Click again to confirm"))}>
+            <Trans id="Sure?" />
           </span>
         )}
       >
-        <Trans id="dEgA5A" /* Cancel */ />
+        <Trans id="Cancel" />
       </ConfirmationButton>
       <ThemedButton
         data-element-id="models-list-sort-save-button"
@@ -89,8 +76,8 @@ export function ModelSortButtons({
         theme="slate"
         size="size10"
       >
-        <Trans id="DPfwMq" /* Done */ />
+        <Trans id="Done" />
       </ThemedButton>
-    </SortAZSection>
+    </div>
   );
 }

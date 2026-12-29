@@ -3,8 +3,7 @@ import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.tsx"
 import { PluginIcon } from "../plugins/PluginIcon.tsx";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import type {
   READ_KB_DOCUMENT_PLUGIN,
   SEARCH_KB_PLUGIN,
@@ -45,41 +44,33 @@ export function AssignedPluginBadge({
   tooltipID,
 }: AssignedPluginBadgeProps) {
   return (
-    <Box
-      tone={available ? "strong" : "danger"}
-      layout="row"
-      align="center"
-      gap="1"
-      textSize="xs"
-      weight="semibold"
-      antialiased
+    <div
+      className={`flex items-center gap-1 text-xs font-semibold antialiased ${available ? "text-slate-900 dark:text-white" : "text-red-600 dark:text-red-400"}`}
       data-tooltip-id={tooltipID}
       tabIndex={available ? undefined : 0}
     >
       {available ? (
-        <Text layout="row" box="4" justify="center">
+        <span className="flex items-center h-4 w-4 justify-center">
           <PluginIcon plugin={assignedPlugin} />
-        </Text>
+        </span>
       ) : (
-        <WarningTriangleIcon size="4" />
+        <WarningTriangleIcon className="w-4 h-4" />
       )}
       <span>{label}</span>
       {available ? null : (
         <Tooltip id={tooltipID} place="top">
           {unsupportedModelNames ? (
             <Trans
-              id="BUA20-"
-              /* {unsupportedModelNames} can't use this plugin. */ values={{
+              id="{unsupportedModelNames} can't use this plugin."
+              values={{
                 unsupportedModelNames,
               }}
             />
           ) : (
-            <Trans
-              id="4AaI7a" /* This plugin is assigned to the AI agent but could not be used. Please check if you have in... */
-            />
+            <Trans id="This plugin is assigned to the AI agent but could not be used. Please check if you have installed the plugin and make sure you are using a model with plugins support." />
           )}
         </Tooltip>
       )}
-    </Box>
+    </div>
   );
 }

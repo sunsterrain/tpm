@@ -9,24 +9,17 @@ import { getPluginIconUrl } from "./pluginsHelpers.ts";
 import McpIntegrationCatalog from "./catalog/McpIntegrationCatalog.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEventHandler } from "react";
 import { McpConnectionForm } from "./McpConnectionForm.tsx";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
-import { Column } from "../../shared/ui/Column.tsx";
-
-import { Text } from "../../shared/ui/Text.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
 import { EmptyStateText } from "./ui/EmptyStateText.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { ScrollingListColumn } from "./ui/ScrollingListColumn.tsx";
+
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.tsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.tsx";
 
 import { StoreTitleRow } from "./ui/StoreTitleRow.tsx";
 import type { McpStoreServer, Plugin } from "../../shared/types";
-import type { MouseEventHandler } from "react";
 
 interface McpStoreProps {
   onAddConnections: (
@@ -109,12 +102,7 @@ export function McpStore({
       );
     } catch (error: any) {
       console.error("Error creating MCP connection:", error);
-      toast.error(
-        error.message ||
-          translate({
-            id: "G1kxnu" /* Failed to create MCP connection */,
-          }),
-      );
+      toast.error(error.message || translate("Failed to create MCP connection"));
     }
     setIsAddingConnection(false);
   };
@@ -127,7 +115,7 @@ export function McpStore({
     visibleServerURLs.length > 0 && visibleServerURLs.every((item) => selectedTools.includes(item));
   if (isCreatingConnection)
     return (
-      <Column fullHeight minHeightZero>
+      <div className="flex flex-col h-full min-h-0">
         <StoreSectionHeader leading={headerLeading} />
         <StoreTitleRow>
           <LinkButton
@@ -137,14 +125,14 @@ export function McpStore({
             }}
             variant="linkMuted"
           >
-            <Trans id="-45XiS" /* MCPs */ />
+            <Trans id="MCPs" />
           </LinkButton>
-          <Text tone="body">/</Text>
-          <Paragraph tone="strong" weight="semibold">
-            <Trans id="dn-x7E" /* Add URL */ />
-          </Paragraph>
+          <span className="text-slate-600 dark:text-slate-400">/</span>
+          <p className="text-slate-900 dark:text-white font-semibold">
+            <Trans id="Add URL" />
+          </p>
         </StoreTitleRow>
-        <ScrollingPane overflowX="hidden">
+        <ScrollingPane className="overflow-x-hidden">
           <McpConnectionForm
             callbackURL={oauthCallbackURL}
             onClose={() => setIsCreatingConnection(false)}
@@ -156,7 +144,7 @@ export function McpStore({
             }}
           />
         </ScrollingPane>
-      </Column>
+      </div>
     );
   if (selectedServer) {
     const { name } = selectedServer;
@@ -182,10 +170,10 @@ export function McpStore({
   }
   const selectedToolCount = selectedTools.length;
   return (
-    <Column fullHeight={!embedded} minHeightZero={!embedded}>
+    <div className={`flex flex-col ${!embedded ? "h-full" : ""} ${!embedded ? "min-h-0" : ""}`}>
       <StoreSectionHeader
         hidden={embedded}
-        title={hideTitle ? null : <Trans id="-45XiS" /* MCPs */ />}
+        title={hideTitle ? null : <Trans id="MCPs" />}
         leading={headerLeading}
       >
         <StoreSearchInput
@@ -204,15 +192,13 @@ export function McpStore({
             icon={<SmallPlusIcon />}
             data-element-id="mcps-store-add-button"
             onClick={() => setIsCreatingConnection(true)}
-            fullWidth
-            nowrap
-            className="sm:w-fit max-w-sm"
+            className="w-full whitespace-nowrap sm:w-fit max-w-sm"
           >
-            <Trans id="wIoM8K" /* Add MCP */ />
+            <Trans id="Add MCP" />
           </ThemedButton>
         )}
       </StoreSectionHeader>
-      <ScrollingListColumn>
+      <div className="flex flex-col flex-1 overflow-y-auto min-h-0 custom-scrollbar gap-4">
         {isSelectingMultiple ? (
           <McpStoreBulkActions
             isChecked={areAllVisibleSelected}
@@ -224,26 +210,18 @@ export function McpStore({
             selectedToolCount={selectedToolCount}
           />
         ) : null}
-        <ContainerBox overflow="auto">
+        <div className="@container overflow-auto">
           {searchKeyword && filteredServers.length === 0 ? (
             <EmptyStateText>
               <Trans
-                id="RPBPwu"
-                /* No MCPs found for "{searchKeyword}" */ values={{
+                id={'No MCPs found for "{searchKeyword}"'}
+                values={{
                   searchKeyword,
                 }}
               />
             </EmptyStateText>
           ) : null}
-          <ResponsiveGrid
-            columns={{
-              base: 1,
-              "@750": 2,
-              "@1000": 3,
-              "@1500": 4,
-            }}
-            gap={4}
-          >
+          <div className="grid grid-cols-1 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4 gap-4">
             {filteredServers.map((server) => (
               <McpStoreItem
                 key={server.url}
@@ -263,12 +241,12 @@ export function McpStore({
                 onClick={onAddNew}
                 disabled={locked || isAddingConnection}
               >
-                <Trans id="Flpsgt" /* Connect new MCP server */ />
+                <Trans id="Connect new MCP server" />
               </AddToStoreCardButton>
             ) : null}
-          </ResponsiveGrid>
-        </ContainerBox>
-      </ScrollingListColumn>
-    </Column>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

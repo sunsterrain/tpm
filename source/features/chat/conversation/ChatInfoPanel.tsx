@@ -1,3 +1,4 @@
+import { Button } from "../../../shared/ui/Button.tsx";
 import { ChatInfoDetails } from "./ChatInfoDetails.tsx";
 import { ChatStatistics } from "./ChatStatistics.tsx";
 import { ConfigurableToggleSwitch } from "../../../shared/ui/ConfigurableToggleSwitch.tsx";
@@ -5,7 +6,7 @@ import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
 import { TabBar } from "../../../shared/ui/TabBar.tsx";
 import { ChatSnapshotsList } from "./ChatSnapshotsList.tsx";
 import { ChatFileActions } from "./ChatFileActions.tsx";
-import { i18n as CoreI18n } from "@lingui/core";
+import { i18n as CoreI18n, type I18n } from "@lingui/core";
 import { listMessageEntries } from "../../../services/storage/chatStorageHelpers.ts";
 import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.ts";
 import { toast } from "react-hot-toast";
@@ -13,27 +14,12 @@ import { toast } from "react-hot-toast";
 import { Trans } from "@lingui/react";
 
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-
-import { Row } from "../../../shared/ui/Row.tsx";
-
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Heading } from "../../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 
 import { DividedColumn } from "../../../shared/ui/common/DividedColumn.tsx";
 
 import { ScrollingPane } from "../../../shared/ui/layout/ScrollingPane.tsx";
 
-import {
-  ChatFileCount,
-  ChatInfoCloseButton,
-  ClosePanelRow,
-  DisplaySettingsTitle,
-} from "./ChatInfoPanelElements.tsx";
 import type { Attachment, Folder, Message, Model } from "../../../shared/types";
-import type { I18n } from "@lingui/core";
 import type { Dispatch, SetStateAction } from "react";
 
 interface ChatInfoPanelProps {
@@ -122,17 +108,12 @@ export function ChatInfoPanel({
   setEnabled,
 }: ChatInfoPanelProps) {
   return (
-    <Column
-      as="section"
+    <section
       data-element-id="chat-info-panel"
-      aria-label={CoreI18n._({
-        id: "B8fJxx" /* About this chat */,
-      })}
-      fullHeight
-      minHeightZero
-      tone="strong"
+      aria-label={CoreI18n._("About this chat")}
+      className="flex flex-col h-full min-h-0 text-slate-900 dark:text-white"
     >
-      <ClosePanelRow>
+      <div className="flex items-center shrink-0 gap-2 px-4 pt-2">
         <TabBar
           data-element-id="chat-info-tab-list"
           tabList={tabs}
@@ -140,18 +121,17 @@ export function ChatInfoPanel({
           setSelectedTab={setSelectedTab}
           className="min-w-0 flex-1"
         />
-        <ChatInfoCloseButton
+        <Button
+          className="rounded-lg flex items-center justify-center h-9 w-9 shrink-0 hover:bg-slate-900/10 dark:hover:bg-white/10"
           data-element-id="chat-info-close-button"
           type="button"
           onClick={onClose}
-          aria-label={CoreI18n._({
-            id: "mO95sp" /* Close panel */,
-          })}
+          aria-label={CoreI18n._("Close panel")}
         >
-          <CloseIcon size="5" />
-        </ChatInfoCloseButton>
-      </ClosePanelRow>
-      <ScrollingPane padding="4">
+          <CloseIcon className="w-5 h-5" />
+        </Button>
+      </div>
+      <ScrollingPane className="p-4">
         {selectedTab.id === "history" ? (
           <ChatSnapshotsList
             chatID={chatID}
@@ -201,17 +181,11 @@ export function ChatInfoPanel({
                   onClose!();
                 }
               } else
-                toast(
-                  i18n._(
-                    CoreI18n._({
-                      id: "I46Frm" /* This file is not attached to any message in this chat. */,
-                    }),
-                  ),
-                );
+                toast(i18n._(CoreI18n._("This file is not attached to any message in this chat.")));
             }}
           />
         ) : selectedTab.id === "about-this-chat" ? (
-          <Column align="start" justify="center" gap="8">
+          <div className="flex flex-col items-start justify-center gap-8">
             <ChatInfoDetails
               chatTitle={chatTitle}
               onRegenerateTitleClicked={onRegenerateTitleClicked}
@@ -236,60 +210,54 @@ export function ChatInfoPanel({
               showCostEstimation={showCostEstimation}
             />
             {createdAt ? (
-              <Stack fullWidth space="2">
-                <Heading tracking="tight" weight="medium">
-                  <Trans id="__nm2_" /* Models */ />
-                  <Text ms="1" scale="sm" tone="soft">
+              <div className="w-full space-y-2">
+                <h2 className="tracking-tight font-medium">
+                  <Trans id="Models" />
+                  <span className="ms-1 text-sm text-slate-500 dark:text-slate-400">
                     ({usedModels?.length})
-                  </Text>
-                </Heading>
+                  </span>
+                </h2>
                 <DividedColumn>
                   {usedModels.map((usedModel) => (
-                    <Row padding="2" gap="2" key={usedModel.id}>
+                    <div className="flex items-center p-2 gap-2" key={usedModel.id}>
                       <ModelAndProviderIcons
                         model={usedModel.id}
                         size="size6"
                         defaultURL={usedModel.iconUrl}
                       />
-                      <ChatFileCount>
-                        <Text breakWords minZero>
-                          {usedModel?.title}
-                        </Text>
-                        <Text scale="sm" tone="soft" truncate>
+                      <span className="flex-1 min-w-0 flex flex-wrap items-baseline gap-1">
+                        <span className="break-words min-w-0">{usedModel?.title}</span>
+                        <span className="text-sm text-slate-500 dark:text-slate-400 truncate">
                           ({usedModel?.modelID || usedModel?.id})
-                        </Text>
-                      </ChatFileCount>
-                    </Row>
+                        </span>
+                      </span>
+                    </div>
                   ))}
                 </DividedColumn>
-              </Stack>
+              </div>
             ) : null}
-          </Column>
+          </div>
         ) : (
-          <Column gap="6">
-            <Column gap="1">
-              <DisplaySettingsTitle>
-                <Trans id="lLeEP7" /* Display settings */ />
-              </DisplaySettingsTitle>
-              <Paragraph scale="sm" tone="soft">
-                <Trans id="nPWFGn" /* These settings apply to all chats */ />
-              </Paragraph>
-            </Column>
-            <Column gap="2">
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-1">
+              <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
+                <Trans id="Display settings" />
+              </h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                <Trans id="These settings apply to all chats" />
+              </p>
+            </div>
+            <div className="flex flex-col gap-2">
               <ConfigurableToggleSwitch
                 data-element-id="chat-info-context-indicator-toggle"
-                label={CoreI18n._({
-                  id: "fIMicu" /* Show context length indicator on header */,
-                })}
+                label={CoreI18n._("Show context length indicator on header")}
                 labelOrder="last"
                 enabled={showContextLengthIndicator}
                 setEnabled={setShowContextLengthIndicator}
               />
               <ConfigurableToggleSwitch
                 data-element-id="chat-info-estimated-tokens-toggle"
-                label={CoreI18n._({
-                  id: "qsNpLL" /* Show estimated tokens while typing */,
-                })}
+                label={CoreI18n._("Show estimated tokens while typing")}
                 labelOrder="last"
                 enabled={showNextMessageContentTokens}
                 setEnabled={setShowNextMessageContentTokens}
@@ -297,18 +265,16 @@ export function ChatInfoPanel({
               {showCostEstimation ? (
                 <ConfigurableToggleSwitch
                   data-element-id="chat-info-estimated-cost-toggle"
-                  label={CoreI18n._({
-                    id: "-D3tJl" /* Show estimated cost on header and while typing */,
-                  })}
+                  label={CoreI18n._("Show estimated cost on header and while typing")}
                   labelOrder="last"
                   enabled={enabled}
                   setEnabled={setEnabled}
                 />
               ) : null}
-            </Column>
-          </Column>
+            </div>
+          </div>
         )}
       </ScrollingPane>
-    </Column>
+    </section>
   );
 }

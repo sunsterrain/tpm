@@ -1,5 +1,5 @@
 import { Field } from "../../../shared/ui/Field.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { GatewayOptionsField } from "./GatewayOptionsField.tsx";
 
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
@@ -9,14 +9,11 @@ import { v4 as uuidv4 } from "uuid";
 import { CloseBoldIcon, PlusSolidIcon } from "../../../shared/icons/libraryIcons.ts";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
 
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.tsx";
 
 import { AddParameterButton } from "../ui/AddParameterButton.tsx";
-import { HeaderFieldGrid } from "./HeaderFieldGrid.tsx";
+
 import type { BodyRow, Translate } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -30,17 +27,7 @@ function DeleteRowButton({
   return (
     <ConfirmationButton
       data-element-id={elementId}
-      layout="inlineCenter"
-      hoverFill="danger"
-      rounded="xl"
-      weight="semibold"
-      transition="colors"
-      scale="xs"
-      tone="grayFaint"
-      h="11"
-      w="11"
-      hoverTone="danger"
-      className="flex-shrink-0"
+      className="inline-flex items-center justify-center hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl font-semibold transition-colors text-xs text-gray-400 h-11 w-11 hover:text-red-600 flex-shrink-0"
       onConfirmed={onConfirmed}
     >
       <CloseBoldIcon className="h-3.5 w-3.5" />
@@ -87,7 +74,7 @@ function ModelTextInput({
 
 interface ModelHeadersProps {
   headerRows: any[];
-  _: Translate;
+  translate: Translate;
   locked: boolean;
   setHeaderRows: Dispatch<any>;
   bodyRows: BodyRow[];
@@ -101,7 +88,7 @@ interface ModelHeadersProps {
 
 export function ModelHeaders({
   headerRows,
-  _,
+  translate,
   locked,
   setHeaderRows,
   bodyRows,
@@ -138,51 +125,45 @@ export function ModelHeaders({
   };
 
   return (
-    <Stack space="6">
+    <div className="space-y-6">
       <section>
-        <Row gap="2">
+        <div className="flex items-center gap-2">
           <ModelSectionHeading>
-            <Trans id="GnfGTT" /* Custom Headers */ />
+            <Trans id="Custom Headers" />
           </ModelSectionHeading>
-        </Row>
-        <Stack mt="3" space="2">
+        </div>
+        <div className="mt-3 space-y-2">
           {headerRows.map((headerRow, index) => (
-            <ResponsiveGrid
+            <div
               data-element-id="custom-model-header-item"
               data-element-key={headerRow.id}
-              columns="[1fr_1fr_auto]"
-              gap={2}
-              align="center"
+              className="grid grid-cols-[1fr_1fr_auto] gap-2 items-center"
               key={headerRow.id || index}
             >
               <ModelTextInput
                 elementId="custom-model-header-key-input"
                 span="key"
-                placeholder={_({
-                  id: "F6Go3M" /* Header Key */,
-                })}
+                placeholder={translate("Header Key")}
                 disabled={locked}
                 value={headerRow.key}
                 onValueChange={(key) => updateHeaderRow(index, { key })}
               />
-              <Box spanCols="3" spanColsSm="1" order="last" className="sm:-order-none">
+              <div className="col-span-3 sm:col-span-1 order-last sm:-order-none">
                 <SecretInput
                   data-element-id="custom-model-header-value-input"
                   type="text"
-                  placeholder={_({
-                    id: "BCL8Ot" /* Header Value */,
-                  })}
+                  placeholder={translate("Header Value")}
                   className={modelInputClasses}
                   disabled={locked}
                   value={headerRow.value}
                   onChange={(value) => updateHeaderRow(index, { value })}
                 />
-              </Box>
+              </div>
               <DeleteRowButton
                 elementId="custom-model-header-delete-button"
                 onConfirmed={() => removeHeaderRow(index)}
               />
-            </ResponsiveGrid>
+            </div>
           ))}
           <AddParameterButton
             data-element-id="custom-model-header-add-button"
@@ -199,38 +180,28 @@ export function ModelHeaders({
             }
           >
             <PlusSolidIcon className="h-3 w-3" />
-            <Trans id="IFU7Nm" /* Add header */ />
+            <Trans id="Add header" />
           </AddParameterButton>
-        </Stack>
+        </div>
       </section>
       <section>
         <ModelSectionHeading>
-          <Trans id="pC7150" /* Custom Body Params */ />
+          <Trans id="Custom Body Params" />
         </ModelSectionHeading>
-        <Stack mt="3" space="2">
+        <div className="mt-3 space-y-2">
           {bodyRows.map((bodyRow: any, index: number) => (
-            <ResponsiveGrid
+            <div
               data-element-id="custom-model-body-param-item"
               data-element-key={bodyRow.id}
-              columns="[1fr_1fr_auto]"
-              gap={2}
-              align="center"
+              className="grid grid-cols-[1fr_1fr_auto] gap-2 items-center"
               key={bodyRow.id}
             >
-              <HeaderFieldGrid>
+              <div className="grid grid-cols-[120px_1fr] gap-2 col-span-2 sm:col-span-1">
                 <Field
                   as="select"
                   data-element-id="custom-model-body-param-type-select"
                   variant="inset"
-                  rounded="xl"
-                  padding="x4"
-                  fullWidth
-                  text="sm"
-                  borderless
-                  h="11"
-                  focusRing="2"
-                  disabledCursor="default"
-                  placeholderOpacity="50"
+                  className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
                   value={bodyRow.type}
                   onChange={(event) => updateBodyRow(index, { type: event.target.value })}
                 >
@@ -242,20 +213,16 @@ export function ModelHeaders({
                 </Field>
                 <ModelTextInput
                   elementId="custom-model-body-param-key-input"
-                  placeholder={_({
-                    id: "8B-pY5" /* Property */,
-                  })}
+                  placeholder={translate("Property")}
                   disabled={locked}
                   value={bodyRow.key}
                   onValueChange={(key) => updateBodyRow(index, { key })}
                 />
-              </HeaderFieldGrid>
+              </div>
               <ModelTextInput
                 elementId="custom-model-body-param-value-input"
                 span="value"
-                placeholder={_({
-                  id: "i-CFi4" /* Property Value */,
-                })}
+                placeholder={translate("Property Value")}
                 disabled={locked}
                 value={bodyRow.value}
                 onValueChange={(value) => updateBodyRow(index, { value })}
@@ -264,7 +231,7 @@ export function ModelHeaders({
                 elementId="custom-model-body-param-delete-button"
                 onConfirmed={() => removeBodyRow(index)}
               />
-            </ResponsiveGrid>
+            </div>
           ))}
           <AddParameterButton
             data-element-id="custom-model-body-param-add-button"
@@ -282,20 +249,20 @@ export function ModelHeaders({
             }
           >
             <PlusSolidIcon className="h-3 w-3" />
-            <Trans id="2tuwGz" /* Add parameter */ />
+            <Trans id="Add parameter" />
           </AddParameterButton>
-        </Stack>
+        </div>
       </section>
       {showProxyOptions ? (
         <GatewayOptionsField
           usesTypingMindProxy={usesTypingMindProxy}
           setUsesTypingMindProxy={setUsesTypingMindProxy}
-          _={_}
+          translate={translate}
           proxyExpiryHours={proxyExpiryHours}
           setProxyExpiryHours={setProxyExpiryHours}
           locked={locked}
         />
       ) : null}
-    </Stack>
+    </div>
   );
 }

@@ -1,24 +1,16 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 import type { ElementType, ReactNode } from "react";
 
 function ConversationMenuButton(props: ButtonProps) {
   return (
     <Button
-      menuFocus
-      rounded="md"
-      layout="row"
-      fullWidth
-      scale="sm"
-      padding="slim"
-      cursor="default"
-      wrap="nowrap"
-      noShrink
-      tone="strong"
-      group
-      spaceX="2"
       {...props}
+      className={joinClassNames(
+        "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 rounded-md flex items-center w-full text-sm px-2 py-2 cursor-default whitespace-nowrap shrink-0 text-slate-900 dark:text-white group space-x-2",
+        props.className,
+      )}
     />
   );
 }

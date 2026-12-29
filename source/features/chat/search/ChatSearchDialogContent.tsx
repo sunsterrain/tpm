@@ -1,16 +1,15 @@
-import type { Chat } from "../../../shared/types";
-import type { Agent, Prompt } from "../../../shared/types";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode, Dispatch, RefObject, SetStateAction } from "react";
+import { type ComboboxFieldProps, ComboboxField } from "../../../shared/ui/ComboboxField.tsx";
+
+import type { Chat, Agent, Prompt } from "../../../shared/types";
 import { ChatSearchResults } from "./ChatSearchResults.tsx";
 import { SearchNavigationActions } from "./SearchNavigationActions.tsx";
 import { SearchToggleActions } from "./SearchToggleActions.tsx";
 
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { Combobox } from "@headlessui/react";
-import { i18n as CoreI18n } from "@lingui/core";
+import { i18n as CoreI18n, type I18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
 
 import { KeyboardKey } from "../ui/KeyboardKey.tsx";
 
@@ -19,30 +18,11 @@ import { OptionList } from "../../../shared/ui/OptionList.tsx";
 import { SearchBarFrame } from "../../../shared/ui/layout/SearchBarFrame.tsx";
 import { SearchFieldIcon } from "../../../shared/ui/icons/SearchFieldIcon.tsx";
 
-import {
-  EscSection,
-  SearchInputComboboxField,
-  SearchResultDivider,
-} from "./ChatSearchDialogContentElements.tsx";
-import type { I18n } from "@lingui/core";
-import type { Dispatch, RefObject, SetStateAction } from "react";
-
 function getActiveOptionHint(activeOption: any) {
-  if (activeOption?.prompt)
-    return CoreI18n._({
-      id: "1Il5lG" /* fill */,
-    });
-  if (activeOption?.instruction)
-    return CoreI18n._({
-      id: "jDO-4L" /* start a new chat */,
-    });
-  if (activeOption?.preview)
-    return CoreI18n._({
-      id: "DzE6FV" /* go to chat */,
-    });
-  return CoreI18n._({
-    id: "sCn6kt" /* select */,
-  });
+  if (activeOption?.prompt) return CoreI18n._("fill");
+  if (activeOption?.instruction) return CoreI18n._("start a new chat");
+  if (activeOption?.preview) return CoreI18n._("go to chat");
+  return CoreI18n._("select");
 }
 
 interface ChatSearchDialogContentProps {
@@ -110,18 +90,16 @@ export function ChatSearchDialogContent({
       }}
     >
       {({ activeOption }) => (
-        <Column gap="2" maxHeight="calc(100vh-200px)">
+        <div className="flex flex-col gap-2 max-h-[calc(100vh-200px)]">
           {isChatFeatureEnabled("commandK", chatFeatures) ? (
-            <SearchBarFrame shrinkNone>
+            <SearchBarFrame className="flex-shrink-0">
               <SearchInputComboboxField
                 data-element-id="search-input"
                 type="search"
                 onChange={(event) => {
                   setSearchText(event.target.value);
                 }}
-                placeholder={CoreI18n._({
-                  id: "sAePxr" /* Search agents, prompts, chats... */,
-                })}
+                placeholder={CoreI18n._("Search agents, prompts, chats...")}
                 onKeyDownCapture={(event: any) => {
                   if (event.key === "Escape") {
                     closeSearch();
@@ -137,14 +115,12 @@ export function ChatSearchDialogContent({
               <SearchFieldIcon />
             </SearchBarFrame>
           ) : null}
-          <Stack overflow="yAuto" scrollbar>
+          <div className="overflow-y-auto custom-scrollbar">
             <OptionList
               data-element-id="search-results-list"
               as="div"
               static={true}
-              textSize="fine"
-              width="full"
-              quiet
+              className="text-base sm:text-sm w-full focus:outline-none"
             >
               {searchText.length >= 1 ? (
                 <ChatSearchResults
@@ -167,7 +143,10 @@ export function ChatSearchDialogContent({
                     />
                   ) : null}
                   {matchingNavItems?.length > 0 && matchingToggleItems?.length > 0 ? (
-                    <SearchResultDivider aria-hidden="true" />
+                    <span
+                      className="border-slate-200 dark:border-slate-700 block my-2 border-t"
+                      aria-hidden="true"
+                    />
                   ) : null}
                   {matchingToggleItems?.length > 0 ? (
                     <SearchToggleActions
@@ -182,37 +161,62 @@ export function ChatSearchDialogContent({
                 </>
               )}
             </OptionList>
-          </Stack>
+          </div>
           {showFooter && (
             <EscSection>
-              <Stack spaceX="1">
+              <div className="space-x-1">
                 <KeyboardKey>Esc</KeyboardKey>
                 <span>
-                  <Trans id="UbVgIu" /* to close */ />
+                  <Trans id="to close" />
                 </span>
-              </Stack>
-              <Stack spaceX="1">
+              </div>
+              <div className="space-x-1">
                 <KeyboardKey>⬆</KeyboardKey>
                 <KeyboardKey>⬇</KeyboardKey>
                 <span>
-                  <Trans id="S0fQBK" /* to navigate */ />
+                  <Trans id="to navigate" />
                 </span>
-              </Stack>
-              <Stack spaceX="1">
+              </div>
+              <div className="space-x-1">
                 <KeyboardKey>Enter</KeyboardKey>
                 <span>
                   <Trans
-                    id="3fpIq1"
-                    /* to {0} */ values={{
+                    id="to {0}"
+                    values={{
                       0: getActiveOptionHint(activeOption),
                     }}
                   />
                 </span>
-              </Stack>
+              </div>
             </EscSection>
           )}
-        </Column>
+        </div>
       )}
     </Combobox>
+  );
+}
+
+type SearchInputComboboxFieldProps = Omit<ComboboxFieldProps, "type" | "placeholder"> & {
+  type?: string;
+  placeholder?: string;
+};
+
+function SearchInputComboboxField(props: SearchInputComboboxFieldProps) {
+  return (
+    <ComboboxField
+      variant="insetSelect"
+      layout="plain"
+      className="rounded-xl w-full text-base ps-10 pe-2 h-full"
+      {...props}
+    />
+  );
+}
+
+function EscSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hidden md:flex mt-4 text-xs items-center p-4 space-x-4 border-t border-gray-300 dark:border-gray-700"
+      {...props}
+    />
   );
 }

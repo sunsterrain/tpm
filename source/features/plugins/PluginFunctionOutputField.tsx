@@ -1,9 +1,8 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 import { Trans } from "@lingui/react";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
-import { FunctionJsonView } from "./PluginFunctionsElements.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface PluginFunctionOutputFieldProps {
   outputType: "respond_to_ai" | "render_markdown" | "render_html" | "cards" | "content_blocks";
@@ -19,13 +18,11 @@ export function PluginFunctionOutputField({
   options,
 }: PluginFunctionOutputFieldProps) {
   return (
-    <Stack space="2">
+    <div className="space-y-2">
       <FieldHeading
-        label={<Trans id="2o7xcf" /* Output Options */ />}
+        label={<Trans id="Output Options" />}
         hint={
-          <Trans
-            id="DOSz5a" /* By default, the function's output will be given to the AI and then the AI will decide how... */
-          />
+          <Trans id="By default, the function's output will be given to the AI and then the AI will decide how to respond to the user. You can change this behavior by selecting another output option below." />
         }
       />
       <PrefixedSelect
@@ -38,11 +35,9 @@ export function PluginFunctionOutputField({
         options={options}
       />
       {outputType === "content_blocks" ? (
-        <Stack space="2" tone="body" textSize="sm">
+        <div className="space-y-2 text-slate-600 dark:text-slate-400 text-sm">
           <p>
-            <Trans
-              id="LXUKVZ" /* Return an object with a content array. Text blocks go to the AI, and embedded resources ar... */
-            />
+            <Trans id="Return an object with a content array. Text blocks go to the AI, and embedded resources are saved as chat attachments." />
           </p>
           <FunctionJsonView>
             {JSON.stringify(
@@ -67,12 +62,19 @@ export function PluginFunctionOutputField({
             )}
           </FunctionJsonView>
           <p>
-            <Trans
-              id="j7Wtd3" /* For binary files, use resource.blob with base64 data instead of resource.text, and set the... */
-            />
+            <Trans id="For binary files, use resource.blob with base64 data instead of resource.text, and set the file's MIME type." />
           </p>
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function FunctionJsonView(props: ComponentProps<"pre">) {
+  return (
+    <pre
+      className="text-slate-900 dark:text-white bg-slate-100 dark:bg-white/10 text-xs rounded-xl p-3 font-mono overflow-x-auto whitespace-pre"
+      {...props}
+    />
   );
 }

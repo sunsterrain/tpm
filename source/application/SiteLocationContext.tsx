@@ -1,7 +1,6 @@
-import { createContext, useCallback, useContext } from "react";
+import { createContext, useCallback, useContext, type ReactNode } from "react";
 import PublicSiteRouting from "../i18n/PublicSiteRouting.ts";
 import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.ts";
-import type { ReactNode } from "react";
 
 const SiteLocationContext = createContext<any>(null);
 export const useSiteLocale = () => useContext(SiteLocationContext);

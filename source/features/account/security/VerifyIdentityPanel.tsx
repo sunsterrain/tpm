@@ -1,12 +1,10 @@
 import { DialogSectionHeading } from "../../../shared/ui/DialogSectionHeading.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
-import { MutedText } from "../../../shared/ui/MutedText.tsx";
-import { Trans } from "@lingui/react";
+
+import { Trans, useLingui } from "@lingui/react";
 import { MfaProofFields } from "../MfaProofFields.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import { useLingui } from "@lingui/react";
+
 import type { MouseEvent, ReactNode } from "react";
 
 interface VerifyIdentityPanelProps {
@@ -42,32 +40,31 @@ export function VerifyIdentityPanel({
   const { _: translate } = useLingui();
   return (
     <div data-element-id="user-security-verify-panel">
-      <Stack space="0.5" mb="4">
+      <div className="space-y-0.5 mb-4">
         <DialogSectionHeading>
           {isRequestingCodes ? (
-            <Trans id="xMp41t" /* Get new codes */ />
+            <Trans id="Get new codes" />
           ) : (
-            <Trans id="bHPcbJ" /* Turn off two-factor authentication? */ />
+            <Trans id="Turn off two-factor authentication?" />
           )}
         </DialogSectionHeading>
-        <MutedText as="p">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           {isRequestingCodes ? (
-            <Trans
-              id="lJI2af" /* Your current recovery codes stop working as soon as you get new ones. */
-            />
+            <Trans id="Your current recovery codes stop working as soon as you get new ones." />
           ) : (
-            <Trans
-              id="eMF4JZ" /* TypingMind will stop asking for a second step when you log in. Your two-factor methods and... */
-            />
+            <Trans id="TypingMind will stop asking for a second step when you log in. Your two-factor methods and recovery codes for this workspace will stop working." />
           )}
-        </MutedText>
-      </Stack>
+        </p>
+      </div>
       {isRequestingCodes && canSkipProof ? (
-        <WrappingRow justify="end" gap="3">
+        <div className="flex flex-wrap justify-end gap-3">
           {error ? (
-            <Stack role="alert" fullWidth surface="errorNotice">
+            <div
+              role="alert"
+              className="w-full rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+            >
               {error}
-            </Stack>
+            </div>
           ) : null}
           <ThemedButton
             data-element-id="user-security-new-codes-cancel-button"
@@ -75,7 +72,7 @@ export function VerifyIdentityPanel({
             disabled={loading}
             onClick={onCancel}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </ThemedButton>
           <ThemedButton
             data-element-id="user-security-new-codes-confirm-button"
@@ -87,39 +84,31 @@ export function VerifyIdentityPanel({
             }
           >
             {loading ? <LoadingSpinner /> : null}
-            <Trans id="xMp41t" /* Get new codes */ />
+            <Trans id="Get new codes" />
           </ThemedButton>
-        </WrappingRow>
+        </div>
       ) : (
         <MfaProofFields
           data-element-id="user-security-verify-form"
-          submitLabel={
-            isRequestingCodes
-              ? translate({
-                  id: "xMp41t" /* Get new codes */,
-                })
-              : translate({
-                  id: "hY1AcQ" /* Turn off 2FA */,
-                })
-          }
+          submitLabel={isRequestingCodes ? translate("Get new codes") : translate("Turn off 2FA")}
           submitTheme={isRequestingCodes ? "blue" : "red"}
           onSubmit={onSubmit}
           hasAuthenticator={hasAuthenticator}
           canUsePasskey={canUsePasskey}
           unavailableMessage={
             canUsePasskeysHere
-              ? translate({
-                  id: "DlIYAK" /* Your passkey doesn't work at this web address. To turn off 2FA, open your workspace at {pa... */,
-                  values: {
+              ? translate(
+                  "Your passkey doesn't work at this web address. To turn off 2FA, open your workspace at {passkeyDomains}.",
+                  {
                     passkeyDomains,
                   },
-                })
-              : translate({
-                  id: "fYHT1Q" /* Passkeys don't work in this browser or app. To turn off 2FA, open your workspace at {passk... */,
-                  values: {
+                )
+              : translate(
+                  "Passkeys don't work in this browser or app. To turn off 2FA, open your workspace at {passkeyDomains} in Chrome, Safari, Edge or Firefox.",
+                  {
                     passkeyDomains,
                   },
-                })
+                )
           }
           allowRecoveryCode={isRequestingCodes}
           onCancel={onCancel}

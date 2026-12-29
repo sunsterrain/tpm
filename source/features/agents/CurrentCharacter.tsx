@@ -1,14 +1,12 @@
-import type { Plugin, Model } from "../../shared/types";
+import type { Plugin, Model, Agent } from "../../shared/types";
 import { CurrentAgentCard } from "./CurrentAgentCard.tsx";
 
-import { useId } from "react";
+import { useId, type MouseEventHandler, type ReactNode } from "react";
 
 import { describeAssignedPlugins } from "./describeAssignedPlugins.ts";
 import { AssignedPluginBadge } from "./AssignedPluginBadge.tsx";
 import { CompactCurrentCharacter } from "./CompactCurrentCharacter.tsx";
 import { CurrentCharacterDetails } from "./CurrentCharacterDetails.tsx";
-import type { Agent } from "../../shared/types";
-import type { MouseEventHandler, ReactNode } from "react";
 
 interface CurrentCharacterProps {
   character: Agent;

@@ -1,16 +1,9 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function PingRing(props: TextProps) {
+export function PingRing({ className, ...props }: ComponentProps<"span">) {
   return (
-    <Text
-      layout="inlineFlex"
-      rounded="full"
-      position="absolute"
-      fullWidth
-      opacity="dim"
-      ping
-      fullHeight
+    <span
+      className={`inline-flex rounded-full absolute w-full opacity-75 animate-ping h-full ${className ?? ""}`}
       {...props}
     />
   );

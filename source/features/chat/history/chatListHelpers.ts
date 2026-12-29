@@ -1,7 +1,6 @@
 import { getLastMessageDate, latestDate } from "../conversation/messages.ts";
 import { getMessageText } from "../conversation/messageText.ts";
-import type { Message } from "../../../shared/types";
-import type { Chat } from "../../../shared/types";
+import type { Message, Chat } from "../../../shared/types";
 
 function getChatPreview(messages: Message[]) {
   try {

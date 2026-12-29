@@ -5,16 +5,7 @@ export function DangerMenuItem(props: ComponentProps<typeof MenuItemButton>) {
   return (
     <MenuItemButton
       variant="menuDanger"
-      menuFocus
-      rounded="tenPx"
-      layout="row"
-      gap="2"
-      scale="sm"
-      padding="slim"
-      cursor="pointer"
-      truncate
-      antialiased
-      fixedSize
+      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 rounded-[10px] flex items-center gap-2 text-sm px-2 py-2 cursor-pointer truncate antialiased flex-none"
       {...props}
     />
   );

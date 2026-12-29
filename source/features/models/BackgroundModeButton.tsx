@@ -29,32 +29,20 @@ export function BackgroundModeButton({
       data-element-id="toggle-thinking-button"
       variant={enableBackgroundMode ? "tinted" : "menu"}
       {...tooltip(
-        enableBackgroundMode
-          ? i18n._({
-              id: "ouEPKC" /* Disable background mode */,
-            })
-          : i18n._({
-              id: "s6PV49" /* Enable background mode */,
-            }),
+        enableBackgroundMode ? i18n._("Disable background mode") : i18n._("Enable background mode"),
       )}
       aria-pressed={!!enableBackgroundMode}
-      aria-label={i18n._({
-        id: "nP2rcq" /* Toggle background mode */,
-      })}
+      aria-label={i18n._("Toggle background mode")}
     >
       <ScreenReaderText>
         {enableBackgroundMode
-          ? i18n._({
-              id: "ouEPKC" /* Disable background mode */,
-            })
-          : i18n._({
-              id: "s6PV49" /* Enable background mode */,
-            })}
+          ? i18n._("Disable background mode")
+          : i18n._("Enable background mode")}
       </ScreenReaderText>
       {enableBackgroundMode ? (
-        <ClockHistoryIcon size="5" shrinkNone />
+        <ClockHistoryIcon className="w-5 h-5 flex-shrink-0" />
       ) : (
-        <ClockDottedIcon size="5" shrinkNone />
+        <ClockDottedIcon className="w-5 h-5 flex-shrink-0" />
       )}
     </ComposerToggleButton>
   );

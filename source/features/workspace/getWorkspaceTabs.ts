@@ -61,18 +61,14 @@ export function getWorkspaceTabs({
   return [
     {
       icon: PlusIcon,
-      label: CoreI18n._({
-        id: "hIQkLb" /* New chat */,
-      }),
+      label: CoreI18n._("New chat"),
       onClick: onNewChatRequested,
       elementID: "new-chat-button-in-side-bar",
       hidden: expandedMode,
     },
     {
       icon: ChatBubbleIcon,
-      label: CoreI18n._({
-        id: "yMBvq0" /* Chats */,
-      }),
+      label: CoreI18n._("Chats (tab)"),
       onClick: () => {
         onClickChat?.();
         onOpenSidebar?.();
@@ -83,9 +79,7 @@ export function getWorkspaceTabs({
     {
       icon: ChatBubbleIcon,
       activeIcon: ChatBubbleDotsIcon,
-      label: CoreI18n._({
-        id: "yMBvq0" /* Chats */,
-      }),
+      label: CoreI18n._("Chats (tab)"),
       onClick: onClickChat,
       active: currentTab === "chat",
       elementID: "workspace-tab-chat",
@@ -94,9 +88,7 @@ export function getWorkspaceTabs({
     showAgentsTab && {
       icon: ChatbotIcon,
       activeIcon: RobotChatIcon,
-      label: CoreI18n._({
-        id: "Wl6dAR" /* Agents */,
-      }),
+      label: CoreI18n._("Agents (tab)"),
       onClick: () => setOpenCharacterList(true),
       active: currentTab === "agents",
       elementID: "workspace-tab-agents",
@@ -104,9 +96,7 @@ export function getWorkspaceTabs({
     isChatFeatureEnabled("promptLibrary", hostConfig.chatFeatures) && {
       icon: BookmarkBookIcon,
       activeIcon: BookmarkBookFilledIcon,
-      label: CoreI18n._({
-        id: "h90C1s" /* Prompts */,
-      }),
+      label: CoreI18n._("Prompts (tab)"),
       onClick: () => setOpenPrompts(true),
       active: currentTab === "prompts",
       elementID: "workspace-tab-prompts",
@@ -114,9 +104,7 @@ export function getWorkspaceTabs({
     isChatFeatureEnabled("usePlugins", hostConfig.chatFeatures) && {
       icon: BlocksIcon,
       activeIcon: ModularGridIcon,
-      label: CoreI18n._({
-        id: "LsrvRK" /* Plugins */,
-      }),
+      label: CoreI18n._("Plugins (tab)"),
       onClick: () => openPluginsSettings(true),
       active: currentTab === "plugins",
       elementID: "workspace-tab-plugins",
@@ -124,9 +112,7 @@ export function getWorkspaceTabs({
     isChatFeatureEnabled("modelSettings", hostConfig.chatFeatures) && {
       icon: ChipIcon,
       activeIcon: ProcessorChipIcon,
-      label: CoreI18n._({
-        id: "7ztXIW" /* Models */,
-      }),
+      label: CoreI18n._("Models (tab)"),
       onClick: () => setOpenGlobalModelSettings(true),
       active: currentTab === "models",
       elementID: "workspace-tab-models",
@@ -134,27 +120,21 @@ export function getWorkspaceTabs({
     !(hostConfig.managed && !hostConfig.allowUserAPIKey) && {
       icon: NetworkNodesIcon,
       activeIcon: NetworkNodesFilledIcon,
-      label: CoreI18n._({
-        id: "qAtAKZ" /* KB */,
-      }),
+      label: CoreI18n._("KB (tab)"),
       onClick: onClickFiles,
       active: currentTab === "files",
     },
     isMemoryEnabled && {
       icon: BookIcon,
       activeIcon: BookmarkRibbonIcon,
-      label: CoreI18n._({
-        id: "RZ3eLt" /* Memory */,
-      }),
+      label: CoreI18n._("Memory (tab)"),
       onClick: onClickMemories,
       active: currentTab === "memories",
     },
     !(hostConfig.managed || hostConfig?.hosted) && {
       icon: UserGroupIcon,
       activeIcon: UserGroupFilledIcon,
-      label: CoreI18n._({
-        id: "h7XMSb" /* Teams */,
-      }),
+      label: CoreI18n._("Teams"),
       onClick: onClickTeams,
       active: currentTab === "teams",
       elementID: "workspace-tab-teams",
@@ -163,9 +143,7 @@ export function getWorkspaceTabs({
     {
       icon: SettingsGearIcon,
       activeIcon: GearIcon,
-      label: CoreI18n._({
-        id: "Ip8Za6" /* Settings */,
-      }),
+      label: CoreI18n._("Settings (tab)"),
       onClick: onClickSettings,
       active: currentTab === "settings",
       elementID: "workspace-tab-settings",

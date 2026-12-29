@@ -1,32 +1,23 @@
+import type { ComponentProps, MouseEvent, MouseEventHandler, ReactNode } from "react";
 import type { Translate } from "../../../shared/types";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
 import { Button } from "../../../shared/ui/Button.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
-import { MutedText } from "../../../shared/ui/MutedText.tsx";
-import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import { Heading } from "../../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
+import { Trans, useLingui } from "@lingui/react";
+
 import { InlineWarningIcon } from "../../../shared/ui/icons/InlineWarningIcon.tsx";
-import {
-  AccountSecurityLoadingSection,
-  SecurityMethodList,
-} from "../AccountSecuritySectionContentElements.tsx";
-import { useLingui } from "@lingui/react";
+
 import { EnabledBadge } from "./EnabledBadge.tsx";
-import type { MouseEvent, MouseEventHandler, ReactNode } from "react";
 
 function SecurityActionsRow({
   isMfaEnabled,
   ...props
-}: Omit<StackProps, "isMfaEnabled"> & { isMfaEnabled: boolean }) {
+}: Omit<ComponentProps<"div">, "isMfaEnabled"> & { isMfaEnabled: boolean }) {
   return (
-    <WrappingRow
-      align="center"
-      gap="3"
-      className={isMfaEnabled ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10" : "mt-4"}
+    <div
+      className={`flex flex-wrap items-center gap-3 ${isMfaEnabled ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10" : "mt-4"}`}
       {...props}
     />
   );
@@ -67,78 +58,79 @@ function SecurityOverviewContent({
 }: SecurityOverviewContentProps) {
   if (errorMessage)
     return (
-      <Stack role="alert" layout="row" align="start" gap="2" surface="errorNotice">
+      <div
+        role="alert"
+        className="flex items-start gap-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+      >
         <InlineWarningIcon />
-        <Stack minZero grow>
+        <div className="min-w-0 flex-1">
           <div>{errorMessage}</div>
           <ThemedButton
             data-element-id="user-security-retry-button"
-            mt="2"
+            className="mt-2"
             size="compact"
             theme="light-slate"
             onClick={onRetry}
           >
-            <Trans id="KDw4GX" /* Try again */ />
+            <Trans id="Try again" />
           </ThemedButton>
-        </Stack>
-      </Stack>
+        </div>
+      </div>
     );
   if (isLoaded && !isMfaAvailable)
     return (
-      <MutedText as="p" data-element-id="account-security-unavailable-note">
-        <Trans id="2qu9VX" /* Two-factor authentication isn't available in this workspace. */ />
-      </MutedText>
+      <p
+        className="text-sm text-slate-600 dark:text-slate-400"
+        data-element-id="account-security-unavailable-note"
+      >
+        <Trans id="Two-factor authentication isn't available in this workspace." />
+      </p>
     );
   if (isLoaded)
     return (
       <div>
-        <WrappingRow align="center" gapX="3" gapY="2">
-          <Heading
-            level={4}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h4
+            className="text-base block text-sm font-semibold text-slate-900 dark:text-white outline-none"
             data-step-heading={true}
             tabIndex={-1}
-            scale="base"
-            look="fieldLabel"
-            outline="none"
           >
-            <Trans id="EIU345" /* Two-factor authentication */ />
-          </Heading>
+            <Trans id="Two-factor authentication" />
+          </h4>
           <EnabledBadge enabled={isMfaEnabled} />
-        </WrappingRow>
+        </div>
         {isMfaEnabled ? (
-          <SecurityMethodList>
+          <dl className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm">
             {authenticator}
             {passkeys}
             {recoveryCodes}
-          </SecurityMethodList>
+          </dl>
         ) : (
-          <Paragraph mt="1" look="muted">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             {canAddPasskeyHere ? (
-              <Trans
-                id="Wk2T67" /* Add a second step when you log in: a passkey or a code from an authenticator app. */
-              />
+              <Trans id="Add a second step when you log in: a passkey or a code from an authenticator app." />
             ) : (
-              <Trans
-                id="ZyEPYY" /* Add a second step when you log in: a code from an authenticator app. */
-              />
+              <Trans id="Add a second step when you log in: a code from an authenticator app." />
             )}
-          </Paragraph>
+          </p>
         )}
         <SecurityActionsRow isMfaEnabled={isMfaEnabled}>
           {isMfaEnabled && isMfaSatisfied ? (
-            <MutedText as="p" data-element-id="user-security-required-note">
-              <Trans id="t-edqY" /* Your workspace requires 2FA, so it can't be turned off. */ />
-            </MutedText>
+            <p
+              className="text-sm text-slate-600 dark:text-slate-400"
+              data-element-id="user-security-required-note"
+            >
+              <Trans id="Your workspace requires 2FA, so it can't be turned off." />
+            </p>
           ) : isMfaEnabled ? (
             <Button
               type="button"
               data-element-id="user-security-turn-off-button"
               variant="dangerLink"
-              py="2.5"
-              my="-2.5"
+              className="py-2.5 -my-2.5"
               onClick={onTurnOff}
             >
-              <Trans id="hY1AcQ" /* Turn off 2FA */ />
+              <Trans id="Turn off 2FA" />
             </Button>
           ) : (
             <ThemedButton
@@ -146,22 +138,21 @@ function SecurityOverviewContent({
               disabled={setupDisabled}
               onClick={onSetUp}
             >
-              <Trans id="TqD3H5" /* Set up 2FA */ />
+              <Trans id="Set up 2FA" />
             </ThemedButton>
           )}
         </SecurityActionsRow>
       </div>
     );
   return (
-    <AccountSecurityLoadingSection
+    <div
+      className="flex min-h-[7.5rem] items-center justify-center"
       data-element-id="account-security-loading"
       role="status"
-      aria-label={translate({
-        id: "GMRbKz" /* Loading security settings */,
-      })}
+      aria-label={translate("Loading security settings")}
     >
       <LoadingSpinner />
-    </AccountSecurityLoadingSection>
+    </div>
   );
 }
 
@@ -203,17 +194,14 @@ export function SecurityOverview({
   return (
     <div data-element-id="user-security-overview-panel">
       {isFinishingRequest ? (
-        <Paragraph
+        <p
           data-element-id="account-security-pending-note"
           role="status"
-          layout="row"
-          gap="2"
-          mb="3"
-          look="muted"
+          className="flex items-center gap-2 mb-3 text-sm text-slate-600 dark:text-slate-400"
         >
           <LoadingSpinner />
-          <Trans id="PbR51_" /* Finishing your last request… */ />
-        </Paragraph>
+          <Trans id="Finishing your last request…" />
+        </p>
       ) : null}
       <SecurityOverviewContent
         errorMessage={errorMessage}

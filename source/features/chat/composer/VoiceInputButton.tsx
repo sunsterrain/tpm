@@ -28,9 +28,7 @@ export function VoiceInputButton({
     <>
       <ComposerIconButton
         type="button"
-        aria-label={i18n._({
-          id: "gPuz_0" /* Voice input */,
-        })}
+        aria-label={i18n._("Voice input")}
         onClick={() => {
           setOpen(true);
           onTrack?.();
@@ -38,15 +36,12 @@ export function VoiceInputButton({
         data-element-id="voice-input-button"
         hidden={hidden}
         {...tooltip(
-          i18n._({
-            id: "eFYnxX" /* Send audio messages{0} */,
-            values: {
-              0: shortcut ? ` (${shortcut})` : "",
-            },
+          i18n._("Send audio messages{0}", {
+            0: shortcut ? ` (${shortcut})` : "",
           }),
         )}
       >
-        <MicrophoneIcon size="5" />
+        <MicrophoneIcon className="w-5 h-5" />
       </ComposerIconButton>
       <AppDialog
         data-element-id="voice-input-options-dialog"

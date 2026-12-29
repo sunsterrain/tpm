@@ -1,6 +1,10 @@
-import { TableCell } from "../TableCell.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function FileTableCell(props: TextProps) {
-  return <TableCell tone="soft" scale="sm" nowrap padding="3" {...props} />;
+export function FileTableCell({ className, ...props }: ComponentProps<"td">) {
+  return (
+    <td
+      className={`text-slate-500 dark:text-slate-400 text-sm whitespace-nowrap p-3 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

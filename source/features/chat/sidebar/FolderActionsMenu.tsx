@@ -1,3 +1,4 @@
+import { Menu } from "@headlessui/react";
 import type { ChatRuntime } from "../ChatRuntimeContext.tsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.tsx";
@@ -7,7 +8,6 @@ import { FolderPlusIcon } from "./FolderPlusIcon.tsx";
 import { FolderMoveIcon } from "./FolderMoveIcon.tsx";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { Trans } from "@lingui/react";
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.tsx";
 import { FolderMenuItem } from "../ui/FolderMenuItem.tsx";
 import { FolderMenuPanel } from "../../../shared/ui/menus/FolderMenuPanel.tsx";
@@ -37,14 +37,14 @@ export function FolderActionsMenu({
   onDeleteFolder,
 }: FolderActionsMenuProps) {
   return (
-    <Dropdown position="relative" layout="inline" align="start">
+    <Menu as="div" className="relative inline-block text-start">
       <FolderMenuTrigger
         data-element-id="chat-folder-menu-button"
         variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-        mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
+        className={`${resolvedSidebarTheme === "always-dark" ? "disabled:text-neutral-400" : "disabled:text-neutral-50 dark:disabled:text-neutral-400"}`}
         onClick={(event: any) => event.stopPropagation()}
       >
-        <MoreVerticalIcon size="4" />
+        <MoreVerticalIcon className="w-4 h-4" />
       </FolderMenuTrigger>
       <PopTransition>
         <FolderMenuPanel
@@ -58,7 +58,7 @@ export function FolderActionsMenu({
             data-element-id="chat-folder-new-subfolder-menu-item"
             onSelect={() => onAddNewFolder!()}
           >
-            <Trans id="cD8LMQ" /* New Subfolder */ />
+            <Trans id="New Subfolder" />
           </FolderMenuItem>
           {isChatFeatureEnabled(
             "useProjectSettings",
@@ -69,7 +69,7 @@ export function FolderActionsMenu({
               data-element-id="chat-folder-project-settings-menu-item"
               onSelect={() => onProjectSettingsClick!(folder.id)}
             >
-              <Trans id="Wsk5pi" /* Project Settings */ />
+              <Trans id="Project Settings" />
             </FolderMenuItem>
           ) : null}
           <FolderMenuItem
@@ -77,7 +77,7 @@ export function FolderActionsMenu({
             data-element-id="chat-folder-rename-menu-item"
             onSelect={() => startEditing()}
           >
-            <Trans id="2wxgft" /* Rename */ />
+            <Trans id="Rename" />
           </FolderMenuItem>
           {onMoveToFolder ? (
             <FolderMenuItem
@@ -85,7 +85,7 @@ export function FolderActionsMenu({
               data-element-id="chat-folder-move-menu-item"
               onSelect={() => onMoveToFolder(folder)}
             >
-              <Trans id="_DMBqC" /* Move To Folder */ />
+              <Trans id="Move To Folder" />
             </FolderMenuItem>
           ) : null}
           <FolderMenuItem
@@ -94,10 +94,10 @@ export function FolderActionsMenu({
             data-element-id="chat-folder-delete-menu-item"
             onSelect={() => onDeleteFolder?.(folder)}
           >
-            <Trans id="cnGeoo" /* Delete */ />
+            <Trans id="Delete" />
           </FolderMenuItem>
         </FolderMenuPanel>
       </PopTransition>
-    </Dropdown>
+    </Menu>
   );
 }

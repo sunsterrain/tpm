@@ -1,9 +1,6 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import { ModelsTabIntroduction } from "./ModelsTabContentElements.tsx";
+
 import { TabBar } from "../../shared/ui/TabBar.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -24,31 +21,31 @@ export function ModelsTabHeader({
   setSelectedTab,
 }: ModelsTabHeaderProps) {
   return (
-    <Stack space="2">
+    <div className="space-y-2">
       <div>
-        <SplitRow align="start" gap="2" ps="2">
+        <div className="flex justify-between items-start gap-2 ps-2">
           <div>
-            <Heading scale="xl3" weight="bold">
-              <Trans id="__nm2_" /* Models */ />
-            </Heading>
+            <h2 className="text-3xl font-bold">
+              <Trans id="Models" />
+            </h2>
           </div>
           <div>
             {areCustomModelsEnabled ? (
               <ThemedButton
                 onClick={() => setIsAddModelDialogOpen(true)}
                 data-element-id="add-custom-model-button"
-                nowrap
+                className="whitespace-nowrap"
               >
                 <span>
-                  <Trans id="QafHeA" /* Add custom model */ />
+                  <Trans id="Add custom model" />
                 </span>
               </ThemedButton>
             ) : null}
           </div>
-        </SplitRow>
-        <ModelsTabIntroduction>
-          <Trans id="V7tkSw" /* Manage your models and add custom models */ />
-        </ModelsTabIntroduction>
+        </div>
+        <div className="text-slate-600 dark:text-slate-400 text-sm mt-2 sm:mt-0 ps-2">
+          <Trans id="Manage your models and add custom models" />
+        </div>
       </div>
       <TabBar
         data-element-id="models-tab-list"
@@ -56,6 +53,6 @@ export function ModelsTabHeader({
         selectedTab={selectedTab}
         setSelectedTab={setSelectedTab}
       />
-    </Stack>
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 import { FormLabel } from "../FormLabel.tsx";
-import { Stack } from "../Stack.tsx";
+
 import type { ReactNode } from "react";
 
 interface FieldHeadingProps {
@@ -20,9 +20,7 @@ export function FieldHeading({
       <FormLabel data-element-id={elementId} htmlFor={htmlFor}>
         {label}
       </FormLabel>
-      <Stack mt="1" tone="body" textSize="sm">
-        {hint}
-      </Stack>
+      <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">{hint}</div>
     </div>
   );
 }

@@ -1,8 +1,10 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function MemoryScopeBadge(props: StackProps) {
+export function MemoryScopeBadge({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack mt="0.5" noShrink rounded="full" padding="1.5" extraClassName="text-white" {...props} />
+    <div
+      className={`mt-0.5 shrink-0 rounded-full p-1.5 text-white ${className ?? ""}`}
+      {...props}
+    />
   );
 }

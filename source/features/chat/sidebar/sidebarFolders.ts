@@ -32,9 +32,7 @@ export const groupChatsByFolder = (filteredChats: Chat[], folderList: unknown[])
 export const insertSubfolder = (folders: Folder[], parentID: string, newFolderID: string) => {
   const newFolder = {
     id: newFolderID,
-    title: i18n._({
-      id: "cD8LMQ" /* New Subfolder */,
-    }),
+    title: i18n._("New Subfolder"),
     createdAt: new Date(),
     updatedAt: new Date(),
     syncedAt: null,

@@ -1,8 +1,7 @@
-import { Box } from "../../../shared/ui/Box.tsx";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
-import { DialogHeading } from "../../../shared/ui/DialogHeading.tsx";
+
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { CenteredDialogText } from "../../../shared/ui/layout/CenteredDialogText.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -22,32 +21,23 @@ export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }: KbWelcomeDia
       showCloseButton={false}
       size="lg"
     >
-      <DialogHeading mb="4">
-        <Trans id="hFjdEL" /* Search Knowledge Base */ />
-      </DialogHeading>
-      <Box
-        as="img"
+      <h2 className="text-center text-xl font-semibold mb-4">
+        <Trans id="Search Knowledge Base" />
+      </h2>
+      <img
         src="/assets/search-kb-demo-light.png"
-        fullWidth
-        aspect="1623/690"
-        display="dark hidden"
+        className="w-full aspect-[1623/690] dark:hidden"
       />
-      <Box
-        as="img"
+      <img
         src="/assets/search-kb-demo-dark.png"
-        fullWidth
-        hidden
-        aspect="1623/690"
-        display="dark block"
+        className="w-full hidden aspect-[1623/690] dark:block"
       />
       <CenteredDialogText>
-        <Stack my="4" tone="captionGray" space="2">
+        <div className="my-4 text-gray-500 space-y-2">
           <div>
-            <Trans
-              id="WKTsgj" /* Upload or connect your data. AI agents can lookup documents from your knowledge base when... */
-            />
+            <Trans id="Upload or connect your data. AI agents can lookup documents from your knowledge base when it needs more information to answer questions." />
           </div>
-        </Stack>
+        </div>
         <ThemedButton
           data-element-id="kb-welcome-open-kb-button"
           onClick={() => {
@@ -57,7 +47,7 @@ export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }: KbWelcomeDia
         >
           →
           <span>
-            <Trans id="KblLWf" /* Set up Knowledge Base now */ />
+            <Trans id="Set up Knowledge Base now" />
           </span>
         </ThemedButton>
       </CenteredDialogText>

@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import { type RefObject, useState, type MouseEventHandler } from "react";
 import { DataManagementPanel } from "./DataManagementPanel.tsx";
 import {
   useDefaultModel,
@@ -38,9 +38,7 @@ import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts"
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useLingui } from "@lingui/react";
-import { useState } from "react";
 import type { Chat } from "../../shared/types";
-import type { MouseEventHandler } from "react";
 
 interface DataSettingsProps {
   userDataStoreRef: RefObject<any>;
@@ -52,9 +50,7 @@ interface DataSettingsProps {
 
 export const DataSettings = ({
   userDataStoreRef,
-  title = CoreI18n._({
-    id: "dPIVSq" /* App Data */,
-  }),
+  title = CoreI18n._("App Data"),
   onImportData,
   allowImportFromOpenAI,
   onViewArchivedChats,
@@ -156,63 +152,48 @@ export const DataSettings = ({
   const storedDataSummary = [];
   if (userPrompts!.length > 0) {
     storedDataSummary.push(
-      `<b>${CoreI18n._({
-        id: "YVY9Iw" /* {0} saved prompts */,
-        values: {
-          0: userPrompts!.length,
-        },
+      `<b>${CoreI18n._("{0, plural, one {# saved prompt} other {# saved prompts}}", {
+        0: userPrompts!.length,
       })}</b>`,
     );
   }
   if (installedPlugins?.length! > 0) {
     storedDataSummary.push(
-      `<b>${CoreI18n._({
-        id: "yxF19Y" /* {0} plugins */,
-        values: {
-          0: installedPlugins!.length,
-        },
+      `<b>${CoreI18n._("{0, plural, one {# plugin} other {# plugins}}", {
+        0: installedPlugins!.length,
       })}</b>`,
     );
   }
   if (customModels.length > 0) {
     storedDataSummary.push(
-      `<b>${CoreI18n._({
-        id: "ao4ihU" /* {0} custom models */,
-        values: {
-          0: customModels.length,
-        },
+      `<b>${CoreI18n._("{0, plural, one {# custom model} other {# custom models}}", {
+        0: customModels.length,
       })}</b>`,
     );
   }
   if (userCharacters?.length! > 0) {
     storedDataSummary.push(
-      `<b>${CoreI18n._({
-        id: "WOnzNW" /* {0} agents */,
-        values: {
-          0: userCharacters!.length,
-        },
+      `<b>${CoreI18n._("{0, plural, one {# agent} other {# agents}}", {
+        0: userCharacters!.length,
       })}</b>`,
     );
   }
   if (folderList.length > 0) {
     storedDataSummary.push(
-      `<b>${CoreI18n._({
-        id: "Ftz_t9" /* {0} folders */,
-        values: {
-          0: folderList.length,
-        },
+      `<b>${CoreI18n._("{0, plural, one {# folder} other {# folders}}", {
+        0: folderList.length,
       })}</b>`,
     );
   }
   storedDataSummary.push(
-    CoreI18n._({
-      id: "FFdlNU" /* <b>{0} chats</b> ({1} archived) with <b>{messagesCount} messages</b> on this device. */,
-      values: {
+    CoreI18n._(
+      "<b>{0, plural, one {# chat} other {# chats}}</b> ({1} archived) with <b>{messagesCount, plural, one {# message} other {# messages}}</b> on this device.",
+      {
         0: storedData.chats.length,
         1: storedData.chats.filter((chat: Chat) => chat.archivedAt).length,
         messagesCount: totalMessageCount,
       },
-    }),
+    ),
   );
   return (
     <DataManagementPanel

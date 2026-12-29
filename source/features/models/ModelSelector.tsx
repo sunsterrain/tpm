@@ -1,4 +1,5 @@
-import type { Model } from "../../shared/types"; import { Trans, useLingui } from "@lingui/react";
+import type { Model } from "../../shared/types";
+import { Trans, useLingui } from "@lingui/react";
 import { filterByTitleSearch } from "../../shared/utils/text.ts";
 import { SearchEmptyNote } from "../../shared/ui/layout/SearchEmptyNote.tsx";
 import { SearchableSelector } from "../../shared/ui/menus/SearchableSelector.tsx";
@@ -31,7 +32,7 @@ export function ModelSelector({
   size = "medium",
   fieldVariant,
 }: ModelSelectorProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
     <SearchableSelector
       elementIDs={ELEMENT_IDS}
@@ -46,23 +47,22 @@ export function ModelSelector({
           size="rounded-small"
         />
       )}
-      openLabel={<Trans id="9cUjxN" /* Open model selection menu */ />}
-      placeholder={_(
-        allModels.length === 0
-          ? { id: "aKhyhj" /* Please login to select a model */ }
-          : { id: "cxgWdM" /* Search models */ },
+      openLabel={<Trans id="Open model selection menu" />}
+      placeholder={translate(
+        allModels.length === 0 ? { id: "Please login to select a model" } : { id: "Search models" },
       )}
       renderEmptyNote={(query) => (
         <SearchEmptyNote>
-          <Trans id="ensdru" /* Nothing found for */ />
+          <Trans id="Nothing found for" />
           {' "'}
           {query}"
         </SearchEmptyNote>
       )}
       disabled={disabled}
       size={size}
-      fieldProps={{ fullWidth: true, pe: "8", look: fieldVariant }}
-      listProps={{ layer: "210", maxHeight: "388px" }}
+      fieldLook={fieldVariant}
+      fieldClassName="w-full pe-8"
+      listClassName="z-[210] [--anchor-max-height:388px]"
     />
   );
 }

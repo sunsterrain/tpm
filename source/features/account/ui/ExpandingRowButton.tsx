@@ -1,15 +1,10 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function ExpandingRowButton(props: ButtonProps) {
   return (
     <Button
       variant="ghost"
-      layout="rowBetween"
-      gap="2"
-      transition="all"
-      padding="slim"
-      className="-mx-2 hover:rounded-lg"
+      className="flex items-center justify-between gap-2 transition-all px-2 py-2 -mx-2 hover:rounded-lg"
       {...props}
     />
   );

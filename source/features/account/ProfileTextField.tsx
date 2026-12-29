@@ -1,4 +1,3 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.tsx";
 import type { ReactNode } from "react";
@@ -28,7 +27,7 @@ export function ProfileTextField({
   onValueChange,
 }: ProfileTextFieldProps) {
   return (
-    <Stack space="2">
+    <div className="space-y-2">
       <FieldHeading data-element-id={elementId} htmlFor={id} label={label} hint={hint} />
       <StyledTextarea
         data-element-id={`${elementId}-input`}
@@ -39,6 +38,6 @@ export function ProfileTextField({
         placeholder={placeholder}
         onChange={(event) => onValueChange(event.target.value)}
       />
-    </Stack>
+    </div>
   );
 }

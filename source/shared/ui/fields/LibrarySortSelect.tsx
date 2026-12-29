@@ -28,13 +28,13 @@ export function LibrarySortSelect({
     >
       <option value="title">
         {"↓ "}
-        <Trans id="MHrjPM" /* Title */ />
+        <Trans id="Title" />
       </option>
       <option value="lastUsedAt">
-        <Trans id="tKCBU0" /* Last Used */ />
+        <Trans id="Last Used" />
       </option>
       <option value="createdAt">
-        <Trans id="JwWiPD" /* Last Created */ />
+        <Trans id="Last Created" />
       </option>
     </select>
   );

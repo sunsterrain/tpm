@@ -8,8 +8,8 @@ import { useHostedUser } from "./HostedUserProvider.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useCallback, useState } from "react";
 import { useMfaVerificationStatus } from "../authentication/useMfaVerificationStatus.ts";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { DialogTitleText } from "../../shared/ui/DialogTitleText.tsx";
+
+import { DialogTitle } from "@headlessui/react";
 
 interface AccountDialogProps {
   target: string | null;
@@ -24,7 +24,7 @@ export function AccountDialog({
   showSecurity = true,
   opensAfterLogin = false,
 }: AccountDialogProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [isBusy, setIsBusy] = useState(false);
   const { user } = useHostedUser();
   const hasNamedAccount = !!user && user.externalUserID !== "anonymous";
@@ -67,25 +67,23 @@ export function AccountDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <SplitRow mb="5" gap="3">
-        <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
-          <Trans id="AeXO77" /* Account */ />
-        </DialogTitleText>
+      <div className="flex justify-between items-center mb-5 gap-3">
+        <DialogTitle className="text-slate-900 dark:text-white text-xl font-semibold" as="h2">
+          <Trans id="Account" />
+        </DialogTitle>
         {isBusy ? null : (
           <ThemedButton
             data-element-id="account-dialog-close-button"
             theme="transparent"
             size="compact"
             className="-me-2"
-            aria-label={_({
-              id: "000hAO" /* Close Account */,
-            })}
+            aria-label={translate("Close Account")}
             onClick={setOpen}
           >
-            <CloseIcon size="5" aria-hidden="true" />
+            <CloseIcon className="w-5 h-5" aria-hidden="true" />
           </ThemedButton>
         )}
-      </SplitRow>
+      </div>
       {lastTarget ? (
         <AccountSecuritySection
           showSecurity={showSecurity}

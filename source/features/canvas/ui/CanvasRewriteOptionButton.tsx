@@ -1,21 +1,9 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function CanvasRewriteOptionButton(props: ButtonProps) {
   return (
     <Button
-      rounded="sm"
-      weight="normal"
-      layout="rowBetween"
-      gap="2"
-      fullWidth
-      scale="sm"
-      padding="chip"
-      align="start"
-      cursor="pointer"
-      wrap="nowrap"
-      focusRow="gray"
-      py="1.5"
+      className="rounded font-normal flex items-center justify-between gap-2 w-full text-sm px-2 text-start cursor-pointer whitespace-nowrap data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700 py-1.5"
       {...props}
     />
   );

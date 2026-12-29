@@ -1,18 +1,16 @@
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { Trans } from "@lingui/react";
 import { MemoryExplanationCard } from "./ui/MemoryExplanationCard.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { MemoryScopeBadge } from "./ui/MemoryScopeBadge.tsx";
 import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+
 import { ResponsiveInfoCard } from "./ui/ResponsiveInfoCard.tsx";
 import { ContainedCardImage } from "./ui/ContainedCardImage.tsx";
 import { FeatureBlurb } from "./ui/FeatureBlurb.tsx";
 import { UserFilledIcon } from "../../shared/icons/UserFilledIcon.tsx";
-import { EnableMemoryCard } from "./MemoriesElements.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -37,49 +35,38 @@ export function MemoryGuideDialog({
       showCloseButton={false}
       size="5xl"
     >
-      <ContainerBox space="6" antialiased spaceAt600="8">
-        <Stack textAlign="center" weight="semibold" textSize="2xl">
-          <Trans id="WB5-dc" /* How memory works */ />
-        </Stack>
+      <div className="@container space-y-6 antialiased @[600px]:space-y-8">
+        <div className="text-center font-semibold text-2xl">
+          <Trans id="How memory works" />
+        </div>
         <MemoryExplanationCard>
-          <Row align="start" gap="3">
-            <MemoryScopeBadge fill="accent">
-              <BookmarkRibbonIcon size="4" />
+          <div className="flex items-start gap-3">
+            <MemoryScopeBadge className="bg-blue-600">
+              <BookmarkRibbonIcon className="w-4 h-4" />
             </MemoryScopeBadge>
-            <Stack minZero space="1.5">
-              <Paragraph scale="lg" weight="semibold">
-                <Trans id="mtJyb2" /* AI remembers useful details */ />
-              </Paragraph>
-              <Paragraph maxWidth="4xl" tone="body">
-                <Trans
-                  id="bBae9-" /* AI models identify relevant facts and notes throughout your conversations and save them fo... */
-                />
-              </Paragraph>
-            </Stack>
-          </Row>
+            <div className="min-w-0 space-y-1.5">
+              <p className="text-lg font-semibold">
+                <Trans id="AI remembers useful details" />
+              </p>
+              <p className="max-w-4xl text-slate-600 dark:text-slate-400">
+                <Trans id="AI models identify relevant facts and notes throughout your conversations and save them for future chats. You can also ask the model to remember or forget specific information at any time." />
+              </p>
+            </div>
+          </div>
         </MemoryExplanationCard>
-        <Stack space="3" textSize="base" spaceAt600="4">
-          <Paragraph scale="lg" weight="semibold">
-            <Trans id="lVnbh6" /* Choose where memories are available */ />
-          </Paragraph>
-          <ResponsiveGrid
-            columns={{
-              base: 1,
-              "@600": 3,
-            }}
-            gap={{
-              base: 3,
-              "@600": 4,
-            }}
-          >
+        <div className="space-y-3 text-base @[600px]:space-y-4">
+          <p className="text-lg font-semibold">
+            <Trans id="Choose where memories are available" />
+          </p>
+          <div className="grid grid-cols-1 @[600px]:grid-cols-3 gap-3 @[600px]:gap-4">
             <ResponsiveInfoCard>
               <ContainedCardImage
                 src="/assets/memory/global-memory.svg"
                 alt={""}
                 aria-hidden="true"
               />
-              <FeatureBlurb title={<Trans id="MqHdML" /* Global memory */ />}>
-                <Trans id="XrtzXD" /* Shared across all chats, agents, and projects. */ />
+              <FeatureBlurb title={<Trans id="Global memory" />}>
+                <Trans id="Shared across all chats, agents, and projects." />
               </FeatureBlurb>
             </ResponsiveInfoCard>
             <ResponsiveInfoCard>
@@ -88,8 +75,8 @@ export function MemoryGuideDialog({
                 alt={""}
                 aria-hidden="true"
               />
-              <FeatureBlurb title={<Trans id="Ly46Ke" /* Agent scoped memory */ />}>
-                <Trans id="5YWVdq" /* Private to each agent for separate work histories. */ />
+              <FeatureBlurb title={<Trans id="Agent scoped memory" />}>
+                <Trans id="Private to each agent for separate work histories." />
               </FeatureBlurb>
             </ResponsiveInfoCard>
             <ResponsiveInfoCard>
@@ -98,31 +85,29 @@ export function MemoryGuideDialog({
                 alt={""}
                 aria-hidden="true"
               />
-              <FeatureBlurb title={<Trans id="S57Hbx" /* Project scoped memory */ />}>
-                <Trans id="K9eg3N" /* Shared by every chat within the same project folder. */ />
+              <FeatureBlurb title={<Trans id="Project scoped memory" />}>
+                <Trans id="Shared by every chat within the same project folder." />
               </FeatureBlurb>
             </ResponsiveInfoCard>
-          </ResponsiveGrid>
-        </Stack>
+          </div>
+        </div>
         <MemoryExplanationCard>
-          <Row align="start" gap="3">
+          <div className="flex items-start gap-3">
             <MemoryScopeBadge className="bg-emerald-600">
-              <UserFilledIcon size="4" aria-hidden="true" />
+              <UserFilledIcon className="w-4 h-4" aria-hidden="true" />
             </MemoryScopeBadge>
-            <Stack minZero space="1.5">
-              <Paragraph scale="lg" weight="semibold">
-                <Trans id="i2Hs-t" /* You stay in control */ />
-              </Paragraph>
-              <Paragraph tone="body">
-                <Trans
-                  id="vn-1xP" /* Review and delete saved memories at any time. Agent and project memory can also be disable... */
-                />
-              </Paragraph>
-            </Stack>
-          </Row>
+            <div className="min-w-0 space-y-1.5">
+              <p className="text-lg font-semibold">
+                <Trans id="You stay in control" />
+              </p>
+              <p className="text-slate-600 dark:text-slate-400">
+                <Trans id="Review and delete saved memories at any time. Agent and project memory can also be disabled individually from their detail pages." />
+              </p>
+            </div>
+          </div>
         </MemoryExplanationCard>
         {enableGlobal ? null : (
-          <EnableMemoryCard>
+          <div className="border-slate-200 dark:border-slate-700 text-center pt-5 border-t @[600px]:pt-6">
             <ThemedButton
               data-element-id="memory-guide-enable-button"
               onClick={() => {
@@ -130,11 +115,11 @@ export function MemoryGuideDialog({
                 setIsOpen(false);
               }}
             >
-              <Trans id="Vhf_iw" /* Enable memory */ />
+              <Trans id="Enable memory" />
             </ThemedButton>
-          </EnableMemoryCard>
+          </div>
         )}
-      </ContainerBox>
+      </div>
     </AppDialog>
   );
 }

@@ -4,19 +4,12 @@ import { EyeIcon } from "../icons/EyeIcon.tsx";
 import { EyeOffIcon } from "../icons/EyeOffIcon.tsx";
 import { TrashIcon } from "../icons/TrashIcon.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { isMaskedSecret, getMaskedSecretSuffix } from "../utils/maskedSecrets.ts";
 import { joinClassNames } from "../utils/joinClassNames.ts";
-import { Stack } from "./Stack.tsx";
-import { Row } from "./Row.tsx";
-import { Text } from "./Text.tsx";
-import type { ComponentProps } from "react";
 
 const buttonClassName =
   "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50";
-
-const toggleClassName =
-  "text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 disabled:opacity-50";
 
 type SecretInputProps = Omit<
   ComponentProps<"input">,
@@ -41,31 +34,23 @@ export function SecretInput({
   disabled,
   ...rest
 }: SecretInputProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [showEyeOffIcon, setShowEyeOffIcon] = useState(false);
   const [draft, setDraft] = useState<any>(null);
   const isMasked = isMaskedSecret(lastSentValue);
   const autoFocus = draft !== null && draft.lastSentValue === lastSentValue;
   const isRevealable = type === "password" && !!lastSentValue && !isMasked;
   return isMasked && !autoFocus ? (
-    <Stack
+    <div
       data-element-id={(rest as any)["data-element-id"]}
-      layout="row"
-      align="center"
-      gap="3"
-      className={className}
+      className={`flex items-center gap-3 ${className ?? ""}`}
     >
-      <Text growToFill truncate>
-        ••••••••{getMaskedSecretSuffix(lastSentValue)}
-      </Text>
+      <span className="grow truncate">••••••••{getMaskedSecretSuffix(lastSentValue)}</span>
       <Button
         data-element-id="secret-input-change-button"
         type="button"
         variant="linkHover"
-        weight="medium"
-        scale="sm"
-        fadedWhenDisabled
-        hoverTone="dark blue-300"
+        className="font-medium text-sm disabled:opacity-50 dark:hover:text-blue-300"
         onClick={() =>
           setDraft({
             storedValue: lastSentValue,
@@ -74,7 +59,7 @@ export function SecretInput({
         }
         disabled={disabled}
       >
-        <Trans id="o-XJ9D" /* Change */ />
+        <Trans id="Change" />
       </Button>
       {required ? null : (
         <button
@@ -83,25 +68,18 @@ export function SecretInput({
           className={buttonClassName}
           onClick={() => onChange!("")}
           disabled={disabled}
-          aria-label={_({
-            id: "y2FLm7" /* Remove saved value */,
-          })}
-          {...tooltip(
-            _({
-              id: "y2FLm7" /* Remove saved value */,
-            }),
-          )}
+          aria-label={translate("Remove saved value")}
+          {...tooltip(translate("Remove saved value"))}
         >
           <TrashIcon width="16px" height="16px" />
         </button>
       )}
-    </Stack>
+    </div>
   ) : (
-    <Stack
+    <div
       data-element-id="secret-input-field-panel"
       data-element-key={(rest as any)["data-element-id"]}
-      position="relative"
-      fullWidth
+      className="relative w-full"
       dir="ltr"
     >
       <input
@@ -132,7 +110,7 @@ export function SecretInput({
           return updateSecret(event.target.value);
         }}
       />
-      <Row position="absolute" edges="row" end="4" gap="2">
+      <div className="flex items-center absolute inset-y-0 end-4 gap-2">
         {isRevealable ? (
           <button
             data-element-id="secret-input-reveal-button"
@@ -140,13 +118,13 @@ export function SecretInput({
             className={buttonClassName}
             onClick={() => setShowEyeOffIcon(!showEyeOffIcon)}
             {...tooltip(
-              _(
+              translate(
                 showEyeOffIcon
                   ? {
-                      id: "vLyv1R" /* Hide */,
+                      id: "Hide",
                     }
                   : {
-                      id: "8vETh9" /* Show */,
+                      id: "Show",
                     },
               ),
             )}
@@ -163,20 +141,17 @@ export function SecretInput({
             data-element-id="secret-input-cancel-button"
             type="button"
             variant="linkHover"
-            weight="medium"
-            scale="sm"
-            fadedWhenDisabled
-            hoverTone="dark blue-300"
+            className="font-medium text-sm disabled:opacity-50 dark:hover:text-blue-300"
             onClick={() => {
               setDraft(null);
               onChange!(draft.storedValue);
             }}
             disabled={disabled}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </Button>
         ) : null}
-      </Row>
-    </Stack>
+      </div>
+    </div>
   );
 }

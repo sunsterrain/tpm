@@ -20,28 +20,14 @@ export function ToggleKbButton({ enableKB, setEnableKB, onTrack }: ToggleKbButto
       data-element-id="toggle-kb-button"
       variant={enableKB ? "tinted" : "menu"}
       {...(tooltip(
-        enableKB
-          ? i18n._({
-              id: "buY827" /* Disable Knowledge Base */,
-            })
-          : i18n._({
-              id: "W5l4zQ" /* Enable Knowledge Base */,
-            }),
+        enableKB ? i18n._("Disable Knowledge Base") : i18n._("Enable Knowledge Base"),
       ) as any)}
       role="switch"
       aria-checked={enableKB}
-      aria-label={i18n._({
-        id: "UF1S-C" /* Toggle Knowledge Base */,
-      })}
+      aria-label={i18n._("Toggle Knowledge Base")}
     >
       <ScreenReaderText>
-        {enableKB
-          ? i18n._({
-              id: "buY827" /* Disable Knowledge Base */,
-            })
-          : i18n._({
-              id: "W5l4zQ" /* Enable Knowledge Base */,
-            })}
+        {enableKB ? i18n._("Disable Knowledge Base") : i18n._("Enable Knowledge Base")}
       </ScreenReaderText>
       <StackedCopyIcon className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
     </ComposerToggleButton>

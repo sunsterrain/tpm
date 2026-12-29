@@ -2,7 +2,6 @@ import { ProviderSettings } from "../providers/ProviderSettings.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
 
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 interface APIKeysDialogProps {
@@ -21,9 +20,9 @@ export function APIKeysDialog({ open, setOpen, isAPIKeyOptional }: APIKeysDialog
       showCloseButton={false}
       size="xl"
     >
-      <DialogHeading weight="bold">
-        <Trans id="faXgrj" /* Manage your API keys */ />
-      </DialogHeading>
+      <h2 className="text-center text-xl font-bold">
+        <Trans id="Manage your API keys" />
+      </h2>
       <ProviderSettings
         isAPIKeyOptional={isAPIKeyOptional}
         onCompleted={() => {

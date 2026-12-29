@@ -1,8 +1,6 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
 import { OrDivider } from "./ui/OrDivider.tsx";
 import { BackArrowIcon } from "./ui/BackArrowIcon.tsx";
@@ -22,50 +20,46 @@ export function OrgLoginSsoSwitch({
   setIsSsoSelected,
 }: OrgLoginSsoSwitchProps) {
   return isSsoSelected ? (
-    <Box mt={hostConfig.allowLoginWithEmail ? undefined : "8"}>
+    <div className={hostConfig.allowLoginWithEmail ? "" : "mt-8"}>
       {hostConfig.allowLoginWithEmail ? (
         <OrDivider>
-          <Trans id="BzEFor" /* or */ />
+          <Trans id="or" />
         </OrDivider>
       ) : null}
       <ThemedButton
         data-element-id="org-login-use-email-button"
-        fullWidth
-        text="sm"
-        height="11"
+        className="w-full !text-sm !h-11"
         theme="slate"
         onClick={() => setIsSsoSelected(false)}
       >
         {hostConfig.allowLoginWithEmail ? (
           <>
             <span>
-              <Trans id="11JwGr" /* Login with email */ />
+              <Trans id="Login with email" />
             </span>
           </>
         ) : (
           <>
             <BackArrowIcon />
             <span>
-              <Trans id="tF5RPI" /* Back to options */ />
+              <Trans id="Back to options" />
             </span>
           </>
         )}
       </ThemedButton>
-    </Box>
+    </div>
   ) : (
-    <Stack mt="4">
+    <div className="mt-4">
       <ThemedButton
         data-element-id="org-login-use-sso-button"
-        fullWidth
-        text="sm"
-        height="11"
+        className="w-full !text-sm !h-11"
         theme="outline"
         onClick={() => setIsSsoSelected(true)}
       >
         <span>
-          <Trans id="8E8Xaa" /* Use single sign-on (SSO) */ />
+          <Trans id="Use single sign-on (SSO)" />
         </span>
       </ThemedButton>
-    </Stack>
+    </div>
   );
 }

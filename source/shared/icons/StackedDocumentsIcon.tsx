@@ -1,8 +1,12 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-
 export function StackedDocumentsIcon(props: { className?: string }) {
   return (
-    <SvgIcon height="24" width="24" viewBox="0 0 24 24" className={props.className}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="24"
+      width="24"
+      viewBox="0 0 24 24"
+      className={props.className}
+    >
       <g fill="currentColor">
         <path
           d="M15.3086 9C14.7923 9 14.296 9.19967 13.9235 9.55723L10.6149 12.7334C10.2221 13.1106 10 13.6316 10 14.1762V21C10 22.1046 10.8954 23 12 23H20C21.1046 23 22 22.1046 22 21V11C22 9.89543 21.1046 9 20 9H15.3086Z"
@@ -17,6 +21,6 @@ export function StackedDocumentsIcon(props: { className?: string }) {
           fill="currentColor"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

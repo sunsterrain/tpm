@@ -4,7 +4,7 @@ import { SemiboldHeaderCell } from "./ui/SemiboldHeaderCell.tsx";
 import { resourceTypes } from "../backup/dataTypes.ts";
 import { Trans } from "@lingui/react";
 import { NoWrapHeaderCell } from "./ui/NoWrapHeaderCell.tsx";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
+
 import { SortIndicator } from "./ui/SortIndicator.tsx";
 import { RelativeHeaderCell } from "../../shared/ui/common/RelativeHeaderCell.tsx";
 
@@ -37,8 +37,7 @@ export function CloudFilesTableHeader({
             data-element-id="cloud-files-select-all-checkbox"
             disabled={isBusy}
             type="checkbox"
-            centered
-            disabledOpacity="50"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 disabled:opacity-50"
             checked={selectedFileCount === files.length}
             onChange={(event) => {
               updateSelectedFiles(event.target.checked);
@@ -46,43 +45,37 @@ export function CloudFilesTableHeader({
           />
         </RelativePaddedHeaderCell>
         <SemiboldHeaderCell scope="col">
-          {dataType === resourceTypes.BLOB ? (
-            <Trans id="J2eKUI" /* File */ />
-          ) : (
-            <Trans id="MHrjPM" /* Title */ />
-          )}
+          {dataType === resourceTypes.BLOB ? <Trans id="File" /> : <Trans id="Title" />}
         </SemiboldHeaderCell>
         <NoWrapHeaderCell scope="col">
-          <Anchor
+          <a
             data-element-id="cloud-files-sort-size-link"
             href="#"
-            layout="inlineRow"
-            gap="2"
+            className="inline-flex items-center gap-2"
             onClick={() => changeSort("size")}
           >
-            <Trans id="Cj2Gtd" /* Size */ />
+            <Trans id="Size" />
             <SortIndicator
               className="flex-none"
               active={sort.sortBy === "size" && sort.order}
               inactiveClassName="invisible text-gray-500"
               ascending={sort.order === "asc"}
             />
-          </Anchor>
+          </a>
         </NoWrapHeaderCell>
         <NoWrapHeaderCell scope="col">
-          <Anchor
+          <a
             data-element-id="cloud-files-sort-date-link"
             href="#"
-            layout="inlineRow"
-            gap="2"
+            className="inline-flex items-center gap-2"
             onClick={() => (showsDeletedFiles ? changeSort("deletedAt") : changeSort("syncedAt"))}
           >
             {dataType === resourceTypes.BLOB ? (
-              <Trans id="9Vfh5E" /* Uploaded At */ />
+              <Trans id="Uploaded At" />
             ) : showsDeletedFiles ? (
-              <Trans id="ffopwl" /* Deleted At */ />
+              <Trans id="Deleted At" />
             ) : (
-              <Trans id="sP8i1e" /* Synced At */ />
+              <Trans id="Synced At" />
             )}
             <SortIndicator
               className="flex-none"
@@ -90,7 +83,7 @@ export function CloudFilesTableHeader({
               inactiveClassName="invisible"
               ascending={sort.order === "asc"}
             />
-          </Anchor>
+          </a>
         </NoWrapHeaderCell>
         <RelativeHeaderCell scope="col" />
       </tr>

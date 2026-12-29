@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { hasTextContent, getToolCalls } from "./MessageContent.tsx";
 import { ChatAvatarContainer } from "./ChatAvatarContainer.tsx";
 import { AssistantTypingIndicator } from "./AssistantTypingIndicator.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import type { Message, ModelBranch } from "../../../shared/types";
 
 interface StreamingResponseProps {
@@ -71,15 +71,14 @@ export function StreamingResponse({
         }
       />
       {hasTextContentResult ? (
-        <Stack
-          mx="auto"
-          mt="4"
+        <div
+          className="mx-auto mt-4"
           style={{
             maxWidth: contentWidth,
           }}
         >
           <AssistantTypingIndicator loading={true} isAssistantTyping={true} />
-        </Stack>
+        </div>
       ) : null}
     </>
   );

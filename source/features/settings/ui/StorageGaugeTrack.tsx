@@ -1,17 +1,7 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function StorageGaugeTrack(props: StackProps) {
+export function StorageGaugeTrack(props: ComponentProps<"div">) {
   return (
-    <Stack
-      my="2"
-      className="h-4"
-      fullWidth
-      extraClassName="bg-green-500"
-      rounded="lg"
-      overflow="hidden"
-      position="relative"
-      {...props}
-    />
+    <div className="my-2 h-4 w-full bg-green-500 rounded-lg overflow-hidden relative" {...props} />
   );
 }

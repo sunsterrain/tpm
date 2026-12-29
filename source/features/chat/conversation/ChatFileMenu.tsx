@@ -1,10 +1,11 @@
+import { MenuTrigger } from "../../../shared/ui/MenuTrigger.tsx";
+import { MenuPanel } from "../../../shared/ui/MenuPanel.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
-import { ChatFileActionsTrigger, ChatFileActionsPanel } from "./ChatFileActionsElements.tsx";
+
 import { i18n } from "@lingui/core";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.tsx";
-import { MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { ChatBubbleEmptyIcon } from "../../../shared/icons/ChatBubbleEmptyIcon.tsx";
 import { Trans } from "@lingui/react";
 import { DownloadIcon } from "../../../shared/icons/DownloadIcon.tsx";
@@ -49,34 +50,30 @@ export function ChatFileMenu({
   onDelete,
 }: ChatFileMenuProps) {
   return (
-    <Dropdown
-      position="relative"
+    <Menu
+      as="div"
+      className="relative"
       onClick={(event: any) => event.stopPropagation()}
       onKeyDown={(event: any) => event.stopPropagation()}
     >
       {({ close }) => (
         <>
-          <ChatFileActionsTrigger
-            data-element-id="chat-files-actions-menu-button"
-            aria-label={i18n._({
-              id: "JcD7qf" /* More actions */,
-            })}
-            {...tooltip(
-              i18n._({
-                id: "7L01XJ" /* Actions */,
-              }),
-            )}
+          <MenuTrigger
             className={joinClassNames(
-              "data-[open]:bg-slate-900/15 dark:data-[open]:bg-white/15",
+              "flex items-center justify-center rounded-lg transition-colors p-2 aspect-square data-[open]:bg-slate-900/15 dark:data-[open]:bg-white/15",
               className,
             )}
+            data-element-id="chat-files-actions-menu-button"
+            aria-label={i18n._("More actions")}
+            {...tooltip(i18n._("Actions"))}
           >
-            <MoreVerticalIcon size="4" />
-          </ChatFileActionsTrigger>
-          <ChatFileActionsPanel
+            <MoreVerticalIcon className="w-4 h-4" />
+          </MenuTrigger>
+          <MenuPanel
+            surface="popup"
+            className="rounded-[16px] p-2 [--anchor-gap:4px] mt-1 z-[80] w-[200px]"
             data-element-id="chat-files-actions-menu"
             anchor="bottom end"
-            width="200"
           >
             <ChatFileMenuItem
               data-element-id="chat-files-find-in-chat-menu-item"
@@ -84,7 +81,7 @@ export function ChatFileMenu({
               onClick={() => onOpenMessage(attachment)}
               Icon={ChatBubbleEmptyIcon}
             >
-              <Trans id="pF1b7U" /* Find in chat */ />
+              <Trans id="Find in chat" />
             </ChatFileMenuItem>
             <ChatFileMenuItem
               data-element-id="chat-files-download-menu-item"
@@ -93,25 +90,24 @@ export function ChatFileMenu({
               onClick={() => onDownload(attachment)}
               Icon={DownloadIcon}
             >
-              <Trans id="mzI_c-" /* Download */ />
+              <Trans id="Download" />
             </ChatFileMenuItem>
             {onDelete ? (
               <ConfirmationButton
                 data-element-id="chat-files-delete-menu-item"
-                tone="danger"
-                className={buttonClassName}
+                className={joinClassNames("text-red-600 dark:text-red-400", buttonClassName)}
                 onConfirmed={() => {
                   close();
                   onDelete(attachment);
                 }}
               >
-                <TrashIcon aria-hidden="true" size="4" />
-                <Trans id="cnGeoo" /* Delete */ />
+                <TrashIcon aria-hidden="true" className="w-4 h-4" />
+                <Trans id="Delete" />
               </ConfirmationButton>
             ) : null}
-          </ChatFileActionsPanel>
+          </MenuPanel>
         </>
       )}
-    </Dropdown>
+    </Menu>
   );
 }

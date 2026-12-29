@@ -1,23 +1,11 @@
+import type { ComponentProps } from "react";
 import { feedbackSupportItems } from "./feedbackSupportItems.ts";
 import { useLingui } from "@lingui/react";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
 
-function FeedbackSupportListFrame(props: TextProps) {
+function FeedbackSupportListFrame(props: ComponentProps<"a">) {
   return (
-    <Anchor
-      block
-      rounded="lg"
-      padding="4"
-      fill="white"
-      transition="some"
-      shadow="md"
-      className="dark:bg-gray-900 hover:bg-gray-100"
+    <a
+      className="block rounded-lg p-4 bg-white transition shadow-md dark:bg-gray-900 hover:bg-gray-100"
       {...props}
     />
   );
@@ -27,7 +15,7 @@ export function FeedbackSupportList({ showContact = true }: { showContact?: bool
   const { i18n } = useLingui();
   return (
     <div>
-      <ResponsiveGrid columns={1} gap={4}>
+      <div className="grid grid-cols-1 gap-4">
         {feedbackSupportItems.map((feedbackSupportItem: any, index: number) =>
           showContact || feedbackSupportItem.title !== "Contact us" ? (
             <FeedbackSupportListFrame
@@ -37,21 +25,17 @@ export function FeedbackSupportList({ showContact = true }: { showContact?: bool
               target="_blank"
               key={index}
             >
-              <Row spaceX="2">
-                <Text scale="xl2">{feedbackSupportItem.emoji}</Text>
+              <div className="flex items-center space-x-2">
+                <span className="text-2xl">{feedbackSupportItem.emoji}</span>
                 <div>
-                  <Heading scale="lg" weight="semibold">
-                    {i18n._(feedbackSupportItem.title)}
-                  </Heading>
-                  <Paragraph scale="sm" tone="captionGray">
-                    {i18n._(feedbackSupportItem.subtitle)}
-                  </Paragraph>
+                  <h2 className="text-lg font-semibold">{i18n._(feedbackSupportItem.title)}</h2>
+                  <p className="text-sm text-gray-500">{i18n._(feedbackSupportItem.subtitle)}</p>
                 </div>
-              </Row>
+              </div>
             </FeedbackSupportListFrame>
           ) : null,
         )}
-      </ResponsiveGrid>
+      </div>
     </div>
   );
 }

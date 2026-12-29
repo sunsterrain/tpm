@@ -1,17 +1,9 @@
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LandingRingBadge(props: StackProps) {
+export function LandingRingBadge({ className, ...props }: ComponentProps<"div">) {
   return (
-    <CenteredRow
-      fitWidth
-      gap="2"
-      px="3"
-      py="1"
-      rounded="full"
-      className="ring-1 ring-slate-300"
-      textSize="sm"
-      weight="medium"
+    <div
+      className={`flex items-center justify-center w-fit gap-2 px-3 py-1 rounded-full ring-1 ring-slate-300 text-sm font-medium ${className ?? ""}`}
       {...props}
     />
   );

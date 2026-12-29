@@ -1,34 +1,25 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import type { Attachment } from "../../shared/types";
 import { useLingui, Trans } from "@lingui/react";
 import { v4 as uuidv4 } from "uuid";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.tsx";
 import { saveBlob } from "../../services/storage/ChatStorage.ts";
-import { memo, useRef, useState } from "react";
+import { memo, useRef, useState, type ChangeEvent } from "react";
 import { toast } from "react-hot-toast";
 import { filesToAttachments } from "./AttachmentContentBuilders.ts";
 import { useFileUploader } from "../chat/generation/useFileUploader.ts";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { HiddenInput } from "../../shared/ui/common/HiddenInput.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { ChangeEvent } from "react";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function AdminTrainingDataAddFilesButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="semibold"
-      layout="inlineCenter"
-      gap="1"
-      transition="all"
-      noShrink
-      disabledCursor
-      padding="y1"
-      tone="accentLight"
-      px="1"
-      disabledTone="gray"
-      className="hover:text-blue-600"
       {...props}
+      className={joinClassNames(
+        "rounded-md font-semibold inline-flex items-center justify-center gap-1 transition-all shrink-0 disabled:cursor-default py-1 text-blue-500 px-1 disabled:text-gray-500 hover:text-blue-600",
+        props.className,
+      )}
     />
   );
 }
@@ -46,7 +37,7 @@ export const TrainingDataFileUploader = memo(function ({
   forceUploadFile,
   storeAsMemoryBlob,
 }: TrainingDataFileUploaderProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [isUploading, setIsUploading] = useState(false);
   const { uploadFileToCurrentUserStorage } = useFileUploader();
   const inputRef = useRef<HTMLElement | null>(null);
@@ -75,11 +66,8 @@ export const TrainingDataFileUploader = memo(function ({
           )
           .join(", ");
         toast.error(
-          _({
-            id: "XqGZLt" /* Unsupported files: {unsupportedFileList} */,
-            values: {
-              unsupportedFileList: errorText,
-            },
+          translate("Unsupported files: {unsupportedFileList}", {
+            unsupportedFileList: errorText,
           }),
         );
       }
@@ -139,11 +127,8 @@ export const TrainingDataFileUploader = memo(function ({
         message: error.message,
       });
       toast.error(
-        _({
-          id: "Uhcg5w" /* Error: {errorMessage} */,
-          values: {
-            errorMessage,
-          },
+        translate("Error: {errorMessage}", {
+          errorMessage,
         }),
       );
     }
@@ -154,13 +139,13 @@ export const TrainingDataFileUploader = memo(function ({
     <>
       <AdminTrainingDataAddFilesButton
         loading={isUploading}
-        icon={<PaperclipIcon size="5" />}
+        icon={<PaperclipIcon className="w-5 h-5" />}
         data-element-id="admin-training-data-add-files-button"
         disabled={disabled || isUploading}
-        cursor={isUploading ? "default" : "pointer"}
+        className={`${isUploading ? "cursor-default" : "cursor-pointer"}`}
         onClick={() => inputRef.current?.click()}
       >
-        <Trans id="Vhdpu5" /* Select files */ />
+        <Trans id="Select files" />
       </AdminTrainingDataAddFilesButton>
       <HiddenInput
         data-element-id="admin-training-data-file-input"

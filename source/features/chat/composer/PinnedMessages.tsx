@@ -5,27 +5,13 @@ import {
   useMessageActions,
   useChatPanels,
 } from "./context/composerContexts.ts";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ConversationMessages } from "../conversation/blocks/ConversationMessages.tsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { CloseCircleIcon } from "../../../shared/icons/libraryIcons.ts";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { Message, Plugin } from "../../../shared/types";
 
-function ChatPinnedMessageItem(props: StackProps) {
-  return (
-    <Box
-      position="relative"
-      rounded="md"
-      my="4"
-      cursor="pointer"
-      fill="grayFaint"
-      className="hover:first:[&>div]:bg-[unset] hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-600"
-      {...props}
-    />
-  );
-}
+import { CloseCircleIcon } from "../../../shared/icons/libraryIcons.ts";
+
+import type { Message, Plugin } from "../../../shared/types";
 
 function UnpinMessageIcon(props: {}) {
   return (
@@ -47,7 +33,7 @@ export function PinnedMessages() {
   const { dialogs } = useChatPanels();
 
   return (
-    <Stack mt="6" mb="8">
+    <div className="mt-6 mb-8">
       {messages
         .map((message: Message, index: number) => ({
           ...message,
@@ -55,7 +41,8 @@ export function PinnedMessages() {
         }))
         .filter((item: any) => item.isPinned)
         .map((message: Message) => (
-          <ChatPinnedMessageItem
+          <div
+            className="relative rounded-md my-4 cursor-pointer bg-gray-50 hover:first:[&>div]:bg-[unset] hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-600"
             data-element-id="chat-pinned-message-item"
             data-element-key={message.uuid}
             onClick={() => {
@@ -87,14 +74,12 @@ export function PinnedMessages() {
             <ConfirmationButton
               data-element-id="chat-pinned-message-unpin-button"
               onConfirmed={() => togglePinnedMessage(message.index)}
-              position="absolute"
-              layer="10"
-              className="-top-2 -end-2"
+              className="absolute z-10 -top-2 -end-2"
             >
               <UnpinMessageIcon />
             </ConfirmationButton>
-          </ChatPinnedMessageItem>
+          </div>
         ))}
-    </Stack>
+    </div>
   );
 }

@@ -1,27 +1,10 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { useChatUniqueTags } from "../history/chatListPreferences.ts";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.tsx";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import type { Chat } from "../../../shared/types";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
 
-function CurrentTagsRow(props: ComponentProps<typeof Row>) {
-  return (
-    <Row
-      mt="6"
-      textAlign="start"
-      textSize="sm"
-      align="end"
-      spaceX="2"
-      className="sm:space-x-4"
-      {...props}
-    />
-  );
-}
+import type { Chat } from "../../../shared/types";
 
 interface ChatTagsDialogProps {
   chat: Chat;
@@ -45,11 +28,11 @@ export function ChatTagsDialog({ chat, open, setOpen, onUpdateTags }: ChatTagsDi
       hideOverflow={false}
       size="lg"
     >
-      <CurrentTagsRow>
-        <Box growToFill>
-          <Paragraph mb="2" weight="medium">
-            <Trans id="n6bA7l" /* Tags: */ />
-          </Paragraph>
+      <div className="flex items-end mt-6 text-start text-sm space-x-2 sm:space-x-4">
+        <div className="grow">
+          <p className="mb-2 font-medium">
+            <Trans id="Tags:" />
+          </p>
           {chat ? (
             <PromptTagsInput
               data-element-id="chat-tags-input"
@@ -62,8 +45,8 @@ export function ChatTagsDialog({ chat, open, setOpen, onUpdateTags }: ChatTagsDi
               suggestions={suggestions}
             />
           ) : null}
-        </Box>
-      </CurrentTagsRow>
+        </div>
+      </div>
     </AppDialog>
   );
 }

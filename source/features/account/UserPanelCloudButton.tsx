@@ -1,13 +1,11 @@
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { Trans } from "@lingui/react";
 import { SyncStatusIndicator } from "../backup/SyncStatusIndicator.tsx";
 import { WorkspaceQuickSyncButton } from "../backup/WorkspaceQuickSyncButton.tsx";
 import { SyncedCloudIcon } from "./ui/SyncedCloudIcon.tsx";
 import { UserPanelMenuButton } from "./UserPanelMenuButton.tsx";
-import {
-  ManageCloudSyncRow,
-  QuickSyncSlot,
-  UserPanelBackupSyncButton,
-} from "./UserPanelElements.tsx";
+
 import type { MouseEventHandler } from "react";
 
 interface UserPanelCloudButtonProps {
@@ -30,22 +28,31 @@ export function UserPanelCloudButton({
         trailing={<SyncStatusIndicator />}
         onClick={onLogin}
       >
-        <Trans id="5z2_lU" /* Login to TypingMind Cloud */ />
+        <Trans id="Login to TypingMind Cloud" />
       </UserPanelMenuButton>
     );
   return (
-    <ManageCloudSyncRow>
+    <div className="flex justify-between items-center w-full text-white/80 rounded-md bg-white/10 gap-0">
       <UserPanelBackupSyncButton
         icon={<SyncedCloudIcon />}
         data-element-id="user-panel-backup-sync-button"
         onClick={onManageSync}
       >
-        <Trans id="l51yT8" /* Manage Cloud Sync */ />
+        <Trans id="Manage Cloud Sync" />
       </UserPanelBackupSyncButton>
-      <QuickSyncSlot>
+      <span className="flex items-center gap-1 h-8 w-10 justify-center">
         <WorkspaceQuickSyncButton />
         <SyncStatusIndicator />
-      </QuickSyncSlot>
-    </ManageCloudSyncRow>
+      </span>
+    </div>
+  );
+}
+
+function UserPanelBackupSyncButton(props: ButtonProps) {
+  return (
+    <Button
+      className="cursor-default px-4 py-2 flex-1 text-start hover:bg-white/20 transition-colors rounded-md flex items-center justify-start gap-2"
+      {...props}
+    />
   );
 }

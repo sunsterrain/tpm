@@ -1,5 +1,4 @@
 import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
-import type { Plugin } from "../../../../shared/types";
 import type { ContentPart } from "../../../../shared/types";
 import { buildImageAttachment } from "../../../attachments/buildImageAttachment.ts";
 import { buildFileAttachment } from "../../../attachments/buildFileAttachment.ts";
@@ -16,9 +15,10 @@ import { ATTACHMENT_FILE_TYPES } from "../../../../shared/constants/ApplicationC
 import { PluginOutputUploadError } from "../ModelResponse.ts";
 import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { formatAttachmentDescription } from "../../../attachments/AttachmentPromptFormatter.ts";
+import { saveOutputAttachments } from "./saveOutputAttachments.ts";
 
 export async function processToolContentBlocks(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   {
     content,
     callID,
@@ -104,7 +104,7 @@ export async function processToolContentBlocks(
   if (!contentBlocks.some((item) => ATTACHMENT_FILE_TYPES.includes(item.type)))
     return contentBlocks;
   try {
-    ({ blocks, records } = await this._saveOutputAttachments({
+    ({ blocks, records } = await saveOutputAttachments(generator, {
       blocks: contentBlocks,
       source,
     }));

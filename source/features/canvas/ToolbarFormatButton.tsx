@@ -26,7 +26,7 @@ export function ToolbarFormatButton({
       {...(tooltip(label) as any)}
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
-      fill={active ? "grayZincStrong" : undefined}
+      className={`${active ? "bg-gray-200 dark:bg-zinc-700" : ""}`}
     >
       {children}
     </ToolbarToggleButton>

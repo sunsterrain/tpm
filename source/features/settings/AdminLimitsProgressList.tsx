@@ -1,19 +1,13 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.tsx";
 import { SidebarThemedIconButton } from "./ui/SidebarIconButton.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { UsageLimitEntityRow } from "./UsageLimitEntityRow.tsx";
 import { UsageLimitRuleRow } from "./UsageLimitRuleRow.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { DividedTable } from "../../shared/ui/common/DividedTable.tsx";
-import { TableHeader } from "../../shared/ui/TableHeader.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import type { UsageLimitRule } from "../../shared/types";
-import type { MouseEventHandler, ComponentProps } from "react";
 
-function UsageRow(props: ComponentProps<typeof Row>) {
-  return <Row mx="auto" fullWidth maxWidth="2xl" gap="1" {...props} />;
-}
+import { DividedTable } from "../../shared/ui/common/DividedTable.tsx";
+
+import type { UsageLimitRule } from "../../shared/types";
+import type { MouseEventHandler } from "react";
 
 interface AdminLimitsProgressListProps {
   entities: any[];
@@ -26,37 +20,24 @@ export function AdminLimitsProgressList({
   loading,
   onRefresh,
 }: AdminLimitsProgressListProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Stack overflow="xAuto">
+    <div className="overflow-x-auto">
       <DividedTable data-element-id="admin-limits-progress-list">
         <thead>
           <tr>
-            <Box
-              as="th"
+            <th
               scope="col"
-              tone="strong"
-              textSize="sm"
-              textAlign="start"
-              weight="semibold"
-              px="3"
-              py="3.5"
-              w="28"
+              className="text-slate-900 dark:text-white text-sm text-start font-semibold px-3 py-3.5 w-28"
             >
-              <Trans id="yRkqG9" /* Limit */ />
-            </Box>
-            <Box
-              as="th"
+              <Trans id="Limit" />
+            </th>
+            <th
               scope="col"
-              tone="strong"
-              textSize="sm"
-              textAlign="start"
-              weight="semibold"
-              px="3"
-              py="3.5"
+              className="text-slate-900 dark:text-white text-sm text-start font-semibold px-3 py-3.5"
             >
-              <UsageRow>
-                <Trans id="7FaY4u" /* Usage */ />
+              <div className="flex items-center mx-auto w-full max-w-2xl gap-1">
+                <Trans id="Usage" />
                 <SidebarThemedIconButton
                   data-element-id="admin-limits-progress-refresh-button"
                   type="button"
@@ -64,29 +45,19 @@ export function AdminLimitsProgressList({
                   disabled={loading}
                   icon={RefreshIcon}
                   iconClassName={loading ? "animate-spin" : ""}
-                  tooltipContent={_({
-                    id: "_zZIA3" /* Refresh usage */,
-                  })}
-                  aria-label={_({
-                    id: "_zZIA3" /* Refresh usage */,
-                  })}
+                  tooltipContent={translate("Refresh usage")}
+                  aria-label={translate("Refresh usage")}
                   size="small"
                   followSidebarTheme={false}
                 />
-              </UsageRow>
-            </Box>
-            <TableHeader
+              </div>
+            </th>
+            <th
               scope="col"
-              layout="start"
-              w="48"
-              tone="strong"
-              scale="sm"
-              weight="semibold"
-              px="3"
-              py="3.5"
+              className="text-start w-48 text-slate-900 dark:text-white text-sm font-semibold px-3 py-3.5"
             >
-              <Trans id="NzGdtw" /* Next reset */ />
-            </TableHeader>
+              <Trans id="Next reset" />
+            </th>
           </tr>
         </thead>
         {entities.map((entity) => {
@@ -110,6 +81,6 @@ export function AdminLimitsProgressList({
           );
         })}
       </DividedTable>
-    </Stack>
+    </div>
   );
 }

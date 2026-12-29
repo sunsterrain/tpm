@@ -1,27 +1,20 @@
+import type { ComponentProps, MouseEventHandler, ReactNode } from "react";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
+import { KeyVerticalIcon } from "../../shared/icons/KeyVerticalIcon.tsx";
 import type { UserProfile } from "../../shared/types";
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  ProfileSettingDeselectProfileButton,
-  ProfileSettingSelectProfileButton,
-  ProfileKeyNotice,
-  ProfileKeyIcon,
-  ProfileSettingEditProfileButton,
-  SureText,
-} from "./ProfileSettingsElements.tsx";
+
 import { i18n as CoreI18n } from "@lingui/core";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.tsx";
 import { toast } from "react-hot-toast";
 import { CoverAvatarImage } from "./ui/CoverAvatarImage.tsx";
 import { ProfileLeafIcon } from "../../shared/icons/ProfileLeafIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 import { Trans } from "@lingui/react";
 import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
-import type { MouseEventHandler, ReactNode } from "react";
 
 interface UserProfileItemProps {
   userProfile: UserProfile;
@@ -47,39 +40,30 @@ export function UserProfileItem({
   setSelectedProfile,
 }: UserProfileItemProps) {
   return (
-    <Column
+    <div
       data-element-id="profile-setting-profile-item"
       data-element-key={userProfile.id}
-      gap="2"
+      className="flex flex-col gap-2"
       key={userProfile.id}
     >
-      <Stack position="relative">
+      <div className="relative">
         {matchingUserProfile?.id === userProfile.id ? (
           <ProfileSettingDeselectProfileButton
             data-element-id="profile-setting-deselect-profile-button"
             type="button"
-            aria-label={CoreI18n._({
-              id: "kWdFj-" /* Active profile. Click to deselect */,
-            })}
-            {...tooltip(
-              CoreI18n._({
-                id: "8J70rq" /* Click to deselect the profile */,
-              }),
-            )}
+            aria-label={CoreI18n._("Active profile. Click to deselect")}
+            {...tooltip(CoreI18n._("Click to deselect the profile"))}
             onClick={clearCurrentProfile}
           >
-            <CheckCircleFilledIcon size="5" />
+            <CheckCircleFilledIcon className="w-5 h-5" />
           </ProfileSettingDeselectProfileButton>
         ) : null}
         <ProfileSettingSelectProfileButton
           data-element-id="profile-setting-select-profile-button"
           type="button"
           aria-pressed={matchingUserProfile?.id === userProfile.id}
-          aria-label={CoreI18n._({
-            id: "xv2qIs" /* Use profile {profileName} */,
-            values: {
-              profileName: name,
-            },
+          aria-label={CoreI18n._("Use profile {profileName}", {
+            profileName: name,
           })}
           onClick={() => {
             setUserProfiles(
@@ -92,19 +76,12 @@ export function UserProfileItem({
             if (userProfile.id !== matchingUserProfile?.id) {
               if (userProfile.name) {
                 toast.success(
-                  CoreI18n._({
-                    id: "kW6uow" /* You are now using profile "{0}" */,
-                    values: {
-                      0: userProfile.name,
-                    },
+                  CoreI18n._('You are now using profile "{0}"', {
+                    0: userProfile.name,
                   }),
                 );
               } else {
-                toast.success(
-                  CoreI18n._({
-                    id: "qzMmix" /* You are now using profile "Unnamed" */,
-                  }),
-                );
+                toast.success(CoreI18n._('You are now using profile "Unnamed"'));
               }
             }
           }}
@@ -116,85 +93,97 @@ export function UserProfileItem({
               data-element-id="user-profile-image"
             />
           ) : (
-            <ProfileLeafIcon data-element-id="user-profile-symbol" size="6" />
+            <ProfileLeafIcon data-element-id="user-profile-symbol" className="w-6 h-6" />
           )}
         </ProfileSettingSelectProfileButton>
-      </Stack>
-      <Column align="center" gap="1">
+      </div>
+      <div className="flex flex-col items-center gap-1">
         <ProfileKeyNotice>
           {hasMatchingProviderSetting(userProfile) ? (
             <span
               role="img"
-              aria-label={CoreI18n._({
-                id: "9uPju4" /* This profile has custom API keys linked */,
-              })}
-              {...tooltip(
-                CoreI18n._({
-                  id: "9uPju4" /* This profile has custom API keys linked */,
-                }),
-              )}
+              aria-label={CoreI18n._("This profile has custom API keys linked")}
+              {...tooltip(CoreI18n._("This profile has custom API keys linked"))}
             >
-              <ProfileKeyIcon />
+              <KeyVerticalIcon className="rotate-45 h-4 w-4 text-orange-600 dark:text-orange-400" />
             </span>
           ) : null}
-          <Text truncate>{name}</Text>
+          <span className="truncate">{name}</span>
         </ProfileKeyNotice>
-        <CenteredRow gap="1">
+        <div className="flex items-center justify-center gap-1">
           <ProfileSettingEditProfileButton
             data-element-id="profile-setting-edit-profile-button"
             type="button"
             data-profile-edit-id={userProfile.id}
-            aria-label={CoreI18n._({
-              id: "mMR0o_" /* Edit {profileName} */,
-              values: {
-                profileName: name,
-              },
+            aria-label={CoreI18n._("Edit {profileName}", {
+              profileName: name,
             })}
             onClick={() => {
               setSelectedProfile(userProfile);
             }}
           >
-            <EditPencilIcon size="18px" />
+            <EditPencilIcon className="w-[18px] h-[18px]" />
           </ProfileSettingEditProfileButton>
           <ConfirmationButton
             data-element-id="profile-setting-delete-profile-button"
-            aria-label={CoreI18n._({
-              id: "EB3Sdu" /* Delete {profileName} */,
-              values: {
-                profileName: name,
-              },
+            aria-label={CoreI18n._("Delete {profileName}", {
+              profileName: name,
             })}
             onConfirmed={() => {
               setUserProfiles(
                 userProfiles.filter((otherProfile) => otherProfile.id !== userProfile.id),
               );
             }}
-            layout="rowCenter"
-            hoverFill="glassSoft"
-            rounded="lg"
-            transition="colors"
-            outlineOffset
-            ring
-            h="9"
-            outlineColor="blue"
-            outlineWidth="2"
-            px="2.5"
+            className="flex items-center justify-center hover:bg-slate-900/10 dark:hover:bg-white/10 rounded-lg transition-colors focus-visible:outline-offset-2 focus-visible:outline h-9 focus-visible:outline-blue-600 focus-visible:outline-2 px-2.5"
             confirmText={() => (
-              <SureText
-                {...tooltip(
-                  CoreI18n._({
-                    id: "GdhD7H" /* Click again to confirm */,
-                  }),
-                )}
+              <span
+                className="text-red-500 dark:text-red-400 font-semibold hover:underline"
+                {...tooltip(CoreI18n._("Click again to confirm"))}
               >
-                <Trans id="Aqw8Kb" /* Sure? */ />
-              </SureText>
+                <Trans id="Sure?" />
+              </span>
             )}
           >
-            <TrashIcon size="18px" />
+            <TrashIcon className="w-[18px] h-[18px]" />
           </ConfirmationButton>
-        </CenteredRow>
-      </Column>
-    </Column>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProfileSettingDeselectProfileButton(props: ButtonProps) {
+  return (
+    <Button
+      className="text-green-600 dark:text-green-400 rounded-full p-2 absolute z-10 focus-visible:outline-blue-600 top-2 -m-2 end-2 hover:text-green-700 dark:hover:text-green-300"
+      {...props}
+    />
+  );
+}
+
+function ProfileSettingSelectProfileButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-xl flex items-center justify-center gap-2 w-full transition-all aspect-square cursor-pointer border overflow-hidden focus-visible:outline-offset-2 focus-visible:outline border-slate-200 dark:border-slate-700 group focus-visible:outline-blue-600 focus-visible:outline-2 h-full hover:bg-slate-900/5 dark:hover:bg-white/5"
+      {...props}
+    />
+  );
+}
+
+function ProfileKeyNotice(props: ComponentProps<"p">) {
+  return (
+    <p
+      className="text-slate-900 dark:text-white text-sm font-semibold flex items-center gap-1 w-full justify-center"
+      {...props}
+    />
+  );
+}
+
+function ProfileSettingEditProfileButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-lg flex items-center justify-center transition-colors aspect-square focus-visible:outline-offset-2 focus-visible:outline hover:bg-slate-900/10 dark:hover:bg-white/10 h-9 focus-visible:outline-blue-600 focus-visible:outline-2"
+      {...props}
+    />
   );
 }

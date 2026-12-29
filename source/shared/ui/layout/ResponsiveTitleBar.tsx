@@ -1,6 +1,10 @@
-import { Column } from "../Column.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ResponsiveTitleBar(props: StackProps) {
-  return <Column align="start" justify="between" gap="2" fullWidth responsiveRow {...props} />;
+export function ResponsiveTitleBar({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex flex-col items-start justify-between gap-2 w-full sm:flex-row ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

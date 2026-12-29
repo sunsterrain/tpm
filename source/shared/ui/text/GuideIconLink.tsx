@@ -1,6 +1,10 @@
-import { Anchor } from "../Anchor.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function GuideIconLink(props: TextProps) {
-  return <Anchor tone="faint" hoverTone="accentLight" noShrink transition="colors" {...props} />;
+export function GuideIconLink(props: ComponentProps<"a">) {
+  return (
+    <a
+      className="text-slate-400 dark:text-slate-500 hover:text-blue-500 dark:hover:text-blue-400 shrink-0 transition-colors"
+      {...props}
+    />
+  );
 }

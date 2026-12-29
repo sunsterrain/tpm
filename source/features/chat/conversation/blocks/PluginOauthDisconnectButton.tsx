@@ -5,11 +5,11 @@ import { tryAgainLaterMessage } from "../../../../shared/constants/errorMessages
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useState } from "react";
-import { Text } from "../../../../shared/ui/Text.tsx";
+
 import type { Plugin } from "../../../../shared/types";
 
 export function PluginOauthDisconnectButton({ plugin }: { plugin: Plugin }) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [isConnected, setIsConnected] = useState(false);
   const [isDisconnecting, setIsDisconnecting] = useState(false);
   const [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
@@ -88,26 +88,18 @@ export function PluginOauthDisconnectButton({ plugin }: { plugin: Plugin }) {
         <ConfirmationButton
           data-element-id="plugin-oauth-disconnect-button"
           onConfirmed={handleConfirmed}
-          tone="error"
-          fadedWhenDisabled
-          blockedWhenDisabled
-          className="italic enabled:hover:underline"
+          className="text-red-500 disabled:opacity-50 disabled:cursor-not-allowed italic enabled:hover:underline"
           confirmText={() => (
-            <Text
-              {...tooltip(
-                _({
-                  id: "GdhD7H" /* Click again to confirm */,
-                }),
-              )}
-              tone="error"
-              underlineOnHover
+            <span
+              {...tooltip(translate("Click again to confirm"))}
+              className="text-red-500 hover:underline"
             >
-              <Trans id="Aqw8Kb" /* Sure? */ />
-            </Text>
+              <Trans id="Sure?" />
+            </span>
           )}
           disabled={isDisconnecting}
         >
-          <Trans id="-K0AvT" /* Disconnect */ />
+          <Trans id="Disconnect" />
         </ConfirmationButton>
         )
       </>

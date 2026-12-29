@@ -3,8 +3,8 @@ import { getAppStorage } from "../../services/storage/Storage.ts";
 import BuiltInPluginCatalog from "./catalog/BuiltInPluginCatalog.ts";
 import { isSkillPlugin } from "../agents/skills.ts";
 import { createSerialQueue } from "../../shared/utils/asyncTasks.ts";
-import { isDeepEqual } from "../../shared/utils/data.ts";
 import type { Plugin } from "../../shared/types";
+import lodash from "lodash";
 
 const INSTALLED_PLUGINS_KEY = "TM_useInstalledPlugins";
 const UPDATE_INSTALLED_PLUGINS_EVENT = "update-user-installed-plugins";
@@ -33,7 +33,7 @@ export const useInstalledPlugins = (preloadedInstalledPlugins: any[] | null = []
               : item;
           }) || [];
         setInstalledPlugins((previousState) =>
-          isDeepEqual(previousState, nextPlugins) ? previousState : nextPlugins,
+          lodash.isEqual(previousState, nextPlugins) ? previousState : nextPlugins,
         );
         setIsLoaded(true);
       });

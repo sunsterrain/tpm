@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { GitHubIcon } from "../../shared/icons/libraryIcons.ts";
-import { Text } from "../../shared/ui/Text.tsx";
 
 function isWebURL(url: string) {
   try {
@@ -57,9 +56,9 @@ export function SkillsSourceLink({
       className={linkClassName}
     >
       <GitHubIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
-      <Text truncate>
+      <span className="truncate">
         {githubRepo.user}/{githubRepo.repo}
-      </Text>
+      </span>
     </a>
   ) : (
     <a
@@ -70,7 +69,7 @@ export function SkillsSourceLink({
       title={sourceURL}
       className={linkClassName}
     >
-      <Text truncate>{githubRepo?.hostname || sourceURL}</Text>
+      <span className="truncate">{githubRepo?.hostname || sourceURL}</span>
     </a>
   );
 }

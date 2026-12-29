@@ -1,18 +1,15 @@
-import { MenuPanel } from "../../../shared/ui/MenuPanel.tsx";
-import type { MenuPanelProps } from "../../../shared/ui/MenuPanel.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { MenuPanel, type MenuPanelProps } from "../../../shared/ui/MenuPanel.tsx";
 
 export function ChatHeaderMenuPanel(props: MenuPanelProps) {
   return (
     <MenuPanel
       surface="popup"
-      layout="columnCenter"
-      placement="below"
-      rounded="xl"
-      padding="2"
-      anchorGap="1"
-      layer="50"
-      flushSides
       {...props}
+      className={joinClassNames(
+        "flex flex-col justify-center absolute top-full rounded-xl p-2 [--anchor-gap:1px] z-50 mx-0",
+        props.className,
+      )}
     />
   );
 }

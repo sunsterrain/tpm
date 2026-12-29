@@ -1,8 +1,7 @@
 import { TabBar } from "../../../shared/ui/TabBar.tsx";
 import { WarningNotice } from "../../../shared/ui/WarningNotice.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { HairlineSpan } from "../ui/HairlineSpan.tsx";
 import { EditorGroupCaption } from "../ui/EditorGroupCaption.tsx";
 import type { Plugin } from "../../../shared/types";
@@ -40,12 +39,10 @@ export function PluginsEditorModeTab({
   loading,
 }: PluginsEditorModeTabProps) {
   return (
-    <Stack space="6">
+    <div className="space-y-6">
       {isSystemPlugin ? (
         <WarningNotice>
-          <Trans
-            id="aLYsEA" /* This is a built-in plugin, you can read the details but cannot edit it. If you want to cus... */
-          />
+          <Trans id="This is a built-in plugin, you can read the details but cannot edit it. If you want to customize it, you can duplicate and then edit the duplicated version." />
         </WarningNotice>
       ) : null}
       {plugin.system ? null : (
@@ -58,38 +55,38 @@ export function PluginsEditorModeTab({
         />
       )}
       {tabID === "manually" ? (
-        <Stack space="4">
-          <Column antialiased gap="1">
+        <div className="space-y-4">
+          <div className="flex flex-col antialiased gap-1">
             <EditorGroupCaption>
-              <Trans id="a-arkZ" /* General information */ />
+              <Trans id="General information" />
             </EditorGroupCaption>
             {details}
-          </Column>
+          </div>
           <HairlineSpan />
-          <Column antialiased gap="1">
+          <div className="flex flex-col antialiased gap-1">
             <EditorGroupCaption>
-              <Trans id="tEYN0-" /* Settings & authentication */ />
+              <Trans id={"Settings & authentication"} />
             </EditorGroupCaption>
             {userSettings}
             {authentication}
             {permissionList}
-          </Column>
+          </div>
           <HairlineSpan />
-          <Column antialiased gap="1">
+          <div className="flex flex-col antialiased gap-1">
             <EditorGroupCaption>
-              <Trans id="TwnPwd" /* Context & functions */ />
+              <Trans id={"Context & functions"} />
             </EditorGroupCaption>
             {context}
             {functions}
-          </Column>
-        </Stack>
+          </div>
+        </div>
       ) : tabID === "json" ? (
         jsonEditor
       ) : (
         <div>
-          <Trans id="DuNZOe" /* Invalid mode */ />
+          <Trans id="Invalid mode" />
         </div>
       )}
-    </Stack>
+    </div>
   );
 }

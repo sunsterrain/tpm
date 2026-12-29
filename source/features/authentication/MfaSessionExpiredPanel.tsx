@@ -20,14 +20,11 @@ export function MfaSessionExpiredPanel({
       </WarningAlert>
       <ThemedButton
         data-element-id="login-mfa-start-over-button"
-        fullWidth
-        text="sm"
-        height="11"
-        mt="4"
+        className="w-full !text-sm !h-11 mt-4"
         theme="slate"
         onClick={onStartOver}
       >
-        <Trans id="i88wdJ" /* Start over */ />
+        <Trans id="Start over" />
       </ThemedButton>
     </div>
   );

@@ -1,7 +1,5 @@
-import type { Memory } from "../../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
-import type { Chat } from "../../../shared/types";
-import { useCallback, useMemo, useRef } from "react";
+import type { Memory, Chat } from "../../../shared/types";
+import { type Dispatch, type SetStateAction, useCallback, useMemo, useRef } from "react";
 import { removeMemory, upsertMemory } from "../../agents/MemoryCommandRuntime.ts";
 import { hueToColor, getHueBackgroundColor } from "../../../shared/utils/colors.ts";
 import { normalizeChats } from "../../chat/history/chatListHelpers.ts";

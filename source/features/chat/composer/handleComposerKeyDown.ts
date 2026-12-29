@@ -1,5 +1,4 @@
-import type { KeyboardEvent } from "react";
-import type { Dispatch } from "react";
+import type { KeyboardEvent, Dispatch } from "react";
 import type { Agent, Message, Chat } from "../../../shared/types";
 /** Handles the keys that send, edit or open a picker from the message box. */
 export function handleComposerKeyDown(

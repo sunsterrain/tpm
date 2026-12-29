@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 import { SelectField } from "../SelectField.tsx";
 import type { FieldProps } from "../Field.tsx";
 
@@ -6,9 +7,9 @@ export function CompactSelectField(props: FieldProps) {
     <SelectField
       variant="ringGray"
       scale="selectCompact"
-      rounded="md"
       layout="borderless"
       {...props}
+      className={joinClassNames("rounded-md", props.className)}
     />
   );
 }

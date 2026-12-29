@@ -1,5 +1,4 @@
-import { UploadProgressFrame } from "./AttachmentAndImageViewerElements.tsx";
-import { UploadProgressStroke } from "./AttachmentAndImageViewerElements.tsx";
+import type { ComponentProps } from "react";
 
 interface UploadProgressTileProps {
   progress: any;
@@ -14,7 +13,8 @@ export function UploadProgressTile({
 }: UploadProgressTileProps) {
   const percentage = Math.min(100, Math.max(0, 100 * progress));
   return (
-    <UploadProgressFrame
+    <svg
+      className="pointer-events-none absolute inset-0 z-10 h-full w-full"
       role="progressbar"
       aria-label={attachmentName}
       aria-valuemin={0}
@@ -45,6 +45,15 @@ export function UploadProgressTile({
           strokeDashoffset={100 - percentage}
         />
       ) : null}
-    </UploadProgressFrame>
+    </svg>
+  );
+}
+
+function UploadProgressStroke(props: ComponentProps<"rect">) {
+  return (
+    <rect
+      className="stroke-blue-500 transition-[stroke-dashoffset] duration-200 ease-out motion-reduce:transition-none dark:stroke-blue-400"
+      {...props}
+    />
   );
 }

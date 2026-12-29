@@ -1,23 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ComboboxPopup(props: StackProps) {
+export function ComboboxPopup(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="column"
-      fill="popup"
-      fullWidth
-      position="absolute"
-      padding="3"
-      gapY="3"
-      overflow="hidden"
-      bordered
-      antialiased
-      line="slateLight"
-      edges="start"
-      shadow="lg"
-      fitHeight
-      className="dark:border-white/[15%] rounded-[18px] bottom-full"
+    <div
+      className="flex flex-col bg-white dark:bg-[--main-dark-popup-color] w-full absolute p-3 gap-y-3 overflow-hidden border antialiased border-slate-200 start-0 shadow-lg h-fit dark:border-white/[15%] rounded-[18px] bottom-full"
       {...props}
     />
   );

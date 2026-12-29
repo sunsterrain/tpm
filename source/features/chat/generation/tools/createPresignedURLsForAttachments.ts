@@ -3,11 +3,11 @@ import { SYNCABLE_BLOCK_TYPES } from "../../../../shared/constants/ApplicationCo
 import { captureException } from "@sentry/browser";
 
 export async function createPresignedURLsForAttachments(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   presignedURLs: any[],
   { blobSource }: { blobSource?: any } = {},
 ) {
-  if (!this.createPresignedBlobURLs || !presignedURLs.length) return presignedURLs;
+  if (!generator.createPresignedBlobURLs || !presignedURLs.length) return presignedURLs;
   const matchingPresignedURLs = presignedURLs.filter(
     (presignedURL: any) =>
       SYNCABLE_BLOCK_TYPES.includes(presignedURL.type) &&
@@ -17,7 +17,7 @@ export async function createPresignedURLsForAttachments(
   const blobIDs = matchingPresignedURLs.map((item: any) => item.sync.blobID);
   if (!blobIDs.length) return presignedURLs;
   try {
-    const presignedBlobURLs = await this.createPresignedBlobURLs({
+    const presignedBlobURLs = await generator.createPresignedBlobURLs({
       blobIDs,
       syncedAttachments: matchingPresignedURLs,
       blobSource,

@@ -1,11 +1,8 @@
+import type { ComponentProps } from "react";
+import { IconButton } from "../../../shared/ui/IconButton.tsx";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import {
-  ChatMinimapContent,
-  ChatMinimapMessage,
-  UserProfileRow,
-  ChatMinimapUserProfileImage,
-  MinimapDate,
-} from "./ChatMinimapElements.tsx";
+
 import { ItalicEmptyNote } from "../ui/ItalicEmptyNote.tsx";
 import { Trans } from "@lingui/react";
 import { LazyRenderContainer } from "../../../shared/ui/LazyRenderContainer.tsx";
@@ -13,7 +10,7 @@ import { i18n } from "@lingui/core";
 import { UserFilledIcon } from "../../../shared/icons/UserFilledIcon.tsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
 import { DEFAULT_FAVICON_URL } from "../../../shared/constants/ApplicationConstants.ts";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.ts";
 
 interface ChatMinimapMessagesProps {
@@ -32,7 +29,8 @@ export function ChatMinimapMessages({
   getModelInfo,
 }: ChatMinimapMessagesProps) {
   return (
-    <ChatMinimapContent
+    <div
+      className="py-1 -mb-1 overflow-auto custom-scrollbar"
       data-element-id="chat-minimap-content"
       style={{
         maxHeight: "400px",
@@ -40,7 +38,7 @@ export function ChatMinimapMessages({
     >
       {minimapItems.length === 0 ? (
         <ItalicEmptyNote>
-          <Trans id="NaaEPI" /* No messages to display. */ />{" "}
+          <Trans id="No messages to display." />{" "}
         </ItalicEmptyNote>
       ) : (
         minimapItems.map((item) => (
@@ -56,18 +54,17 @@ export function ChatMinimapMessages({
               }}
               type="button"
             >
-              <UserProfileRow>
+              <div className="flex items-center justify-center rounded-full overflow-hidden shrink-0 h-6 w-6 text-slate-500 bg-slate-200">
                 {item.role === "user" ? (
                   userProfilePicURL ? (
-                    <ChatMinimapUserProfileImage
+                    <img
+                      className="w-6 h-6 user-avatar object-cover error-fallback-slate"
                       src={userProfilePicURL}
-                      alt={i18n._({
-                        id: "fVja9T" /* User profile */,
-                      })}
+                      alt={i18n._("User profile")}
                     />
                   ) : (
                     <>
-                      <UserFilledIcon size="4" inlineBlock />
+                      <UserFilledIcon className="w-4 h-4 inline-block" />
                     </>
                   )
                 ) : (
@@ -77,12 +74,11 @@ export function ChatMinimapMessages({
                     defaultURL={getModelInfo(item.model)?.iconUrl || DEFAULT_FAVICON_URL}
                   />
                 )}
-              </UserProfileRow>
-              <Paragraph minZero truncate growToFill>
-                {item.highlightedContent}
-              </Paragraph>
+              </div>
+              <p className="min-w-0 truncate grow">{item.highlightedContent}</p>
               {item.updatedAt || item.createdAt ? (
-                <MinimapDate
+                <span
+                  className="flex items-center shrink-0 text-xs self-stretch justify-center"
                   {...tooltip(
                     formatLocalizedDate(
                       new Date(item.updatedAt || item.createdAt),
@@ -91,12 +87,22 @@ export function ChatMinimapMessages({
                   )}
                 >
                   {formatLocalizedDate(new Date(item.updatedAt || item.createdAt), "HH:mm")}
-                </MinimapDate>
+                </span>
               ) : null}
             </ChatMinimapMessage>
           </LazyRenderContainer>
         ))
       )}
-    </ChatMinimapContent>
+    </div>
+  );
+}
+
+function ChatMinimapMessage(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      variant="toolbar"
+      className="hover:text-slate-900 dark:hover:text-white text-slate-700 dark:text-slate-100 rounded-[10px] gap-x-2 w-full text-start flex items-center text-sm cursor-pointer truncate"
+      {...props}
+    />
   );
 }

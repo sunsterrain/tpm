@@ -10,11 +10,11 @@ import {
 } from "../../../knowledge/knowledgeSources.ts";
 
 export async function knowledgeBaseHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { callID, params, agent }: { callID: string; params: string; agent: Agent },
 ) {
   const returnToolError = (message?: string) =>
-    this._toolErrorMessage({
+    generator._toolErrorMessage({
       name: SEARCH_KB_PLUGIN.id,
       callID,
       message:
@@ -23,11 +23,11 @@ export async function knowledgeBaseHandler(
   try {
     const query = JSON.parse(params).query;
     const { tags } = getTrainingDataQuery(agent);
-    const knowledgeBaseQueryResult = await this.getKnowledgeBaseQueryResult!({
+    const knowledgeBaseQueryResult = await generator.getKnowledgeBaseQueryResult!({
       query,
       tags,
     });
-    return this._toolMessage({
+    return generator._toolMessage({
       name: SEARCH_KB_PLUGIN_ID,
       callID,
       content: knowledgeBaseQueryResult,

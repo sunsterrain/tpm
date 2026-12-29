@@ -1,9 +1,8 @@
-import type { Message, PluginFunction } from "../../shared/types";
+import type { Message, PluginFunction, Plugin } from "../../shared/types";
 import {
   SYNCABLE_BLOCK_TYPES,
   READ_KB_DOCUMENT_PLUGIN_ID,
 } from "../../shared/constants/ApplicationConstants.ts";
-import type { Plugin } from "../../shared/types";
 
 export const extractPluginInput = (message: Message) => {
   let outputText = "";

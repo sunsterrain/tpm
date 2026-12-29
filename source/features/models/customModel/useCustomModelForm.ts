@@ -1,13 +1,11 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction, useRef, useState } from "react";
 import type { I18n } from "@lingui/core";
-import type { CustomModel, HeaderRow, Translate } from "../../../shared/types";
-import { useRef, useState } from "react";
+import type { CustomModel, HeaderRow, Translate, TokenPrice } from "../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { parameterGroups } from "../modelDefaults.ts";
 import { useCustomModelTesting } from "./useCustomModelTesting.ts";
 import { useOpenRouterImport } from "./useOpenRouterImport.ts";
 import { createCustomModelSaving } from "./createCustomModelSaving.ts";
-import type { TokenPrice } from "../../../shared/types";
 
 const awsCredentialKeys = ["awsAccessKey", "awsSecretKey", "awsRegion"];
 
@@ -34,7 +32,7 @@ function getPricingEntry(savedPrices: Partial<TokenPrice> | undefined) {
 }
 
 export function useCustomModelForm({
-  _,
+  translate,
   customModel,
   error,
   i18n,
@@ -47,7 +45,7 @@ export function useCustomModelForm({
   showPricingInput,
   showProxyOptions,
 }: {
-  _: Translate;
+  translate: Translate;
   customModel?: CustomModel;
   error: any;
   i18n: I18n;
@@ -115,7 +113,7 @@ export function useCustomModelForm({
   );
   const [entryMethodID, setEntryMethodID] = useState(items[0].id);
   const [jsonText, setJsonText] = useState("");
-  const openRouterImport = useOpenRouterImport({ _, i18n, setErrorMessage });
+  const openRouterImport = useOpenRouterImport({ translate, i18n, setErrorMessage });
   const [modelPricingEntry, setModelPricingEntry] = useState(
     getPricingEntry(customModel?.pricePerMillionTokens),
   );
@@ -139,7 +137,7 @@ export function useCustomModelForm({
     tabList,
     customModelTestingOptions,
   } = useCustomModelTesting({
-    _,
+    translate,
     getParameterGroup,
     modelTitle,
     usesTypingMindProxy,
@@ -179,7 +177,7 @@ export function useCustomModelForm({
     jsonText,
   });
   const { importAndSaveCustomModel, testOrSaveCustomModel } = createCustomModelSaving({
-    _,
+    translate,
     setModelTitle,
     getParameterGroup,
     hasAWSCredentials,

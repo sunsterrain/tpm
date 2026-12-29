@@ -1,6 +1,6 @@
 import { FormTitle } from "../../../shared/ui/FormTitle.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import type { ReactNode, RefObject } from "react";
 
 interface AccountSecurityCardProps {
@@ -25,18 +25,16 @@ export function AccountSecurityCard({
       aria-labelledby="account-security-title"
       className="scroll-mt-4"
     >
-      <FormTitle id="account-security-title" tabIndex={-1} outline="none">
-        <Trans id="a3LDKx" /* Security */ />
+      <FormTitle id="account-security-title" tabIndex={-1} className="outline-none">
+        <Trans id="Security" />
       </FormTitle>
-      <Stack
+      <div
         ref={cardRef}
         data-element-id="account-security-card"
-        padding="4"
-        mt="3"
-        surface="borderedCard"
+        className="p-4 mt-3 rounded-xl border border-slate-200 dark:border-white/10"
       >
         {children}
-      </Stack>
+      </div>
       <div ref={sectionEndRef} aria-hidden="true" />
     </section>
   );

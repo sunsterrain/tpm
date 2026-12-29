@@ -1,35 +1,34 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { GOOGLE_LOGIN_ERROR_PARAM } from "../authentication/authenticationConstants.ts";
 import { loginFailedMessage } from "../authentication/loginFailedMessage.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
 
 function getGoogleSignInErrorMessage(errorCode: string) {
   switch (errorCode) {
     case "not_admin":
       return {
-        id: "v61gW6" /* There is no admin account for this Google email in this workspace. Log in with your email... */,
+        id: "There is no admin account for this Google email in this workspace. Log in with your email instead.",
       };
     case "unverified_email":
       return {
-        id: "7Iu3Uu" /* Google could not confirm that you own this email address. Log in with your email instead. */,
+        id: "Google could not confirm that you own this email address. Log in with your email instead.",
       };
     case "suspended":
       return {
-        id: "wxY6vL" /* Your account has been suspended. Please contact your admin for more information. */,
+        id: "Your account has been suspended. Please contact your admin for more information.",
       };
     default:
       return {
-        id: "BO3L_l" /* Google sign-in did not complete. Please try again. */,
+        id: "Google sign-in did not complete. Please try again.",
       };
   }
 }
 
 export function OrgLoginGoogleButton() {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [isRedirecting, setIsRedirecting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
@@ -84,22 +83,23 @@ export function OrgLoginGoogleButton() {
     <div>
       <ThemedButton
         loading={isRedirecting}
-        icon={<Box as="img" box="5" src="/assets/oauth-logos/google.svg" alt={""} />}
+        icon={<img className="h-5 w-5" src="/assets/oauth-logos/google.svg" alt={""} />}
         data-element-id="org-login-google-button"
-        fullWidth
-        text="sm"
-        height="11"
+        className="w-full !text-sm !h-11"
         theme="outline"
         onClick={startGoogleLogin}
         disabled={isRedirecting}
       >
-        <Trans id="oZyG4C" /* Continue with Google */ />
+        <Trans id="Continue with Google" />
       </ThemedButton>
       {errorMessage ? (
-        <Row role="alert" gap="2" mt="3" surface="errorNotice">
+        <div
+          role="alert"
+          className="flex items-center gap-2 mt-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+        >
           <SmallWarningIcon />
           {errorMessage}
-        </Row>
+        </div>
       ) : null}
     </div>
   );

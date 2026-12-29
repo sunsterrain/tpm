@@ -1,25 +1,14 @@
-import { Button } from "../Button.tsx";
-import type { ButtonProps } from "../Button.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { Button, type ButtonProps } from "../Button.tsx";
 
 export function DialogFooterButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="inlineRow"
-      gap="space1"
-      focusRing
-      transition="colors"
-      scale="sm"
-      padding="md"
-      wrap="nowrap"
-      border
-      disabledCursor
-      tone="grayInk"
-      line="transparent"
-      focusRingColor="blue"
-      disabledFill="gray"
       {...props}
+      className={joinClassNames(
+        "rounded-md font-medium inline-flex items-center space-x-1 focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors text-sm px-4 py-2 whitespace-nowrap border disabled:cursor-default text-gray-800 dark:text-gray-200 border-transparent focus:ring-blue-500 disabled:bg-gray-400",
+        props.className,
+      )}
     />
   );
 }

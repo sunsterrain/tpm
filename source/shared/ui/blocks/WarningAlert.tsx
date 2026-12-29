@@ -1,4 +1,3 @@
-import { Row } from "../Row.tsx";
 import { InlineWarningIcon } from "../icons/InlineWarningIcon.tsx";
 import { ERROR_NOTICE_CLASS, WARNING_NOTICE_CLASS } from "../AccountFormStyles.ts";
 import type { ReactNode } from "react";
@@ -14,9 +13,9 @@ export function WarningAlert({
   children: ReactNode;
 }) {
   return (
-    <Row role="alert" align="start" gap="2" className={toneClasses[tone]}>
+    <div role="alert" className={`flex items-start gap-2 ${toneClasses[tone] ?? ""}`}>
       <InlineWarningIcon />
       {children}
-    </Row>
+    </div>
   );
 }

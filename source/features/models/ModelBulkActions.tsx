@@ -1,20 +1,20 @@
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+import { IconButton } from "../../shared/ui/IconButton.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import type { Model } from "../../shared/types";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
-import { Dropdown } from "../../shared/ui/Dropdown.tsx";
 import { BulkActionsTrigger } from "../../shared/ui/buttons/BulkActionsTrigger.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
 import { SelectionCountBadge } from "../../shared/ui/text/SelectionCountBadge.tsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { ScrollingMenuPanel } from "../../shared/ui/menus/ScrollingMenuPanel.tsx";
-import { MenuItem } from "@headlessui/react";
-import { ModelsListBulkDeleteMenuItem } from "./ModelListElements.tsx";
+import { Menu, MenuItem } from "@headlessui/react";
+
 import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface ModelBulkActionsProps {
   selectedModelCount: number;
@@ -38,7 +38,7 @@ export function ModelBulkActions({
   setIsSelectingMultiple,
 }: ModelBulkActionsProps) {
   return (
-    <Row justify="end" gap="2">
+    <div className="flex items-center justify-end gap-2">
       <LabeledCheckbox
         data-element-id="models-list-select-all-checkbox"
         checked={selectedModelCount === listedModels.length}
@@ -51,30 +51,29 @@ export function ModelBulkActions({
         }}
         disabled={isDeleting}
       />
-      <Dropdown
+      <Menu
+        as="div"
         data-element-id="models-list-bulk-action-menu"
-        grow="fillMinZero"
-        position="relative"
-        fullWidth
+        className="min-w-0 grow relative w-full"
         key="bulk-action-menu"
       >
         <BulkActionsTrigger
           data-element-id="models-list-bulk-action-menu-button"
           disabled={!selectedModelCount || isDeleting}
         >
-          <InlineRow gap="2" px="2" minZero>
-            <Text truncate>
-              <Trans id="knMzjB" /* Bulk action */ />
-            </Text>
-            <SelectionCountBadge noShrink>
+          <span className="flex items-center gap-2 px-2 min-w-0">
+            <span className="truncate">
+              <Trans id="Bulk action" />
+            </span>
+            <SelectionCountBadge className="shrink-0">
               <span>{selectedModelCount}</span>
             </SelectionCountBadge>
-          </InlineRow>
-          <Text padding="0.5">
-            <ChevronDownIcon size="5" />
-          </Text>
+          </span>
+          <span className="p-0.5">
+            <ChevronDownIcon className="w-5 h-5" />
+          </span>
         </BulkActionsTrigger>
-        <ScrollingMenuPanel data-element-id="models-list-bulk-action-menu-items" gap="2">
+        <ScrollingMenuPanel data-element-id="models-list-bulk-action-menu-items" className="gap-2">
           <MenuItem>
             {({ focus }) => (
               <ModelsListBulkDeleteMenuItem
@@ -90,21 +89,15 @@ export function ModelBulkActions({
                 isConfirmingDelete={isConfirmingDelete}
                 disabled={isDeleting}
               >
-                <Text ps="0.5">
-                  <TrashIcon size="4" aria-hidden="true" />
-                </Text>
-                <span>
-                  {isConfirmingDelete ? (
-                    <Trans id="Aqw8Kb" /* Sure? */ />
-                  ) : (
-                    <Trans id="cnGeoo" /* Delete */ />
-                  )}
+                <span className="ps-0.5">
+                  <TrashIcon className="w-4 h-4" aria-hidden="true" />
                 </span>
+                <span>{isConfirmingDelete ? <Trans id="Sure?" /> : <Trans id="Delete" />}</span>
               </ModelsListBulkDeleteMenuItem>
             )}
           </MenuItem>
         </ScrollingMenuPanel>
-      </Dropdown>
+      </Menu>
       <SidebarThemedIconButton
         data-element-id="models-list-bulk-action-close-button"
         onClick={() => {
@@ -115,6 +108,31 @@ export function ModelBulkActions({
         followSidebarTheme={false}
         disabled={isDeleting}
       />
-    </Row>
+    </div>
+  );
+}
+
+type ModelsListBulkDeleteMenuItemProps = Omit<
+  ComponentProps<typeof IconButton>,
+  "focus" | "isConfirmingDelete"
+> & {
+  focus: boolean;
+  isConfirmingDelete: boolean;
+};
+
+function ModelsListBulkDeleteMenuItem({
+  focus,
+  isConfirmingDelete,
+  ...props
+}: ModelsListBulkDeleteMenuItemProps) {
+  return (
+    <IconButton
+      className={joinClassNames(
+        "rounded-lg flex items-center gap-2 transition-colors text-red-600 disabled:opacity-50 hover:bg-red-600 active:bg-red-600/25",
+        focus ? "bg-red-600 text-white" : "text-red-500",
+        isConfirmingDelete && "!bg-red-500 text-white",
+      )}
+      {...props}
+    />
   );
 }

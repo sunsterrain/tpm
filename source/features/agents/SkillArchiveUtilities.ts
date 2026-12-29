@@ -38,13 +38,13 @@ export const readSkillMarkdownFile = async ({ file }: { file: File }) => {
 const noPlugins: any[] = [];
 const BUILT_IN_PLUGIN_TITLES: Record<string, any> = {
   generate_image_grok: {
-    id: "gNrJ_W" /* This plugin is no longer available in the TypingMind plugin catalogue. We recommend switch... */,
+    id: "\nThis plugin is no longer available in the TypingMind plugin catalogue.\n\nWe recommend switching to the GPT Image Editor plugin for image generation and editing.\n    ",
   },
   image_generation_via_dalle_3: {
-    id: "yrif2s" /* This plugin uses the DALL-E 3 model, which is deprecated by OpenAI. We recommend switching... */,
+    id: "\nThis plugin uses the DALL-E 3 model, which is deprecated by OpenAI.\n\nWe recommend switching to the GPT Image Editor plugin for image generation and editing.\n\n[Learn more about OpenAI's DALL-E model deprecation](https://developers.openai.com/api/docs/deprecations#2025-11-14-dalle-model-snapshots)\n    ",
   },
   get_web_search_results: {
-    id: "Il86MG" /* This plugin is being deprecated. Google's Programmable Search Engine will stop working on... */,
+    id: "\nThis plugin is being deprecated. Google's Programmable Search Engine will stop working on January 1, 2027.\n\nWe recommend switching to:\n\n• The default Web Browser tool from your model provider\n• The Perplexity Search plugin\n\n[Learn more about this change](https://programmablesearchengine.googleblog.com/2026/01/updates-to-our-web-search-products.html)\n    ",
   },
 };
 

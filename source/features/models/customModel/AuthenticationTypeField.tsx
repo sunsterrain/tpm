@@ -10,7 +10,7 @@ interface AuthenticationTypeFieldProps {
   setAuthType: Dispatch<SetStateAction<string>>;
   setAuthHeaderRows: (updatedRows: { id: string; key: string; value: string }[]) => void;
   locked: boolean;
-  _: Translate;
+  translate: Translate;
 }
 
 export function AuthenticationTypeField({
@@ -18,26 +18,18 @@ export function AuthenticationTypeField({
   setAuthType,
   setAuthHeaderRows,
   locked,
-  _,
+  translate,
 }: AuthenticationTypeFieldProps) {
   return (
     <div>
       <ModelFieldLabel>
-        <Trans id="K8IGKf" /* Authentication Type */ />
+        <Trans id="Authentication Type" />
       </ModelFieldLabel>
       <Field
         as="select"
         data-element-id="custom-model-auth-type-select"
         variant="inset"
-        rounded="xl"
-        padding="x4"
-        fullWidth
-        text="sm"
-        borderless
-        h="11"
-        focusRing="2"
-        disabledCursor="default"
-        placeholderOpacity="50"
+        className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
         value={authType}
         onChange={(event) => {
           const inputValue = event.target.value;
@@ -72,21 +64,9 @@ export function AuthenticationTypeField({
         }}
         disabled={locked}
       >
-        <option value="no-auth">
-          {_({
-            id: "TL52aU" /* No authentication */,
-          })}
-        </option>
-        <option value="api-key-header">
-          {_({
-            id: "X9UlCG" /* API Key via HTTP Header */,
-          })}
-        </option>
-        <option value="aws-credentials">
-          {_({
-            id: "McONsA" /* AWS Credentials */,
-          })}
-        </option>
+        <option value="no-auth">{translate("No authentication")}</option>
+        <option value="api-key-header">{translate("API Key via HTTP Header")}</option>
+        <option value="aws-credentials">{translate("AWS Credentials")}</option>
       </Field>
     </div>
   );

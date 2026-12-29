@@ -1,6 +1,5 @@
-import { Disclosure } from "@headlessui/react";
+import { Disclosure, DisclosurePanel } from "@headlessui/react";
 import { PluginSectionToggle } from "./ui/PluginSectionToggle.tsx";
-import { DisclosurePanel } from "@headlessui/react";
 import type { Plugin } from "../../shared/types";
 import type { ReactNode } from "react";
 

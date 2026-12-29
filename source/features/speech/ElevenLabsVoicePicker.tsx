@@ -1,5 +1,3 @@
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.tsx";
 import uniqBy from "lodash/uniqBy";
@@ -27,12 +25,12 @@ export function ElevenLabsVoicePicker({
   showAdvanced,
   setShowAdvanced,
 }: ElevenLabsVoicePickerProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <CenteredRow gap="2">
-      <FieldLabel weight="semibold" fixed>
-        <Trans id="cKuv8v" /* Voice: */ />
-      </FieldLabel>
+    <div className="flex items-center justify-center gap-2">
+      <label className="font-semibold shrink-0">
+        <Trans id="Voice:" />
+      </label>
       <CompactSelectField
         data-element-id="settings-elevenlabs-voice-select"
         id="model"
@@ -59,11 +57,8 @@ export function ElevenLabsVoicePicker({
           .map(({ voice_id, name }: { voice_id: any; name: boolean }) => (
             <option value={voice_id} key={voice_id}>
               {name ||
-                _({
-                  id: "e6ecnA" /* Custom ({voiceID}) */,
-                  values: {
-                    voiceID: voice_id,
-                  },
+                translate("Custom ({voiceID})", {
+                  voiceID: voice_id,
                 })}
             </option>
           ))}
@@ -73,16 +68,16 @@ export function ElevenLabsVoicePicker({
           data-element-id="settings-elevenlabs-hide-advanced-button"
           onClick={() => setShowAdvanced(false)}
         >
-          <Trans id="A-GCyx" /* Hide Advanced */ />
+          <Trans id="Hide Advanced" />
         </LinkIconButton>
       ) : (
         <LinkIconButton
           data-element-id="settings-elevenlabs-show-advanced-button"
           onClick={() => setShowAdvanced(true)}
         >
-          <Trans id="NFIOKv" /* Advanced Options */ />
+          <Trans id="Advanced Options" />
         </LinkIconButton>
       )}
-    </CenteredRow>
+    </div>
   );
 }

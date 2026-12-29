@@ -19,7 +19,7 @@ import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtrac
 import { omitAnimatedGifImage } from "./OpenAIChatCompletionsAdapter.ts";
 import { summarizeAttachmentSizes } from "../../attachments/attachmentUploads.ts";
 import { metrics } from "@sentry/browser";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 
 function sortByOutputOrder({ items, outputOrder }: { items: any[]; outputOrder: any[] }) {
   if (!Array.isArray(outputOrder) || outputOrder.length === 0) return items;
@@ -137,8 +137,8 @@ function pickAllowedResponsesItems(items: any[] = []) {
       const responsesItemAllowedField =
         responsesItemAllowedFields[item.type] ||
         (item.role && (!item.type || item.type === "message") ? responsesMessageAllowedFields : []);
-      const message = Lodash.default.pickBy(
-        Lodash.default.pick(item, responsesItemAllowedField),
+      const message = lodash.pickBy(
+        lodash.pick(item, responsesItemAllowedField),
         (fieldValue: any) => fieldValue != null,
       );
       if ("content" in message) {
@@ -322,7 +322,7 @@ export const buildResponsesInput = async ({
         item.type === "code_interpreter_call" ||
         (item.type === "reasoning" && list[index + 1]?.type === "code_interpreter_call")
           ? item
-          : Lodash.default.omit(item, "id"),
+          : lodash.omit(item, "id"),
       )
       .filter((item, index, list) => {
         if (item.type !== "reasoning" || list[index + 1]?.role !== "user") return true;

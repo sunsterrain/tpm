@@ -1,17 +1,20 @@
-import type { LicensePayload } from "../../shared/types"; import { Text } from "../../shared/ui/Text.tsx";
-import {
-  UpgradeToPremiumSection,
-  PricingChangeLicenseKeyButton,
-} from "./LicensePricingElements.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
+import type {
+  ComponentProps,
+  ElementType,
+  Dispatch,
+  MouseEventHandler,
+  SetStateAction,
+} from "react";
+
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+import type { LicensePayload } from "../../shared/types";
+
 import { Trans } from "@lingui/react";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { capitalize } from "../chat/conversation/messageText.ts";
 import { UpgradeLicenseButton } from "../account/UpgradeLicenseButton.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface PurchasedLicensePanelProps {
   isPaidLicensePlan: boolean;
@@ -32,42 +35,44 @@ export function PurchasedLicensePanel({
 }: PurchasedLicensePanelProps) {
   return (
     <UpgradeToPremiumSection as="section">
-      <Stack space="2" textSize="sm" textAlign="center">
-        <Heading scale="xl3" textSizeSm="4xl" weight="semibold">
+      <div className="space-y-2 text-sm text-center">
+        <h2 className="text-3xl sm:text-4xl font-semibold">
           {isPaidLicensePlan ? (
-            <Trans id="XZFk-E" /* Upgrade to Premium */ />
+            <Trans id="Upgrade to Premium" />
           ) : (
-            <Trans id="ivQI97" /* Thank you for your purchase */ />
+            <Trans id="Thank you for your purchase" />
           )}
-        </Heading>
-        <Box tone="bodyLight" spaceX="1">
+        </h2>
+        <div className="text-slate-600 dark:text-slate-300 space-x-1">
           <Trans
-            id="WQv9_K"
-            /* Your license key is: <0>***{0}</0> */ values={{
+            id="Your license key is: <0>***{0}</0> "
+            values={{
               0: licenseKey.slice(-4),
             }}
             components={{
               0: <code />,
             }}
           />
-          <PricingChangeLicenseKeyButton
+          <LinkButton
+            variant="linkSoft"
+            className="font-semibold transition-all inline-block"
             data-element-id="pricing-change-license-key-button"
             onClick={onChangeLicenseKey}
           >
-            (<Trans id="o-XJ9D" /* Change */ />)
-          </PricingChangeLicenseKeyButton>
-        </Box>
-      </Stack>
+            (<Trans id="Change" />)
+          </LinkButton>
+        </div>
+      </div>
       {licensePayload ? (
-        <Stack space="4">
+        <div className="space-y-4">
           <div>
             <Trans
-              id="2LLYJB"
-              /* You are on the <0>{0}</0> plan */ values={{
+              id="You are on the <0>{0}</0> plan"
+              values={{
                 0: capitalize(licensePayload?.payload?.plan || "?"),
               }}
               components={{
-                0: <Text as="b" tone="positive" />,
+                0: <b className="text-green-600 dark:text-green-400" />,
               }}
             />
           </div>
@@ -77,7 +82,7 @@ export function PurchasedLicensePanel({
               licensePayload={licensePayload}
             />
           ) : null}
-        </Stack>
+        </div>
       ) : null}
       <ThemedButton
         data-element-id="buy-another-license-button"
@@ -88,11 +93,23 @@ export function PurchasedLicensePanel({
             initializeCheckout();
           }, 500);
         }}
-        text="sm"
+        className="!text-sm"
       >
-        <Trans id="FfwaxB" /* Buy another license */ />
-        <ArrowRightIcon size="4" />
+        <Trans id="Buy another license" />
+        <ArrowRightIcon className="w-4 h-4" />
       </ThemedButton>
     </UpgradeToPremiumSection>
+  );
+}
+
+function UpgradeToPremiumSection({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="text-center space-y-2 border-b border-slate-900/10 pb-12 pt-8 border-dashed dark:border-white/10"
+      {...props}
+    />
   );
 }

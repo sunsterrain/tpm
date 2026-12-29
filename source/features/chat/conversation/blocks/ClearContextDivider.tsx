@@ -1,5 +1,3 @@
-import { Box } from "../../../../shared/ui/Box.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
 import { Trans } from "@lingui/react";
 import { MessageItem } from "../MessageContent.tsx";
 import type { Message } from "../../../../shared/types";
@@ -24,28 +22,17 @@ export function ClearContextDivider({
   onDeleteMessage,
 }: ClearContextDividerProps) {
   return (
-    <Box
+    <div
       data-element-id="clear-context-divider"
       data-element-key={message.uuid}
-      hoverFill="gray-50 | gray-900"
-      position="relative"
-      padding="2"
-      textSize="xs"
-      textAlign="center"
-      mx="auto"
-      my="10"
-      borderBottom
-      group
-      tone="grayFaint"
-      line="medium"
-      className="response-block dark:border-zinc-700 dark:text-zinc-500"
+      className="hover:bg-gray-50 dark:hover:bg-gray-900 relative p-2 text-xs text-center mx-auto my-10 border-b group text-gray-400 border-gray-300 response-block dark:border-zinc-700 dark:text-zinc-500"
       style={{
         maxWidth: contentWidth,
       }}
     >
-      <Stack weight="semibold">
-        <Trans id="CBvQ0G" /* Context cleared */ />
-      </Stack>
+      <div className="font-semibold">
+        <Trans id="Context cleared" />
+      </div>
       <MessageItem
         showCopy={false}
         index={index}
@@ -64,6 +51,6 @@ export function ClearContextDivider({
         message={message}
         onlyShowActions={["delete"]}
       />
-    </Box>
+    </div>
   );
 }

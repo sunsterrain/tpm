@@ -1,4 +1,6 @@
-import { WorkspaceLogoButtonCompactButton, WorkspaceLogoFrame } from "./WorkspaceBarElements.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { CoverImage } from "../../shared/ui/common/CoverImage.tsx";
 import { OutdentListIcon } from "../../shared/icons/OutdentListIcon.tsx";
 import { UndoArrowIcon } from "../../shared/icons/UndoArrowIcon.tsx";
@@ -31,11 +33,11 @@ export function WorkspaceLogoButton({
           onOpenSidebar?.();
         }
       }}
-      mb="4"
+      className="mb-4"
       alwaysDark={resolvedSidebarTheme === "always-dark"}
     >
       {currentTab === "chat" ? (
-        <WorkspaceLogoFrame>
+        <span className="h-7 w-7 rounded-lg overflow-hidden flex-shrink-0 group-hover:hidden">
           {hostConfig.logoURL ? (
             <CoverImage
               src={
@@ -49,23 +51,32 @@ export function WorkspaceLogoButton({
           ) : (
             <CoverImage src="/logo.png" alt="TypingMind" />
           )}
-        </WorkspaceLogoFrame>
+        </span>
       ) : null}
       {currentTab === "chat" ? (
         <OutdentListIcon
-          size="18px"
-          shrinkNone
-          hidden
-          tone={resolvedSidebarTheme === "always-dark" ? "white/70" : "slate-900/70 | white/70"}
-          className="group-hover:block"
+          className={`w-[18px] h-[18px] flex-shrink-0 hidden group-hover:block ${resolvedSidebarTheme === "always-dark" ? "text-white/70" : "text-slate-900/70 dark:text-white/70"}`}
         />
       ) : (
         <UndoArrowIcon
-          size="18px"
-          shrinkNone
-          tone={resolvedSidebarTheme === "always-dark" ? "white/70" : "slate-900/70 | white/70"}
+          className={`w-[18px] h-[18px] flex-shrink-0 ${resolvedSidebarTheme === "always-dark" ? "text-white/70" : "text-slate-900/70 dark:text-white/70"}`}
         />
       )}
     </WorkspaceLogoButtonCompactButton>
+  );
+}
+
+function WorkspaceLogoButtonCompactButton({
+  alwaysDark,
+  ...props
+}: Omit<ButtonProps, "alwaysDark"> & { alwaysDark: boolean }) {
+  return (
+    <Button
+      {...props}
+      className={joinClassNames(
+        `rounded-[10px] flex items-center justify-center transition-colors h-9 w-9 cursor-default shrink-0 focus:outline-0 ${alwaysDark ? "sm:hover:bg-white/20" : "sm:hover:bg-slate-900/20 sm:dark:hover:bg-white/20"}`,
+        props.className,
+      )}
+    />
   );
 }

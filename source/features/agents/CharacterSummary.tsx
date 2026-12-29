@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
+import { type ComponentProps, useCallback, useMemo, useState } from "react";
+
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.tsx";
 import { AttachmentViewerProvider } from "../attachments/AttachmentAndImageViewer.tsx";
@@ -13,16 +14,10 @@ import { useInstalledModels } from "../models/useInstalledModels.ts";
 import { Trans } from "@lingui/react";
 import { MessageAvatar } from "../chat/conversation/MessageAvatar.tsx";
 import { ToolCallDetails } from "../chat/conversation/ToolCallDetails.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { TOOLBOX_PLUGIN } from "../plugins/Toolbox.ts";
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  CurrentCharacterRow,
-  EndOfChatSection,
-  TrainingMRow,
-} from "./CharacterSummaryElements.tsx";
+
 import { CharacterSummaryMessages } from "./CharacterSummaryMessages.tsx";
 import type { ToolCall, Message } from "../../shared/types";
 
@@ -148,41 +143,40 @@ export function CharacterSummary({
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
       <div>
         {character ? (
-          <CurrentCharacterRow data-element-id="current-character">
-            <Column align="center" justify="center" gap="4">
+          <div
+            className="flex items-center justify-center px-4 mb-8 max-w-md mx-auto"
+            data-element-id="current-character"
+          >
+            <div className="flex flex-col items-center justify-center gap-4">
               <ResolvedImageAndCharacterAvatar character={character} size="default" />
-              <Stack textAlign="center">
-                <Stack textSize="lg" weight="semibold" wrapText="balance">
-                  {character.title}
-                </Stack>{" "}
+              <div className="text-center">
+                <div className="text-lg font-semibold text-balance">{character.title}</div>{" "}
                 {character.description ? (
-                  <Box
+                  <div
                     data-element-id="current-character-description"
-                    tone="body"
-                    textSize="sm"
-                    preLine
+                    className="text-slate-600 dark:text-slate-400 text-sm whitespace-pre-line"
                   >
                     {character.description}
-                  </Box>
+                  </div>
                 ) : null}
-              </Stack>
-            </Column>
-          </CurrentCharacterRow>
+              </div>
+            </div>
+          </div>
         ) : null}
         {trainingMessagesCount > 0 && hideTrainingMessages ? (
           <TrainingMRow>
             <Trans
-              id="fmLRjM"
-              /* {trainingMessagesCount} training messages hidden */ values={{
+              id="{trainingMessagesCount, plural, one {# training message hidden} other {# training messages hidden}}"
+              values={{
                 trainingMessagesCount,
               }}
             />
             <LinkButton
               data-element-id="simple-chat-show-training-messages-button"
-              weight="semibold"
+              className="font-semibold"
               onClick={() => setHideTrainingMessages(false)}
             >
-              <Trans id="fNqU0V" /* (Show) */ />
+              <Trans id="(Show)" />
             </LinkButton>
           </TrainingMRow>
         ) : null}
@@ -204,9 +198,9 @@ export function CharacterSummary({
           showKnowledgeBaseResults={showKnowledgeBaseResults}
           showOpenInCodePen={showOpenInCodePen}
         />
-        <EndOfChatSection>
-          <Trans id="oGPAOk" /* End of Chat */ />
-        </EndOfChatSection>
+        <div className="py-10 text-center text-xs text-gray-500">
+          <Trans id="End of Chat" />
+        </div>
         <AppDialog
           data-element-id="simple-chat-tool-call-dialog"
           open={toolCall}
@@ -224,5 +218,14 @@ export function CharacterSummary({
         </AppDialog>
       </div>
     </AttachmentViewerProvider>
+  );
+}
+
+function TrainingMRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center px-2 mt-8 mb-2 text-gray-500 font-semibold text-sm gap-2"
+      {...props}
+    />
   );
 }

@@ -2,9 +2,7 @@ import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwit
 import { useLingui } from "@lingui/react";
 import { translateApiSettingText } from "./translateApiSettingText.ts";
 import { ProviderSettingsSecretEditButton } from "./ProviderSettingsSecretEditButton.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { ProviderFieldLabel } from "./ui/ProviderFieldLabel.tsx";
 import { ProviderSettingField } from "./ui/ProviderSettingField.tsx";
 import type { Provider, ProviderSettingDefinition } from "../../shared/types";
@@ -28,12 +26,12 @@ function ProviderSettingHeading({
         })}
       </ProviderFieldLabel>
       {setting.description ? (
-        <Paragraph scale="xs" leading="5" tone="body">
+        <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">
           {translateApiSettingText({
             i18n,
             text: setting.description,
           })}
-        </Paragraph>
+        </p>
       ) : null}
     </>
   );
@@ -61,10 +59,10 @@ export function ProviderSettingsFieldToggle({
   if (setting.type === "boolean") {
     const isTurnedOn = typeof savedValue == "boolean" ? savedValue : !!setting.defaultValue;
     return (
-      <Stack layout="row" align="center" gap="3">
-        <Column grow>
+      <div className="flex items-center gap-3">
+        <div className="flex flex-col flex-1">
           <ProviderSettingHeading inputID={inputID} setting={setting} />
-        </Column>
+        </div>
         <ConfigurableToggleSwitch
           data-element-id="provider-settings-field-toggle"
           data-element-key={setting.name}
@@ -73,14 +71,14 @@ export function ProviderSettingsFieldToggle({
           enabled={hasDraftValue ? !!draftValue : isTurnedOn}
           setEnabled={(enabled) => onChange(enabled)}
         />
-      </Stack>
+      </div>
     );
   }
   return setting.type === "password" ? (
-    <Stack layout="column" gap="2">
-      <Column>
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-col">
         <ProviderSettingHeading inputID={inputID} setting={setting} />
-      </Column>
+      </div>
       <ProviderSettingsSecretEditButton
         provider={provider}
         setting={setting}
@@ -89,17 +87,16 @@ export function ProviderSettingsFieldToggle({
         disabled={disabled}
         onChange={onChange}
       />
-    </Stack>
+    </div>
   ) : (
-    <Stack layout="column">
+    <div className="flex flex-col">
       <ProviderSettingHeading inputID={inputID} setting={setting} />
       <ProviderSettingField
         dir="ltr"
         data-element-id="provider-settings-field-input"
         data-element-key={setting.name}
         id={inputID}
-        mt="2"
-        disabledCursor="default"
+        className="mt-2 disabled:cursor-default"
         value={hasDraftValue ? draftValue : savedValue || ""}
         onChange={(event) => onChange(event.target.value)}
         type="text"
@@ -107,6 +104,6 @@ export function ProviderSettingsFieldToggle({
         placeholder={setting.placeholder || ""}
         disabled={disabled}
       />
-    </Stack>
+    </div>
   );
 }

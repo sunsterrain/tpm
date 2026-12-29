@@ -1,5 +1,5 @@
 import type { Model } from "../../../shared/types";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.tsx";
 import { useFinalizeResponseSettings } from "../chatPreferences.ts";
 import { useServerHostConfig } from "../../../services/api/serverHostConfig.ts";
@@ -7,27 +7,17 @@ import { FINALIZE_RESPONSES_PROMPT } from "../../../shared/constants/Application
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { ModelSearchInput } from "../../models/ModelSearchInput.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
 import { TextAreaField } from "../../../shared/ui/TextAreaField.tsx";
 import type { FieldProps } from "../../../shared/ui/Field.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-
-function FinalizeInstructionSection(props: StackProps) {
-  return <Stack textSize="sm" weight="medium" tone="strong" spaceX="1" {...props} />;
-}
 
 function FinalizePromptTextArea(props: FieldProps) {
   return (
     <TextAreaField
       variant="soft15"
       layout="filled"
-      text="fine"
-      rounded="xl"
-      fullWidth
-      font="normal"
-      leading="normal"
-      p="3"
+      className="text-base sm:text-sm rounded-xl w-full font-normal leading-normal p-3"
       {...props}
     />
   );
@@ -42,7 +32,7 @@ export function FinalizeResponseSettings({
   availableModels,
   onSelected,
 }: FinalizeResponseSettingsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [finalizeResponseSettings] = useFinalizeResponseSettings({
     prompt: FINALIZE_RESPONSES_PROMPT,
   });
@@ -54,56 +44,50 @@ export function FinalizeResponseSettings({
   const [finalizePrompt, setFinalizePrompt] = useState(trimmed);
   const [isEditingPrompt, setIsEditingPrompt] = useState(false);
   return (
-    <Stack space="3">
+    <div className="space-y-3">
       {isEditingPrompt ? (
-        <Stack space="2">
-          <FinalizeInstructionSection>
+        <div className="space-y-2">
+          <div className="text-sm font-medium text-slate-900 dark:text-white space-x-1">
             <span>
-              <Trans id="Ha21G-" /* Finalize instruction */ />
+              <Trans id="Finalize instruction" />
             </span>
             {finalizePrompt !== trimmed ? (
               <LinkButton
                 data-element-id="finalize-response-reset-prompt-button"
                 onClick={() => setFinalizePrompt(trimmed)}
-                weight="normal"
-                scale="xs"
+                className="font-normal text-xs"
               >
-                (<Trans id="L-rMC9" /* Reset to default */ />)
+                (<Trans id="Reset to default" />)
               </LinkButton>
             ) : null}
-          </FinalizeInstructionSection>
+          </div>
           <FinalizePromptTextArea
             autoFocus={true}
             data-element-id="finalize-prompt-input"
             rows={3}
             value={finalizePrompt}
             onChange={(event) => setFinalizePrompt(event.target.value)}
-            placeholder={_({
-              id: "RswDuF" /* E.g., Combine the best parts of each response into one answer. */,
-            })}
+            placeholder={translate(
+              "E.g., Combine the best parts of each response into one answer.",
+            )}
           />
-        </Stack>
+        </div>
       ) : (
         <LinkButton
           data-element-id="edit-finalize-prompt-button"
           onClick={() => setIsEditingPrompt(true)}
-          layout="rowStart"
-          gap="1.5"
-          scale="sm"
+          className="flex items-center justify-start gap-1.5 text-sm"
         >
-          <EditPencilIcon size="4" />
-          <Trans id="o7tDCG" /* Edit finalize instruction */ />
+          <EditPencilIcon className="w-4 h-4" />
+          <Trans id="Edit finalize instruction" />
         </LinkButton>
       )}
-      <Stack
-        space="2"
-        line={isEditingPrompt ? "grayMid" : undefined}
-        pt={isEditingPrompt ? "3" : undefined}
-        borderTop={isEditingPrompt}
+      <div
+        className={`space-y-2 ${isEditingPrompt ? "border-gray-200 dark:border-gray-600" : ""} ${isEditingPrompt ? "pt-3" : ""} ${isEditingPrompt ? "border-t" : ""}`}
       >
-        <Text as="div" scale="xs" tone="soft">
-          <Trans id="K-g2a5" /* Select the model that generates the finalized response: */ />
-        </Text>
+        <div className="text-xs text-slate-500 dark:text-slate-400">
+          <Trans id="Select the model that generates the finalized response:" />
+        </div>
         <ModelSearchInput
           onSelected={(event) =>
             onSelected({
@@ -114,7 +98,7 @@ export function FinalizeResponseSettings({
           size="small"
           allModels={availableModels}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 }

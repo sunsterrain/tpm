@@ -2,20 +2,12 @@ import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useSession } from "../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 import { SyncIcon } from "../../shared/icons/libraryIcons.ts";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function WorkspaceQuickSyncButtonFrame(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      layout="rowCenter"
-      box="8"
-      cursor="default"
-      tone="whiteMuted"
-      hoverFill="white"
-      hoverTone="white"
-      className="transition"
+      className="rounded-md flex items-center justify-center h-8 w-8 cursor-default text-white/70 hover:bg-white/20 hover:text-white transition"
       {...props}
     />
   );
@@ -37,11 +29,7 @@ export function WorkspaceQuickSyncButton() {
         event.stopPropagation();
         sync();
       }}
-      {...tooltip(
-        i18n._({
-          id: "lb_UU4" /* Sync now */,
-        }),
-      )}
+      {...tooltip(i18n._("Sync now"))}
     >
       <span className="-scale-x-100">
         <SyncIcon className="w-5 h-5" />

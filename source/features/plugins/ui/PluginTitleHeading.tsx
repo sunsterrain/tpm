@@ -1,6 +1,10 @@
-import { Heading } from "../../../shared/ui/Heading.tsx";
 import type { ComponentProps } from "react";
 
-export function PluginTitleHeading(props: ComponentProps<typeof Heading>) {
-  return <Heading minZero scale="xl2" weight="semibold" layout="rowStart" gap="2" {...props} />;
+export function PluginTitleHeading(props: ComponentProps<"h2">) {
+  return (
+    <h2
+      className="min-w-0 text-2xl font-semibold flex items-center justify-start gap-2"
+      {...props}
+    />
+  );
 }

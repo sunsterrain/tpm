@@ -1,17 +1,22 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+  type ComponentProps,
+} from "react";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { PASSKEY_NAME_MAX_LENGTH } from "../authentication/MfaVerificationForm.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.tsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
-import type { MouseEvent, ReactNode, ComponentProps } from "react";
 
 function PasskeyNameInput(props: Omit<ComponentProps<"input">, "value"> & { value?: any }) {
   return (
@@ -53,8 +58,7 @@ export function UserSecurityPasskeyNameForm({
     passkeyNameInputRef.current?.select();
   }, [error]);
   return (
-    <Column
-      as="form"
+    <form
       data-element-id="user-security-passkey-name-form"
       onSubmit={(event) => {
         event.preventDefault();
@@ -65,14 +69,14 @@ export function UserSecurityPasskeyNameForm({
         }
       }}
       noValidate={true}
-      gap="2"
+      className="flex flex-col gap-2"
     >
       <FormLabel htmlFor={id}>
-        <Trans id="6YtxFj" /* Name */ />
+        <Trans id="Name" />
       </FormLabel>
-      <MutedText id={hintID}>
-        <Trans id="J2UgiK" /* Name it after the device or key, so you can tell it apart. */ />
-      </MutedText>
+      <div className="text-sm text-slate-600 dark:text-slate-400" id={hintID}>
+        <Trans id="Name it after the device or key, so you can tell it apart." />
+      </div>
       <PasskeyNameInput
         data-element-id="user-security-passkey-name-input"
         ref={passkeyNameInputRef}
@@ -86,14 +90,16 @@ export function UserSecurityPasskeyNameForm({
         onChange={(event) => setInputText(event.target.value)}
       />
       {error ? (
-        <Row id={errorID} role="alert" align="start" gap="2" mt="2" surface="errorNotice">
+        <div
+          id={errorID}
+          role="alert"
+          className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+        >
           <InlineWarningIcon />
-          <Stack minZero grow>
-            {error}
-          </Stack>
-        </Row>
+          <div className="min-w-0 flex-1">{error}</div>
+        </div>
       ) : null}
-      <DialogButtonRow mt="2">
+      <DialogButtonRow className="mt-2">
         {onCancel ? (
           <ThemedButton
             data-element-id="user-security-passkey-name-cancel-button"
@@ -113,6 +119,6 @@ export function UserSecurityPasskeyNameForm({
           {submitLabel}
         </ThemedButton>
       </DialogButtonRow>
-    </Column>
+    </form>
   );
 }

@@ -1,15 +1,9 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function PhoneOfferCaption(props: TextProps) {
+export function PhoneOfferCaption({ className, ...props }: ComponentProps<"span">) {
   return (
-    <Text
-      tone="whiteStrong"
-      scale="tiny"
-      weight="semibold"
-      mt="0.5"
-      from="onlyPhone"
-      uppercase
+    <span
+      className={`text-white/85 text-[10px] font-semibold mt-0.5 sm:hidden uppercase ${className ?? ""}`}
       {...props}
     />
   );

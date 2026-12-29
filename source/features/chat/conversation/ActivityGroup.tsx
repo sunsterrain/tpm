@@ -1,11 +1,9 @@
-import type { ActivityGroup as ActivityGroupData } from "../../../shared/types";
+import type { ActivityGroup as ActivityGroupData, ContentPart } from "../../../shared/types";
 import { DisclosureChevron } from "../../../shared/ui/DisclosureChevron.tsx";
 import { EXPLANATION_ARG_KEY } from "../../../shared/constants/ApplicationConstants.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
 import { getToolCalls } from "./MessageContent.tsx";
 import { useLingui } from "@lingui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { ContentPart } from "../../../shared/types";
 
 interface ActivityGroupProps {
   group: ActivityGroupData;
@@ -23,7 +21,7 @@ export function ActivityGroup({
   showThinkingBlock,
 }: ActivityGroupProps) {
   let duration;
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const startTime = new Date(group.startedAt!).getTime();
   const elapsedMilliseconds = new Date(group.finishedAt!).getTime() - startTime;
   const hasDuration =
@@ -32,10 +30,7 @@ export function ActivityGroup({
     Number.isFinite(elapsedMilliseconds) &&
     elapsedMilliseconds > 0;
   const elapsedSeconds = hasDuration ? Math.floor(elapsedMilliseconds / 1000) : 0;
-  if (elapsedSeconds === 0)
-    duration = _({
-      id: "PMi4a3" /* less than 1s */,
-    });
+  if (elapsedSeconds === 0) duration = translate("less than 1s");
   else if (elapsedSeconds < 60) duration = `${elapsedSeconds}s`;
   else {
     const minutes = Math.floor(elapsedSeconds / 60);
@@ -59,44 +54,19 @@ export function ActivityGroup({
   const task_description = parsedJson?.task_description || parsedJson?.[EXPLANATION_ARG_KEY];
   const hasTaskDescription =
     typeof task_description == "string" && task_description.trim().length > 0;
-  const activityTitle = group.active
-    ? hasNoParts || isThinking
-      ? _({
-          id: "-VqsyR" /* Thinking… */,
-        })
-      : hasTaskDescription
-        ? task_description.trim()
-        : _(
-            title
-              ? {
-                  id: "y0CfAa" /* Using {toolName} */,
-                  values: {
-                    toolName: title,
-                  },
-                }
-              : {
-                  id: "XklovM" /* Working… */,
-                },
-          )
-    : _(
-        hasDuration
-          ? hasOnlyThinking
-            ? {
-                id: "21AypO" /* Thought for {duration} */,
-                values: {
-                  duration,
-                },
-              }
-            : {
-                id: "bbhVev" /* Worked for {duration} */,
-                values: {
-                  duration,
-                },
-              }
-          : {
-              id: "qqWcBV" /* Completed */,
-            },
-      );
+  const getActivityTitle = () => {
+    if (group.active) {
+      if (hasNoParts || isThinking) return translate("Thinking…");
+      if (hasTaskDescription) return task_description.trim();
+      if (title) return translate("Using {toolName}", { toolName: title });
+      return translate("Working…");
+    }
+    if (!hasDuration) return translate("Completed");
+    return hasOnlyThinking
+      ? translate("Thought for {duration}", { duration })
+      : translate("Worked for {duration}", { duration });
+  };
+  const activityTitle = getActivityTitle();
   const hasMatchingPart = group.parts.some(
     (part: ContentPart) => showThinkingBlock || part.renderOnly !== "thinking",
   );
@@ -110,13 +80,12 @@ export function ActivityGroup({
       data-element-id="assistant-activity-status"
       className="flex items-center gap-2 min-w-0 max-w-full h-12 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
     >
-      <Text truncate animate={group.active ? "activity-text" : undefined}>
+      <span className={`truncate ${group.active ? "animate-activity-text" : ""}`}>
         {activityTitle}
-      </Text>
+      </span>
       <DisclosureChevron
         aria-hidden="true"
-        size="4"
-        noShrink
+        className="w-4 h-4 shrink-0"
         expanded={expanded}
         invisible={!hasMatchingPart}
       />

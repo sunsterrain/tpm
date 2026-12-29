@@ -1,6 +1,5 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function FeatureMarkSlot(props: TextProps) {
-  return <Text layout="inlineFlex" noShrink justify="center" alignItems="center" {...props} />;
+export function FeatureMarkSlot(props: ComponentProps<"span">) {
+  return <span className="inline-flex shrink-0 justify-center items-center" {...props} />;
 }

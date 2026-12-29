@@ -1,7 +1,8 @@
+import { MarkdownEditor } from "./MarkdownEditor.tsx";
 import type { Prompt } from "../../shared/types";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { getMessageText } from "../chat/conversation/messageText.ts";
-import { CanvasMarkdownEditor } from "./CanvasElements.tsx";
+
 import { useCanvasPrompts } from "./canvasPreferences.ts";
 
 interface CanvasProps {
@@ -47,8 +48,9 @@ const Canvas = ({
     throw Error("Failed to get AI response");
   };
   return (
-    <Stack position="relative" fullHeight>
-      <CanvasMarkdownEditor
+    <div className="relative h-full">
+      <MarkdownEditor
+        className="h-full max-h-screen p-4 py-0 overflow-auto"
         value={value}
         maxLength={maxLength}
         onChange={onMessageContentUpdate}
@@ -57,7 +59,7 @@ const Canvas = ({
           onClose,
         }}
       />
-    </Stack>
+    </div>
   );
 };
 

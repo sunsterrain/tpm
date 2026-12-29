@@ -7,8 +7,7 @@ import { v4 as uuidv4 } from "uuid";
 import { Base64DataUrlParser } from "../../../features/attachments/Base64DataUrlParser.ts";
 import { getLocalStorage } from "../Storage.ts";
 import { captureException } from "@sentry/browser";
-import type { ContentPart, Message, MessageThread } from "../../../shared/types";
-import type { Folder } from "../../../shared/types";
+import type { ContentPart, Message, MessageThread, Folder } from "../../../shared/types";
 
 const FOLDERS_KEY = "TM_useFolderList";
 const MIGRATION_KEY = "TM_MIGRATE_BLOB";

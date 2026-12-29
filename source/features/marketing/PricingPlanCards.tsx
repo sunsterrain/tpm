@@ -1,37 +1,23 @@
-import { PlanFeatureLabel } from "./PricingPlanCardsElements.tsx";
-import { PlanPrice } from "./PricingPlanCardsElements.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import {
-  PricingPlanItemFrame,
-  PlanDiscountRibbon,
-  PlanSummaryColumn,
-  PlanSubtitle,
-  PlanPriceRow,
-  OriginalPriceText,
-  PlanCountdown,
-  PlanArrowIcon,
-  PlanPriceNote,
-  PlanFeaturesHeading,
-  PlanFeatureIcon,
-  PlanLogoRow,
-  PlanLogoFrame,
-  PlanFootnotes,
-} from "./PricingPlanItemElements.tsx";
+import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
+import type { ComponentProps } from "react";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { DiscountRibbon } from "./DiscountRibbon.tsx";
+
+import { PromotionCountdown } from "./PromotionCountdown.tsx";
+import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.tsx";
+
 import { discountPercentage } from "./discountPercentage.ts";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { Trans } from "@lingui/react";
-import { formatPrice } from "./PromotionPricingRules.ts";
+import { formatPrice, type getActivePromotion } from "./PromotionPricingRules.ts";
 import { PriceStrikeLine } from "./ui/PriceStrikeLine.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { PRICING_TOOLTIP_ID } from "./PricingTooltip.tsx";
 import { MobileOnlyText } from "../../shared/ui/common/MobileOnlyText.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { BrandLogo } from "./ui/BrandLogo.tsx";
 import { LocalizedLink } from "./LocalizedLink.tsx";
-import type { getActivePromotion } from "./PromotionPricingRules.ts";
 import type { I18n } from "@lingui/core";
 
 interface PricingPlanCardsProps {
@@ -48,120 +34,102 @@ export function PricingPlanCards({
   handleRememberPageLocale,
 }: PricingPlanCardsProps) {
   return (
-    <Stack space="2">
-      <ResponsiveGrid
-        columns={{
-          base: 1,
-          sm: 3,
-        }}
-        gapX={3}
-        gapY={{
-          base: 3,
-          sm: 3,
-        }}
-        className="sm:grid-rows-[auto_auto_1fr]"
-      >
+    <div className="space-y-2">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-3 gap-y-3 sm:gap-y-3 sm:grid-rows-[auto_auto_1fr]">
         {plans.map((plan: any) => (
           <PricingPlanItemFrame
             data-element-id="pricing-plan-item"
             data-element-key={plan.id}
-            columns="minmax(0,45fr) minmax(0,55fr)"
-            gapYSm="2"
-            columnsSm="minmax(0,1fr)"
-            maxWidthSm="none"
-            spanRowsSm="3"
+            className="grid-cols-[minmax(0,45fr)_minmax(0,55fr)] sm:gap-y-2 sm:grid-cols-[minmax(0,1fr)] sm:max-w-none sm:row-span-3"
             popular={plan?.isPopular}
             key={plan.name}
           >
             {plan?.isPopular && plan?.originalPrice ? (
-              <PlanDiscountRibbon percent={discountPercentage(plan)} />
+              <DiscountRibbon
+                className="absolute -top-2 -start-1 sm:start-auto sm:-end-1 z-10"
+                percent={discountPercentage(plan)}
+              />
             ) : null}
-            <PlanSummaryColumn
-              spanCols="start-1"
-              spanRowsSm="auto"
-              spanRows="start-1"
-              spanColsSm="auto"
-            >
-              <Row justifySm="center" gap="2">
+            <div className="flex flex-col items-center justify-center gap-3 w-full col-start-1 sm:row-auto row-start-1 sm:col-auto">
+              <div className="flex items-center sm:justify-center gap-2">
                 {plan.icon}
-                <PlanSubtitle>
+                <p className="text-slate-700 dark:text-slate-300 text-lg font-semibold text-start sm:text-center sm:text-base">
                   <Trans
-                    id="J_hVSQ"
-                    /* {0} */ values={{
+                    id="{0}"
+                    values={{
                       0: plan.name,
                     }}
                   />
-                </PlanSubtitle>
-              </Row>
-              <Stack space="2">
+                </p>
+              </div>
+              <div className="space-y-2">
                 {plan?.originalPrice ? (
-                  <Stack space="1">
-                    <PlanPriceRow>
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 sm:flex-nowrap sm:gap-x-2">
                       <PlanPrice longPrice={formatPrice(plan.price).length > 3}>
                         ${formatPrice(plan.price)}
                       </PlanPrice>
-                      <OriginalPriceText>
+                      <span className="relative shrink-0 whitespace-nowrap text-xl font-medium text-slate-600 dark:text-slate-300">
                         ${plan.originalPrice}
                         <PriceStrikeLine />
-                      </OriginalPriceText>
-                    </PlanPriceRow>
-                  </Stack>
+                      </span>
+                    </div>
+                  </div>
                 ) : (
-                  <Box textSize="4xl" textAlign="center" weight="extrabold">
-                    ${plan.price}
-                  </Box>
+                  <div className="text-4xl text-center font-extrabold">${plan.price}</div>
                 )}
-              </Stack>
+              </div>
               {plan?.subtitle ? (
-                <Paragraph layout="center" scale="sm" tone="bodyLight">
+                <p className="text-center text-sm text-slate-600 dark:text-slate-300">
                   {i18n._(plan.subtitle)}
-                </Paragraph>
+                </p>
               ) : null}
-              {plan?.originalPrice ? <PlanCountdown promotion={promotion} /> : null}
-            </PlanSummaryColumn>
+              {plan?.originalPrice ? (
+                <PromotionCountdown
+                  className="text-center leading-tight tracking-tight text-xs sm:text-sm"
+                  promotion={promotion}
+                />
+              ) : null}
+            </div>
             <ThemedButton
               data-element-id="pricing-plan-buy-button"
-              group
-              className="col-span-2 row-start-2 sm:col-auto sm:row-auto"
+              className="group col-span-2 row-start-2 sm:col-auto sm:row-auto"
               theme={plan?.isPopular ? "blue" : "slate"}
               onClick={() => handleRememberPageLocale(plan)}
             >
               <PlanArrowIcon />
-              <Trans id="jlui7X" /* Buy */ />
+              <Trans id="Buy " />
               {plan.name}
             </ThemedButton>
-            <PlanPriceNote>
-              <PlanFeaturesHeading>{i18n._(plan.featuresHeading)}</PlanFeaturesHeading>
-              <Stack as="ul" space="1">
+            <div className="col-start-2 row-start-1 sm:col-auto sm:row-auto sm:space-y-2 sm:mt-2">
+              <p className="sm:block hidden text-xs font-medium text-slate-500 dark:text-slate-400 select-none">
+                {i18n._(plan.featuresHeading)}
+              </p>
+              <ul className="space-y-1">
                 {plan.features.map((feature: any) => (
-                  <Stack as="li" cursor="default" key={feature.name.id}>
+                  <li className="cursor-default" key={feature.name.id}>
                     <PlanFeatureLabel
                       data-tooltip-id={feature?.tooltip ? PRICING_TOOLTIP_ID : undefined}
                       data-tooltip-content={feature.tooltip ? i18n._(feature.tooltip) : undefined}
                       explained={feature?.tooltip}
                     >
-                      <PlanFeatureIcon />
-                      <Paragraph scale="sm">
+                      <CheckCircleFilledIcon className="text-blue-600 dark:text-blue-400 w-3 h-3 shrink-0" />
+                      <p className="text-sm">
                         {feature.shortName ? (
                           <>
                             <MobileOnlyText>{i18n._(feature.shortName)}</MobileOnlyText>
-                            <Text hidden from="smallInline">
-                              {i18n._(feature.name)}
-                            </Text>
+                            <span className="hidden sm:inline">{i18n._(feature.name)}</span>
                           </>
                         ) : (
                           i18n._(feature.name)
                         )}
-                      </Paragraph>
+                      </p>
                     </PlanFeatureLabel>
                     {feature?.logos ? (
-                      <PlanLogoRow>
+                      <div className="flex flex-wrap items-center gap-1 ps-4 pt-1">
                         {feature.logos.map((logo: any, index: number) => (
-                          <PlanLogoFrame
-                            box="3.5"
-                            hidden={index >= 5}
-                            from={index >= 5 ? "flex" : undefined}
-                            flex={!(index >= 5)}
+                          <span
+                            className={`shrink-0 rounded-full bg-white overflow-hidden justify-center items-center w-3.5 h-3.5 ${index >= 5 ? "hidden" : ""} ${index >= 5 ? "sm:flex" : ""} ${!(index >= 5) ? "flex" : ""}`}
                             key={logo.alt}
                           >
                             <BrandLogo
@@ -169,19 +137,19 @@ export function PricingPlanCards({
                               alt={logo.alt}
                               className="h-full w-full"
                             />
-                          </PlanLogoFrame>
+                          </span>
                         ))}
-                      </PlanLogoRow>
+                      </div>
                     ) : null}
-                  </Stack>
+                  </li>
                 ))}
-              </Stack>
-            </PlanPriceNote>
+              </ul>
+            </div>
           </PricingPlanItemFrame>
         ))}
-      </ResponsiveGrid>
+      </div>
       <PlanFootnotes>
-        <Trans id="6INKCX" /* * Price does not include API costs and additional cloud storage */ />{" "}
+        <Trans id="* Price does not include API costs and additional cloud storage" />{" "}
         <span>{" · "}</span>
         <div>
           <LocalizedLink
@@ -190,7 +158,7 @@ export function PricingPlanCards({
             href="/privacy"
             className="hover:underline"
           >
-            <Trans id="ScJ9fj" /* Privacy policy */ />
+            <Trans id="Privacy policy" />
           </LocalizedLink>{" "}
           {"·"}{" "}
           <LocalizedLink
@@ -199,10 +167,74 @@ export function PricingPlanCards({
             href="/terms"
             className="hover:underline"
           >
-            <Trans id="UCLeG0" /* Terms of service */ />
+            <Trans id="Terms of service" />
           </LocalizedLink>
         </div>
       </PlanFootnotes>
-    </Stack>
+    </div>
+  );
+}
+
+function PlanPrice({
+  longPrice,
+  ...props
+}: Omit<ComponentProps<"div">, "longPrice"> & { longPrice: boolean }) {
+  return (
+    <div
+      className={joinClassNames(
+        longPrice ? "text-3xl sm:text-4xl" : "text-4xl",
+        "shrink-0 whitespace-nowrap bg-gradient-to-r from-pink-500 to-red-600 bg-clip-text text-center font-extrabold text-transparent dark:from-pink-400 dark:to-red-500",
+      )}
+      {...props}
+    />
+  );
+}
+
+type PlanFeatureLabelProps = Omit<ComponentProps<"div">, "explained"> & {
+  explained: boolean;
+};
+
+function PlanFeatureLabel({ explained, ...props }: PlanFeatureLabelProps) {
+  return (
+    <div
+      className={`flex items-center gap-1 ${explained ? "underline decoration-dotted decoration-slate-500" : ""}`}
+      {...props}
+    />
+  );
+}
+
+function PricingPlanItemFrame({
+  popular,
+  className,
+  ...props
+}: Omit<ComponentProps<"div">, "popular"> & { popular: boolean }) {
+  return (
+    <div
+      className={`grid w-full relative rounded-2xl gap-x-2 gap-y-3 mx-auto bg-white transition-all max-w-sm ${joinClassNames(
+        "dark:bg-[#09090b] sm:grid-rows-subgrid",
+        popular
+          ? "border-2 border-sky-500 shadow-md p-[15px]"
+          : "border border-slate-900/10 dark:border-white/15 p-4",
+      )} ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function PlanArrowIcon(props: ComponentProps<typeof ArrowRightIcon>) {
+  return (
+    <ArrowRightIcon
+      className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform duration-200"
+      {...props}
+    />
+  );
+}
+
+function PlanFootnotes(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-wrap text-slate-500 dark:text-slate-400 items-center justify-center text-xs text-center gap-x-1 mx-auto max-w-xl"
+      {...props}
+    />
   );
 }

@@ -1,16 +1,15 @@
+import type { ComponentProps, MouseEventHandler } from "react";
+
 import type { Model } from "../../../shared/types";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { i18n } from "@lingui/core";
 import { MinusIcon } from "../../../shared/icons/MinusIcon.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ModelSelectionIconButton } from "../ui/ModelSelectionIconButton.tsx";
 import { ModelAndProviderIcons } from "../ModelAndProviderIcons.tsx";
 import { ModelCapabilityIndicators } from "../ModelCapabilityIndicators.tsx";
-import { SelectedModelList, SelectedModelRow, SelectedModelTitle } from "./ModelPickerElements.tsx";
+
 import { ModelPresetNameEditor } from "./ModelPresetNameEditor.tsx";
-import type { MouseEventHandler } from "react";
 
 interface SelectedModelsSectionProps {
   selectedModels: Model[];
@@ -32,48 +31,59 @@ export function SelectedModelsSection({
   return (
     <SelectedModelList>
       {showPresetName ? (
-        <Stack px="2">
+        <div className="px-2">
           <ModelPresetNameEditor
             existingPreset={activePreset}
             onSave={onSavePreset}
             onRename={onRenamePreset}
           />
-        </Stack>
+        </div>
       ) : null}
       {selectedModels.map((modelInfo) => (
-        <SplitRow gap="2" key={modelInfo.id}>
-          <SelectedModelRow title={modelInfo.title} {...tooltip(modelInfo.title)}>
+        <div className="flex justify-between items-center gap-2" key={modelInfo.id}>
+          <div
+            className="flex items-center ps-2 justify-start gap-2 min-w-0 cursor-default"
+            title={modelInfo.title}
+            {...tooltip(modelInfo.title)}
+          >
             <ModelAndProviderIcons
               model={modelInfo.id}
               defaultURL={modelInfo.iconUrl}
               size="size6"
             />
-            <SelectedModelTitle title={modelInfo.title}>{modelInfo.title}</SelectedModelTitle>
-          </SelectedModelRow>
-          <Row pe="2" gap="3">
+            <p className="text-base truncate font-semibold leading-tight" title={modelInfo.title}>
+              {modelInfo.title}
+            </p>
+          </div>
+          <div className="flex items-center pe-2 gap-3">
             <ModelCapabilityIndicators modelInfo={modelInfo} />
             {selectedModels.length > 1 ? (
               <ModelSelectionIconButton
                 data-element-id="model-picker-selected-model-remove-button"
                 data-element-key={modelInfo.id}
-                justify="center"
-                className="items-center"
+                className="justify-center items-center"
                 onClick={() => {
                   onRemove(modelInfo.id);
                 }}
-                aria-label={i18n._({
-                  id: "w61W3L" /* Remove {0} */,
-                  values: {
-                    0: modelInfo.title,
-                  },
+                aria-label={i18n._("Remove {0}", {
+                  0: modelInfo.title,
                 })}
               >
-                <MinusIcon size="4" />
+                <MinusIcon className="w-4 h-4" />
               </ModelSelectionIconButton>
             ) : null}
-          </Row>
-        </SplitRow>
+          </div>
+        </div>
       ))}
     </SelectedModelList>
+  );
+}
+
+function SelectedModelList(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col pt-2 pb-3 border-b border-slate-200 dark:border-slate-700 custom-scrollbar overflow-y-auto max-h-[150px] flex-none gap-2.5"
+      {...props}
+    />
   );
 }

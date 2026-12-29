@@ -1,16 +1,17 @@
-import { Field } from "../Field.tsx";
-import type { FieldProps } from "../Field.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { Field, type FieldProps } from "../Field.tsx";
 
 export function CheckboxField(props: FieldProps) {
   return (
     <Field
-      focusLine="none"
       variant="soft"
       scale="box"
-      rounded="lg"
       layout="none"
-      plainLook
       {...props}
+      className={joinClassNames(
+        "focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:outline-none rounded-lg appearance-none",
+        props.className,
+      )}
     />
   );
 }

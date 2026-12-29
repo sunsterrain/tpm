@@ -1,9 +1,5 @@
-import { Column } from "../../shared/ui/Column.tsx";
-import { PromptLibraryColumn, PhoneFilterPanel, AddPromptRow } from "./PromptLibraryElements.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
 import { Trans } from "@lingui/react";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { PromptLibraryToolbar } from "./PromptLibraryToolbar.tsx";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
@@ -42,47 +38,41 @@ export function PromptLibraryHeader({
   promptListLayout,
 }: PromptLibraryHeaderProps) {
   return (
-    <Column gap="10" gapSm="4">
-      <PromptLibraryColumn>
-        <Stack space="2" fullWidth>
-          <Heading scale="xl3" weight="bold">
-            <Trans id="MqJtNb" /* Prompt Library */ />
-          </Heading>
-          <Paragraph tone="captionGray" scale="sm">
-            <Trans
-              id="o0VDVK" /* Prompts are message templates that you can quickly fill in to use in chat, work with AI ag... */
-            />
-          </Paragraph>
-        </Stack>
+    <div className="flex flex-col gap-10 sm:gap-4">
+      <div className="flex flex-col items-start justify-between gap-4 sm:gap-2 sm:flex-row">
+        <div className="space-y-2 w-full">
+          <h2 className="text-3xl font-bold">
+            <Trans id="Prompt Library" />
+          </h2>
+          <p className="text-gray-500 text-sm">
+            <Trans id="Prompts are message templates that you can quickly fill in to use in chat, work with AI agents, or build your workflow." />
+          </p>
+        </div>
         {showPrompts && allPrompts.length !== 0 ? (
-          <PhoneFilterPanel>{searchInput}</PhoneFilterPanel>
+          <div className="block w-full sm:hidden sm:w-0">{searchInput}</div>
         ) : null}
-        <AddPromptRow>
+        <div className="flex items-end justify-end gap-2 w-full sm:w-fit">
           <ThemedButton
             data-element-id="add-prompt-button"
             onClick={() => setIsPromptEditorOpen(true)}
-            fullWidth
-            nowrap
-            className="sm:w-fit"
+            className="w-full whitespace-nowrap sm:w-fit"
           >
             <span>
-              <Trans id="OawP82" /* Add prompt */ />
+              <Trans id="Add prompt" />
             </span>
           </ThemedButton>
           {canUseCommunityPrompts ? (
             <ThemedButton
               data-element-id="prompt-library-browse-button"
               onClick={() => openPromptStore(true)}
-              fullWidth
-              nowrap
-              className="sm:w-fit"
+              className="w-full whitespace-nowrap sm:w-fit"
               theme="slate"
             >
-              <Trans id="YYt3fR" /* Browse prompts */ />
+              <Trans id="Browse prompts" />
             </ThemedButton>
           ) : null}
-        </AddPromptRow>
-      </PromptLibraryColumn>
+        </div>
+      </div>
       {showPrompts && allPrompts.length !== 0 ? (
         <PromptLibraryToolbar
           searchInput={searchInput}
@@ -96,6 +86,6 @@ export function PromptLibraryHeader({
           promptListLayout={promptListLayout}
         />
       ) : null}
-    </Column>
+    </div>
   );
 }

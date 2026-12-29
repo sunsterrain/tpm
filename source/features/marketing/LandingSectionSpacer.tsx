@@ -1,3 +1,1 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-export const LandingSectionSpacer = () => <Stack py="16" />;
+export const LandingSectionSpacer = () => <div className="py-16" />;

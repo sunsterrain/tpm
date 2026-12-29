@@ -1,4 +1,6 @@
-import { AgentsStoreDialogView } from "../AgentsPageElements.tsx";
+import { AppDialog } from "../../../shared/ui/Dialog.tsx";
+import { AgentStore } from "../AgentStore.tsx";
+
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -57,13 +59,42 @@ export function AgentStoreImportDialog({
             versionData,
           });
         });
-        toast.success(
-          CoreI18n._({
-            id: "lXxAVN" /* Added to your agents */,
-          }),
-        );
+        toast.success(CoreI18n._("Added to your agents"));
       }}
       installedIDs={allAgents?.flatMap((agent) => [agent.id, agent.sourceID]).filter(Boolean) || []}
     />
+  );
+}
+
+interface AgentsStoreDialogViewProps {
+  open: boolean;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+  onSelected: (event: string[]) => void;
+  installedIDs: (string | undefined)[];
+}
+
+function AgentsStoreDialogView({
+  open,
+  setOpen,
+  onSelected,
+  installedIDs,
+}: AgentsStoreDialogViewProps) {
+  return (
+    <AppDialog
+      data-element-id="agents-store-dialog"
+      open={open}
+      setOpen={setOpen}
+      size="7xl"
+      showCloseButton={false}
+      position="top"
+    >
+      <AgentStore
+        installedIDs={installedIDs}
+        onSelected={(event) => {
+          onSelected(event);
+          setOpen(false);
+        }}
+      />
+    </AppDialog>
   );
 }

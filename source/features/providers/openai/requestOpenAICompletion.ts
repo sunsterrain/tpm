@@ -1,7 +1,8 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
-import type { ProviderTool } from "../../../shared/types";
-import type { Message, Model } from "../../../shared/types";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
+import type { ProviderTool, Message, Model } from "../../../shared/types";
 import { prepareChatHistory } from "./prepareChatHistory.ts";
 import { buildOpenAIRequestMessages } from "./buildOpenAIRequestMessages.ts";
 import { buildOpenAIRequestBody } from "./buildOpenAIRequestBody.ts";

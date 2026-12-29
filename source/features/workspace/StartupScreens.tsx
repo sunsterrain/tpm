@@ -2,7 +2,6 @@ import { Trans } from "@lingui/react";
 import { PageMetadata } from "../marketing/PageMetadata.tsx";
 import { MfaRequired } from "../authentication/MfaRequired.tsx";
 import { LoginPageLayout } from "../authentication/LoginPageLayout.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
@@ -15,11 +14,9 @@ import type { HostConfig } from "../../shared/types";
 export function ThirdPartyCookiesNotice() {
   return (
     <FullScreenNotice>
-      <Stack weight="medium" textAlign="center" tone="grayPlain">
-        <Trans
-          id="F7-g6U" /* Sorry, your browser does not support embedded content. (Third-party cookies are disabled) */
-        />
-      </Stack>
+      <div className="font-medium text-center text-gray-700">
+        <Trans id="Sorry, your browser does not support embedded content. (Third-party cookies are disabled)" />
+      </div>
       <LinkButton
         data-element-id="embed-open-popup-button"
         onClick={() => {
@@ -29,22 +26,18 @@ export function ThirdPartyCookiesNotice() {
             `width=${window.innerWidth},height=${window.innerHeight}`,
           );
         }}
-        weight="medium"
-        scale="sm"
-        align="center"
+        className="font-medium text-sm text-center"
       >
-        <Trans id="EItKmT" /* Open in new Popup */ />
+        <Trans id="Open in new Popup" />
       </LinkButton>
       <LinkButton
         data-element-id="embed-open-tab-button"
         onClick={() => {
           window.open(window.location.href, "_blank");
         }}
-        weight="medium"
-        scale="sm"
-        align="center"
+        className="font-medium text-sm text-center"
       >
-        <Trans id="3b_hU4" /* Open in new Tab */ />
+        <Trans id="Open in new Tab" />
       </LinkButton>
     </FullScreenNotice>
   );
@@ -57,22 +50,24 @@ export function InsecureOriginNotice() {
     <FullScreenNotice>
       <CenteredNoticeText>
         <Trans
-          id="mtOkiP" /* The app must be deployed on a server with HTTPS protocol or on a "localhost" hostname. Ple... */
+          id={
+            'The app must be deployed on a server with HTTPS protocol or on a "localhost" hostname. Please update your server settings and reload the app.'
+          }
         />
       </CenteredNoticeText>
       <CenteredNoticeText>
         <div>
           <Trans
-            id="GQEJXn"
-            /* Current protocol: "{protocol}" */ values={{
+            id={'Current protocol: "{protocol}"'}
+            values={{
               protocol,
             }}
           />
         </div>
         <div>
           <Trans
-            id="ptSjT1"
-            /* Current hostname: "{hostname}" */ values={{
+            id={'Current hostname: "{hostname}"'}
+            values={{
               hostname,
             }}
           />

@@ -1,4 +1,5 @@
-import { InlineCharacterLabel, ActiveAgentRow } from "./ComposerTextAreaElements.tsx";
+import type { ComponentProps } from "react";
+
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.tsx";
 import { Trans } from "@lingui/react";
 import { Button } from "../../../shared/ui/Button.tsx";
@@ -16,12 +17,12 @@ export function InlineAgentLabel({
 }) {
   return (
     <InlineCharacterLabel data-element-id="inline-character-label">
-      <ActiveAgentRow>
+      <div className="flex items-center justify-start gap-2 w-full p-2">
         <ResolvedImageAndCharacterAvatar character={character} size="rounded-small" />
         <span>
           <Trans
-            id="9SpTGy"
-            /* Talking to <0>{0}</0> */ values={{
+            id="Talking to <0>{0}</0>"
+            values={{
               0: character.title,
             }}
             components={{
@@ -29,19 +30,24 @@ export function InlineAgentLabel({
             }}
           />
         </span>
-      </ActiveAgentRow>
+      </div>
       <Button
         data-element-id="chat-input-remove-agent-button"
-        aria-label={i18n._({
-          id: "WEzOdk" /* Remove AI agent from chat */,
-        })}
+        aria-label={i18n._("Remove AI agent from chat")}
         onClick={() => setCharacter(null)}
-        tone="body"
-        hoverTone="strong"
-        padding="iconMd"
+        className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-2"
       >
-        <CloseIcon size="4" />
+        <CloseIcon className="w-4 h-4" />
       </Button>
     </InlineCharacterLabel>
+  );
+}
+
+function InlineCharacterLabel(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-600 dark:text-slate-400 flex w-full text-sm pb-0.5 space-x-1 truncate bg-slate-100 rounded-t-xl -mb-1 dark:bg-slate-950"
+      {...props}
+    />
   );
 }

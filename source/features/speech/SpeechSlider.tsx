@@ -1,4 +1,3 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
 import { RangeSlider } from "../../shared/ui/RangeSlider.tsx";
 import { RangeEndLabels } from "./ui/RangeEndLabels.tsx";
 import type { ReactNode } from "react";
@@ -33,13 +32,11 @@ export function SpeechSlider({
   endLabel,
 }: SpeechSliderProps) {
   return (
-    <Stack fullWidth>
+    <div className="w-full">
       <RangeSlider
         data-element-id={elementId}
         type="range"
-        plainLook
-        cursor="pointer"
-        className="transparent"
+        className="appearance-none cursor-pointer transparent"
         min={0}
         max={max}
         step={step}
@@ -51,6 +48,6 @@ export function SpeechSlider({
         }
       />
       <RangeEndLabels start={startLabel} end={endLabel} />
-    </Stack>
+    </div>
   );
 }

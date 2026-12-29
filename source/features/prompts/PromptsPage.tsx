@@ -1,8 +1,7 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { PromptLibrary } from "./PromptLibrary.tsx";
 import { useLingui } from "@lingui/react";
 import { i18n as sharedI18n } from "@lingui/core";
-import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useSession } from "../../services/sync/Session.ts";
@@ -150,21 +149,14 @@ function PromptsPage({ usePrompt, orgPrompts, canUseCommunityPrompts }: PromptsP
     const copiedPrompt = {
       ...promptToCopy,
       id: "pr-" + uuidv4(),
-      title: sharedI18n._({
-        id: "d3xB1J" /* {originalTitle} (New Copy) */,
-        values: {
-          originalTitle: title,
-        },
+      title: sharedI18n._("{originalTitle} (New Copy)", {
+        originalTitle: title,
       }),
       createdAt: new Date(),
       lastUsedAt: new Date(),
       syncedAt: null,
     };
-    toast.success(
-      sharedI18n._({
-        id: "-ZJAD0" /* Prompt cloned successfully */,
-      }),
-    );
+    toast.success(sharedI18n._("Prompt cloned successfully"));
     setStoredUserPrompts([...userPrompts!, copiedPrompt]);
     scheduleSync();
   };

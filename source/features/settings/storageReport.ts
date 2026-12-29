@@ -21,9 +21,7 @@ function isLocalStorageAvailable() {
 /** Reads the browser name and version from the user agent. */
 function detectBrowser() {
   const userAgent = navigator.userAgent;
-  let browser = i18n._({
-    id: "Ef7StM" /* Unknown */,
-  });
+  let browser = i18n._("Unknown");
   let version = "";
   if (userAgent.includes("Firefox/")) {
     browser = "Firefox";
@@ -74,18 +72,10 @@ export function measureLocalStorage({ localStorageAvailable }: { localStorageAva
         isBlobKey,
         data: parsedJson,
         label: isChatKey
-          ? parsedJson?.chatTitle ||
-            parsedJson?.title ||
-            i18n._({
-              id: "Ds-arr" /* Untitled chat */,
-            })
+          ? parsedJson?.chatTitle || parsedJson?.title || i18n._("Untitled chat")
           : isBlobKey
-            ? i18n._({
-                id: "gsYOOC" /* File Blob Data */,
-              })
-            : i18n._({
-                id: "6v3MGH" /* Required data */,
-              }),
+            ? i18n._("File Blob Data")
+            : i18n._("Required data"),
       });
     });
   }

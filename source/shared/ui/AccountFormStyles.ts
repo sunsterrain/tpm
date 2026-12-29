@@ -4,10 +4,6 @@ export const DANGER_BUTTON_CLASS =
 export const ERROR_NOTICE_CLASS =
   "rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400";
 
-export const CARD_BORDER_CLASS = "rounded-xl border border-slate-200 dark:border-white/10";
-
-export const INLINE_CODE_CLASS = "rounded bg-slate-900/10 dark:bg-white/10 px-1 py-0.5 text-xs";
-
 export const DANGER_LINK_CLASS =
   "text-sm font-semibold text-red-600 dark:text-red-400 hover:underline disabled:text-neutral-400 disabled:no-underline";
 
@@ -15,8 +11,6 @@ export const MUTED_TEXT_CLASS = "text-sm text-slate-600 dark:text-slate-400";
 export const FIELD_LABEL_CLASS = "block text-sm font-semibold text-slate-900 dark:text-white";
 
 export const INLINE_LINK_CLASS = "text-blue-600 font-medium dark:text-blue-400 underline";
-
-export const FIELD_TITLE_CLASS = "block text-base font-semibold text-slate-900 dark:text-white";
 
 export const LINK_BUTTON_CLASS =
   "text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline disabled:text-neutral-400 disabled:no-underline";

@@ -1,14 +1,13 @@
-import type { Plugin, Translate } from "../../shared/types";
+import type { Plugin, Translate, DynamicContextEndpoint, PluginFunction } from "../../shared/types";
 import { PluginValidationError } from "./pluginsHelpers.ts";
 import { validateUserSettings } from "./pluginDefinitions.ts";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
-import type { DynamicContextEndpoint, PluginFunction } from "../../shared/types";
 
 /** Turn the fields of the editor into a plugin. Throws a message for the user when a field is not valid. */
 export function buildPluginFromDraft({
   tabID,
   pluginJSON,
-  _,
+  translate,
   pluginTitle,
   editedIconURL,
   draftOverview,
@@ -24,7 +23,7 @@ export function buildPluginFromDraft({
 }: {
   tabID: string;
   pluginJSON: string;
-  _: Translate;
+  translate: Translate;
   pluginTitle: string;
   editedIconURL: string | undefined;
   draftOverview: string | undefined;
@@ -85,9 +84,7 @@ export function buildPluginFromDraft({
     } catch (error: any) {
       console.error(error);
       throw new PluginValidationError(
-        _({
-          id: "w-QKui" /* Invalid plugin definition. Please check your JSON. */,
-        }),
+        translate("Invalid plugin definition. Please check your JSON."),
       );
     }
   } else {
@@ -117,28 +114,19 @@ export function buildPluginFromDraft({
       }
     } catch (error: any) {
       console.error(error);
-      throw new PluginValidationError(
-        _({
-          id: "Tri-cM" /* Invalid User Settings. Please check your JSON. */,
-        }),
-      );
+      throw new PluginValidationError(translate("Invalid User Settings. Please check your JSON."));
     }
   }
-  if (!title)
-    throw new PluginValidationError(
-      _({
-        id: "4od74D" /* Plugin name is required. */,
-      }),
-    );
+  if (!title) throw new PluginValidationError(translate("Plugin name is required."));
   if (
     PluginImportAndValidation.parsedVariablesFromSpec({} as any, userSettings)
       .map((item) => `{${item}}`)
       .some((item) => !item.match(PluginImportAndValidation.PLUGIN_VARIABLES_REGEX))
   )
     throw new PluginValidationError(
-      _({
-        id: "0PQOqS" /* Variable names in the User Settings must consist of only letters and numbers, without spac... */,
-      }),
+      translate(
+        "Variable names in the User Settings must consist of only letters and numbers, without spaces or special characters.",
+      ),
     );
   if (userSettings) {
     try {

@@ -1,6 +1,5 @@
-import type { Model } from "../../../shared/types";
+import type { Model, BodyRow } from "../../../shared/types";
 import type { I18n } from "@lingui/core";
-import type { BodyRow } from "../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 

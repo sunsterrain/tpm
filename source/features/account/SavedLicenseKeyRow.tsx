@@ -1,23 +1,11 @@
+import type { ComponentProps, MouseEventHandler } from "react";
 import { Trans } from "@lingui/react";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
 
-import { Text } from "../../shared/ui/Text.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { MouseEventHandler } from "react";
-
-function DeviceKeyRow(props: StackProps) {
+function DeviceKeyRow(props: ComponentProps<"div">) {
   return (
-    <Stack
-      tone="strong"
-      fill="slate"
-      layout="row"
-      align="center"
-      gap="3"
-      rounded="xl"
-      textSize="base"
-      px="4"
-      h="11"
+    <div
+      className="text-slate-900 dark:text-white bg-slate-100 dark:bg-white/10 flex items-center gap-3 rounded-xl text-base px-4 h-11"
       {...props}
     />
   );
@@ -32,11 +20,9 @@ interface SavedLicenseKeyRowProps {
 export function SavedLicenseKeyRow({ savedLicenseKey, onChangeKey }: SavedLicenseKeyRowProps) {
   return (
     <DeviceKeyRow>
-      <Text growToFill truncate>
-        ••••••••••••{savedLicenseKey.slice(-4)}
-      </Text>
+      <span className="grow truncate">••••••••••••{savedLicenseKey.slice(-4)}</span>
       <TextLinkButton data-element-id="settings-license-change-key-button" onClick={onChangeKey}>
-        <Trans id="D0qSd_" /* Change key */ />
+        <Trans id="Change key" />
       </TextLinkButton>
     </DeviceKeyRow>
   );

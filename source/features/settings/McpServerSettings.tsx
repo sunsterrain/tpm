@@ -1,3 +1,8 @@
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+import type { FieldProps } from "../../shared/ui/Field.tsx";
+import { TextAreaField } from "../../shared/ui/TextAreaField.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
 import type { McpStoreServer } from "../../shared/types";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ActiveMcpServers } from "./ActiveMcpServers.tsx";
@@ -18,18 +23,9 @@ import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
 import { useMcpConnector } from "../plugins/McpConnectorProvider.tsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { useMemo, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+import { useMemo, useState, type MouseEvent, type MouseEventHandler } from "react";
 
-import {
-  McpServersFormatJsonButton,
-  McpServersJsonText,
-  SetupConnectorColumn,
-} from "./McpServerSettingsElements.tsx";
-import type { MouseEvent, MouseEventHandler } from "react";
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
 interface McpServerSettingsProps {
   onSetupConnector: (event: MouseEvent<any>) => void;
@@ -78,11 +74,8 @@ export function McpServerSettings({
       console.error(error);
       const { message } = error;
       setErrorMessage(
-        i18n._({
-          id: "Ma08jC" /* Unable to connect to MCP servers: {message} */,
-          values: {
-            message,
-          },
+        i18n._("Unable to connect to MCP servers: {message}", {
+          message,
         }),
       );
     } finally {
@@ -120,11 +113,8 @@ export function McpServerSettings({
       console.log(error.message);
       const { message } = error;
       setErrorMessage(
-        i18n._({
-          id: "-8_yEM" /* Invalid JSON format: {message} */,
-          values: {
-            message,
-          },
+        i18n._("Invalid JSON format: {message}", {
+          message,
         }),
       );
     } finally {
@@ -138,9 +128,9 @@ export function McpServerSettings({
     setDraftMCPServersJSON(savedMCPServersJSON);
   };
   return (
-    <SetupConnectorColumn>
+    <div className="flex flex-col items-start justify-start gap-4 grow">
       {isEditing ? (
-        <SplitRow gap="2" fullWidth>
+        <div className="flex justify-between items-center gap-2 w-full">
           <div>
             <ThemedButton
               data-element-id="mcp-servers-setup-connector-button"
@@ -148,33 +138,33 @@ export function McpServerSettings({
               disabled={isSaving}
               onClick={onSetupConnector}
             >
-              <WifiIcon size="4" />
-              <Trans id="cJN_mG" /* Setup Connector */ />
+              <WifiIcon className="w-4 h-4" />
+              <Trans id="Setup Connector" />
             </ThemedButton>
           </div>
-          <Row justify="end" gap="2">
+          <div className="flex items-center justify-end gap-2">
             <ThemedButton
               data-element-id="mcp-servers-cancel-button"
               theme="red"
               disabled={isSaving}
               onClick={discardChanges}
             >
-              <CloseIcon size="4" />
-              <Trans id="dEgA5A" /* Cancel */ />
+              <CloseIcon className="w-4 h-4" />
+              <Trans id="Cancel" />
             </ThemedButton>
             <ThemedButton
               data-element-id="mcp-servers-save-button"
               disabled={isSaving}
               onClick={saveServers}
             >
-              {isSaving ? <LoadingSpinner /> : <CheckIcon size="4" />}
-              <Trans id="IUwGEM" /* Save Changes */ />
+              {isSaving ? <LoadingSpinner /> : <CheckIcon className="w-4 h-4" />}
+              <Trans id="Save Changes" />
             </ThemedButton>
-          </Row>
-        </SplitRow>
+          </div>
+        </div>
       ) : (
-        <SplitRow gap="2" fullWidth>
-          <Stack shrinkNone>
+        <div className="flex justify-between items-center gap-2 w-full">
+          <div className="flex-shrink-0">
             {errorMessage ? (
               <ThemedButton
                 data-element-id="mcp-servers-setup-connector-button"
@@ -182,20 +172,20 @@ export function McpServerSettings({
                 disabled={isSaving}
                 onClick={onSetupConnector}
               >
-                <WifiIcon size="4" tone="red-500" />
-                <Trans id="cJN_mG" /* Setup Connector */ />
+                <WifiIcon className="w-4 h-4 text-red-500" />
+                <Trans id="Setup Connector" />
               </ThemedButton>
             ) : null}
-          </Stack>
-          <Row justify="end" gap="2" fullWidth>
+          </div>
+          <div className="flex items-center justify-end gap-2 w-full">
             <ThemedButton
               data-element-id="mcp-servers-refresh-button"
               disabled={isSaving}
               onClick={() => saveAndStartServers()}
               theme="slate"
             >
-              <RefreshIcon size="4" animate={isSaving ? "spin" : undefined} />
-              <Trans id="lCF0wC" /* Refresh */ />
+              <RefreshIcon className={`w-4 h-4 ${isSaving ? "animate-spin" : ""}`} />
+              <Trans id="Refresh" />
             </ThemedButton>
             <ThemedButton
               data-element-id="mcp-servers-edit-button"
@@ -205,11 +195,11 @@ export function McpServerSettings({
               }}
               theme="slate"
             >
-              <EditPencilIcon size="4" />
-              <Trans id="OxG7d7" /* Edit Servers */ />
+              <EditPencilIcon className="w-4 h-4" />
+              <Trans id="Edit Servers" />
             </ThemedButton>
-          </Row>
-        </SplitRow>
+          </div>
+        </div>
       )}
       {!initialServersJSON && isEditing ? (
         <LinkButton
@@ -217,25 +207,17 @@ export function McpServerSettings({
           onClick={() => {
             setDraftMCPServersJSON(mcpServersConfigExample);
           }}
-          weight="semibold"
+          className="font-semibold"
         >
-          <Trans id="rBufMP" /* Use an example server list */ />
+          <Trans id="Use an example server list" />
         </LinkButton>
       ) : null}
-      {errorMessage ? (
-        <Stack tone="error" textSize="sm" fullWidth>
-          {errorMessage}
-        </Stack>
-      ) : null}
+      {errorMessage ? <div className="text-red-500 text-sm w-full">{errorMessage}</div> : null}
       {isEditing ? (
-        <Stack position="relative" fullWidth fullHeight>
+        <div className="relative w-full h-full">
           <McpServersFormatJsonButton
             data-element-id="mcp-servers-format-json-button"
-            {...tooltip(
-              i18n._({
-                id: "7NUdYt" /* Format JSON */,
-              }),
-            )}
+            {...tooltip(i18n._("Format JSON"))}
             onClick={() => {
               try {
                 const parsed = JSON.parse(draftMCPServersJSON);
@@ -245,24 +227,20 @@ export function McpServerSettings({
               } catch (error: any) {
                 const { message } = error;
                 setErrorMessage(
-                  i18n._({
-                    id: "-8_yEM" /* Invalid JSON format: {message} */,
-                    values: {
-                      message,
-                    },
+                  i18n._("Invalid JSON format: {message}", {
+                    message,
                   }),
                 );
               }
             }}
           >
-            <MagicWandIcon size="4" />
+            <MagicWandIcon className="w-4 h-4" />
           </McpServersFormatJsonButton>
           <McpServersJsonText
             data-element-id="mcp-servers-json-textarea"
             rows={15}
             disabled={isSaving}
-            py="4"
-            growToFill
+            className="py-4 grow"
             errorMessage={errorMessage}
             placeholder={mcpServersConfigExample}
             value={draftMCPServersJSON}
@@ -271,7 +249,7 @@ export function McpServerSettings({
               setErrorMessage("");
             }}
           />
-        </Stack>
+        </div>
       ) : (
         <ActiveMcpServers
           isSaving={isSaving}
@@ -285,6 +263,32 @@ export function McpServerSettings({
           saveAndStartServers={saveAndStartServers}
         />
       )}
-    </SetupConnectorColumn>
+    </div>
+  );
+}
+
+function McpServersFormatJsonButton(props: ButtonProps) {
+  return (
+    <Button
+      className="inline-flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md gap-2 text-sm p-2 absolute ms-2 focus:ring-blue-500 top-2 end-2 text-slate-800 dark:text-white shadow active:bg-slate-200 dark:active:bg-slate-700"
+      {...props}
+    />
+  );
+}
+
+function McpServersJsonText({
+  errorMessage,
+  ...props
+}: Omit<FieldProps, "errorMessage"> & { errorMessage: string }) {
+  return (
+    <TextAreaField
+      layout="filled"
+      {...props}
+      className={joinClassNames(
+        "bg-slate-100 dark:bg-white/10 rounded-xl px-4 w-full text-sm placeholder:text-slate-400 h-full font-mono dark:placeholder:text-slate-400 disabled:text-slate-500",
+        errorMessage ? "text-red-500" : "text-slate-900 dark:text-white",
+        props.className,
+      )}
+    />
   );
 }

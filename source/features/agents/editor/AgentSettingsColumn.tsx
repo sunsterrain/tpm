@@ -1,5 +1,3 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
 import { AgentEditorStack } from "./AgentEditorStack.tsx";
 import { AgentToolsAndSkills } from "./AgentToolsAndSkills.tsx";
 import { AgentMemory } from "./AgentMemory.tsx";
@@ -36,7 +34,7 @@ export function AgentSettingsColumn({
   editorOptions,
 }: AgentSettingsColumnProps) {
   const {
-    _,
+    translate,
     isEnforceDefaultModel,
     isEnforceModelParameters,
     modelParameters,
@@ -61,7 +59,6 @@ export function AgentSettingsColumn({
     trainingFiles,
     amount,
     setTrainingFiles,
-    addTrainingFiles,
     trainingDataAcessibility,
     setTrainingDataAcessibility,
     setTrainingDataTags,
@@ -113,12 +110,12 @@ export function AgentSettingsColumn({
     historyVersions,
   } = editorOptions;
   return (
-    <Stack as="section" fullHeight py="3">
-      <Column margin="3" gap="3">
+    <section className="h-full py-3">
+      <div className="flex flex-col m-3 gap-3">
         {showModelSection ? (
           <>
             <AgentEditorStack
-              _={_}
+              translate={translate}
               allowSettingModelParameters={allowSettingModelParameters}
               renderBadgeLabel={renderBadgeLabel}
               agentEditorRenderers={agentEditorRenderers}
@@ -137,7 +134,7 @@ export function AgentSettingsColumn({
         ) : null}
         <AgentToolsAndSkills
           agentEditorRenderers={agentEditorRenderers}
-          _={_}
+          translate={translate}
           isEnforceAssignedPlugins={isEnforceAssignedPlugins}
           renderBadgeLabel={renderBadgeLabel}
           assignedPlugins={assignedPlugins}
@@ -157,7 +154,7 @@ export function AgentSettingsColumn({
         <AgentMemory
           showMemorySection={showMemorySection}
           agentEditorRenderers={agentEditorRenderers}
-          _={_}
+          translate={translate}
           memoryEnabled={memoryEnabled}
           renderBadgeLabel={renderBadgeLabel}
           setMemoryEnabled={setMemoryEnabled}
@@ -170,7 +167,6 @@ export function AgentSettingsColumn({
           shouldSyncTrainingFiles={shouldSyncTrainingFiles}
           amount={amount}
           setTrainingFiles={setTrainingFiles}
-          addTrainingFiles={addTrainingFiles}
           knowledgeBaseTags={knowledgeBaseTags}
           showKnowledgeBaseSection={showKnowledgeBaseSection}
           trainingDataAcessibility={trainingDataAcessibility}
@@ -191,7 +187,7 @@ export function AgentSettingsColumn({
         <AgentChatExperienceSettings
           showTemporaryChatSection={showTemporaryChatSection}
           agentEditorRenderers={agentEditorRenderers}
-          _={_}
+          translate={translate}
           temporaryChatByDefault={temporaryChatByDefault}
           renderBadgeLabel={renderBadgeLabel}
           setTemporaryChatByDefault={setTemporaryChatByDefault}
@@ -212,7 +208,7 @@ export function AgentSettingsColumn({
           <>
             {renderDivider()}
             <AgentEditorVisibilitySection
-              _={_}
+              translate={translate}
               renderBadgeLabel={renderBadgeLabel}
               agentEditorRenderers={agentEditorRenderers}
               character={character}
@@ -236,7 +232,7 @@ export function AgentSettingsColumn({
             />
           </>
         ) : null}
-      </Column>
-    </Stack>
+      </div>
+    </section>
   );
 }

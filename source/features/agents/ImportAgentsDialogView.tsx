@@ -1,15 +1,14 @@
 import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ImportLoadingHeading } from "../../shared/ui/text/ImportLoadingHeading.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { Trans } from "@lingui/react";
 import { ImportErrorHeading } from "../../shared/ui/text/ImportErrorHeading.tsx";
 import { CurrentCharacter } from "./CurrentCharacter.tsx";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { getApiOrigin } from "../../services/api/appUrls.ts";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { SaveIcon } from "../../shared/icons/libraryIcons.ts";
 import type { Dispatch, SetStateAction } from "react";
@@ -50,18 +49,18 @@ export function ImportAgentsDialogView({
         }
       }}
     >
-      <Stack padding="4">
+      <div className="p-4">
         {showHeading ? (
           <ImportLoadingHeading>
             <LoadingSpinner />
             <span>
-              <Trans id="JcNZht" /* Loading AI agent... */ />
+              <Trans id="Loading AI agent..." />
             </span>
           </ImportLoadingHeading>
         ) : null}
         {errorText ? <ImportErrorHeading>{errorText}</ImportErrorHeading> : null}
         {responseData ? (
-          <Stack textSize="lg" textAlign="center">
+          <div className="text-lg text-center">
             <CurrentCharacter
               character={responseData?.data}
               showResetButtons={false}
@@ -72,20 +71,20 @@ export function ImportAgentsDialogView({
                 chatRuntimeContext.serverHostConfig?.chatFeatures,
               )}
             />
-            <Stack my="4" textSize="sm" textAlign="center">
-              <TextLink
+            <div className="my-4 text-sm text-center">
+              <a
                 data-element-id="agents-import-view-link"
-                variant="link"
+                className="hover:underline text-blue-500"
                 href={
                   getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
                   `/characters/${responseData?.id}`
                 }
                 target="_blank"
               >
-                <Trans id="SZw9tS" /* View Details */ />
-              </TextLink>
-            </Stack>
-            <CenteredActions wrapItems gap="2">
+                <Trans id="View Details" />
+              </a>
+            </div>
+            <div className="text-center flex items-center justify-center flex-wrap gap-2">
               <ActionButton
                 data-element-id="agents-import-use-button"
                 onClick={() =>
@@ -94,11 +93,11 @@ export function ImportAgentsDialogView({
                   })
                 }
                 variant="success"
-                gap="2"
+                className="gap-2"
                 scale="base"
                 disabled={showHeading || isImporting}
               >
-                <Trans id="a_CfFR" /* → Use AI agent */ />
+                <Trans id="→ Use AI agent" />
               </ActionButton>
               <ActionButton
                 icon={<SaveIcon className="w-4 h-4" />}
@@ -108,16 +107,16 @@ export function ImportAgentsDialogView({
                     saveForLater: true,
                   })
                 }
-                gap="2"
+                className="gap-2"
                 scale="base"
                 disabled={showHeading || isImporting}
               >
-                <Trans id="n89h5a" /* Save for later */ />
+                <Trans id="Save for later" />
               </ActionButton>
-            </CenteredActions>
-          </Stack>
+            </div>
+          </div>
         ) : null}
-      </Stack>
+      </div>
     </AppDialog>
   );
 }

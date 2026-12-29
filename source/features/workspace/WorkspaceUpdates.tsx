@@ -1,36 +1,25 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { type ComponentProps, type RefObject, useRef } from "react";
+import { ArrowUpRightCurvedIcon } from "../../shared/icons/ArrowUpRightCurvedIcon.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { CloudOffIcon } from "../../shared/icons/CloudOffIcon.tsx";
-import { useRef } from "react";
 import { NewspaperIcon } from "../../shared/icons/NewspaperIcon.tsx";
 import { NewVersionAlert } from "./NewVersionAlert.tsx";
 import { Trans } from "@lingui/react";
 import { MessageSkeleton } from "../chat/conversation/MessageSkeleton.tsx";
 import { WorkspaceChangelogUpdateLink } from "./WorkspaceChangelogUpdateLink.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+
 import { CenteredFeedMessage } from "./ui/CenteredFeedMessage.tsx";
 import { UpdateIconBadge } from "./ui/UpdateIconBadge.tsx";
-import {
-  NewVersionFooter,
-  UpdateLinkArrow,
-  UpdatesContent,
-  UpdatesFooter,
-  UpdatesScrollArea,
-  WhatsNewSection,
-  WorkspaceChangelogAllUpdatesLink,
-  WorkspaceChangelogRetryButton,
-} from "./WorkspaceUpdatesElements.tsx";
-import type { RefObject } from "react";
 
 interface WorkspaceUpdatesFeedProps {
   isMessageSkeletonOpen: boolean;
   hasUpdates: boolean;
   updates: any[];
   error: boolean;
-  divRef: RefObject<HTMLElement | null>;
+  divRef: RefObject<HTMLDivElement | null>;
   onRetry: () => void;
 }
 
@@ -45,12 +34,12 @@ function WorkspaceUpdatesFeed({
   if (isMessageSkeletonOpen)
     return (
       <ScreenReaderText role="status">
-        <Trans id="Z3FXyt" /* Loading... */ />
+        <Trans id="Loading..." />
       </ScreenReaderText>
     );
   if (hasUpdates)
     return (
-      <Box as="ol" data-element-id="workspace-changelog-update-list" space="0.5">
+      <ol data-element-id="workspace-changelog-update-list" className="space-y-0.5">
         {updates.map((update) => (
           <li
             data-element-id="workspace-changelog-update-item"
@@ -60,17 +49,17 @@ function WorkspaceUpdatesFeed({
             <WorkspaceChangelogUpdateLink update={update} />
           </li>
         ))}
-      </Box>
+      </ol>
     );
   if (error)
     return (
       <CenteredFeedMessage>
         <UpdateIconBadge>
-          <CloudOffIcon size="5" aria-hidden="true" />
+          <CloudOffIcon className="w-5 h-5" aria-hidden="true" />
         </UpdateIconBadge>
-        <Paragraph role="alert" mt="3" scale="sm" tone="bodyLight">
-          <Trans id="V0dXB5" /* Unable to load the latest updates. */ />
-        </Paragraph>
+        <p role="alert" className="mt-3 text-sm text-slate-600 dark:text-slate-300">
+          <Trans id="Unable to load the latest updates." />
+        </p>
         <WorkspaceChangelogRetryButton
           data-element-id="workspace-changelog-retry-button"
           type="button"
@@ -79,18 +68,18 @@ function WorkspaceUpdatesFeed({
             onRetry();
           }}
         >
-          <Trans id="6gRgw8" /* Retry */ />
+          <Trans id="Retry" />
         </WorkspaceChangelogRetryButton>
       </CenteredFeedMessage>
     );
   return (
     <CenteredFeedMessage>
       <UpdateIconBadge>
-        <NewspaperIcon size="5" aria-hidden="true" />
+        <NewspaperIcon className="w-5 h-5" aria-hidden="true" />
       </UpdateIconBadge>
-      <Paragraph mt="3" scale="sm" tone="soft">
-        <Trans id="xwh17S" /* No updates yet. */ />
-      </Paragraph>
+      <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+        <Trans id="No updates yet." />
+      </p>
     </CenteredFeedMessage>
   );
 }
@@ -112,7 +101,7 @@ export function WorkspaceUpdates({
   onRetry,
   newVersionAvailable,
 }: WorkspaceUpdatesProps) {
-  const divRef = useRef<HTMLElement | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
   const hasUpdates = updates.length > 0;
   const isMessageSkeletonOpen = loading && !hasUpdates;
   const aElement = (
@@ -123,26 +112,33 @@ export function WorkspaceUpdates({
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Trans id="z7oe7-" /* See changelog */ />
+      <Trans id="See changelog" />
       <UpdateLinkArrow aria-hidden="true" />
     </WorkspaceChangelogAllUpdatesLink>
   );
   return (
-    <Column minHeightZero>
-      <WhatsNewSection>
-        <Heading scale="sm" weight="semibold" tone="strong">
-          <Trans id="3ePd3I" /* What's new */ />
-        </Heading>
-      </WhatsNewSection>
-      <UpdatesScrollArea ref={divRef} tabIndex={-1} aria-busy={isMessageSkeletonOpen}>
-        <ResponsiveGrid columns={1} position="relative">
+    <div className="flex flex-col min-h-0">
+      <div className="shrink-0 px-4 pb-2 pt-3.5">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+          <Trans id="What's new" />
+        </h2>
+      </div>
+      <div
+        className="custom-scrollbar min-h-0 overflow-y-auto px-1.5 pb-1.5 focus:outline-none"
+        ref={divRef}
+        tabIndex={-1}
+        aria-busy={isMessageSkeletonOpen}
+      >
+        <div className="grid grid-cols-1 relative">
           <MessageSkeleton
             visible={isMessageSkeletonOpen}
             className={
               isMessageSkeletonOpen ? "col-start-1 row-start-1" : "absolute inset-0 overflow-hidden"
             }
           />
-          <UpdatesContent opacity={isMessageSkeletonOpen ? "none" : "full"}>
+          <div
+            className={`flex flex-col transition-opacity duration-300 col-start-1 row-start-1 motion-reduce:transition-none ${isMessageSkeletonOpen ? "opacity-0" : "opacity-100"}`}
+          >
             <WorkspaceUpdatesFeed
               isMessageSkeletonOpen={isMessageSkeletonOpen}
               hasUpdates={hasUpdates}
@@ -151,16 +147,45 @@ export function WorkspaceUpdates({
               divRef={divRef}
               onRetry={onRetry}
             />
-          </UpdatesContent>
-        </ResponsiveGrid>
-      </UpdatesScrollArea>
+          </div>
+        </div>
+      </div>
       {newVersionAvailable ? (
-        <NewVersionFooter>
+        <div className="shrink-0 border-t border-slate-200 p-1.5 dark:border-white/10">
           <NewVersionAlert>{aElement}</NewVersionAlert>
-        </NewVersionFooter>
+        </div>
       ) : (
-        <UpdatesFooter>{aElement}</UpdatesFooter>
+        <div className="shrink-0 border-t border-slate-200 px-4 py-3 dark:border-white/10">
+          {aElement}
+        </div>
       )}
-    </Column>
+    </div>
+  );
+}
+
+function WorkspaceChangelogAllUpdatesLink(props: ComponentProps<"a">) {
+  return (
+    <a
+      className="text-blue-600 dark:text-blue-400 inline-flex items-center focus-visible:outline-offset-2 focus-visible:outline-blue-500 text-sm font-medium gap-1 rounded-md transition-colors hover:text-blue-700 group aria-disabled:cursor-default aria-disabled:opacity-50 dark:hover:text-blue-300"
+      {...props}
+    />
+  );
+}
+
+function UpdateLinkArrow(props: ComponentProps<typeof ArrowUpRightCurvedIcon>) {
+  return (
+    <ArrowUpRightCurvedIcon
+      className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
+      {...props}
+    />
+  );
+}
+
+function WorkspaceChangelogRetryButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-lg font-medium transition-colors text-sm px-3 py-1.5 cursor-default text-blue-600 dark:text-blue-400 focus-visible:outline-blue-500 mt-2 hover:bg-blue-600/10 dark:hover:bg-blue-400/10"
+      {...props}
+    />
   );
 }

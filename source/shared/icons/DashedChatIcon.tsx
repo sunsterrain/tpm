@@ -1,8 +1,10 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 import { StrokePath } from "../ui/StrokePath.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
-type DashedChatIconProps = Omit<SvgIconProps, "fill" | "secondaryfill" | "width" | "height"> & {
+type DashedChatIconProps = Omit<
+  ComponentProps<"svg">,
+  "fill" | "secondaryfill" | "width" | "height"
+> & {
   fill?: string;
   secondaryfill?: string;
   width?: string;
@@ -18,7 +20,13 @@ export const DashedChatIcon = function ({
 }: DashedChatIconProps) {
   secondaryfill = secondaryfill || fill;
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill={fill}>
         <StrokePath d="m4.987,2.961c.778-.518,1.662-.89,2.612-1.075" stroke={fill} />
         <StrokePath d="m1.879,7.631c.185-.968.562-1.867,1.091-2.657" stroke={secondaryfill} />
@@ -31,6 +39,6 @@ export const DashedChatIcon = function ({
           stroke={fill}
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

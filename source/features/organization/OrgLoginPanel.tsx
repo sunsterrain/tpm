@@ -1,11 +1,9 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { OrgLoginCodeStep } from "./OrgLoginCodeStep.tsx";
 import { SsoConnectionList } from "./SsoConnectionList.tsx";
 import { OrgLoginGoogleButton } from "./OrgLoginGoogleButton.tsx";
 import { LoginOauthButton } from "../authentication/LoginOauthButton.tsx";
 
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
 import { OrDivider } from "./ui/OrDivider.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
@@ -105,20 +103,20 @@ export function OrgLoginPanel({
   isOwnerEmailLinkVisible,
 }: OrgLoginPanelProps) {
   return (
-    <Stack data-element-id="org-login-panel" mx="auto" fullWidth maxWidth="md">
+    <div data-element-id="org-login-panel" className="mx-auto w-full max-w-md">
       {isSsoSelected ? (
         <SsoConnectionList hostConfig={hostConfig} />
       ) : (
         <div>
           {hostConfig.allowGoogleLogin && canChooseLoginMethod ? (
-            <Stack mt="4">
+            <div className="mt-4">
               <OrgLoginGoogleButton />
               {hostConfig.allowLoginWithEmail ? (
                 <OrDivider>
-                  <Trans id="BzEFor" /* or */ />
+                  <Trans id="or" />
                 </OrDivider>
               ) : null}
-            </Stack>
+            </div>
           ) : null}
           {showEmailLogin ? (
             <>
@@ -169,16 +167,16 @@ export function OrgLoginPanel({
             </>
           ) : null}
           {hostConfig.oauthConnections?.length && canChooseLoginMethod ? (
-            <Box mt={hostConfig.allowLoginWithEmail ? undefined : "4"}>
+            <div className={hostConfig.allowLoginWithEmail ? "" : "mt-4"}>
               {hostConfig.allowLoginWithEmail ? (
                 <OrDivider>
-                  <Trans id="BzEFor" /* or */ />
+                  <Trans id="or" />
                 </OrDivider>
               ) : null}
               {hostConfig.oauthConnections.map((oauthConnection: any) => (
                 <LoginOauthButton connection={oauthConnection} key={oauthConnection.id} />
               ))}
-            </Box>
+            </div>
           ) : null}
         </div>
       )}
@@ -190,39 +188,32 @@ export function OrgLoginPanel({
         />
       ) : null}
       {isOwnerEmailLinkVisible ? (
-        <Stack
+        <div
           data-element-id="org-login-owner-email-link-container"
-          textAlign="center"
-          mt="6"
-          tone="body"
-          textSize="sm"
+          className="text-center mt-6 text-slate-600 dark:text-slate-400 text-sm"
         >
           <Button
             type="button"
             data-element-id="org-login-owner-email-link"
-            hoverTone="strong"
-            underline
-            className="underline-offset-2"
+            className="hover:text-slate-900 dark:hover:text-white underline underline-offset-2"
             onClick={() => {
               setEmailLoginRequested(true);
               setLoginFailure("");
             }}
           >
-            <Trans id="IqAWxf" /* Workspace owner? Sign in with email */ />
+            <Trans id="Workspace owner? Sign in with email" />
           </Button>
-        </Stack>
+        </div>
       ) : null}
       {hostConfig.allowSSOLogin ||
       emailLoginRequested ||
       hostConfig.allowLoginWithEmail ||
       hostConfig.allowGoogleLogin ||
       hostConfig.oauthConnections?.length ? null : (
-        <Stack textAlign="center" mt="4" surface="errorNotice">
-          <Trans
-            id="_6BsWs" /* There are no login options available. Please contact the admin of this instance for more i... */
-          />
-        </Stack>
+        <div className="text-center mt-4 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400">
+          <Trans id="There are no login options available. Please contact the admin of this instance for more information." />
+        </div>
       )}
-    </Stack>
+    </div>
   );
 }

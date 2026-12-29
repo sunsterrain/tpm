@@ -1,3 +1,8 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { type ComponentProps, useCallback, useEffect, useState } from "react";
+import { IconButton } from "../../shared/ui/IconButton.tsx";
+
+import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.tsx";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { getResponseError } from "../../services/api/responseError.ts";
 import { tooltip } from "../../shared/ui/tooltip.ts";
@@ -15,27 +20,16 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { captureException } from "@sentry/browser";
 
-import { useCallback, useEffect, useState } from "react";
 import { CloudSubscription } from "./CloudSubscription.tsx";
 import { StripeSubscriptionCard } from "./StripeSubscriptionCard.tsx";
 import { SyncOptions } from "./SyncOptions.tsx";
 import { CloudStoragePlans } from "./CloudStoragePlans.tsx";
 import { DeleteCloudSyncAccountDialog } from "./DeleteCloudSyncAccountDialog.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { DisclosureGroup } from "../../shared/ui/common/DisclosureGroup.tsx";
 
 import { MistPanel } from "./ui/MistPanel.tsx";
 
-import {
-  AccountDetailsChevron,
-  AccountLoadingRow,
-  CloudAccountSettingsFrame,
-  ShowInactiveSubscriptionsSummary,
-} from "./CloudAccountSettingsElements.tsx";
 import type { CloudUser } from "../../shared/types";
 
 function useCloudSubscriptions({ enabled = true }: { enabled?: boolean } = {}) {
@@ -55,11 +49,7 @@ function useCloudSubscriptions({ enabled = true }: { enabled?: boolean } = {}) {
       setSubscriptions(await response.json());
     } catch (error) {
       console.error("failed to load cloud subscriptions", error);
-      setError(
-        CoreI18n._({
-          id: "fWsBTs" /* Something went wrong. Please try again. */,
-        }),
-      );
+      setError(CoreI18n._("Something went wrong. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -106,19 +96,14 @@ function SubscriptionsPanelContent({
 }: SubscriptionsPanelContentProps) {
   if (loading && !loaded)
     return (
-      <AccountLoadingRow>
+      <div className="flex items-center justify-center py-2">
         <LoadingSpinner />
-      </AccountLoadingRow>
+      </div>
     );
-  if (error)
-    return (
-      <Text as="div" scale="sm" tone="error">
-        {error}
-      </Text>
-    );
+  if (error) return <div className="text-sm text-red-500">{error}</div>;
   if (stripeSubscriptions.length || paddleSubscriptions.length)
     return (
-      <Stack space="5">
+      <div className="space-y-5">
         {filteredPaddleSubscriptions.map((subscription, index) => (
           <CloudSubscription subscription={subscription} key={`paddle-${index}`} />
         ))}
@@ -129,19 +114,19 @@ function SubscriptionsPanelContent({
           <DisclosureGroup>
             <ShowInactiveSubscriptionsSummary>
               <AccountDetailsChevron />
-              <Trans id="WaWtCC" /* Show inactive subscriptions */ />
+              <Trans id="Show inactive subscriptions" />
             </ShowInactiveSubscriptionsSummary>
-            <Stack mt="3" space="5">
+            <div className="mt-3 space-y-5">
               {activePaddleSubscriptions.map((subscription, index) => (
                 <CloudSubscription subscription={subscription} key={`paddle-inactive-${index}`} />
               ))}
               {items.map((subscription) => (
                 <StripeSubscriptionCard subscription={subscription} key={subscription.id} />
               ))}
-            </Stack>
+            </div>
           </DisclosureGroup>
         ) : null}
-      </Stack>
+      </div>
     );
   return null;
 }
@@ -193,21 +178,14 @@ export function CloudAccountSettings({
       setIsBusy(true);
       await registerPasskey();
       setIsBusy(false);
-      toast.success(
-        CoreI18n._({
-          id: "6S1Z-G" /* Passkey created successfully. */,
-        }),
-      );
+      toast.success(CoreI18n._("Passkey created successfully."));
     } catch (error: any) {
       console.log("error", error);
       toast.error(
         handleI18nMessage({
           i18n,
           message: error.message,
-        }) ||
-          CoreI18n._({
-            id: "a5ufwY" /* Failed to create passkey. */,
-          }),
+        }) || CoreI18n._("Failed to create passkey."),
       );
       setIsBusy(false);
     }
@@ -215,9 +193,9 @@ export function CloudAccountSettings({
   const logOutOtherSessions = async () => {
     if (
       window.confirm(
-        CoreI18n._({
-          id: "vexTdH" /* Are you sure you want to log out from all other sessions on all devices? This will also de... */,
-        }),
+        CoreI18n._(
+          "Are you sure you want to log out from all other sessions on all devices? This will also delete any unsynced data associated with your account on those devices. Make sure to sync your data from everywhere before continuing.\n\nThis action cannot be undone.",
+        ),
       )
     ) {
       console.log("Logging out from all other devices");
@@ -228,11 +206,7 @@ export function CloudAccountSettings({
           { method: "POST" },
         );
         if (!response.ok) {
-          toast.error(
-            CoreI18n._({
-              id: "64HoIg" /* Failed to log out from other devices. */,
-            }),
-          );
+          toast.error(CoreI18n._("Failed to log out from other devices."));
           setIsBusy(false);
           return;
         }
@@ -245,30 +219,22 @@ export function CloudAccountSettings({
           });
         }
         setIsBusy(false);
-        toast.success(
-          CoreI18n._({
-            id: "0rQZyt" /* Logged out from all other devices. */,
-          }),
-        );
+        toast.success(CoreI18n._("Logged out from all other devices."));
       } catch (error) {
         console.error("revoke sessions failed", error);
-        toast.error(
-          CoreI18n._({
-            id: "64HoIg" /* Failed to log out from other devices. */,
-          }),
-        );
+        toast.error(CoreI18n._("Failed to log out from other devices."));
         setIsBusy(false);
         captureException(error);
       }
     }
   };
   return (
-    <Stack space="5">
+    <div className="space-y-5">
       <MistPanel>
-        <SplitRow gap="2">
-          <Paragraph leading="none" scale="base" weight="medium">
-            <Trans id="AeXO77" /* Account */ />
-          </Paragraph>
+        <div className="flex justify-between items-center gap-2">
+          <p className="leading-none text-base font-medium">
+            <Trans id="Account" />
+          </p>
           <CloudAccountSettingsFrame
             data-element-id="settings-cloud-account-sync-button"
             type="button"
@@ -277,16 +243,11 @@ export function CloudAccountSettings({
               refresh();
             }}
             disabled={syncLoading || loading}
-            {...tooltip(
-              CoreI18n._({
-                id: "lCF0wC" /* Refresh */,
-              }),
-              { place: "top" },
-            )}
+            {...tooltip(CoreI18n._("Refresh"), { place: "top" })}
           >
-            <RefreshIcon size="4" animate={syncLoading || loading ? "spin" : undefined} />
+            <RefreshIcon className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`} />
           </CloudAccountSettingsFrame>
-        </SplitRow>
+        </div>
         <CloudAccountMenu
           cloudUser={cloudUser}
           isBusy={isBusy}
@@ -317,6 +278,37 @@ export function CloudAccountSettings({
           cloudUser={cloudUser}
         />
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function CloudAccountSettingsFrame(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      variant="ghost"
+      {...props}
+      className={joinClassNames(
+        "dark:disabled:text-neutral-500 disabled:text-neutral-400 rounded-lg inline-flex items-center justify-center transition-colors aspect-square antialiased focus-visible:outline-offset-2 text-slate-900 dark:text-white focus-visible:outline-slate-600",
+        props.className,
+      )}
+    />
+  );
+}
+
+function ShowInactiveSubscriptionsSummary(props: ComponentProps<"summary">) {
+  return (
+    <summary
+      className="flex items-center justify-start text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm gap-2 transition-colors cursor-pointer flex-row"
+      {...props}
+    />
+  );
+}
+
+function AccountDetailsChevron(props: ComponentProps<typeof ChevronRightIcon>) {
+  return (
+    <ChevronRightIcon
+      className="w-3 h-3 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90"
+      {...props}
+    />
   );
 }

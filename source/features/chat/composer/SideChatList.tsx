@@ -23,12 +23,12 @@ export function SideChatList() {
             }));
             const newModelTitle = getModelInfo(modelID)?.title || modelID;
             toast.success(
-              i18n._({
-                id: "v_N3fQ" /* Side chat model set to {newModelTitle}. Future side chats will use this model. */,
-                values: {
+              i18n._(
+                "Side chat model set to {newModelTitle}. Future side chats will use this model.",
+                {
                   newModelTitle,
                 },
-              }),
+              ),
             );
           }}
           onClose={() => {

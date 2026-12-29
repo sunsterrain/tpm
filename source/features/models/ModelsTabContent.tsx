@@ -1,28 +1,28 @@
-import type { CustomModel, Provider, PluginSettingDefinition } from "../../shared/types";
-import { ModelDetailsPlaceholder } from "./ModelsTabContentElements.tsx";
+import type { ComponentProps, Key, Dispatch, ElementType, SetStateAction } from "react";
+
+import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
+
+import type {
+  CustomModel,
+  Provider,
+  PluginSettingDefinition,
+  HostConfig,
+  Model,
+} from "../../shared/types";
+
 import { ModelProviderColumn } from "./ModelProviderColumn.tsx";
 import { ProviderSettingsProviderList } from "./ProviderSettingsProviderList.tsx";
 
 import { GlobalModelSettings } from "./GlobalModelSettings.tsx";
 import { Trans } from "@lingui/react";
 import { ProviderSettings } from "../providers/ProviderSettings.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { WideScreenPlaceholder } from "../../shared/ui/layout/WideScreenPlaceholder.tsx";
-import {
-  ModelSettingsScrollArea,
-  ModelsBackButton,
-  ModelsTabColumn,
-  ModelsTabContentFrame,
-  ParametersRow,
-} from "./ModelsTabContentElements.tsx";
+
 import { ModelsTabHeader } from "./ModelsTabHeader.tsx";
 import { SelectedModelDetails } from "./SelectedModelDetails.tsx";
 import { AddCustomModelDialog } from "./AddCustomModelDialog.tsx";
 import { EditCustomModelDialog } from "./EditCustomModelDialog.tsx";
-import type { HostConfig, Model } from "../../shared/types";
-import type { Dispatch, ElementType, SetStateAction } from "react";
 
 interface ModelsTabContentProps {
   areCustomModelsEnabled: boolean;
@@ -45,7 +45,10 @@ interface ModelsTabContentProps {
     settings: PluginSettingDefinition[];
     shouldTest: boolean;
   }) => void;
-  handleTestSettings: (value: { providerID: string | undefined; settings: PluginSettingDefinition[] | undefined }) => void;
+  handleTestSettings: (value: {
+    providerID: string | undefined;
+    settings: PluginSettingDefinition[] | undefined;
+  }) => void;
   defaultModel: string;
   modelsByProvider: Record<string, Model[]>;
   setUserInstalledModelIDs: (
@@ -111,8 +114,11 @@ export function ModelsTabContent({
   customModel,
 }: ModelsTabContentProps) {
   return (
-    <ModelsTabContentFrame data-element-id="models-tab-content">
-      <Column gap="4" hSm="full">
+    <div
+      className="@container pt-6 pb-4 px-4 h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto"
+      data-element-id="models-tab-content"
+    >
+      <div className="flex flex-col gap-4 sm:h-full">
         <ModelsTabHeader
           areCustomModelsEnabled={areCustomModelsEnabled}
           setIsAddModelDialogOpen={setIsAddModelDialogOpen}
@@ -121,23 +127,22 @@ export function ModelsTabContent({
           setSelectedTab={setSelectedTab}
         />
         {selectedTab?.id === "model-list" ? (
-          <ModelsTabColumn>
+          <div className="flex flex-col flex-grow lg:flex-row gap-6 min-h-0 w-full">
             {selectedModelID ? (
-              <ModelsBackButton
+              <ThemedButton
+                className="@[780px]:hidden flex dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 w-fit shrink-0"
                 data-element-id="models-back-button"
                 theme="transparent"
                 size="size10"
-                fitWidth
-                noShrink
                 onClick={() => {
                   setSelectedModelID(null);
                 }}
               >
                 <span>←</span>
                 <span>
-                  <Trans id="TRmeuY" /* Back to model list */ />
+                  <Trans id="Back to model list" />
                 </span>
-              </ModelsBackButton>
+              </ThemedButton>
             ) : null}
             {managed ? null : (
               <ModelDetailsPlaceholder wideOnly={selectedModelID}>
@@ -155,7 +160,7 @@ export function ModelsTabContent({
                 />
               </ModelDetailsPlaceholder>
             )}
-            <ParametersRow>
+            <div className="flex gap-6 flex-grow min-h-0 w-full">
               <ModelProviderColumn
                 selectedModelID={selectedModelID}
                 setSelectedModelID={setSelectedModelID}
@@ -189,29 +194,29 @@ export function ModelsTabContent({
                   getModelInfo={getModelInfo}
                 />
               ) : (
-                <WideScreenPlaceholder column displayAt780="flex">
-                  <Box squareAspect w="20" opacity="dark 80">
+                <WideScreenPlaceholder className="flex-col @[780px]:flex">
+                  <div className="aspect-square w-20 dark:opacity-80">
                     <img src="/assets/modellist-icon.webp" />
-                  </Box>
-                  <Paragraph tone="soft" scale="xs" antialiased>
-                    <Trans id="yJwuqX" /* Select a model to view its settings */ />
-                  </Paragraph>
+                  </div>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs antialiased">
+                    <Trans id="Select a model to view its settings" />
+                  </p>
                 </WideScreenPlaceholder>
               )}
-            </ParametersRow>
-          </ModelsTabColumn>
+            </div>
+          </div>
         ) : null}
         {selectedTab?.id !== "api-keys" || managed ? null : (
-          <Box maxWidth="3xl">
+          <div className="max-w-3xl">
             <ProviderSettings isAPIKeyOptional={serverHostConfig?.isAPIKeyOptional} />
-          </Box>
+          </div>
         )}
         {selectedTab?.id === "global-settings" ? (
-          <ModelSettingsScrollArea>
+          <div className="sm:px-4 custom-scrollbar sm:h-full sm:overflow-y-auto">
             <GlobalModelSettings />
-          </ModelSettingsScrollArea>
+          </div>
         ) : null}
-      </Column>
+      </div>
       <AddCustomModelDialog
         isAddModelDialogOpen={isAddModelDialogOpen}
         setIsAddModelDialogOpen={setIsAddModelDialogOpen}
@@ -226,6 +231,18 @@ export function ModelsTabContent({
         setCustomModels={setCustomModels}
         serverHostConfig={serverHostConfig}
       />
-    </ModelsTabContentFrame>
+    </div>
+  );
+}
+
+function ModelDetailsPlaceholder({
+  wideOnly,
+  ...props
+}: Omit<ComponentProps<"aside">, "wideOnly"> & { wideOnly: Key }) {
+  return (
+    <aside
+      className={`bg-white dark:bg-[--main-dark-color] lg:bg-transparent dark:lg:bg-transparent w-full sticky -mt-2 pt-2 flex-shrink-0 z-20 -top-6 lg:static lg:z-auto lg:w-[290px] ${wideOnly ? "hidden @[780px]:block" : ""}`}
+      {...props}
+    />
   );
 }

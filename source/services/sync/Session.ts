@@ -1,5 +1,4 @@
-import { createContext, useContext } from "react";
-import type { RefObject } from "react";
+import { createContext, useContext, type RefObject } from "react";
 import type EventEmitter from "eventemitter3";
 import type { SyncStats } from "../../shared/types";
 import { createSerialQueue } from "../../shared/utils/asyncTasks.ts";

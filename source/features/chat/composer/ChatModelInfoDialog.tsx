@@ -1,4 +1,3 @@
-import { Text } from "../../../shared/ui/Text.tsx";
 import {
   useWorkspaceOptions,
   useChatSession,
@@ -8,8 +7,7 @@ import {
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { CurrentCharacter } from "../../agents/CurrentCharacter.tsx";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
 import { Trans } from "@lingui/react";
 
@@ -45,7 +43,7 @@ export function ChatModelInfoDialog() {
           <div>
             {modelInfo && isChatFeatureEnabled("modelSettings", chatFeatures) ? (
               <div>
-                <CenteredRow gap="2">
+                <div className="flex items-center justify-center gap-2">
                   <div>
                     <ModelAndProviderIcons
                       size="medium"
@@ -54,24 +52,20 @@ export function ChatModelInfoDialog() {
                     />
                   </div>
                   <div>
-                    <Stack textSize="base" weight="semibold">
-                      {modelInfo.title}
-                    </Stack>
-                    <Text as="div" scale="xs" tone="captionGray">
-                      {modelInfo.modelID}
-                    </Text>
+                    <div className="text-base font-semibold">{modelInfo.title}</div>
+                    <div className="text-xs text-gray-500">{modelInfo.modelID}</div>
                   </div>
-                </CenteredRow>
-                <Stack mt="4">{modelInfo?.details}</Stack>
+                </div>
+                <div className="mt-4">{modelInfo?.details}</div>
               </div>
             ) : (
               <div>
                 {customBrandSection ? (
                   customBrandSection()
                 ) : (
-                  <Stack textAlign="center">
-                    <Trans id="INI7x0" /* No information available */ />
-                  </Stack>
+                  <div className="text-center">
+                    <Trans id="No information available" />
+                  </div>
                 )}
               </div>
             )}

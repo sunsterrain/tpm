@@ -26,10 +26,9 @@ export function OutputSettingLabel({
           <LinkButton
             data-element-id={`${elementIdPrefix}-reset-button`}
             onClick={onReset}
-            weight="semibold"
-            scale="sm"
+            className="font-semibold text-sm"
           >
-            <Trans id="OfhWJH" /* Reset */ />
+            <Trans id="Reset" />
           </LinkButton>
         </>
       ) : null}

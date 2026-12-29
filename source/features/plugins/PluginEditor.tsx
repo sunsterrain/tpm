@@ -4,15 +4,13 @@ import { runHTTPAction } from "../chat/generation/runHTTPAction.ts";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { resolveVariableDefaults } from "./Toolbox.ts";
 import { useLingui } from "@lingui/react";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+import { useState, type MouseEvent } from "react";
+
 import { usePluginDraft } from "./usePluginDraft.ts";
 import { PluginEditorToolbar } from "./editor/PluginEditorToolbar.tsx";
 import { PluginEditorSections } from "./editor/PluginEditorSections.tsx";
 import { PluginPreviewColumn } from "./editor/PluginPreviewColumn.tsx";
 import type { HttpAction } from "../../shared/types";
-import type { MouseEvent } from "react";
 
 interface PluginEditorProps {
   plugin: any;
@@ -43,7 +41,7 @@ export function PluginEditor({
   onDuplicated,
   sharedOAuthConnections,
 }: PluginEditorProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const authenticationTypeOptions = authTypeOptions.map(({ labelMsg, ...rest }) => ({
     ...rest,
     label: labelMsg ? i18n._(labelMsg) : rest.label,
@@ -53,22 +51,18 @@ export function PluginEditor({
   const tabList = [
     {
       id: "manually",
-      label: _({
-        id: "a9Ogao" /* Interactive Editor */,
-      }),
+      label: translate("Interactive Editor"),
     },
     {
       id: "json",
-      label: _({
-        id: "legu7S" /* JSON Editor */,
-      }),
+      label: translate("JSON Editor"),
     },
   ];
   const [tabID, setTabID] = useState("manually");
   const draft = usePluginDraft({
     plugin,
     tabID,
-    _,
+    translate,
     onSaved,
     i18n,
     extraHTTPActionVariables,
@@ -82,11 +76,7 @@ export function PluginEditor({
     try {
       parsedVariables = userSettingsJSON && JSON.parse(userSettingsJSON);
     } catch (error) {
-      throw Error(
-        _({
-          id: "D3udar" /* User Settings must be a valid JSON. */,
-        }),
-      );
+      throw Error(translate("User Settings must be a valid JSON."));
     }
     const options = {
       ...resolveVariableDefaults({}, parsedVariables || []),
@@ -98,7 +88,7 @@ export function PluginEditor({
       : await runHTTPAction(httpActionToTest, options);
   };
   return (
-    <Stack space="6" px="0.5">
+    <div className="space-y-6 px-0.5">
       <PluginEditorToolbar
         isAdmin={isAdmin}
         plugin={plugin}
@@ -109,14 +99,7 @@ export function PluginEditor({
         onDuplicated={onDuplicated}
         draft={draft}
       />
-      <ResponsiveGrid
-        columns={{
-          base: 1,
-          sm: 2,
-        }}
-        gap={4}
-        mb="8"
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
         <PluginEditorSections
           isSystemPlugin={isSystemPlugin}
           plugin={plugin}
@@ -125,7 +108,7 @@ export function PluginEditor({
           setTabID={setTabID}
           loading={loading}
           readOnly={readOnly}
-          _={_}
+          translate={translate}
           authenticationTypeOptions={authenticationTypeOptions}
           sharedOAuthConnections={sharedOAuthConnections!}
           isAdmin={isAdmin}
@@ -140,7 +123,7 @@ export function PluginEditor({
           savePlugin={savePlugin}
           previewKey={previewKey}
         />
-      </ResponsiveGrid>
-    </Stack>
+      </div>
+    </div>
   );
 }

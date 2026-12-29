@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.tsx";
 import { Trans } from "@lingui/react";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
+
 import { HelpCircleIcon } from "../../../shared/icons/libraryIcons.ts";
 
 interface SupportedParametersSectionProps {
@@ -33,27 +32,19 @@ export function SupportedParametersSection({
   testResponse,
 }: SupportedParametersSectionProps) {
   return (
-    <Stack pt="2">
-      <Row gap="2">
+    <div className="pt-2">
+      <div className="flex items-center gap-2">
         <ModelSectionHeading>
-          <Trans id="sl-bjT" /* Supported Parameters */ />
+          <Trans id="Supported Parameters" />
         </ModelSectionHeading>
-      </Row>
-      <ResponsiveGrid
-        columns={{
-          base: 1,
-          md: 2,
-          xl: 3,
-        }}
-        gap={3}
-        mt="3"
-      >
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 mt-3">
         {parameterDefinitions
           .filter((parameterDefinition) =>
             getParameterGroup(apiType).includes(parameterDefinition.id),
           )
           .map((parameterDefinition) => (
-            <Row gap="1" key={parameterDefinition.id}>
+            <div className="flex items-center gap-1" key={parameterDefinition.id}>
               {renderCapabilityCheckbox({
                 key: parameterDefinition.id,
                 enabled: supportedParameters.includes(parameterDefinition.id),
@@ -70,9 +61,9 @@ export function SupportedParametersSection({
               <span {...tooltip(parameterDefinition.description, { place: "top" })}>
                 <HelpCircleIcon className="text-gray-400" />
               </span>
-            </Row>
+            </div>
           ))}
-      </ResponsiveGrid>
-    </Stack>
+      </div>
+    </div>
   );
 }

@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
+
 import { ImageContentBlock, ImageBlock } from "../ImageContentBlock.tsx";
 import { ToolCodeBlock } from "../../../artifacts/ArtifactCardsAndSearchSources.tsx";
 import { AttachmentBlobUrlHook } from "../../../attachments/AttachmentBlobUrlHook.tsx";
@@ -10,11 +11,6 @@ import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceRes
 import { ATTACHMENT_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
 import { Trans } from "@lingui/react";
 import { ThinkingBlockView } from "./ThinkingBlockView.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import {
-  MessageBlocksColumn,
-  UnsupportedContentTypeCard,
-} from "./ConversationMessagesElements.tsx";
 
 import { annotateTextWithCitations } from "./messageSources.ts";
 import type { Attachment, ContentPart, Message } from "../../../../shared/types";
@@ -72,7 +68,7 @@ export function renderMessageBlock(
     return <ImageContentBlock attachmentID={block.id} key={block.id || fallbackKey} />;
   if (block.type === "image_url")
     return (
-      <Stack fullWidth>
+      <div className="w-full">
         <img
           src={block.image_url?.url}
           {...getImageProps({
@@ -80,11 +76,11 @@ export function renderMessageBlock(
             className: "max-w-full rounded-md !my-0",
           })}
         />
-      </Stack>
+      </div>
     );
   if (block.type === "tm_image_file")
     return (
-      <Stack fullWidth>
+      <div className="w-full">
         <AttachmentBlobUrlHook attachment={block}>
           {({ blobURL }: { blobURL?: string }) => (
             <img
@@ -98,7 +94,7 @@ export function renderMessageBlock(
             />
           )}
         </AttachmentBlobUrlHook>
-      </Stack>
+      </div>
     );
   if (block.type === PROVIDER_TOOL_CALL_TYPE)
     return (
@@ -117,7 +113,22 @@ export function renderMessageBlock(
     );
   return (
     <UnsupportedContentTypeCard key={fallbackKey}>
-      <Trans id="Orqrxx" /* Unsupported Content Type */ />
+      <Trans id="Unsupported Content Type" />
     </UnsupportedContentTypeCard>
+  );
+}
+
+function MessageBlocksColumn(props: ComponentProps<"div">) {
+  return (
+    <div className="flex flex-col items-start justify-start gap-2 w-full mb-2 mt-1" {...props} />
+  );
+}
+
+function UnsupportedContentTypeCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="bg-gray-100 dark:bg-gray-800 p-2 rounded-md text-xs my-2 w-fit text-gray-500 italic"
+      {...props}
+    />
   );
 }

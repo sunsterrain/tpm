@@ -1,16 +1,13 @@
-import { Text } from "../../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
+
+import { type ButtonProps, Button } from "../../../../shared/ui/Button.tsx";
+
 import { BranchSplitIcon } from "../../../../shared/icons/BranchSplitIcon.tsx";
 import { PaperclipIcon } from "../../../../shared/icons/PaperclipIcon.tsx";
 import { Trans } from "@lingui/react";
 import { Tooltip } from "react-tooltip";
 import { UserMessageView } from "./UserMessageView.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import {
-  AttachedFilesTile,
-  DocumentAttachedRow,
-  ForkChatButton,
-  PreserveContentNote,
-} from "./ResponseBlockElements.tsx";
+
 import type { Message } from "../../../../shared/types";
 
 interface UserMessageContentProps {
@@ -35,39 +32,39 @@ export function UserMessageContent({
     <>
       {message.type === "attachment" ? (
         <div>
-          <DocumentAttachedRow>
+          <div className="flex items-start text-sm text-gray-500 justify-start gap-2">
             <AttachedFilesTile>
-              <PaperclipIcon size="4" />
+              <PaperclipIcon className="w-4 h-4" />
             </AttachedFilesTile>
             <div>
-              <Stack weight="semibold">
+              <div className="font-semibold">
                 {message.metadata?.name ? (
                   <span>{message.metadata?.name}</span>
                 ) : (
                   <span>
-                    <Trans id="wVeekH" /* Document Attached */ />
+                    <Trans id="Document Attached" />
                   </span>
                 )}
-              </Stack>
+              </div>
               {message.metadata ? (
-                <Text as="div" scale="xs" tone="captionGray">
+                <div className="text-xs text-gray-500">
                   <Trans
-                    id="IPXOXm"
-                    /* {0} characters */ values={{
+                    id="{0, plural, one {# character} other {# characters}}"
+                    values={{
                       0: message.metadata.characters,
                     }}
                   />
                   {", "}
                   <Trans
-                    id="G1lxoh"
-                    /* ~{0} tokens */ values={{
+                    id="{0, plural, one {~# token} other {~# tokens}}"
+                    values={{
                       0: message.metadata.estimatedTokens,
                     }}
                   />
-                </Text>
+                </div>
               ) : null}
             </div>
-          </DocumentAttachedRow>
+          </div>
         </div>
       ) : (
         <UserMessageView
@@ -79,13 +76,11 @@ export function UserMessageContent({
       )}
       {isEditting ? (
         <>
-          <PreserveContentNote>
-            <Trans
-              id="1w2Cpf" /* If you want to preserve this conversation, you can start a new chat from this point. */
-            />
-          </PreserveContentNote>
+          <div className="my-2 text-slate-600 dark:text-slate-400 text-xs font-normal">
+            <Trans id="If you want to preserve this conversation, you can start a new chat from this point." />
+          </div>
           <ForkChatButton
-            icon={<BranchSplitIcon size="18px" />}
+            icon={<BranchSplitIcon className="w-[18px] h-[18px]" />}
             data-element-id="fork-chat-button"
             onClick={() =>
               onForkChat(index, {
@@ -93,13 +88,32 @@ export function UserMessageContent({
               })
             }
           >
-            <Trans id="JRJf8U" /* Fork Chat */ />
+            <Trans id="Fork Chat" />
           </ForkChatButton>
           <Tooltip anchorSelect=".fork-chat-button" place="top">
-            <Trans id="d9HU83" /* Start a new chat from here */ />
+            <Trans id="Start a new chat from here" />
           </Tooltip>
         </>
       ) : null}
     </>
+  );
+}
+
+function AttachedFilesTile(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="bg-gray-200 dark:bg-gray-700 h-9 w-9 flex items-center justify-center rounded-md flex-shrink-0"
+      {...props}
+    />
+  );
+}
+
+function ForkChatButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="ink"
+      className="inline-flex items-center justify-center focus-visible:outline-slate-500 rounded-lg font-semibold transition-all text-sm text-center focus-visible:outline-offset-2 group ps-2.5 h-9 leading-5 pe-3.5 fork-chat-button space-x-1.5"
+      {...props}
+    />
   );
 }

@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from "uuid";
 
 export async function saveCustomModel(
   {
-    _,
+    translate,
     setModelTitle,
     getParameterGroup,
     hasAWSCredentials,
@@ -36,7 +36,7 @@ export async function saveCustomModel(
     apiType,
     modelID,
   }: {
-    _: Translate;
+    translate: Translate;
     setModelTitle: (value: string) => void;
     getParameterGroup: (apiType: string) => any;
     hasAWSCredentials: (...args: any[]) => any;
@@ -48,7 +48,12 @@ export async function saveCustomModel(
     onUpdate: (changes: Record<string, any>) => void;
     setUsesTypingMindProxy: (value: boolean) => void;
     setCapabilitiesAutoCheck: (value: boolean) => void;
-    setModelPricingEntry: (value: { prompt: string; completion: string; cache_creation: string; cache_read: string; }) => void;
+    setModelPricingEntry: (value: {
+      prompt: string;
+      completion: string;
+      cache_creation: string;
+      cache_read: string;
+    }) => void;
     setIconUrl: (value: string) => void;
     setCustomModelID: (value: string) => void;
     setExternalImageURLSupported: (value: boolean) => void;
@@ -120,10 +125,5 @@ export async function saveCustomModel(
     setUsesTypingMindProxy(false);
     setProxyExpiryHours(null);
     onClose?.();
-  } else
-    setErrorMessage(
-      _({
-        id: "wwrAsK" /* Please fill in all required fields */,
-      }),
-    );
+  } else setErrorMessage(translate("Please fill in all required fields"));
 }

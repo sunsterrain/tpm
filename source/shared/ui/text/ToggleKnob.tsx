@@ -1,6 +1,10 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function ToggleKnob(props: TextProps) {
-  return <Text rounded="full" inlineBlock transition="all" clickThrough {...props} />;
+export function ToggleKnob({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      className={`rounded-full inline-block transition-all pointer-events-none ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

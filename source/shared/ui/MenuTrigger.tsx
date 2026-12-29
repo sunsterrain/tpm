@@ -1,16 +1,14 @@
 import type { ComponentProps } from "react";
 import { MenuButton } from "@headlessui/react";
-import { ordered, type WithLooks } from "./ordered.ts";
-import { BUTTON_LOOKS } from "./buttonLooks.ts";
+import { buttonClassNames, type ButtonLooks } from "./buttonLooks.ts";
 
-export type MenuTriggerProps = WithLooks<typeof BUTTON_LOOKS, ComponentProps<typeof MenuButton>> & {
-  /** The theme when the trigger is drawn by another component (`as`). */
-  theme?: string;
-};
+export type MenuTriggerProps = ButtonLooks &
+  Omit<ComponentProps<typeof MenuButton>, keyof ButtonLooks> & {
+    /** The theme when the trigger is drawn by another component (`as`). */
+    theme?: string;
+  };
 
-// The button that opens a menu, with the looks of Button.
-// Every other prop goes to MenuButton.
-export function MenuTrigger(props: MenuTriggerProps) {
-  const { className, rest } = ordered(props, BUTTON_LOOKS);
-  return <MenuButton className={className} {...rest} />;
+/** The button that opens a menu, with the looks of Button. */
+export function MenuTrigger({ variant, tabState, className, ...props }: MenuTriggerProps) {
+  return <MenuButton className={buttonClassNames({ variant, tabState, className })} {...props} />;
 }

@@ -1,21 +1,9 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function PluginToolbarButton(props: ButtonProps) {
   return (
     <Button
-      rounded="xl"
-      layout="rowCenter"
-      gap="2"
-      transition="colors"
-      box="square"
-      disabledCursor
-      tone="strong"
-      mutedText="light"
-      h="10"
-      outlineColor="slate"
-      disabledFill="clear"
-      className="hover:bg-slate-900/20 active:bg-slate-900/25"
+      className="rounded-xl flex items-center justify-center gap-2 transition-colors aspect-square disabled:cursor-default text-slate-900 dark:text-white disabled:text-neutral-400 h-10 focus-visible:outline-slate-900 disabled:bg-transparent hover:bg-slate-900/20 active:bg-slate-900/25"
       {...props}
     />
   );

@@ -13,7 +13,8 @@ export const createSerialQueue = <Result = any>() => {
         return runTask(undefined, error);
       }
     };
-    return (lastPromise = runAfterPrevious(lastPromise));
+    lastPromise = runAfterPrevious(lastPromise);
+    return lastPromise;
   };
 };
 

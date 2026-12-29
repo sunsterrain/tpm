@@ -1,6 +1,10 @@
-import { Box } from "../Box.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function TwoLineDescription(props: StackProps) {
-  return <Box tone="soft" textSize="xs" weight="normal" lineClamp="2" {...props} />;
+export function TwoLineDescription(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-500 dark:text-slate-400 text-xs font-normal line-clamp-2"
+      {...props}
+    />
+  );
 }

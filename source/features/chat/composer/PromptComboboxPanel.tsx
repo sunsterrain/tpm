@@ -1,43 +1,21 @@
 import { ComboboxSearchPanel } from "../../../shared/ui/menus/ComboboxSearchPanel.tsx";
 import { ComboboxListOption } from "../../../shared/ui/menus/ComboboxListOption.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
+
 import { IconButton } from "../../../shared/ui/IconButton.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
 import { ComboboxOptionTitle } from "../../../shared/ui/layout/ComboboxOptionTitle.tsx";
 import { ComboboxOptionDescription } from "../../../shared/ui/layout/ComboboxOptionDescription.tsx";
 import { SmallEyeIcon } from "../../../shared/ui/icons/SmallEyeIcon.tsx";
 import type { Dispatch, RefObject, SetStateAction, ComponentProps } from "react";
 
-function PromptOptionRow(props: ComponentProps<typeof Row>) {
-  return <Row padding="2" truncate justify="start" textAlign="start" gap="2" {...props} />;
-}
-
-function PromptPreviewCard(props: StackProps) {
-  return (
-    <Box padding="1" opacity="full" className="group-hover:opacity-100 sm:opacity-0" {...props} />
-  );
-}
-
 function PromptLibraryComboboxPreviewButton(props: ComponentProps<typeof IconButton>) {
   return (
     <IconButton
       variant="menu"
-      mutedWhenDisabled
-      slateOutline
-      rounded="lg"
-      layout="inlineCenter"
-      gap="1.5"
-      transition="colors"
-      scale="xs"
-      align="center"
-      antialiased
-      outlineOffset
+      className="dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-slate-500 rounded-lg inline-flex items-center justify-center gap-1.5 transition-colors text-xs text-center antialiased focus-visible:outline-offset-2"
       {...props}
     />
   );
@@ -65,39 +43,35 @@ export function PromptComboboxPanel({
   onPreview,
 }: PromptComboboxPanelProps) {
   return (
-    <Column antialiased gap="2">
+    <div className="flex flex-col antialiased gap-2">
       {isRestrictedToMembers ? (
-        <Paragraph layout="center" tone="red" className="dark:text-red-500" py="4">
-          <Trans id="m1DS6L" /* Please login to see all available prompts */ />
-        </Paragraph>
+        <p className="text-center text-red-600 dark:text-red-500 py-4">
+          <Trans id="Please login to see all available prompts" />
+        </p>
       ) : availablePrompts?.length < 1 ? (
-        <Paragraph scale="sm" layout="center" tone="body" padding="4">
-          <Trans
-            id="10ZdnN" /* You have no saved prompts. Go to 'Prompts' tab to add a new prompt. */
-          />
-        </Paragraph>
+        <p className="text-sm text-center text-slate-600 dark:text-slate-400 p-4">
+          <Trans id="You have no saved prompts. Go to 'Prompts' tab to add a new prompt." />
+        </p>
       ) : (
         <>
           <ComboboxSearchPanel
             elementIDPrefix="prompt-library-combobox"
             autoFocus
-            placeholder={i18n._({
-              id: "z-mgCt" /* Search prompts... */,
-            })}
+            placeholder={i18n._("Search prompts...")}
             searchText={inputText}
             onSearch={setInputText}
             onClose={closeCombobox}
             inputRef={comboboxInputRef}
           >
             {isRestrictedToMembers ? (
-              <Paragraph tone="red" layout="center" className="dark:text-red-500">
-                <Trans id="m1DS6L" /* Please login to see all available prompts */ />
-              </Paragraph>
+              <p className="text-red-600 text-center dark:text-red-500">
+                <Trans id="Please login to see all available prompts" />
+              </p>
             ) : null}
             {isRestrictedToMembers ? null : inputText.length > 0 && matchingPrompts.length === 0 ? (
-              <Box tone="body" padding="4" textAlign="center">
-                <Trans id="KaEIDi" /* No prompts found */ />
-              </Box>
+              <div className="text-slate-600 dark:text-slate-400 p-4 text-center">
+                <Trans id="No prompts found" />
+              </div>
             ) : (
               <div>
                 {matchingPrompts.map((item) => (
@@ -107,12 +81,12 @@ export function PromptComboboxPanel({
                     value={item}
                     key={item.id}
                   >
-                    <SplitRow group gap="2">
-                      <PromptOptionRow>
+                    <div className="flex justify-between items-center group gap-2">
+                      <div className="flex items-center p-2 truncate justify-start text-start gap-2">
                         <ComboboxOptionTitle>{item.title}</ComboboxOptionTitle>
                         <ComboboxOptionDescription>{item.description}</ComboboxOptionDescription>
-                      </PromptOptionRow>
-                      <PromptPreviewCard>
+                      </div>
+                      <div className="p-1 opacity-100 group-hover:opacity-100 sm:opacity-0">
                         <PromptLibraryComboboxPreviewButton
                           data-element-id="prompt-library-combobox-preview-button"
                           data-element-key={item.id}
@@ -125,10 +99,10 @@ export function PromptComboboxPanel({
                           }}
                         >
                           <SmallEyeIcon />
-                          <Trans id="rdUucN" /* Preview */ />
+                          <Trans id="Preview" />
                         </PromptLibraryComboboxPreviewButton>
-                      </PromptPreviewCard>
-                    </SplitRow>
+                      </div>
+                    </div>
                   </ComboboxListOption>
                 ))}
               </div>
@@ -136,6 +110,6 @@ export function PromptComboboxPanel({
           </ComboboxSearchPanel>
         </>
       )}
-    </Column>
+    </div>
   );
 }

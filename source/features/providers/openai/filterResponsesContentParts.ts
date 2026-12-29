@@ -1,4 +1,4 @@
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import type { ContentPart } from "../../../shared/types";
 
 export const responsesContentTypesByRole: Record<string, any> = {
@@ -28,8 +28,8 @@ export const filterResponsesContentParts = ({
   return content
     .filter((item) => responsesContentTypesByRoleEntry.includes(item?.type))
     .map((item) =>
-      Lodash.default.pickBy(
-        Lodash.default.pick(item, ALLOWED_PART_KEYS[item.type]),
+      lodash.pickBy(
+        lodash.pick(item, ALLOWED_PART_KEYS[item.type]),
         (fieldValue: any) => fieldValue != null,
       ),
     );

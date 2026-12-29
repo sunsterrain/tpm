@@ -12,19 +12,9 @@ import { ChipIcon } from "../providers/ChipIcon.tsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.tsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { DialogTitleText } from "../../shared/ui/DialogTitleText.tsx";
-import {
-  CharacterDescription,
-  CharacterDetailLabel,
-  CharacterDetailRow,
-  CharacterDetailValue,
-} from "./CurrentCharacterElements.tsx";
+
+import { DialogTitle } from "@headlessui/react";
+
 import type { Agent } from "../../shared/types";
 import type { ReactNode } from "react";
 
@@ -57,15 +47,9 @@ export function CurrentCharacterDetails({
   canUseTemporaryChats,
 }: CurrentCharacterDetailsProps) {
   const speechSourceNames: Record<string, any> = {
-    "openai-text-to-speech": i18n._({
-      id: "GAv_8X" /* OpenAI TTS */,
-    }),
-    elevenlabs: i18n._({
-      id: "o2is_9" /* ElevenLabs TTS */,
-    }),
-    browser: i18n._({
-      id: "NKHjNY" /* Browser TTS */,
-    }),
+    "openai-text-to-speech": i18n._("OpenAI TTS"),
+    elevenlabs: i18n._("ElevenLabs TTS"),
+    browser: i18n._("Browser TTS"),
   };
   const trainingFilesCount = character.trainingFiles?.length || 0;
   const dynamicContextCount = character.dynamicContextEndpoints?.length || 0;
@@ -74,73 +58,61 @@ export function CurrentCharacterDetails({
       id: "model",
       isVisible: !!(character.isEnforceDefaultModel && modelTitle),
       icon: ChipIcon,
-      label: i18n._({
-        id: "scu3wk" /* Model */,
-      }),
+      label: i18n._("Model"),
       value: (
-        <Text layout="inlineFlex" alignItems="center" gap="1.5">
+        <span className="inline-flex items-center gap-1.5">
           <span>{modelTitle}</span>
-          <Text
-            {...tooltip(
-              i18n._({
-                id: "hNBYQY" /* This AI agent always uses this model */,
-              }),
-            )}
-            tone="faint"
+          <span
+            {...tooltip(i18n._("This AI agent always uses this model"))}
+            className="text-slate-400 dark:text-slate-500"
           >
-            <LockIcon size="3.5" />
-          </Text>
-        </Text>
+            <LockIcon className="w-3.5 h-3.5" />
+          </span>
+        </span>
       ),
     },
     {
       id: "plugins",
       isVisible: assignedPlugins.length > 0,
       icon: PuzzlePieceIcon,
-      label: i18n._({
-        id: "ohUJJM" /* Plugins */,
-      }),
+      label: i18n._("Plugins"),
       value: (
-        <Column gap="1">
-          <WrappingRow gapX="3" gapY="1">
-            {assignedPluginBadges}
-          </WrappingRow>
+        <div className="flex flex-col gap-1">
+          <div className="flex flex-wrap gap-x-3 gap-y-1">{assignedPluginBadges}</div>
           {assignedPlugins
             .filter(({ available }) => !available)
             .map(({ unsupportedModelNames, label, key }) => (
-              <Box tone="danger" textSize="xs" key={key}>
+              <div className="text-red-600 dark:text-red-400 text-xs" key={key}>
                 {unsupportedModelNames ? (
                   <Trans
-                    id="BQuDlk"
-                    /* {unsupportedModelNames} can't use {label}. */ values={{
+                    id="{unsupportedModelNames} can't use {label}."
+                    values={{
                       unsupportedModelNames,
                       label,
                     }}
                   />
                 ) : (
                   <Trans
-                    id="jwcvTr"
-                    /* {label} isn't available. */ values={{
+                    id="{label} isn't available."
+                    values={{
                       label,
                     }}
                   />
                 )}
-              </Box>
+              </div>
             ))}
-        </Column>
+        </div>
       ),
     },
     {
       id: "knowledge",
       isVisible: trainingFilesCount > 0,
       icon: DocumentIcon,
-      label: i18n._({
-        id: "Ev5qq2" /* Knowledge */,
-      }),
+      label: i18n._("Knowledge"),
       value: (
         <Trans
-          id="eOaMCc"
-          /* {trainingFilesCount} files */ values={{
+          id="{trainingFilesCount, plural, one {# file} other {# files}}"
+          values={{
             trainingFilesCount,
           }}
         />
@@ -150,13 +122,11 @@ export function CurrentCharacterDetails({
       id: "dynamic-context",
       isVisible: dynamicContextCount > 0,
       icon: DisconnectedPlugIcon,
-      label: i18n._({
-        id: "tonI3H" /* Dynamic context */,
-      }),
+      label: i18n._("Dynamic context"),
       value: (
         <Trans
-          id="4GciMC"
-          /* {dynamicContextCount} sources */ values={{
+          id="{dynamicContextCount, plural, one {# source} other {# sources}}"
+          values={{
             dynamicContextCount,
           }}
         />
@@ -166,26 +136,18 @@ export function CurrentCharacterDetails({
       id: "voice",
       isVisible: hasEnforcedVoice,
       icon: SpeakerWavesIcon,
-      label: i18n._({
-        id: "KAXSwC" /* Voice */,
-      }),
-      value:
-        speechSourceNames[speechSource] ||
-        i18n._({
-          id: "lXGdbb" /* Assigned */,
-        }),
+      label: i18n._("Voice"),
+      value: speechSourceNames[speechSource] || i18n._("Assigned"),
     },
     {
       id: "memories",
       isVisible: memoryCount > 0,
       icon: BookIcon,
-      label: i18n._({
-        id: "QCEzof" /* Memories */,
-      }),
+      label: i18n._("Memories"),
       value: (
         <Trans
-          id="SH6L34"
-          /* {memoriesCount} saved */ values={{
+          id="{memoriesCount} saved"
+          values={{
             memoriesCount: memoryCount,
           }}
         />
@@ -195,44 +157,45 @@ export function CurrentCharacterDetails({
       id: "temporary-chat",
       isVisible: canUseTemporaryChats && character.temporaryChatByDefault === true,
       icon: DashedChatIcon,
-      label: i18n._({
-        id: "Sng7u2" /* Temporary chat */,
-      }),
-      value: i18n._({
-        id: "o7VI_o" /* On by default */,
-      }),
+      label: i18n._("Temporary chat"),
+      value: i18n._("On by default"),
     },
   ].filter((detailRow) => detailRow.isVisible);
   return (
     <div data-element-id="current-character">
-      <Row align="start" gap="4">
+      <div className="flex items-start gap-4">
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
-        <Stack minZero>
-          <DialogTitleText as="div" tone="strong" scale="lg" weight="semibold">
+        <div className="min-w-0">
+          <DialogTitle className="text-slate-900 dark:text-white text-lg font-semibold" as="div">
             {character.title}
-          </DialogTitleText>
+          </DialogTitle>
           {character.description ? (
-            <CharacterDescription data-element-id="current-character-description">
+            <div
+              className="text-slate-600 dark:text-slate-400 text-sm mt-1 whitespace-pre-line"
+              data-element-id="current-character-description"
+            >
               {character.description}
-            </CharacterDescription>
+            </div>
           ) : null}
-        </Stack>
-      </Row>
+        </div>
+      </div>
       {detailRows.length ? (
-        <Column mt="4">
+        <div className="flex flex-col mt-4">
           {detailRows.map((detailRow) => {
             const Icon = detailRow.icon;
             return (
-              <CharacterDetailRow key={detailRow.id}>
-                <CharacterDetailLabel>
+              <div className="flex items-start gap-3 py-1.5 text-sm" key={detailRow.id}>
+                <div className="text-slate-600 dark:text-slate-400 flex items-center gap-2 shrink-0 min-h-6 w-36">
                   <Icon className="h-4 w-4 shrink-0" />
                   <span>{detailRow.label}</span>
-                </CharacterDetailLabel>
-                <CharacterDetailValue>{detailRow.value}</CharacterDetailValue>
-              </CharacterDetailRow>
+                </div>
+                <div className="text-slate-900 dark:text-white flex items-center flex-1 min-w-0 min-h-6">
+                  {detailRow.value}
+                </div>
+              </div>
             );
           })}
-        </Column>
+        </div>
       ) : null}
     </div>
   );

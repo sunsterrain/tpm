@@ -1,5 +1,4 @@
-import type { ModelBranch } from "../../../../shared/types";
-import type { Message } from "../../../../shared/types";
+import type { ModelBranch, Message } from "../../../../shared/types";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { isHtmlOrMarkdownToolMessage } from "../../conversation/messages.ts";
 import { PluginIdentity } from "../../../plugins/PluginIdentity.ts";

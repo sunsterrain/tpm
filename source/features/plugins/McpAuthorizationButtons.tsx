@@ -1,4 +1,3 @@
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { McpAuthenticationRequired } from "./McpAuthenticationRequired.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SpinningRefreshIcon } from "./ui/SpinningRefreshIcon.tsx";
@@ -7,19 +6,14 @@ import { ArrowUpRightIcon } from "../../shared/icons/ArrowUpRightIcon.tsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
 import type { MouseEvent, MouseEventHandler, ComponentProps } from "react";
 
-type McpAuthorizationNoticeProps = Omit<ComponentProps<typeof SplitRow>, "needsSignIn"> & {
+type McpAuthorizationNoticeProps = Omit<ComponentProps<"div">, "needsSignIn"> & {
   needsSignIn: string | null;
 };
 
 function McpAuthorizationNotice({ needsSignIn, ...props }: McpAuthorizationNoticeProps) {
   return (
-    <SplitRow
-      gap="4"
-      padding="4"
-      rounded="xl"
-      className={
-        needsSignIn ? "bg-yellow-50 dark:bg-yellow-400/20" : "bg-blue-50 dark:bg-blue-400/20"
-      }
+    <div
+      className={`flex justify-between items-center gap-4 p-4 rounded-xl ${needsSignIn ? "bg-yellow-50 dark:bg-yellow-400/20" : "bg-blue-50 dark:bg-blue-400/20"}`}
       {...props}
     />
   );
@@ -65,17 +59,17 @@ export function McpAuthorizationButtons({
           onClick={authorize}
           disabled={isAuthorizing || disabled}
           theme="slate"
-          nowrap
+          className="whitespace-nowrap"
         >
           {isAuthorizing ? (
             <>
               <SpinningRefreshIcon />
-              <Trans id="2FwEm8" /* Authenticating... */ />
+              <Trans id="Authenticating..." />
             </>
           ) : (
             <>
-              <ArrowUpRightIcon size="5" />
-              <Trans id="OX6vme" /* Authenticate */ />
+              <ArrowUpRightIcon className="w-5 h-5" />
+              <Trans id="Authenticate" />
             </>
           )}
         </ThemedButton>
@@ -85,17 +79,17 @@ export function McpAuthorizationButtons({
           onClick={connect}
           disabled={isConnecting || disabled}
           theme="slate"
-          nowrap
+          className="whitespace-nowrap"
         >
           {isConnecting ? (
             <>
               <SpinningRefreshIcon />
-              <Trans id="J28zul" /* Connecting... */ />
+              <Trans id="Connecting..." />
             </>
           ) : (
             <>
-              <ArrowRightIcon size="5" />
-              <Trans id="iSLIjg" /* Connect */ />
+              <ArrowRightIcon className="w-5 h-5" />
+              <Trans id="Connect" />
             </>
           )}
         </ThemedButton>

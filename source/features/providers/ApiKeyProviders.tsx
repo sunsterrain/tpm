@@ -1,4 +1,5 @@
-import { Button } from "../../shared/ui/Button.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { useProviderSettings } from "./providerPreferences.ts";
 import ConfettiExplosion from "react-confetti-explosion";
@@ -13,20 +14,10 @@ import { useGenerator } from "../chat/generation/useGenerator.ts";
 import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { ProviderFormField } from "./ProviderFormField.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import { BoldErrorMessage } from "../../shared/ui/layout/BoldErrorMessage.tsx";
-import {
-  ApiKeyErrorText,
-  ApiKeysProviderCancelButton,
-  EnterYourApiKeyHeading,
-} from "./ApiKeyProvidersElements.tsx";
-import type { SubmitEvent } from "react";
 
 export const ApiKeyProviders = ({
   providerID,
@@ -80,25 +71,16 @@ export const ApiKeyProviders = ({
       });
       await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
-        testModel: ({ modelID }) =>
-          generator.getFirstResponseMessage({
-            model: modelID,
-            historyMessages: [
-              {
-                role: "user",
-                content: "Hello",
-              },
-            ],
-          }),
+        generator,
       });
       setIsSaving(false);
       return true;
     } catch (error: any) {
       setErrorMessage(
         error.message ||
-          i18n._({
-            id: "MLMCnb" /* Could not connect to the API from your browser. This could be a network issue or adblock.... */,
-          }),
+          i18n._(
+            "Could not connect to the API from your browser. This could be a network issue or adblock. Please try again or contact support.",
+          ),
       );
       console.error(error);
       setIsSaving(false);
@@ -134,17 +116,17 @@ export const ApiKeyProviders = ({
     return (
       <>
         {hasJustSaved ? (
-          <CenteredRow>
-            <BoldErrorMessage tone="successLight">
-              <Trans id="f0rbKh" /* Awesome! You can start chatting now! */ />
-            </BoldErrorMessage>
+          <div className="flex items-center justify-center">
+            <div className="text-sm font-semibold my-2 text-green-500">
+              <Trans id="Awesome! You can start chatting now!" />
+            </div>
             <ConfettiExplosion />
-          </CenteredRow>
+          </div>
         ) : null}
         <Button
           data-element-id="api-keys-provider-open-button"
           id="enter-api-key-btn"
-          hidden
+          className="hidden"
           onClick={resetDraft}
         />
         <AppDialog
@@ -154,47 +136,44 @@ export const ApiKeyProviders = ({
           showCloseButton={false}
         >
           <form data-element-id="api-keys-provider-form" onSubmit={handleSubmit}>
-            <EnterYourApiKeyHeading>
+            <h2 className="text-center text-xl font-bold flex items-center justify-center gap-2">
               <ModelAndProviderIcons defaultURL={providerInfoByID.iconURL} />{" "}
               <span>
                 <Trans
-                  id="GdTaUb"
-                  /* Enter Your {0} API Key */ values={{
+                  id="Enter Your {0} API Key"
+                  values={{
                     0: providerInfoByID.title,
                   }}
                 />
                 :
               </span>
-            </EnterYourApiKeyHeading>
-            <Stack mt="8">
+            </h2>
+            <div className="mt-8">
               <Trans
-                id="7Ejg2r"
-                /* You need an {0} API Key to use TypingMind. */ values={{
+                id="You need an {0} API Key to use TypingMind."
+                values={{
                   0: providerInfoByID.title,
                 }}
               />
-            </Stack>
-            <Stack mt="4">
-              <Trans
-                id="yX4ZJX" /* Your API Key is stored locally on your browser and never sent anywhere else. */
-              />
-            </Stack>
+            </div>
+            <div className="mt-4">
+              <Trans id="Your API Key is stored locally on your browser and never sent anywhere else." />
+            </div>
             {providerInfoByID.guideURL ? (
-              <Stack mt="4">
-                <TextLink
+              <div className="mt-4">
+                <a
                   data-element-id="api-keys-provider-get-key-link"
-                  variant="link"
-                  className="text-sm"
+                  className="hover:underline text-blue-500 text-sm"
                   target="_blank"
                   rel="noopener noreferrer"
                   href={providerInfoByID.guideURL}
                 >
                   {"→ "}
-                  <Trans id="MTb8vU" /* Get your API key here */ />
-                </TextLink>
-              </Stack>
+                  <Trans id="Get your API key here" />
+                </a>
+              </div>
             ) : null}
-            <Stack mt="8" space="2">
+            <div className="mt-8 space-y-2">
               <ProviderFormField
                 provider={providerInfoByID}
                 settings={providerSettings[providerID] || {}}
@@ -219,17 +198,19 @@ export const ApiKeyProviders = ({
                 showCancelEditButton={false}
                 autoFocus={autoFocus}
               />
-            </Stack>
-            {errorMessage ? <ApiKeyErrorText>{errorMessage}</ApiKeyErrorText> : null}
-            <CenteredActions mt="4" spaceX="2">
+            </div>
+            {errorMessage ? (
+              <div className="text-sm mt-4 text-red-500 break-all">{errorMessage}</div>
+            ) : null}
+            <div className="text-center flex items-center justify-center mt-4 space-x-2">
               <ActionButton
                 loading={isSaving}
-                icon={<CheckIcon size="4" />}
+                icon={<CheckIcon className="w-4 h-4" />}
                 data-element-id="api-keys-provider-save-button"
                 disabled={isSaving}
-                gap="space1"
+                className="space-x-1"
               >
-                <Trans id="S7g7Xb" /* Test & Save */ />
+                <Trans id={"Test & Save"} />
               </ActionButton>
               <ApiKeysProviderCancelButton
                 data-element-id="api-keys-provider-cancel-button"
@@ -238,21 +219,21 @@ export const ApiKeyProviders = ({
                 onClick={setOpen}
               >
                 <span>
-                  <Trans id="dEgA5A" /* Cancel */ />
+                  <Trans id="Cancel" />
                 </span>
               </ApiKeysProviderCancelButton>
-            </CenteredActions>
-            <Stack mt="4" textSize="xs" textAlign="center">
+            </div>
+            <div className="mt-4 text-xs text-center">
               <Trans
-                id="KpxJap"
-                /* The app will connect to {0} API server to check <0/>if your settings are working properly. */ values={{
+                id="The app will connect to {0} API server to check <0/>if your settings are working properly."
+                values={{
                   0: providerInfoByID.title,
                 }}
                 components={{
                   0: <br />,
                 }}
               />
-            </Stack>
+            </div>
           </form>
         </AppDialog>
       </>
@@ -260,3 +241,12 @@ export const ApiKeyProviders = ({
   }
   return null;
 };
+
+function ApiKeysProviderCancelButton(props: ButtonProps) {
+  return (
+    <Button
+      className="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1"
+      {...props}
+    />
+  );
+}

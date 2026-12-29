@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
+import { type ComponentProps, useMemo, useState } from "react";
+import { IconButton } from "../../shared/ui/IconButton.tsx";
 import { Trans } from "@lingui/react";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { KeyFilledIcon, UnlockSolidIcon } from "../../shared/icons/libraryIcons.ts";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { getApiKeyButtonVisibility } from "../providers/providerTools.ts";
 import { ClearDataDialog } from "./ClearDataDialog.tsx";
 import { useHostedUser } from "./HostedUserProvider.tsx";
@@ -16,7 +16,7 @@ import { LogoutButton } from "./LogoutButton.tsx";
 import { OrganizationLoginDialog } from "./OrganizationLoginDialog.tsx";
 import { UserPanelAccountButton } from "./UserPanelAccountButton.tsx";
 import { UserPanelCloudButton } from "./UserPanelCloudButton.tsx";
-import { UserPanelAvatarButton } from "./UserPanelElements.tsx";
+
 import { UserPanelHelpLinks } from "./UserPanelHelpLinks.tsx";
 import { UserPanelLinks } from "./UserPanelLinks.tsx";
 import { UserProfileImage } from "./UserProfileImage.tsx";
@@ -76,13 +76,13 @@ export function UserPanel({
   if (!hostConfig) return null;
   return (
     <div>
-      <Stack padding="4">
-        <SplitRow gap="4">
-          <Row justify="start" gap="4">
+      <div className="p-4">
+        <div className="flex justify-between items-center gap-4">
+          <div className="flex items-center justify-start gap-4">
             <UserPanelAvatarButton data-element-id="user-panel-avatar-button">
               <UserProfileImage />
               <ScreenReaderText>
-                <Trans id="7PzzBU" /* User */ />
+                <Trans id="User" />
               </ScreenReaderText>
             </UserPanelAvatarButton>
             {managed ? (
@@ -94,10 +94,10 @@ export function UserPanel({
                 onUpgradeClick={() => setOpenBuy(true)}
               />
             )}
-          </Row>
+          </div>
           {hasUser ? <LogoutButton isLoggingOut={isLoggingOut} onLogout={handleLogout} /> : null}
-        </SplitRow>
-        <Stack space="2" mt="4">
+        </div>
+        <div className="space-y-2 mt-4">
           {managed ? (
             <UserPanelAccountButton
               currentUser={currentUser}
@@ -115,15 +115,15 @@ export function UserPanel({
             />
           ) : null}
           {showLicenseKeyButton || showAPIKeysButton ? (
-            <CenteredRow gap="2">
+            <div className="flex items-center justify-center gap-2">
               {showLicenseKeyButton ? (
                 <GlassMenuButton
                   icon={<UnlockSolidIcon className="h-4 w-4 text-orange-500" />}
                   data-element-id="user-panel-license-key-button"
                   onClick={() => setOpenBuy(true)}
-                  gap="2"
+                  className="gap-2"
                 >
-                  <Trans id="4o_F78" /* License Key */ />
+                  <Trans id="License Key" />
                 </GlassMenuButton>
               ) : null}
               {showAPIKeysButton ? (
@@ -131,20 +131,20 @@ export function UserPanel({
                   icon={<KeyFilledIcon className="h-4 w-4 text-yellow-500" />}
                   data-element-id="user-panel-api-keys-button"
                   onClick={() => setOpenAPIKeysPopup(true)}
-                  gap="2"
+                  className="gap-2"
                 >
-                  <Trans id="FfSJ1Y" /* API Keys */ />
+                  <Trans id="API Keys" />
                 </GlassMenuButton>
               ) : null}
-            </CenteredRow>
+            </div>
           ) : null}
           <UserPanelHelpLinks
             hostConfig={hostConfig}
             hasLicense={!!licensePayload?.payload?.plan}
             onOpenSupport={() => setOpenSupportPopup(true)}
           />
-        </Stack>
-      </Stack>
+        </div>
+      </div>
       <hr className="border-white/20" />
       <UserPanelLinks hostConfig={hostConfig} />
       <ClearDataDialog
@@ -158,5 +158,15 @@ export function UserPanel({
         hostConfig={hostConfig}
       />
     </div>
+  );
+}
+
+function UserPanelAvatarButton(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      className="rounded-xl inline-flex items-center justify-center gap-1.5 aspect-square cursor-default bg-white/20 h-11 focus:outline-0 md:h-14 px-0.5 md:py-2 flex-col"
+      padding="icon"
+      {...props}
+    />
   );
 }

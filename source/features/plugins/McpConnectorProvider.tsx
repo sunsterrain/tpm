@@ -1,11 +1,10 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { i18n } from "@lingui/core";
 import { McpConnectorClient } from "./McpConnectorClient.ts";
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { v5 } from "uuid";
 import { tryParseJson } from "../../shared/utils/data.ts";
 import { useSavedMCPConnectorDetails, useSavedMCPServersJSON } from "./pluginPreferences.ts";
-import type { ReactNode } from "react";
 
 const McpConnectorContext = createContext<any>();
 export class McpConnectorClientNotInitializedError extends Error {
@@ -57,9 +56,7 @@ export function McpConnectorProvider({ children }: { children: ReactNode }) {
       const mcpConnectorClient = getMcpConnectorClient();
       if (!mcpConnectorClient)
         throw new McpConnectorClientNotInitializedError(
-          i18n._({
-            id: "X6Z49I" /* MCP Connector client is not initialized */,
-          }),
+          i18n._("MCP Connector client is not initialized"),
         );
       return await mcpConnectorClient.fetch(requestURL, requestOptions);
     },

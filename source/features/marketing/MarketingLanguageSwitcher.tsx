@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { languageSwitcherToneClasses } from "./languageSwitcherToneClasses.ts";
 import { dropdownAnchorClasses } from "./ui/dropdownAnchorClasses.ts";
@@ -10,31 +11,22 @@ import { useSiteLocale } from "../../i18n/SiteLocaleHook.tsx";
 import { useLingui } from "@lingui/react";
 import { Popover } from "@headlessui/react";
 import { useRouter } from "next/router";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { SmallGlobeIcon } from "../../shared/ui/icons/SmallGlobeIcon.tsx";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
+
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import { PopoverCard } from "../../shared/ui/PopoverCard.tsx";
-import { PopoverTrigger } from "../../shared/ui/PopoverTrigger.tsx";
-import type { PopoverCardProps } from "../../shared/ui/PopoverCard.tsx";
-import type { PopoverTriggerProps } from "../../shared/ui/PopoverTrigger.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
+
+import { PopoverCard, type PopoverCardProps } from "../../shared/ui/PopoverCard.tsx";
+import { PopoverTrigger, type PopoverTriggerProps } from "../../shared/ui/PopoverTrigger.tsx";
 
 function MarketingLanguageSwitcherButton(props: PopoverTriggerProps) {
   return (
     <PopoverTrigger
-      layout="row"
-      padding="slim"
-      rounded="md"
-      gap="1.5"
-      transition="colors"
-      scale="sm"
-      focusOutline="none"
-      outlineWidth="2"
       {...props}
+      className={joinClassNames(
+        "flex items-center px-2 py-2 rounded-md gap-1.5 transition-colors text-sm focus:outline-none focus-visible:outline-2",
+        props.className,
+      )}
     />
   );
 }
@@ -42,43 +34,19 @@ function MarketingLanguageSwitcherButton(props: PopoverTriggerProps) {
 function MarketingLanguageSwitcherPanel(props: PopoverCardProps) {
   return (
     <PopoverCard
-      rounded="xl"
-      padding="2"
-      placement="floating"
-      layer="70"
-      textSize="sm"
-      quiet
-      shadow="lg"
       {...props}
+      className={joinClassNames(
+        "rounded-xl p-2 absolute z-[70] text-sm focus:outline-none shadow-lg",
+        props.className,
+      )}
     />
   );
 }
 
-function MarketingLanguageSwitcherLink(props: TextProps) {
+function MarketingLanguageSwitcherLink({ className, ...props }: ComponentProps<"a">) {
   return (
-    <Anchor
-      layout="row"
-      tone="slateStrong"
-      scale="sm"
-      gap="2"
-      rounded="lg"
-      px="2"
-      py="2"
-      fullWidth
-      className="hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
-      {...props}
-    />
-  );
-}
-
-function SwitcherFlagFrame(props: TextProps) {
-  return <InlineRow noShrink position="relative" box="5" justify="center" {...props} />;
-}
-
-function SwitcherSelectedCheck(props: ComponentProps<typeof CheckCircleFilledIcon>) {
-  return (
-    <CheckCircleFilledIcon
-      className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600"
+    <a
+      className={`flex items-center text-slate-900 text-sm gap-2 rounded-lg px-2 py-2 w-full hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-2 focus-visible:outline-slate-500 ${className ?? ""}`}
       {...props}
     />
   );
@@ -95,7 +63,7 @@ export function MarketingLanguageSwitcher({
   anchor = "bottom end",
   className,
 }: MarketingLanguageSwitcherProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const router = useRouter();
   const { pageLocale, isMarketingPage } = useSiteLocale();
   const currentLanguage =
@@ -110,11 +78,8 @@ export function MarketingLanguageSwitcher({
       >
         <MarketingLanguageSwitcherButton
           data-element-id="marketing-language-switcher-button"
-          aria-label={_({
-            id: "yIvxGy" /* Language: {0} */,
-            values: {
-              0: currentLanguage.nativeName,
-            },
+          aria-label={translate("Language: {0}", {
+            0: currentLanguage.nativeName,
           })}
           className={languageSwitcherToneClasses[tone]}
         >
@@ -124,23 +89,17 @@ export function MarketingLanguageSwitcher({
             <SmallGlobeIcon />
           )}
           <span>{currentLanguage.nativeName}</span>
-          <ChevronDownIcon size="3" noShrink fade="70" />
+          <ChevronDownIcon className="w-3 h-3 shrink-0 opacity-70" />
         </MarketingLanguageSwitcherButton>
         <MarketingLanguageSwitcherPanel
           data-element-id="marketing-language-switcher-panel"
           unmount={false}
-          ring="1"
-          w="min(360px,calc(100vw-2rem))"
-          className={joinClassNames("ring-slate-200 bg-white", dropdownAnchorClasses[anchor])}
+          className={joinClassNames(
+            "ring-1 w-[min(360px,calc(100vw-2rem))] ring-slate-200 bg-white",
+            dropdownAnchorClasses[anchor],
+          )}
         >
-          <ResponsiveGrid
-            as="ul"
-            aria-label={_({
-              id: "vXIe7J" /* Language */,
-            })}
-            columns={2}
-            gap={1}
-          >
+          <ul className="grid grid-cols-2 gap-1" aria-label={translate("Language")}>
             {SiteLocaleAndPathUtilities.SITE_LANGUAGES.map((item) => {
               const isCurrentLocale = item.locale === pageLocale;
               return (
@@ -152,19 +111,24 @@ export function MarketingLanguageSwitcher({
                     hrefLang={item.locale}
                     lang={item.locale}
                     aria-current={isCurrentLocale ? "page" : undefined}
-                    weight={isCurrentLocale ? "medium" : undefined}
+                    className={isCurrentLocale ? "font-medium" : ""}
                     onClick={() => setLocaleCookies(item.locale)}
                   >
-                    <SwitcherFlagFrame aria-hidden="true">
+                    <span
+                      className="flex items-center shrink-0 relative h-5 w-5 justify-center"
+                      aria-hidden="true"
+                    >
                       <LocaleFlag locale={item.locale} size="small" />
-                      {isCurrentLocale ? <SwitcherSelectedCheck /> : null}
-                    </SwitcherFlagFrame>
-                    <Text truncate>{item.nativeName}</Text>
+                      {isCurrentLocale ? (
+                        <CheckCircleFilledIcon className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600" />
+                      ) : null}
+                    </span>
+                    <span className="truncate">{item.nativeName}</span>
                   </MarketingLanguageSwitcherLink>
                 </li>
               );
             })}
-          </ResponsiveGrid>
+          </ul>
         </MarketingLanguageSwitcherPanel>
       </Popover>
     );

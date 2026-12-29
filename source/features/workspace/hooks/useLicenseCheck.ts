@@ -1,6 +1,5 @@
-import type { Dispatch } from "react";
+import { type Dispatch, useCallback, useRef, useEffect } from "react";
 import { verifyLicenseToken } from "../../account/license.ts";
-import { useCallback, useRef, useEffect } from "react";
 import { verifyLicense as requestLicenseVerification } from "../actions/verifyLicense.ts";
 import type { HostConfig } from "../../../shared/types";
 

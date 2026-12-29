@@ -2,26 +2,11 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.tsx";
 import { Description, RadioGroup, Radio, Label } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { useState } from "react";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+import { useState, type ComponentProps, type MouseEvent } from "react";
+
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import type { ComponentProps, MouseEvent } from "react";
-
-function MfaMethodRadio(props: TextProps) {
-  return <InlineRow noShrink rounded="full" mt="0.5" box="5" border justify="center" {...props} />;
-}
-
-function MfaMethodLabel(props: ComponentProps<typeof Label>) {
-  return (
-    <Label className="block cursor-pointer font-medium text-slate-900 dark:text-white" {...props} />
-  );
-}
 
 function getOptionClassName({ checked, focus }: { checked?: boolean; focus?: boolean }) {
   return joinClassNames(
@@ -57,11 +42,11 @@ export function MfaMethodChooser({
   const methods = [
     {
       id: "passkey",
-      title: <Trans id="FGSN4s" /* Passkey */ />,
+      title: <Trans id="Passkey" />,
       description: (
         <Trans
-          id="vuhXpP"
-          /* Log in with your fingerprint, face, screen lock or a security key. It works only at {passk... */ values={{
+          id="Log in with your fingerprint, face, screen lock or a security key. It works only at {passkeyDomain}."
+          values={{
             passkeyDomain,
           }}
         />
@@ -69,24 +54,22 @@ export function MfaMethodChooser({
     },
     {
       id: "totp",
-      title: <Trans id="H7qgYQ" /* Authenticator app */ />,
+      title: <Trans id="Authenticator app" />,
       description: (
-        <Trans
-          id="AEDEcv" /* Log in with a 6-digit code from an app on your phone. It works anywhere you log in. */
-        />
+        <Trans id="Log in with a 6-digit code from an app on your phone. It works anywhere you log in." />
       ),
     },
   ];
   return (
-    <Column data-element-id="mfa-method-chooser">
-      <Stack space="0.5" mb="4">
+    <div className="flex flex-col" data-element-id="mfa-method-chooser">
+      <div className="space-y-0.5 mb-4">
         <DialogSectionHeading inDialog={inDialog}>
-          <Trans id="T65b7l" /* Set up two-factor authentication */ />
+          <Trans id="Set up two-factor authentication" />
         </DialogSectionHeading>
-        <MutedText as="p">
-          <Trans id="z-X1I-" /* Choose one to start with. You can add the other later. */ />
-        </MutedText>
-      </Stack>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="Choose one to start with. You can add the other later." />
+        </p>
+      </div>
       <RadioGroup
         data-element-id="mfa-method-options"
         value={selectedMethod}
@@ -102,42 +85,46 @@ export function MfaMethodChooser({
           >
             {({ checked }) => (
               <>
-                <MfaMethodRadio
+                <span
+                  className={`flex items-center shrink-0 rounded-full mt-0.5 h-5 w-5 border justify-center ${checked ? "bg-blue-600" : "bg-slate-100 dark:bg-white/10"} ${checked ? "border-blue-600" : "border-slate-400 dark:border-slate-600"}`}
                   aria-hidden="true"
-                  fill={checked ? "accent" : "slate"}
-                  line={checked ? "blueStrong" : "slateDeep"}
                 >
-                  {checked ? <Text box="2" rounded="full" fill="white" /> : null}
-                </MfaMethodRadio>
-                <Text minZero grow>
-                  <MfaMethodLabel as="span">{item.title}</MfaMethodLabel>
+                  {checked ? <span className="h-2 w-2 rounded-full bg-white" /> : null}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <Label
+                    className="block cursor-pointer font-medium text-slate-900 dark:text-white"
+                    as="span"
+                  >
+                    {item.title}
+                  </Label>
                   <Description
                     as="span"
                     className="block break-words text-slate-600 dark:text-slate-400"
                   >
                     {item.description}
                   </Description>
-                </Text>
+                </span>
               </>
             )}
           </MfaMethodOption>
         ))}
       </RadioGroup>
-      <DialogButtonRow mt="5">
+      <DialogButtonRow className="mt-5">
         <ThemedButton
           data-element-id="mfa-method-cancel-button"
           theme="light-slate"
           onClick={onCancel}
         >
-          {cancelLabel || <Trans id="dEgA5A" /* Cancel */ />}
+          {cancelLabel || <Trans id="Cancel" />}
         </ThemedButton>
         <ThemedButton
           data-element-id="mfa-method-continue-button"
           onClick={() => onChoose(selectedMethod)}
         >
-          <Trans id="xGVfLh" /* Continue */ />
+          <Trans id="Continue" />
         </ThemedButton>
       </DialogButtonRow>
-    </Column>
+    </div>
   );
 }

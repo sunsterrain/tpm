@@ -1,4 +1,3 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
@@ -7,11 +6,9 @@ import { getIndividualAppUrl } from "../../services/browser/RuntimeEnvironment.t
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { capitalize } from "../chat/conversation/messageText.ts";
 import { UnlinkDeviceButton } from "./UnlinkDeviceButton.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { RedFieldError } from "./ui/RedFieldError.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { useLicenseKey } from "./accountPreferences.ts";
 
 import { useLicenseActivation } from "./useLicenseActivation.tsx";
@@ -95,21 +92,18 @@ export function LinkedDeviceManagement({
   };
   const looksLikeOpenAIKey = !!licenseKey && licenseKey.startsWith("sk-");
   return (
-    <Box maxWidth="lg">
+    <div className="max-w-lg">
       {showsSavedKey ? null : (
-        <Paragraph mt="0.5" look="muted">
-          <Trans id="sevoZH" /* Enter your license key to unlock all premium features. */ />
-        </Paragraph>
+        <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="Enter your license key to unlock all premium features." />
+        </p>
       )}
       {licenseError ? (
-        <Box tone="danger" textSize="sm" mt="4" role="alert">
+        <div className="text-red-600 dark:text-red-400 text-sm mt-4" role="alert">
           <LicenseErrorMessage licenseError={licenseError} manageURL={manageURL} i18n={i18n} />
-        </Box>
+        </div>
       ) : null}
-      <Stack
-        mt="4"
-        className="[&_input:disabled]:opacity-60 [&_select:disabled]:opacity-60 [&_textarea:disabled]:opacity-60"
-      >
+      <div className="mt-4 [&_input:disabled]:opacity-60 [&_select:disabled]:opacity-60 [&_textarea:disabled]:opacity-60">
         {showsSavedKey ? (
           <SavedLicenseKeyRow
             savedLicenseKey={savedLicenseKey}
@@ -129,33 +123,25 @@ export function LinkedDeviceManagement({
             onSubmit={submitLicenseKey}
           />
         )}
-      </Stack>
+      </div>
       {showsSavedKey && savedLicenseKey && !hasLicenseServerConfig ? (
-        <Paragraph mt="1.5" scale="sm" tone="body">
-          <Text
-            as="a"
+        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+          <a
             data-element-id="settings-license-replace-key-link"
-            tone="link"
-            scale="sm"
-            weight="semibold"
-            underlineOnHover
-            disabledTone="neutral-400"
-            disabledDecoration="no-underline"
+            className="text-blue-600 dark:text-blue-400 text-sm font-semibold hover:underline disabled:text-neutral-400 disabled:no-underline"
             href={`${getIndividualAppUrl()}/license-manager`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Trans id="RoIeT5" /* Replace a leaked key */ />
-          </Text>
-        </Paragraph>
+            <Trans id="Replace a leaked key" />
+          </a>
+        </p>
       ) : null}
       {errorMessage ? <RedFieldError role="alert">{errorMessage}</RedFieldError> : null}
       {looksLikeOpenAIKey ? (
-        <Paragraph mt="1.5" scale="sm" tone="danger" role="alert">
-          <Trans
-            id="vVD6Dy" /* That's not a license key. It looks like an OpenAI API Key, not a License Key. Please enter... */
-          />
-        </Paragraph>
+        <p className="mt-1.5 text-sm text-red-600 dark:text-red-400" role="alert">
+          <Trans id="That's not a license key. It looks like an OpenAI API Key, not a License Key. Please enter your license key instead." />
+        </p>
       ) : null}
       {showsSavedKey ? null : (
         <LicenseKeyActivation
@@ -167,17 +153,17 @@ export function LinkedDeviceManagement({
         />
       )}
       {licensePayload ? (
-        <Box tone="body" textSize="sm" mt="4">
+        <div className="text-slate-600 dark:text-slate-400 text-sm mt-4">
           <Trans
-            id="2LLYJB"
-            /* You are on the <0>{0}</0> plan */ values={{
+            id="You are on the <0>{0}</0> plan"
+            values={{
               0: capitalize(licensePayload?.payload?.plan || "?"),
             }}
             components={{
-              0: <Text as="b" tone="strong" weight="semibold" />,
+              0: <b className="text-slate-900 dark:text-white font-semibold" />,
             }}
           />
-        </Box>
+        </div>
       ) : null}
       <div>
         {showsSavedKey || hasSeparateRecoverLink ? (
@@ -192,6 +178,6 @@ export function LinkedDeviceManagement({
           <UnlinkDeviceButton />
         </div>
       </div>
-    </Box>
+    </div>
   );
 }

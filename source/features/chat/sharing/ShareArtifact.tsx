@@ -1,3 +1,4 @@
+import { WarningTriangleIcon } from "../../../shared/icons/WarningTriangleIcon.tsx";
 import { fetchAsCloudUser } from "../../../services/api/fetchAsCloudUser.ts";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ArtifactPublicLink } from "./ArtifactPublicLink.tsx";
@@ -13,11 +14,6 @@ import { useAttachmentViewer } from "../../attachments/AttachmentAndImageViewer.
 import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-
-import { ShareArtifactHeading, ShareArtifactWarning } from "./ShareArtifactElements.tsx";
 
 import { collectArtifactAttachments } from "./collectArtifactAttachments.ts";
 import { getArtifactShareError } from "./getArtifactShareError.ts";
@@ -48,12 +44,7 @@ export function ShareArtifact({
   const { attachmentRegistry } = useAttachmentViewer();
   const [shareURL, setShareURL] = useState("");
   const [isCopied, setIsCopied] = useState(false);
-  const [title, setTitle] = useState(
-    chatTitle ||
-      CoreI18n._({
-        id: "xdkqLV" /* Artifact */,
-      }),
-  );
+  const [title, setTitle] = useState(chatTitle || CoreI18n._("Artifact"));
   const [description, setDescription] = useState("");
   const needsUpgrade = !chatRuntimeContext.userCanUse?.("share");
   const openManageSharedLinks = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT);
@@ -74,9 +65,9 @@ export function ShareArtifact({
       });
       if (hasMissingAttachments) {
         setWarningText(
-          CoreI18n._({
-            id: "DmQp1t" /* Some attachments are not available. The artifact will be shared without them. */,
-          }),
+          CoreI18n._(
+            "Some attachments are not available. The artifact will be shared without them.",
+          ),
         );
       }
       const response = await fetchAsCloudUser(
@@ -110,28 +101,27 @@ export function ShareArtifact({
     }
   };
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       <div>
-        <ShareArtifactHeading>
-          <Trans id="P11XmC" /* Share artifact */ />
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <Trans id="Share artifact" />
           {warningText ? (
-            <ShareArtifactWarning
+            <WarningTriangleIcon
+              className="w-4 h-4 shrink-0 cursor-help text-amber-700 dark:text-amber-400"
               role="img"
               tabIndex={0}
               aria-label={warningText}
               {...tooltip(warningText)}
             />
           ) : null}
-        </ShareArtifactHeading>
-        <Paragraph mt="1" scale="sm" tone="grayMuted">
+        </h2>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           {shareURL ? (
-            <Trans id="zSQM3H" /* Anyone with this link can view a snapshot of the artifact. */ />
+            <Trans id="Anyone with this link can view a snapshot of the artifact." />
           ) : (
-            <Trans
-              id="aoLbaE" /* Create a public link to this snapshot. Later edits in your chat will not update the link. */
-            />
+            <Trans id="Create a public link to this snapshot. Later edits in your chat will not update the link." />
           )}
-        </Paragraph>
+        </p>
       </div>
       {needsUpgrade ? <FeatureUpgradeNotice /> : null}
       {shareURL ? null : (
@@ -154,19 +144,13 @@ export function ShareArtifact({
       ) : (
         <ThemedButton
           loading={isSharing}
-          icon={<LinkIcon size="4" width="16px" height="16px" />}
+          icon={<LinkIcon className="w-4 h-4" width="16px" height="16px" />}
           data-element-id="share-artifact-create-link-button"
-          fullWidth
+          className="w-full"
           disabled={isSharing || needsUpgrade}
           onClick={shareArtifact}
         >
-          {isSharing
-            ? CoreI18n._({
-                id: "EFE1f0" /* Creating link… */,
-              })
-            : CoreI18n._({
-                id: "BIKrzb" /* Create shareable link */,
-              })}
+          {isSharing ? CoreI18n._("Creating link…") : CoreI18n._("Create shareable link")}
         </ThemedButton>
       )}
       {errorMessage ? (
@@ -177,6 +161,6 @@ export function ShareArtifact({
           openManageSharedLinks={openManageSharedLinks}
         />
       ) : null}
-    </Stack>
+    </div>
   );
 }

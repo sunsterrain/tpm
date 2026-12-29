@@ -1,17 +1,17 @@
+import { type MenuTriggerProps, MenuTrigger } from "../../shared/ui/MenuTrigger.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { TrailingMutedText } from "./ui/TrailingMutedText.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { SmallTrashIcon } from "./ui/SmallTrashIcon.tsx";
-import { Dropdown } from "../../shared/ui/Dropdown.tsx";
-import { CloudFilesBulkActionsMenu } from "./CloudFilesToolbarElements.tsx";
+
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { AnchoredMenuPanel } from "./ui/AnchoredMenuPanel.tsx";
-import { MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { DangerMenuItem } from "./ui/DangerMenuItem.tsx";
 import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -42,7 +42,7 @@ export function CloudFilesBulkActions({
   totalCount,
 }: CloudFilesBulkActionsProps) {
   return (
-    <Stack layout="inline" rounded="md" align="stretch">
+    <div className="inline-flex rounded-md items-stretch">
       <ConfirmationButton
         icon={
           isBusy && !deletingFileID && selectedFileCount > 0 ? (
@@ -59,67 +59,58 @@ export function CloudFilesBulkActions({
         }}
         disabled={selectedFileCount === 0 || isBusy || deletingFileID}
         variant="red"
-        greyWhenDisabled="light"
-        layout="inlineCenter"
-        padding="cozy"
-        rounded="lg"
-        weight="medium"
-        gap="1.5"
-        transition="colors"
-        scale="sm"
-        align="center"
-        wrap="nowrap"
-        position="relative"
-        overflowHidden
-        outlineOffset
-        joined={isDeletingEveryFile ? "start" : undefined}
+        className={`disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 inline-flex items-center justify-center px-3 py-2 rounded-lg font-medium gap-1.5 transition-colors text-sm text-center whitespace-nowrap relative overflow-hidden focus-visible:outline-offset-2 ${isDeletingEveryFile ? "rounded-e-none" : ""}`}
         confirmText={() => (
-          <Text
-            {...tooltip(
-              i18n._({
-                id: "GdhD7H" /* Click again to confirm */,
-              }),
-            )}
-            tone="white"
-            weight="medium"
-            px="2.5"
+          <span
+            {...tooltip(i18n._("Click again to confirm"))}
+            className="text-white font-medium px-2.5"
           >
-            <Trans id="Aqw8Kb" /* Sure? */ />
-          </Text>
+            <Trans id="Sure?" />
+          </span>
         )}
       >
-        <Trans id="cnGeoo" /* Delete */ />
+        <Trans id="Delete" />
       </ConfirmationButton>
       {isDeletingEveryFile ? (
-        <Dropdown position="relative">
+        <Menu as="div" className="relative">
           <CloudFilesBulkActionsMenu
             data-element-id="cloud-files-bulk-actions-menu-button"
             disabled={isBusy || isDeleting || deletingFileID}
           >
-            <ChevronDownIcon size="4" />
+            <ChevronDownIcon className="w-4 h-4" />
           </CloudFilesBulkActionsMenu>
           <AnchoredMenuPanel
             data-element-id="cloud-files-bulk-actions-menu"
             anchor="bottom end"
-            width="200"
+            className="w-[200px]"
           >
             <MenuItem>
               <DangerMenuItem
                 data-element-id="cloud-files-delete-all-menu-item"
                 onClick={() => setIsDeleteDialogOpen(true)}
               >
-                <TrashIcon size="4" />
+                <TrashIcon className="w-4 h-4" />
                 <Trans
-                  id="YfacLa"
-                  /* Delete all ({totalResult}) */ values={{
+                  id="Delete all ({totalResult})"
+                  values={{
                     totalResult: totalCount,
                   }}
                 />
               </DangerMenuItem>
             </MenuItem>
           </AnchoredMenuPanel>
-        </Dropdown>
+        </Menu>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function CloudFilesBulkActionsMenu(props: Omit<MenuTriggerProps, "disabled"> & { disabled?: any }) {
+  return (
+    <MenuTrigger
+      variant="red"
+      className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 inline-flex items-center justify-center rounded-lg font-medium transition-colors text-sm px-2 text-center focus-visible:outline-offset-2 rounded-s-none h-full border-s border-black/40 disabled:border-black/5"
+      {...props}
+    />
   );
 }

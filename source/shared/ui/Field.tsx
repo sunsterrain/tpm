@@ -1,12 +1,19 @@
 import type { ElementType } from "react";
-import { ordered, type ElementAttributes, type WithLooks } from "./ordered.ts";
-import { FIELD_LOOKS } from "./fieldLooks.ts";
+import type { ElementAttributes } from "./elementAttributes.ts";
+import { fieldClassNames, type FieldLooks } from "./fieldLooks.ts";
 
-export type FieldProps = WithLooks<typeof FIELD_LOOKS, ElementAttributes> & {
-  as?: ElementType;
-};
+export type FieldProps = FieldLooks &
+  Omit<ElementAttributes, keyof FieldLooks> & {
+    as?: ElementType;
+  };
 
-export function Field({ as: Tag = "input", ...props }: FieldProps) {
-  const { className, rest } = ordered(props, FIELD_LOOKS);
-  return <Tag className={className} {...rest} />;
+export function Field({
+  as: Element = "input",
+  variant,
+  scale,
+  layout,
+  className,
+  ...props
+}: FieldProps) {
+  return <Element className={fieldClassNames({ variant, scale, layout, className })} {...props} />;
 }

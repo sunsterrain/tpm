@@ -1,10 +1,9 @@
-import type { ContentPart } from "../../shared/types";
+import type { ContentPart, PluginSettingDefinition } from "../../shared/types";
 import {
   TYPINGMIND_ATTACHMENT_TYPE,
   SYNC_FALLBACK_HEADER,
 } from "../../shared/constants/ApplicationConstants.ts";
 import { getSyncEndpoint } from "./toolbox/getSyncEndpoint.ts";
-import type { PluginSettingDefinition } from "../../shared/types";
 
 export const TOOLBOX_BUILTIN_LIBRARIES = [
   "papaparse",
@@ -111,9 +110,7 @@ function truncateToolOutput(match: string, maxLength = MAX_OUTPUT_CHARACTERS) {
 }
 
 export const truncateTextsToBudget = (items: string[]) => {
-  if (
-    items.reduce((accumulator, item) => accumulator + item.length, 0) <= MAX_OUTPUT_CHARACTERS
-  )
+  if (items.reduce((accumulator, item) => accumulator + item.length, 0) <= MAX_OUTPUT_CHARACTERS)
     return items;
   const budgetsByIndex = new Map<any, any>();
   let remainingBudget = MAX_OUTPUT_CHARACTERS;
@@ -126,9 +123,7 @@ export const truncateTextsToBudget = (items: string[]) => {
     budgetsByIndex.set(item, textBudget);
     remainingBudget -= textBudget;
   });
-  return items.map((item, index: number) =>
-    truncateToolOutput(item, budgetsByIndex.get(index)),
-  );
+  return items.map((item, index: number) => truncateToolOutput(item, budgetsByIndex.get(index)));
 };
 
 export const joinTextsWithinBudget = (contentParts: ContentPart[]) => {
@@ -136,9 +131,7 @@ export const joinTextsWithinBudget = (contentParts: ContentPart[]) => {
   const resultTexts = textParts.map((item) => String(item.text ?? ""));
   const truncatedTexts = truncateTextsToBudget(resultTexts);
   if (truncatedTexts === resultTexts) return contentParts;
-  const textByPart = new Map(
-    textParts.map((item, index: number) => [item, truncatedTexts[index]]),
-  );
+  const textByPart = new Map(textParts.map((item, index: number) => [item, truncatedTexts[index]]));
   return contentParts.map((prop) => {
     const truncatedText = textByPart.get(prop);
     return truncatedText === undefined || truncatedText === prop.text
@@ -342,7 +335,7 @@ ${JS_LIBRARY_LOADER_SOURCE}
         const bytes = new Uint8Array(await data.arrayBuffer());
         const chunks = [];
         for (let offset = 0; offset < bytes.length; offset += 0x8000) {
-          chunks.push(String.fromCharCode.apply(null, bytes.subarray(offset, offset + 0x8000)));
+          chunks.push(String.fromCharCode(...bytes.subarray(offset, offset + 0x8000)));
         }
         resource.blob = btoa(chunks.join(''));
       }
@@ -876,10 +869,6 @@ export const fetchSyncEndpoint = async ({
     reason,
   });
 };
-
-function rotateRight(word: any, bits: any) {
-  return (word << bits) | (word >>> (32 - bits));
-}
 
 export const Toolbox = class {
   declare ids: string[];

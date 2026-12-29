@@ -99,9 +99,10 @@ export function AccountActionButton({
     >
       {loading ? (
         <RadialSpinnerIcon
-          shrinkNone
-          me="2"
-          className={size === "small" ? "w-4 h-4" : size === "medium" ? "w-5 h-5" : ""}
+          className={joinClassNames(
+            "flex-shrink-0 me-2",
+            size === "small" ? "w-4 h-4" : size === "medium" ? "w-5 h-5" : "",
+          )}
         />
       ) : null}
       {text}

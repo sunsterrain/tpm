@@ -1,6 +1,6 @@
 import type { ContentPart, Message, ToolCall } from "../../../shared/types";
 import { tryParseJson } from "../../../shared/utils/data.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 
 /** The id of the last code execution container that has not expired, so Claude can go on using it. */
 export function getContainer({
@@ -95,7 +95,7 @@ export function convertToolsAndThinking(
               .map((contentPart: ContentPart) =>
                 contentPart.type === "thinking"
                   ? thinkingSupported && contentPart.signature?.trim()
-                    ? Lodash.default.pick(contentPart, ["type", "signature", "thinking"])
+                    ? lodash.pick(contentPart, ["type", "signature", "thinking"])
                     : null
                   : contentPart,
               )

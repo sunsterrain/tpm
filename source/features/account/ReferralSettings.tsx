@@ -1,7 +1,6 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import { ReferralOverview } from "./ReferralOverview.tsx";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
 
-import { useEffect, useRef, useState } from "react";
+import { ReferralOverview } from "./ReferralOverview.tsx";
 
 import { ReferralOfferCard } from "./ReferralOfferCard.tsx";
 
@@ -9,8 +8,6 @@ import { trackVercelEvent } from "./accountHelpers.ts";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-
-import { ReferralErrorBox } from "./ReferralSettingsElements.tsx";
 
 export function ReferralSettings() {
   const [isLoading, setIsLoading] = useState(true);
@@ -36,10 +33,7 @@ export function ReferralSettings() {
               handleI18nMessage({
                 i18n,
                 message: responseData.userMessage,
-              }) ||
-                i18n._({
-                  id: "fWsBTs" /* Something went wrong. Please try again. */,
-                }),
+              }) || i18n._("Something went wrong. Please try again."),
             );
           }
           return;
@@ -51,11 +45,7 @@ export function ReferralSettings() {
       } catch (error) {
         console.error(error);
         if (!isCancelled) {
-          setErrorMessage(
-            i18n._({
-              id: "fWsBTs" /* Something went wrong. Please try again. */,
-            }),
-          );
+          setErrorMessage(i18n._("Something went wrong. Please try again."));
         }
       } finally {
         if (!isCancelled) {
@@ -69,34 +59,27 @@ export function ReferralSettings() {
   }, []);
   if (isLoading)
     return (
-      <Box tone="soft" textSize="sm" py="4">
-        <Trans id="Pwqkdw" /* Loading… */ />
-      </Box>
+      <div className="text-slate-500 dark:text-slate-400 text-sm py-4">
+        <Trans id="Loading…" />
+      </div>
     );
   if (errorMessage || !referral)
     return (
       <div>
         <ReferralOfferCard />
         <ReferralErrorBox>
-          {errorMessage ||
-            i18n._({
-              id: "fWsBTs" /* Something went wrong. Please try again. */,
-            })}
+          {errorMessage || i18n._("Something went wrong. Please try again.")}
         </ReferralErrorBox>
       </div>
     );
   const { link, friendsPurchased, totalGBEarned, recentReferrals } = referral;
   const encodedMessage = encodeURIComponent(
-    i18n._({
-      id: "H9aPbU" /* Try TypingMind — a BYOK chat app for AI power users. Use my invite link and we both get 0.... */,
-    }),
+    i18n._(
+      "Try TypingMind — a BYOK chat app for AI power users. Use my invite link and we both get 0.5 GB of free cloud storage:",
+    ),
   );
   const encodedLink = encodeURIComponent(link);
-  const encodedTitle = encodeURIComponent(
-    i18n._({
-      id: "CXegmm" /* Try TypingMind */,
-    }),
-  );
+  const encodedTitle = encodeURIComponent(i18n._("Try TypingMind"));
   const shareLinks = {
     email: `mailto:?subject=${encodedTitle}&body=${encodedMessage}%20${encodedLink}`,
     x: `https://twitter.com/intent/tweet?text=${encodedMessage}&url=${encodedLink}`,
@@ -127,6 +110,15 @@ export function ReferralSettings() {
       isCopied={isCopied}
       shareLinks={shareLinks}
       recentReferrals={recentReferrals}
+    />
+  );
+}
+
+function ReferralErrorBox(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-xl text-sm px-4 py-3 border border-red-200 dark:border-red-500/20"
+      {...props}
     />
   );
 }

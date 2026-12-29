@@ -1,22 +1,10 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 import { Trans } from "@lingui/react";
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
 
-function SearchResultHeading(props: StackProps) {
-  return <Stack textSize="lg" weight="bold" textAlign="center" mb="4" {...props} />;
-}
-
-function SearchResultBody(props: StackProps) {
+function SearchResultBody(props: ComponentProps<"div">) {
   return (
-    <Box
-      fill="grayLight"
-      padding="4"
-      rounded="md"
-      overflow="auto"
-      preLine
-      mono
-      className="max-h-[400px]"
+    <div
+      className="bg-gray-100 dark:bg-gray-800 p-4 rounded-md overflow-auto whitespace-pre-line font-mono max-h-[400px]"
       {...props}
     />
   );
@@ -25,13 +13,13 @@ function SearchResultBody(props: StackProps) {
 export function SearchResultDetails({ result }: { result: any }) {
   return (
     <div>
-      <SearchResultHeading>{result.source.name}</SearchResultHeading>
+      <div className="text-lg font-bold text-center mb-4">{result.source.name}</div>
       <div>
         {result.details.result ? (
           <div>
-            <Stack my="2" weight="semibold">
-              <Trans id="7RHUPf" /* Content: */ />
-            </Stack>
+            <div className="my-2 font-semibold">
+              <Trans id="Content:" />
+            </div>
             <SearchResultBody>{result.details.result}</SearchResultBody>
           </div>
         ) : null}

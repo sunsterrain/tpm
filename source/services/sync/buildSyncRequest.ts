@@ -1,12 +1,10 @@
-import type { Attachment } from "../../shared/types";
+import type { Attachment, DateValue, HostConfig } from "../../shared/types";
 import Cookies from "js-cookie";
 import { captureException } from "@sentry/browser";
 import { uploadChatFile } from "../../features/attachments/attachmentUploads.ts";
 import { SYNC_CONTENT_ENCODING_HEADER } from "../../shared/constants/ApplicationConstants.ts";
 import { buildChatUploadFields } from "./buildChatUploadFields.ts";
 import { SyncUploadError, UnexpectedUploadError } from "./Session.ts";
-import type { DateValue } from "../../shared/types";
-import type { HostConfig } from "../../shared/types";
 
 const gzipText = (text: string) =>
   new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).blob();

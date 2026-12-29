@@ -1,4 +1,5 @@
-import type { ProviderSettingDefinition, PluginSettingDefinition } from "../../shared/types"; import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
+import type { ProviderSettingDefinition, PluginSettingDefinition } from "../../shared/types";
+import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { ProviderSettingsCard } from "../providers/ProviderSettingsCard.tsx";
 import { translateApiSettingText } from "../providers/translateApiSettingText.ts";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
@@ -9,11 +10,7 @@ import {
 } from "../providers/ProviderCatalog.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { useCallback, useEffect, useState } from "react";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import type { SubmitEvent } from "react";
+import { useCallback, useEffect, useState, type SubmitEvent } from "react";
 
 interface ProviderSettingsDialogProps {
   provider: any;
@@ -32,7 +29,7 @@ export const ProviderSettingsDialog = ({
   open,
   onClose,
 }: ProviderSettingsDialogProps) => {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [draftSettings, setDraftSettings] = useState<Record<string, any>>({});
@@ -76,24 +73,17 @@ export const ProviderSettingsDialog = ({
     })[0];
     if (providedRequiredSetting) {
       setError(
-        _({
-          id: "qz0KKG" /* {0} cannot be empty. */,
-          values: {
-            0: translateApiSettingText({
-              i18n,
-              text: providedRequiredSetting.label,
-            }),
-          },
+        translate("{0} cannot be empty.", {
+          0: translateApiSettingText({
+            i18n,
+            text: providedRequiredSetting.label,
+          }),
         }),
       );
       return;
     }
     if (!Object.keys(normalizedDraft).length) {
-      setError(
-        _({
-          id: "uqMh5_" /* Please enter a value before saving. */,
-        }),
-      );
+      setError(translate("Please enter a value before saving."));
       return;
     }
     setLoading(true);
@@ -103,19 +93,10 @@ export const ProviderSettingsDialog = ({
         shouldTest,
       });
       setDraftSettings({});
-      toast.success(
-        _({
-          id: "oqLZ23" /* Saved successfully. */,
-        }),
-      );
+      toast.success(translate("Saved successfully."));
       onClose();
     } catch (error: any) {
-      setError(
-        error?.message ||
-          _({
-            id: "m-zVUp" /* Unable to save provider settings. Please try again. */,
-          }),
-      );
+      setError(error?.message || translate("Unable to save provider settings. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -134,19 +115,10 @@ export const ProviderSettingsDialog = ({
         settings,
         shouldTest: false,
       });
-      toast.success(
-        _({
-          id: "KESN48" /* Provider settings cleared. */,
-        }),
-      );
+      toast.success(translate("Provider settings cleared."));
       onClose();
     } catch (error: any) {
-      setError(
-        error?.message ||
-          _({
-            id: "m-zVUp" /* Unable to save provider settings. Please try again. */,
-          }),
-      );
+      setError(error?.message || translate("Unable to save provider settings. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -158,17 +130,11 @@ export const ProviderSettingsDialog = ({
       await onTestSettings!({
         settings: normalizedDraft,
       });
-      toast.success(
-        _({
-          id: "7U78Tk" /* Connection successful. */,
-        }),
-      );
+      toast.success(translate("Connection successful."));
     } catch (error: any) {
       setError(
         error?.message ||
-          _({
-            id: "7zzUYe" /* Could not connect to the API. Please check your settings and try again. */,
-          }),
+          translate("Could not connect to the API. Please check your settings and try again."),
       );
     } finally {
       setLoading(false);
@@ -184,13 +150,10 @@ export const ProviderSettingsDialog = ({
       size="xl"
       showCloseButton={false}
     >
-      <Column gap="4">
-        <DialogHeading scale="base" textSizeSm="xl" noShrink>
-          {provider?.title}{" "}
-          {_({
-            id: "ywFj2D" /* Configuration */,
-          })}
-        </DialogHeading>
+      <div className="flex flex-col gap-4">
+        <h2 className="text-center text-base font-semibold sm:text-xl shrink-0">
+          {provider?.title} {translate("Configuration")}
+        </h2>
         {provider ? (
           <ProviderSettingsCard
             provider={provider}
@@ -216,21 +179,20 @@ export const ProviderSettingsDialog = ({
           />
         ) : null}
         {editing ? null : (
-          <Row justify="end" align="none">
+          <div className="flex justify-end">
             <ThemedButton
               data-element-id="provider-settings-close-button"
               variant="secondary"
               onClick={onClose}
               disabled={loading}
               theme="slate"
-              grow="equal"
-              className="md:flex-none"
+              className="flex-1 md:flex-none"
             >
-              <Trans id="yz7wBu" /* Close */ />
+              <Trans id="Close" />
             </ThemedButton>
-          </Row>
+          </div>
         )}
-      </Column>
+      </div>
     </AppDialog>
   );
 };

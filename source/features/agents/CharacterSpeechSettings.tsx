@@ -7,13 +7,10 @@ import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { DEFAULT_SPEECH_SETTINGS } from "../settings/settingsDefaults.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
+import { useState, type Dispatch, type SetStateAction } from "react";
+
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.tsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.tsx";
-import { TestAudioCard } from "./TestAudioCard.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface SpeechSourceSettingsProps {
   speechSource: any;
@@ -89,20 +86,18 @@ export function CharacterSpeechSettings({
   setSpeechSettings,
   showDisabledOption = true,
 }: CharacterSpeechSettingsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const { speechSource, autoSpeech = false } = speechSettings || {};
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [inputText, setInputText] = useState(
-    _({
-      id: "u3pv-W" /* Hello, this is the test audio for the AI assistant. */,
-    }),
+    translate("Hello, this is the test audio for the AI assistant."),
   );
   return (
-    <Stack mt="4">
-      <Stack weight="semibold" mb="2">
-        <Trans id="GPIMoy" /* Speech API: */ />
-      </Stack>
+    <div className="mt-4">
+      <div className="font-semibold mb-2">
+        <Trans id="Speech API:" />
+      </div>
       <CompactSelectField
         data-element-id="settings-character-speech-source-select"
         id="model"
@@ -122,7 +117,7 @@ export function CharacterSpeechSettings({
           chatRuntimeContext.serverHostConfig?.chatFeatures,
         ) ? (
           <option value="elevenlabs">
-            <Trans id="9r6uEg" /* ElevenLabs (Beta) */ />
+            <Trans id="ElevenLabs (Beta)" />
           </option>
         ) : null}
         {speechSource === "openai-text-to-speech" ||
@@ -138,21 +133,21 @@ export function CharacterSpeechSettings({
             chatRuntimeContext.serverHostConfig?.chatFeatures,
           )) ? (
           <option value="openai-text-to-speech">
-            <Trans id="lKxYcA" /* OpenAI Text-to-speech */ />
+            <Trans id="OpenAI Text-to-speech" />
           </option>
         ) : null}
         {!isOrgAdmin && (
           <option value="browser">
-            <Trans id="ZtCLxJ" /* Browser (Web Speech API) */ />
+            <Trans id="Browser (Web Speech API)" />
           </option>
         )}
         {showDisabledOption ? (
           <option value="disabled">
-            <Trans id="E_QGRL" /* Disabled */ />
+            <Trans id="Disabled" />
           </option>
         ) : null}
       </CompactSelectField>
-      <TestAudioCard>
+      <div className="space-y-4 mt-4 ps-4 border-s-2 dark:border-zinc-600">
         <SpeechSourceSettings
           speechSource={speechSource}
           showAdvanced={showAdvanced}
@@ -162,17 +157,15 @@ export function CharacterSpeechSettings({
           isOrgAdmin={isOrgAdmin}
         />
         {speechSource === "disabled" || (speechSource === "browser" && isOrgAdmin) ? null : (
-          <Stack space="2">
-            <FieldLabel weight="semibold" fixed>
-              <Trans id="oRX7OJ" /* Test audio: */ />
-            </FieldLabel>
+          <div className="space-y-2">
+            <label className="font-semibold shrink-0">
+              <Trans id="Test audio:" />
+            </label>
             <RaisedTextField
               data-element-id="settings-character-speech-test-input"
               type="text"
-              placeholder={_({
-                id: "y8MW1k" /* Example text... */,
-              })}
-              lineColor="dark gray-600"
+              placeholder={translate("Example text...")}
+              className="dark:border-gray-600"
               autoComplete="off"
               value={inputText}
               onChange={(event) => setInputText(event.target.value)}
@@ -182,14 +175,12 @@ export function CharacterSpeechSettings({
               speechSettings={speechSettings}
               isOrgAdmin={isOrgAdmin}
             />
-          </Stack>
+          </div>
         )}
         {speechSource !== "disabled" && (
           <LabeledToggleSwitch
             data-element-id="character-speech-auto-play-toggle"
-            label={_({
-              id: "rXlXlr" /* Auto play assistant messages */,
-            })}
+            label={translate("Auto play assistant messages")}
             enabled={autoSpeech}
             setEnabled={(autoSpeech) => {
               setSpeechSettings({
@@ -199,7 +190,7 @@ export function CharacterSpeechSettings({
             }}
           />
         )}
-      </TestAudioCard>
-    </Stack>
+      </div>
+    </div>
   );
 }

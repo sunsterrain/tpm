@@ -1,7 +1,6 @@
-import { SvgIcon } from "../../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../../shared/ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
-type FolderOpenIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type FolderOpenIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -14,7 +13,14 @@ export function FolderOpenIcon({
   ...rest
 }: FolderOpenIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <path
           d="M4.18,16h-.43c-1.517,0-2.75-1.233-2.75-2.75V3.75c0-.965,.785-1.75,1.75-1.75h3.797c.505,0,.986,.218,1.318,.599l2.1,2.401h5.286c.414,0,.75,.336,.75,.75s-.336,.75-.75,.75h-5.626c-.216,0-.422-.093-.564-.256l-2.325-2.658c-.048-.055-.116-.085-.188-.085H2.75c-.138,0-.25,.112-.25,.25V13.25c0,.689,.561,1.25,1.25,1.25h.43c.414,0,.75,.336,.75,.75s-.336,.75-.75,.75Z"
@@ -25,6 +31,6 @@ export function FolderOpenIcon({
           fill="currentColor"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

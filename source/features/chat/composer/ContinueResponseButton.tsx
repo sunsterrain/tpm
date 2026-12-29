@@ -1,6 +1,5 @@
-import { Box } from "../../../shared/ui/Box.tsx";
 import { ContinueChatButton } from "../ui/ContinueChatButton.tsx";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { Trans } from "@lingui/react";
 import type { Message } from "../../../shared/types";
 
@@ -25,7 +24,7 @@ export function ContinueResponseButton({
   loading,
 }: ContinueResponseButtonProps) {
   return (
-    <Box ps="14" pe="4">
+    <div className="ps-14 pe-4">
       <ContinueChatButton
         data-element-id="chat-continue-cutoff-button"
         theme="slate"
@@ -43,7 +42,7 @@ export function ContinueResponseButton({
             ],
             ...(inlineCharacterInfo
               ? {
-                  inlineCharacterInfo: Lodash.default.pick(inlineCharacterInfo, ["id", "title"]),
+                  inlineCharacterInfo: lodash.pick(inlineCharacterInfo, ["id", "title"]),
                 }
               : {}),
           });
@@ -53,9 +52,9 @@ export function ContinueResponseButton({
       >
         {"→ "}
         <span>
-          <Trans id="xGVfLh" /* Continue */ />
+          <Trans id="Continue" />
         </span>
       </ContinueChatButton>
-    </Box>
+    </div>
   );
 }

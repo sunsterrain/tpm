@@ -1,3 +1,4 @@
+import { type ComponentProps, useState } from "react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.tsx";
 import { useDontShowStorageLimitPopup } from "../account/accountPreferences.ts";
@@ -9,66 +10,25 @@ import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useSession } from "../../services/sync/Session.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { useState } from "react";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { Button } from "../../shared/ui/Button.tsx";
 import { Field } from "../../shared/ui/Field.tsx";
-import { Label } from "../../shared/ui/Label.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { FieldProps } from "../../shared/ui/Field.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function CloudStorageLimitBackButton(props: ButtonProps) {
+function StorageWarningTile(props: ComponentProps<"div">) {
   return (
-    <Button layout="row" tone="body" hoverTone="strong" gap="1" scale="sm" w="fit" {...props} />
-  );
-}
-
-function StorageWarningTile(props: StackProps) {
-  return (
-    <Stack
-      box="10"
-      layout="row"
-      align="center"
-      justify="center"
-      noShrink
-      rounded="full"
-      className="bg-orange-100 dark:bg-orange-900/30"
+    <div
+      className="h-10 w-10 flex items-center justify-center shrink-0 rounded-full bg-orange-100 dark:bg-orange-900/30"
       {...props}
     />
   );
 }
 
-function DontShowThisAgainLabel(props: StackProps) {
+function DontShowThisAgainLabel(props: ComponentProps<"label">) {
   return (
-    <Label
-      tone="soft"
-      layout="row"
-      align="center"
-      gap="2"
-      textSize="xs"
-      fitWidth
-      cursor="pointer"
-      {...props}
-    />
-  );
-}
-
-function CloudStorageLimitDontShowAgainCheckbox(props: FieldProps) {
-  return (
-    <Field
-      rounded="sm"
-      lineColor="slate"
-      focusRing="blue"
-      className="dark:border-slate-600 text-blue-600"
+    <label
+      className="text-slate-500 dark:text-slate-400 flex items-center gap-2 text-xs w-fit cursor-pointer"
       {...props}
     />
   );
@@ -97,11 +57,7 @@ export function CloudStorageLimitDialog({
   };
   const exceededAttachment = data?.exceededAttachment;
   const size = exceededAttachment?.metadata?.size || 0;
-  const name =
-    exceededAttachment?.metadata?.name ||
-    i18n._({
-      id: "J2eKUI" /* File */,
-    });
+  const name = exceededAttachment?.metadata?.name || i18n._("File");
   return (
     <AppDialog
       data-element-id="cloud-storage-limit-dialog"
@@ -111,50 +67,49 @@ export function CloudStorageLimitDialog({
       showCloseButton={false}
     >
       {wide ? (
-        <Column gap="4">
-          <CloudStorageLimitBackButton
+        <div className="flex flex-col gap-4">
+          <Button
+            className="flex items-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white gap-1 text-sm w-fit"
             data-element-id="cloud-storage-limit-back-button"
             onClick={() => setWide(false)}
           >
-            <ChevronLeftIcon size="4" />
-            <Trans id="iH8pgl" /* Back */ />
-          </CloudStorageLimitBackButton>
+            <ChevronLeftIcon className="w-4 h-4" />
+            <Trans id="Back" />
+          </Button>
           <CloudStoragePlans showExpandControl={false} />
-        </Column>
+        </div>
       ) : (
-        <Column gap="4">
-          <Row gap="3">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-3">
             <StorageWarningTile>
-              <SmallWarningTriangleIcon size="5" className="text-orange-600 dark:text-orange-400" />
+              <SmallWarningTriangleIcon className="w-5 h-5 text-orange-600 dark:text-orange-400" />
             </StorageWarningTile>
             <div>
-              <Heading scale="base" weight="semibold" tone="strong">
-                <Trans id="V85c42" /* Cloud Storage Limit Exceeded */ />
-              </Heading>
-              <Paragraph scale="sm" tone="soft">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                <Trans id="Cloud Storage Limit Exceeded" />
+              </h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
                 <Trans
-                  id="y-ZPDQ"
-                  /* "{attachmentName}" ({0}) exceeds your available storage. */ values={{
+                  id={'"{attachmentName}" ({0}) exceeds your available storage.'}
+                  values={{
                     attachmentName: name,
                     0: formatBytes(size),
                   }}
                 />
-              </Paragraph>
+              </p>
             </div>
-          </Row>
+          </div>
           {syncStats ? (
-            <Box fill="mist" padding="3" rounded="xl">
-              <Column gap="2">
-                <SplitRow textSize="sm">
-                  <Text tone="bodyLight">
+            <div className="bg-slate-50 dark:bg-white/5 p-3 rounded-xl">
+              <div className="flex flex-col gap-2">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-slate-600 dark:text-slate-300">
                     {formatBytes(syncStats.totalUsageBytes)}
                     {" /"}{" "}
                     {syncStats.limitUsageBytes === Number.MAX_SAFE_INTEGER
-                      ? i18n._({
-                          id: "NIuIk1" /* Unlimited */,
-                        })
+                      ? i18n._("Unlimited")
                       : formatBytes(syncStats.limitUsageBytes)}
-                  </Text>
+                  </span>
                   <LinkButton
                     data-element-id="cloud-storage-limit-review-usage-button"
                     onClick={() => {
@@ -163,9 +118,9 @@ export function CloudStorageLimitDialog({
                     }}
                     variant="linkSoft"
                   >
-                    <Trans id="Mpk0a0" /* Review usage */ />
+                    <Trans id="Review usage" />
                   </LinkButton>
-                </SplitRow>
+                </div>
                 {syncStats.storageBreakdown ? (
                   <StorageUsageSummary
                     storageBreakdown={syncStats.storageBreakdown}
@@ -173,47 +128,44 @@ export function CloudStorageLimitDialog({
                     syncLoading={syncLoading}
                   />
                 ) : null}
-              </Column>
-            </Box>
+              </div>
+            </div>
           ) : null}
-          <Paragraph scale="xs" tone="soft">
-            <Trans
-              id="nUMYma" /* You can continue without sync - the file will only be available on this device. */
-            />
-          </Paragraph>
-          <Column gap="2">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            <Trans id="You can continue without sync - the file will only be available on this device." />
+          </p>
+          <div className="flex flex-col gap-2">
             <ThemedButton
               data-element-id="cloud-storage-limit-upgrade-button"
               theme="blue"
-              fullWidth
-              className="justify-center"
+              className="w-full justify-center"
               onClick={() => setWide(true)}
             >
-              <Trans id="ftEyTH" /* Upgrade Cloud Storage ($4.17/m) */ />
+              <Trans id="Upgrade Cloud Storage ($4.17/m)" />
             </ThemedButton>
             <ThemedButton
               data-element-id="cloud-storage-limit-continue-without-sync-button"
               theme="transparent"
-              fullWidth
-              className="justify-center"
+              className="w-full justify-center"
               onClick={() => {
                 setOpen();
                 onContinueWithoutSync?.();
               }}
             >
-              <Trans id="6wtQ9G" /* Continue Without Cloud Sync */ />
+              <Trans id="Continue Without Cloud Sync" />
             </ThemedButton>
-          </Column>
+          </div>
           <DontShowThisAgainLabel>
-            <CloudStorageLimitDontShowAgainCheckbox
+            <Field
+              className="rounded border-slate-300 focus:ring-blue-500 dark:border-slate-600 text-blue-600"
               data-element-id="cloud-storage-limit-dont-show-again-checkbox"
               type="checkbox"
               checked={dontShowStorageLimitPopup}
               onChange={(event) => setDontShowStorageLimitPopup(event.target.checked)}
             />
-            <Trans id="ymq9qt" /* Don't show this again */ />
+            <Trans id="Don't show this again" />
           </DontShowThisAgainLabel>
-        </Column>
+        </div>
       )}
     </AppDialog>
   );

@@ -1,5 +1,5 @@
 import { ResponsiveFormRow } from "../../shared/ui/layout/ResponsiveFormRow.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
@@ -19,12 +19,12 @@ export function EndpointCachePolicyField({
   endpoint,
   onFieldChange,
 }: EndpointCachePolicyFieldProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
     <ResponsiveFormRow>
-      <Stack fullWidth minZero space="2">
+      <div className="w-full min-w-0 space-y-2">
         <FormLabel as="div">
-          <Trans id="uL2j1y" /* Cache Refresh Policy */ />
+          <Trans id="Cache Refresh Policy" />
         </FormLabel>
         <PrefixedSelect
           data-element-id="dynamic-context-endpoint-cache-policy-select"
@@ -36,28 +36,22 @@ export function EndpointCachePolicyField({
           options={[
             {
               value: "REFRESH_NEVER",
-              label: _({
-                id: "PPDN8S" /* No refresh. Use until cache expires. */,
-              }),
+              label: translate("No refresh. Use until cache expires."),
             },
             {
               value: "REFRESH_PER_CHAT",
-              label: _({
-                id: "PjpB64" /* Refresh once per chat (or when cache expires) */,
-              }),
+              label: translate("Refresh once per chat (or when cache expires)"),
             },
             {
               value: "REFRESH_PER_MESSAGE",
-              label: _({
-                id: "rC5mbl" /* Refresh once per message (or when cache expires) */,
-              }),
+              label: translate("Refresh once per message (or when cache expires)"),
             },
           ]}
         />
-      </Stack>
+      </div>
       <MethodFieldColumn>
         <FormLabel as="div">
-          <Trans id="KiUAH8" /* Cache Expire Time */ />
+          <Trans id="Cache Expire Time" />
         </FormLabel>
         <PrefixedSelect
           data-element-id="dynamic-context-endpoint-cache-duration-select"
@@ -70,11 +64,8 @@ export function EndpointCachePolicyField({
             length: 24,
           }).map((item, index) => ({
             value: index + 1,
-            label: _({
-              id: "M4fjIB" /* {0} hours */,
-              values: {
-                0: index + 1,
-              },
+            label: translate("{0, plural, one {# hour} other {# hours}}", {
+              0: index + 1,
             }),
           }))}
         />

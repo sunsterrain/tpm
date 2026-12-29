@@ -6,9 +6,10 @@ import {
   AttachmentCommandError,
 } from "../../../attachments/AttachmentCommandRuntime.ts";
 import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.ts";
+import { createPresignedURLsForAttachments } from "./createPresignedURLsForAttachments.ts";
 
 export async function attachmentCmdHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { callID, params, modelInfo }: { callID: string; params: Record<string, any>; modelInfo: Model },
 ) {
   const parsedJson = typeof params == "string" ? tryParseJson(params) : params;
@@ -16,14 +17,15 @@ export async function attachmentCmdHandler(
     const commandResult = await runAttachmentCommand({
       params: parsedJson,
       getAttachmentsByIDs: async (attachmentIDs: any[]) =>
-        await this._createPresignedURLsForAttachments(
-          await this.getAttachmentsByIDs(attachmentIDs),
+        await createPresignedURLsForAttachments(
+          generator,
+          await generator.getAttachmentsByIDs(attachmentIDs),
         ),
       modelInfo,
-      cacheController: this.cacheController,
-      blobStorageController: this.blobStorageController,
+      cacheController: generator.cacheController,
+      blobStorageController: generator.blobStorageController,
     });
-    return this._toolMessage({
+    return generator._toolMessage({
       name: ATTACHMENTS_PLUGIN.id,
       callID,
       content: commandResult,
@@ -37,7 +39,7 @@ export async function attachmentCmdHandler(
     if (!(error instanceof AttachmentCommandError)) {
       console.error("attachment_cmd error", error);
     }
-    return this._toolErrorMessage({
+    return generator._toolErrorMessage({
       name: ATTACHMENTS_PLUGIN.id,
       callID,
       message:

@@ -1,6 +1,5 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function GrowingTextColumn(props: TextProps) {
-  return <Text minZero grow flex column {...props} />;
+export function GrowingTextColumn({ className, ...props }: ComponentProps<"span">) {
+  return <span className={`min-w-0 flex-1 flex flex-col ${className ?? ""}`} {...props} />;
 }

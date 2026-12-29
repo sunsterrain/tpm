@@ -1,6 +1,7 @@
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import type { FieldLabelProps } from "../../../shared/ui/FieldLabel.tsx";
+import type { ComponentProps } from "react";
 
-export function SliderFieldLabel(props: FieldLabelProps) {
-  return <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2" {...props} />;
+export function SliderFieldLabel(props: ComponentProps<"label">) {
+  return (
+    <label className="font-semibold shrink-0 flex items-center justify-between gap-2" {...props} />
+  );
 }

@@ -1,15 +1,9 @@
-import { Column } from "../../../shared/ui/Column.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function FullScreenNotice(props: StackProps) {
+export function FullScreenNotice(props: ComponentProps<"div">) {
   return (
-    <Column
-      align="center"
-      justify="center"
-      gap="4"
-      padding="6"
-      fill="grayMist"
-      minScreen
+    <div
+      className="flex flex-col items-center justify-center gap-4 p-6 bg-gray-100 min-h-screen"
       {...props}
     />
   );

@@ -1,4 +1,3 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
@@ -11,8 +10,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { useCallback, useMemo, useState } from "react";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.tsx";
 import stableStringify from "fast-json-stable-stringify";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.tsx";
 
@@ -29,7 +27,7 @@ export function McpServerConfigField({
   variables,
   disabled,
 }: McpServerConfigFieldProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [json, setJson] = useState(
     details?.serverConfig ? JSON.stringify(details.serverConfig, null, 2) : "",
   );
@@ -38,25 +36,21 @@ export function McpServerConfigField({
       const parsed = JSON.parse(json);
       if (typeof parsed != "object")
         throw Error(
-          _({
-            id: "2fpb_E" /* Invalid MCP server configuration: value must be an object with mcpServers key */,
-          }),
+          translate(
+            "Invalid MCP server configuration: value must be an object with mcpServers key",
+          ),
         );
       if (!parsed.mcpServers)
-        throw Error(
-          _({
-            id: "R3r8EV" /* Invalid MCP server configuration: missing mcpServers key */,
-          }),
-        );
+        throw Error(translate("Invalid MCP server configuration: missing mcpServers key"));
       if (Object.keys(parsed.mcpServers).length !== 1)
         throw Error(
-          _({
-            id: "zhuEOK" /* Invalid MCP server configuration: mcpServers must contains exactly one server configuratio... */,
-          }),
+          translate(
+            "Invalid MCP server configuration: mcpServers must contains exactly one server configuration",
+          ),
         );
       return parsed;
     },
-    [_],
+    [translate],
   );
   const parsedJson = tryParseJson(json);
   const handleParser = useMemo(() => {
@@ -67,31 +61,27 @@ export function McpServerConfigField({
   }, [json, parser]);
   return (
     <OutlinedFormGroup>
-      <Stack space="2">
+      <div className="space-y-2">
         <FieldHeading
           label={
             <>
-              <Trans id="o1czPW" /* MCP Server Config */ />
+              <Trans id="MCP Server Config" />
               {" *"}
             </>
           }
           hint={
             <>
-              <Trans id="ECF1fC" /* Must contains exactly one server configuration. */ />{" "}
-              <Trans id="TJCWpw" /* Available variables */ />
+              <Trans id="Must contains exactly one server configuration." />{" "}
+              <Trans id="Available variables" />
               {":"}{" "}
               {variables.length
                 ? variables.map((variable) => (
-                    <Text
-                      as="code"
-                      look="inlineCode"
-                      mx="0.5"
+                    <code
+                      className="rounded bg-slate-900/10 dark:bg-white/10 px-1 py-0.5 text-xs mx-0.5"
                       key={variable}
-                    >{`{${variable}}`}</Text>
+                    >{`{${variable}}`}</code>
                   ))
-                : _({
-                    id: "DzGwzA" /* (No variables) */,
-                  })}
+                : translate("(No variables)")}
             </>
           }
         />
@@ -103,20 +93,18 @@ export function McpServerConfigField({
               json !== MCP_CONFIG_EXAMPLE &&
               (!json.length ||
                 window.confirm(
-                  _({
-                    id: "d_sOEJ" /* Are you sure you want to fill the example configuration? Your current changes will be lost... */,
-                  }),
+                  translate(
+                    "Are you sure you want to fill the example configuration? Your current changes will be lost.",
+                  ),
                 ))
             ) {
               setJson(MCP_CONFIG_EXAMPLE);
             }
           }}
-          layout="plainRow"
-          align="end"
-          ms="auto"
+          className="flex items-end ms-auto"
           disabled={disabled}
         >
-          <Trans id="YWycwF" /* Fill example configuration */ />
+          <Trans id="Fill example configuration" />
         </TextLinkButton>
         <div>
           <StyledTextarea
@@ -131,11 +119,11 @@ export function McpServerConfigField({
           />
           <ParserOverridingErrorMessageView json={json} parser={parser} />
         </div>
-      </Stack>
+      </div>
       {stableStringify(parsedJson) !== stableStringify(details?.serverConfig || "") ? (
-        <WrappingRow align="center" gap="2">
+        <div className="flex flex-wrap items-center gap-2">
           <ThemedButton
-            icon={<CheckIcon size="4" />}
+            icon={<CheckIcon className="w-4 h-4" />}
             data-element-id="plugins-mcp-config-save-button"
             onClick={() => {
               setDetails({
@@ -144,31 +132,25 @@ export function McpServerConfigField({
               });
             }}
             type="submit"
-            {...tooltip(
-              handleParser
-                ? ""
-                : _({
-                    id: "JuQIKl" /* Invalid MCP server config */,
-                  }),
-            )}
+            {...tooltip(handleParser ? "" : translate("Invalid MCP server config"))}
             disabled={disabled || !handleParser}
-            text="sm"
+            className="!text-sm"
           >
-            <Trans id="tfDRzk" /* Save */ />
+            <Trans id="Save" />
           </ThemedButton>
           <ThemedButton
-            icon={<CloseIcon size="4" />}
+            icon={<CloseIcon className="w-4 h-4" />}
             data-element-id="plugins-mcp-config-discard-button"
             theme="light-slate"
             onClick={() => {
               setJson(details?.serverConfig ? JSON.stringify(details?.serverConfig, null, 2) : "");
             }}
             disabled={disabled}
-            text="sm"
+            className="!text-sm"
           >
-            <Trans id="3EbjfR" /* Discard changes */ />
+            <Trans id="Discard changes" />
           </ThemedButton>
-        </WrappingRow>
+        </div>
       ) : null}
     </OutlinedFormGroup>
   );

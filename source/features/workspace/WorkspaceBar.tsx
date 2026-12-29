@@ -1,7 +1,9 @@
-import { WorkspaceBarFrame } from "./WorkspaceBarElements.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
 import { getWorkspaceTabs } from "./getWorkspaceTabs.ts";
-import { WorkspaceTabButton } from "./WorkspaceTabButton.tsx";
-import type { WorkspaceTabButtonProps } from "./WorkspaceTabButton.tsx";
+import { WorkspaceTabButton, type WorkspaceTabButtonProps } from "./WorkspaceTabButton.tsx";
 import { WorkspaceLogoButton } from "./WorkspaceLogoButton.tsx";
 
 import { useTheme } from "../../application/useTheme.ts";
@@ -9,11 +11,8 @@ import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts
 import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
 import { ChangelogButton } from "./ChangelogButton.tsx";
 import { WorkspaceProfileButton } from "./WorkspaceProfileButton.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
 
-import { NewChatRow, NewChatSection } from "./WorkspaceBarElements.tsx";
 import type { HostConfig, LicensePayload } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface WorkspaceBarProps {
   onNewChatRequested: () => void;
@@ -110,17 +109,15 @@ export function WorkspaceBar({
       expandedMode={expandedMode}
       isAlwaysDark={isAlwaysDark}
     >
-      <NewChatRow
+      <div
+        className="flex items-center justify-start flex-1 overflow-x-auto fade-right-edge scrollbar-hide sm:block"
         style={{
           msOverflowStyle: "none",
           scrollbarWidth: "none",
         }}
       >
         <NewChatSection
-          minWidth="max"
-          peSm="0"
-          directionMd="col"
-          gapMd={expandedMode ? "2" : undefined}
+          className={`min-w-max sm:pe-0 md:flex-col ${expandedMode ? "md:gap-2" : ""}`}
         >
           {expandedMode ? null : (
             <WorkspaceLogoButton
@@ -141,8 +138,8 @@ export function WorkspaceBar({
             />
           ))}
         </NewChatSection>
-      </NewChatRow>
-      <Row noShrink gap="1" directionMd="col">
+      </div>
+      <div className="flex items-center shrink-0 gap-1 md:flex-col">
         <ChangelogButton
           showChangelog={showChangelog}
           currentVersion={hostConfig.vercelGitSHA}
@@ -160,7 +157,38 @@ export function WorkspaceBar({
           hasAPIKey={hasAPIKey}
           small={!expandedMode}
         />
-      </Row>
+      </div>
     </WorkspaceBarFrame>
+  );
+}
+
+function NewChatSection({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex items-center justify-start gap-1 w-full h-full pe-5 ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+type WorkspaceBarFrameProps = Omit<ComponentProps<"div">, "expandedMode" | "isAlwaysDark"> & {
+  expandedMode: boolean;
+  isAlwaysDark: boolean;
+};
+
+function WorkspaceBarFrame({ expandedMode, isAlwaysDark, ...props }: WorkspaceBarFrameProps) {
+  return (
+    <div
+      className={`bottom-0 start-0 justify-between absolute gap-x-3 md:gap-x-4 md:px-1 pb-safe pt-0 group z-[70] ps-1 pe-2 h-[var(--workspace-height)] w-screen hide-when-print md:h-svh md:w-[--workspace-width] md:flex-col md:top-0 ${joinClassNames(
+        "bg-[var(--workspace-color)]",
+        expandedMode ? "flex md:py-2 " : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
+        isAlwaysDark
+          ? "bg-[--workspace-color]"
+          : expandedMode
+            ? "bg-slate-100 dark:bg-[--workspace-color]"
+            : "border-e border-slate-100 dark:border-white/10 bg-white dark:bg-[--main-dark-color] hover:bg-slate-50 dark:hover:bg-[--workspace-color] transition-colors",
+      )}`}
+      {...props}
+    />
   );
 }

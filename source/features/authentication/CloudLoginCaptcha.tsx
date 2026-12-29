@@ -1,17 +1,11 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { preconnect } from "react-dom";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import type { ComponentProps } from "react";
 
-function CloudLoginCaptchaPopupButton(props: ComponentProps<typeof LinkButton>) {
-  return <LinkButton weight="medium" fullWidth scale="sm" align="center" {...props} />;
-}
+import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
+
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
 interface CloudLoginCaptchaProps {
   onVerify: (token: string) => void;
@@ -26,7 +20,7 @@ export function CloudLoginCaptcha({
   onError,
   refreshKey = 0,
 }: CloudLoginCaptchaProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [captchaURL, setCaptchaURL] = useState<URL | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const ref = useRef<Window | null>(null);
@@ -88,29 +82,25 @@ export function CloudLoginCaptcha({
   if (!captchaURL || captchaStatus === "off") return null;
   const isCaptchaVisible = height > 4 && captchaStatus !== "error";
   return (
-    <Stack fullWidth minZero data-element-id="cloud-login-captcha">
+    <div className="w-full min-w-0" data-element-id="cloud-login-captcha">
       {isCaptchaVisible ? (
-        <Paragraph role="status" mb="2" scale="sm" tone="body">
-          <Trans id="-_yPwB" /* Complete the check below to continue. */ />
-        </Paragraph>
+        <p role="status" className="mb-2 text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="Complete the check below to continue." />
+        </p>
       ) : null}
-      <Box
-        as="iframe"
+      <iframe
         ref={iframeRef}
         src={captchaURL.href}
-        title={_({
-          id: "yHrk88" /* Verification */,
-        })}
-        layout="block"
-        fullWidth
-        borderWidth="0"
+        title={translate("Verification")}
+        className="block w-full border-0"
         style={{
           height,
         }}
         key={refreshKey}
       />
       {captchaStatus === "blocked" ? (
-        <CloudLoginCaptchaPopupButton
+        <LinkButton
+          className="font-medium w-full text-sm text-center"
           type="button"
           onClick={() => {
             ref.current = window.open(
@@ -121,14 +111,14 @@ export function CloudLoginCaptcha({
           }}
           data-element-id="cloud-login-captcha-popup-button"
         >
-          <Trans id="sUiYaz" /* Verify in a new window to continue */ />
-        </CloudLoginCaptchaPopupButton>
+          <Trans id="Verify in a new window to continue" />
+        </LinkButton>
       ) : null}
       {captchaStatus === "error" ? (
-        <ErrorMessage role="alert" mt="2">
-          <Trans id="cPEOrV" /* Verification could not load. Please refresh this page. */ />
+        <ErrorMessage role="alert" className="mt-2">
+          <Trans id="Verification could not load. Please refresh this page." />
         </ErrorMessage>
       ) : null}
-    </Stack>
+    </div>
   );
 }

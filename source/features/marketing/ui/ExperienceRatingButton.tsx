@@ -1,15 +1,9 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function ExperienceRatingButton(props: ButtonProps) {
   return (
     <Button
-      layout="rowCenter"
-      box="12"
-      rounded="md"
-      hoverFill="whitePlain"
-      hoverTone="blackPlain"
-      className="bg-white/25 duration-300"
+      className="flex items-center justify-center h-12 w-12 rounded-md hover:bg-white hover:text-black bg-white/25 duration-300"
       {...props}
     />
   );

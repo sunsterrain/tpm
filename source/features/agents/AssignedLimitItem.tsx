@@ -1,7 +1,5 @@
 import type { UserGroup } from "../../shared/types";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 import { AssignmentSelect } from "./ui/AssignmentSelect.tsx";
@@ -11,24 +9,9 @@ import {
   isRuleMissingUserTags,
 } from "./agentsPageHelpers.ts";
 import { getNextRulesetName, buildLimitGroupOptions } from "../account/UsageLimitUtilities.ts";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { PromptTagsInput } from "./PromptTagsInput.tsx";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-
-function AssignedLimitsFrame(props: StackProps) {
-  return (
-    <Box
-      line="grayStrong"
-      padding="4"
-      rounded="md"
-      bordered
-      fill="white"
-      className="dark:bg-zinc-700 shadow"
-      {...props}
-    />
-  );
-}
 
 interface AssignedLimitItemProps {
   limits: any[];
@@ -49,26 +32,27 @@ export function AssignedLimitItem({
   limitGroups,
   orgUserGroups,
 }: AssignedLimitItemProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       {limits.map((limit, index) => (
-        <AssignedLimitsFrame
+        <div
+          className="border-gray-300 dark:border-gray-600 p-4 rounded-md border bg-white dark:bg-zinc-700 shadow"
           data-element-id="admin-limits-assigned-limit-item"
           data-element-key={limit.id}
           key={limit.id}
         >
           <div>
-            <SplitRow gap="2" mb="2">
-              <Stack weight="semibold" mb="1">
+            <div className="flex justify-between items-center gap-2 mb-2">
+              <div className="font-semibold mb-1">
                 <Trans
-                  id="8j0gVU"
-                  /* Limit #{limitNumber} */ values={{
+                  id="Limit #{limitNumber}"
+                  values={{
                     limitNumber: index + 1,
                   }}
                 />
                 :
-              </Stack>
+              </div>
               <ConfirmationButton
                 data-element-id="admin-limits-assigned-limit-delete-button"
                 disabled={isLoading || disabled}
@@ -77,13 +61,11 @@ export function AssignedLimitItem({
                     previousLimits.filter((previousLimit) => previousLimit.id !== limit.id),
                   );
                 }}
-                weight="semibold"
-                tone="error"
-                underlineOnHover
+                className="font-semibold text-red-500 hover:underline"
               >
-                <Trans id="t_YqKh" /* Remove */ />
+                <Trans id="Remove" />
               </ConfirmationButton>
-            </SplitRow>
+            </div>
             <AssignmentSelect
               data-element-id="admin-limits-assigned-limit-ruleset-select"
               disabled={isLoading || disabled}
@@ -121,16 +103,12 @@ export function AssignedLimitItem({
                   {limitGroupOption.label}
                 </option>
               ))}
-              <option value={ADD_NEW_LIMIT_GROUP_OPTION}>
-                {_({
-                  id: "VuFyIA" /* (Add new ruleset) */,
-                })}
-              </option>
+              <option value={ADD_NEW_LIMIT_GROUP_OPTION}>{translate("(Add new ruleset)")}</option>
             </AssignmentSelect>
           </div>
-          <Stack weight="semibold" mb="1" mt="4">
-            <Trans id="LAoKgo" /* Limit target: */ />
-          </Stack>
+          <div className="font-semibold mb-1 mt-4">
+            <Trans id="Limit target:" />
+          </div>
           <AssignmentSelect
             data-element-id="admin-limits-assigned-limit-target-select"
             disabled={isLoading || disabled}
@@ -150,28 +128,18 @@ export function AssignedLimitItem({
               );
             }}
           >
-            <option value="all">
-              {_({
-                id: "UBpkWM" /* All users */,
-              })}
-            </option>
-            <option value="include">
-              {_({
-                id: "CgnWAt" /* Users in specific groups */,
-              })}
-            </option>
+            <option value="all">{translate("All users")}</option>
+            <option value="include">{translate("Users in specific groups")}</option>
             <option value="exclude">
-              {_({
-                id: "sH3H9t" /* All users except users from specific groups */,
-              })}
+              {translate("All users except users from specific groups")}
             </option>
           </AssignmentSelect>
           {limit.appliedRule !== "all" && (
             <>
-              <Stack weight="semibold" mb="1" mt="4">
-                <Trans id="or5TTa" /* User Groups: */ />
-              </Stack>
-              <Box position="relative" layer="10">
+              <div className="font-semibold mb-1 mt-4">
+                <Trans id="User Groups:" />
+              </div>
+              <div className="relative z-10">
                 <PromptTagsInput
                   data-element-id="admin-limits-assigned-limit-user-groups-input"
                   disabled={isLoading || disabled}
@@ -196,27 +164,23 @@ export function AssignedLimitItem({
                     id: orgUserGroup.id,
                     name: orgUserGroup.title,
                   }))}
-                  placeholder={_({
-                    id: "k8Mebo" /* Please select tags... */,
-                  })}
+                  placeholder={translate("Please select tags...")}
                 />
-              </Box>
+              </div>
               {!orgUserGroups?.length && (
-                <ErrorMessage mt="1">
-                  <Trans
-                    id="tn6Mst" /* No groups found. Please go to Users List to set them up */
-                  />
+                <ErrorMessage className="mt-1">
+                  <Trans id="No groups found. Please go to Users List to set them up" />
                 </ErrorMessage>
               )}
               {isRuleMissingUserTags(limit) ? (
-                <Paragraph scale="sm" tone="danger" mt="1">
-                  <Trans id="qX6B6e" /* Select at least one user group. */ />
-                </Paragraph>
+                <p className="text-sm text-red-600 dark:text-red-400 mt-1">
+                  <Trans id="Select at least one user group." />
+                </p>
               ) : null}
             </>
           )}
-        </AssignedLimitsFrame>
+        </div>
       ))}
-    </Stack>
+    </div>
   );
 }

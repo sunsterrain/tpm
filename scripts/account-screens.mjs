@@ -314,7 +314,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const chosen = accounts.filter(([name]) => name.includes(process.env.ACCOUNT_NAME || ""));
   assert.ok(chosen.length, `No account is called "${process.env.ACCOUNT_NAME}"`);
   const runs = chosen.flatMap((account) => (only ? [original] : [original, rebuilt]).map((root) => ({ account, root })));
-  const jobs = Math.min(jobsOption(4), runs.length);
+  const jobs = Math.min(jobsOption(8), runs.length);
   progress(`starting the browser, ${runs.length} runs, ${jobs === 1 ? "one after another" : `${jobs} at the same time`}`);
   const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
   const problems = [];

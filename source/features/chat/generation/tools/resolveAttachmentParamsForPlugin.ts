@@ -5,9 +5,10 @@ import { estimateBase64Length } from "../../../plugins/ToolboxPayloads.ts";
 import { textToBase64 } from "../../../attachments/AttachmentContentBuilders.ts";
 import { isPublicUrl } from "../../../../shared/utils/PublicNetworkAddressValidation.ts";
 import { fetchResourceBlob } from "../../../attachments/PresignedResourceFetch.ts";
+import { createPresignedURLsForAttachments } from "./createPresignedURLsForAttachments.ts";
 
 export async function resolveAttachmentParamsForPlugin(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   {
     parameters,
     params,
@@ -17,7 +18,7 @@ export async function resolveAttachmentParamsForPlugin(
     parameters: any;
     params: Record<string, any>;
     inlineContent?: boolean;
-    validateInlineContentLength: (...args: any[]) => any;
+    validateInlineContentLength?: (...args: any[]) => any;
   },
 ) {
   const attachmentIDs = [
@@ -29,7 +30,7 @@ export async function resolveAttachmentParamsForPlugin(
     ),
   ];
   if (!attachmentIDs.length) return [];
-  const attachments = (await this.getAttachmentsByIDs?.(attachmentIDs)) || [];
+  const attachments = (await generator.getAttachmentsByIDs?.(attachmentIDs)) || [];
   const missingAttachmentIDs = attachmentIDs.filter(
     (item) => !attachments.some((attachment: Attachment) => attachment.id === item),
   );
@@ -46,16 +47,16 @@ export async function resolveAttachmentParamsForPlugin(
       ),
     );
   }
-  const presignedAttachments = await this._createPresignedURLsForAttachments(attachments);
+  const presignedAttachments = await createPresignedURLsForAttachments(generator, attachments);
   const attachmentParams = await Promise.all(
     presignedAttachments.map(async (presignedAttachment: ContentPart) => {
       const isTextFile =
         presignedAttachment.type === "tm_text_file" && typeof presignedAttachment.text == "string";
       let url = presignedAttachment.sync?.url || presignedAttachment.metadata?.base64;
       if (!url && presignedAttachment.metadata?.localBlobID) {
-        if (!this.blobStorageController)
+        if (!generator.blobStorageController)
           throw Error("Blob file found but blobStorageController is not provided.");
-        url = await this.blobStorageController!.getBlobBase64(
+        url = await generator.blobStorageController!.getBlobBase64(
           presignedAttachment.metadata.localBlobID,
         );
       }
@@ -71,7 +72,7 @@ export async function resolveAttachmentParamsForPlugin(
           if (!(await isPublicUrl(url)))
             throw Error(`Attachment URL is not allowed: ${presignedAttachment.id}`);
           url = await fetchResourceBlob(url, {
-            signal: this.abortController.signal,
+            signal: generator.abortController.signal,
             redirect: "error",
           });
         }

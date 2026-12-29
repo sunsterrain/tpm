@@ -12,7 +12,7 @@ export function OutputFormatSettings({ outputFormat, setOutputFormat }: OutputFo
   return (
     <OutputSettingSelect
       elementIdPrefix="output-format-setting"
-      label={<Trans id="kUi10t" /* Output format */ />}
+      label={<Trans id="Output format" />}
       value={outputFormat}
       onChange={setOutputFormat}
       options={OUTPUT_FORMATS.map(({ instruction, label }) => ({

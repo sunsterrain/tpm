@@ -1,8 +1,10 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function FieldAffix(props: StackProps) {
+export function FieldAffix({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack layout="row" align="center" position="absolute" edges="row" clickThrough {...props} />
+    <div
+      className={`flex items-center absolute inset-y-0 pointer-events-none ${className ?? ""}`}
+      {...props}
+    />
   );
 }

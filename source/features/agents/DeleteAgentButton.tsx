@@ -19,7 +19,7 @@ export function DeleteAgentButton({
   scheduleSync,
   deleteAllCharacterVersions,
 }: DeleteAgentButtonProps) {
-  const removeLabel = i18n._({ id: "t_YqKh" /* Remove */ });
+  const removeLabel = i18n._("Remove");
   return (
     <ConfirmDeleteIconButton
       data-element-id="agents-card-delete-button"

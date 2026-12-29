@@ -1,13 +1,12 @@
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ProviderCardLabel } from "./ui/ProviderCardLabel.tsx";
 import { translateApiSettingText } from "./translateApiSettingText.ts";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ModelAndProviderIcons } from "../models/ModelAndProviderIcons.tsx";
-import { GuideIconLink } from "../../shared/ui/text/GuideIconLink.tsx";
+
 import { ExternalLinkIcon } from "../../shared/icons/ExternalLinkIcon.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { useLingui } from "@lingui/react";
 import type { Provider, ProviderSettingDefinition } from "../../shared/types";
 import type { ReactNode } from "react";
@@ -33,18 +32,11 @@ export function ProviderCardLayout({
 }: ProviderCardLayoutProps) {
   const { i18n, _: translate } = useLingui();
   return (
-    <Column
-      gap="2"
-      justifyMd={variant === "popup" ? undefined : "between"}
-      directionMd={variant === "popup" ? undefined : "row"}
-      alignMd={variant === "popup" ? undefined : "center"}
+    <div
+      className={`flex flex-col gap-2 ${variant === "popup" ? "" : "md:justify-between"} ${variant === "popup" ? "" : "md:flex-row"} ${variant === "popup" ? "" : "md:items-center"}`}
     >
-      <Row
-        gap="2"
-        fitHeight
-        noShrink={variant === "popup"}
-        fullWidth={!(variant === "popup")}
-        wMd={variant === "popup" ? undefined : "190px"}
+      <div
+        className={`flex items-center gap-2 h-fit ${variant === "popup" ? "shrink-0" : ""} ${!(variant === "popup") ? "w-full" : ""} ${variant === "popup" ? "" : "md:w-[190px]"}`}
       >
         {variant === "popup" ? (
           <ProviderCardLabel htmlFor={requiredInputID}>
@@ -52,9 +44,9 @@ export function ProviderCardLayout({
               i18n,
               text: requiredSettings[0]?.label,
             })}{" "}
-            <Text tone="error" aria-hidden="true">
+            <span className="text-red-500" aria-hidden="true">
               *
-            </Text>
+            </span>
           </ProviderCardLabel>
         ) : (
           <>
@@ -63,34 +55,24 @@ export function ProviderCardLayout({
           </>
         )}
         {provider.guideURL ? (
-          <GuideIconLink
+          <a
             data-element-id="provider-settings-card-guide-link"
             href={provider.guideURL}
             target="_blank"
             rel="noopener noreferrer"
-            hoverTone="accent"
-            {...tooltip(
-              translate({
-                id: "R70oN4" /* Learn how to get your API key */,
-              }),
-            )}
-            aria-label={translate({
-              id: "R70oN4" /* Learn how to get your API key */,
-            })}
+            className="text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 shrink-0 transition-colors"
+            {...tooltip(translate("Learn how to get your API key"))}
+            aria-label={translate("Learn how to get your API key")}
           >
-            <ExternalLinkIcon size="4" />
-          </GuideIconLink>
+            <ExternalLinkIcon className="w-4 h-4" />
+          </a>
         ) : null}
-        {statusOrMenu ? (
-          <Box noShrink ms="auto" displayMd="hidden">
-            {statusOrMenu}
-          </Box>
-        ) : null}
-      </Row>
-      <Row minZero grow gap="2">
+        {statusOrMenu ? <div className="shrink-0 ms-auto md:hidden">{statusOrMenu}</div> : null}
+      </div>
+      <div className="flex items-center min-w-0 flex-1 gap-2">
         {requiredFields}
         {editActions}
-      </Row>
-    </Column>
+      </div>
+    </div>
   );
 }

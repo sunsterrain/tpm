@@ -2,74 +2,55 @@ import { reviewRatings } from "./reviewRatingValues.ts";
 import { AwardLeaf } from "./AwardLeaf.tsx";
 import { StarRating } from "./StarRating.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { SpriteImage } from "../../i18n/SiteLocaleHook.tsx";
-import type { ComponentProps } from "react";
 
-function ReviewStarSprite(props: WithDefaults<ComponentProps<typeof SpriteImage>, "className">) {
-  return <SpriteImage className="block h-5 w-5 shrink-0 object-contain" {...props} />;
-}
+import { SpriteImage } from "../../i18n/SiteLocaleHook.tsx";
 
 export function ReviewRatings() {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   return (
-    <ResponsiveGrid
-      columns={{
-        base: 2,
-        sm: 4,
-      }}
-      gapX={2}
-      gapY={6}
-    >
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-2 gap-y-6">
       {reviewRatings.map((reviewRating) => {
         const { stars } = reviewRating;
         return (
-          <Column align="center" gap="2" key={reviewRating.name}>
-            <CenteredRow>
+          <div className="flex flex-col items-center gap-2" key={reviewRating.name}>
+            <div className="flex items-center justify-center">
               <AwardLeaf />
-              <Box tone="strong" textAlign="center" w="106px">
-                <Paragraph nowrap scale="fine" weight="semibold">
+              <div className="text-slate-900 dark:text-white text-center w-[106px]">
+                <p className="whitespace-nowrap text-[11px] font-semibold">
                   {i18n._(reviewRating.title)}
-                </Paragraph>
-                <Paragraph scale="sm" weight="semibold">
+                </p>
+                <p className="text-sm font-semibold">
                   <Trans
-                    id="mWJ-EL"
-                    /* {0} stars */ values={{
+                    id="{0} stars"
+                    values={{
                       0: reviewRating.stars,
                     }}
                   />
-                </Paragraph>
-              </Box>
+                </p>
+              </div>
               <AwardLeaf mirrored={true} />
-            </CenteredRow>
-            <Row gap="1.5">
-              <ReviewStarSprite src={reviewRating.logo} alt={reviewRating.name} />
+            </div>
+            <div className="flex items-center gap-1.5">
+              <SpriteImage
+                className="block h-5 w-5 shrink-0 object-contain"
+                src={reviewRating.logo}
+                alt={reviewRating.name}
+              />
               {reviewRating.starsImage ? (
-                <Box
-                  as="img"
+                <img
                   src={reviewRating.starsImage}
-                  alt={_({
-                    id: "AE6I7t" /* {stars} out of 5 */,
-                    values: {
-                      stars,
-                    },
+                  alt={translate("{stars} out of 5", {
+                    stars,
                   })}
-                  noShrink
-                  h="4"
-                  w="auto"
+                  className="shrink-0 h-4 w-auto"
                 />
               ) : (
                 <StarRating rating={reviewRating.stars} className={reviewRating.starColor} />
               )}
-            </Row>
-          </Column>
+            </div>
+          </div>
         );
       })}
-    </ResponsiveGrid>
+    </div>
   );
 }

@@ -1,16 +1,9 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ComboboxOptionTitle(props: StackProps) {
+export function ComboboxOptionTitle(props: ComponentProps<"div">) {
   return (
-    <Stack
-      tone="strong"
-      textSize="base"
-      weight="normal"
-      extraClassName="leading-normal"
-      shrinkNone
-      truncate
-      fitWidth
+    <div
+      className="text-slate-900 dark:text-white text-base font-normal leading-normal flex-shrink-0 truncate w-fit"
       {...props}
     />
   );

@@ -3,12 +3,12 @@ import type { Message } from "../../../../shared/types";
 import { LOAD_SKILL_FUNCTION, SKILL_PLUGIN_UUID } from "../../../agents/skills.ts";
 
 export async function loadSkillHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { callID, params }: { callID: string; params: string },
 ) {
   let name;
   const returnToolError = (message: string) =>
-    this._toolErrorMessage({
+    generator._toolErrorMessage({
       name: LOAD_SKILL_FUNCTION,
       callID,
       message,
@@ -20,16 +20,16 @@ export async function loadSkillHandler(
   }
   if (typeof name != "string" || name.length === 0)
     return returnToolError("load_skill requires a non-empty `name` argument.");
-  const skillPlugin = this._advertisedSkillsByName?.get(name) || null;
+  const skillPlugin = generator._advertisedSkillsByName?.get(name) || null;
   if (!skillPlugin)
     return returnToolError(
       `Skill "${name}" is not available in this conversation. Choose one of the skills listed in the system prompt.`,
     );
   const returnToolMessage = async (content: string) =>
-    this._toolMessage({
+    generator._toolMessage({
       name: LOAD_SKILL_FUNCTION,
       callID,
-      content: await this._concealSkillContent(content),
+      content: await generator._concealSkillContent(content),
       pluginUUID: SKILL_PLUGIN_UUID,
       pluginResponse: {
         options: null,
@@ -39,11 +39,11 @@ export async function loadSkillHandler(
         },
       },
     });
-  if (this.activatedSkillNames.has(name))
+  if (generator.activatedSkillNames.has(name))
     return returnToolMessage(`<skill_content name="${name}" status="already_loaded">
 Skill "${name}" was already loaded earlier in this conversation. Refer to the previous tool message for its instructions.
 </skill_content>`);
-  this.activatedSkillNames.add(name);
+  generator.activatedSkillNames.add(name);
   const skill = skillPlugin.skill || {};
   const resources = Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : [];
   const resourceLines = ["", `Skill scope: skill://${name}`];

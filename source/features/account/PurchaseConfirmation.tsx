@@ -1,4 +1,12 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import {
+  type ComponentProps,
+  type Dispatch,
+  type SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { sleep } from "../../shared/utils/sleep.ts";
@@ -13,16 +21,10 @@ import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { useEffect, useRef, useState } from "react";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { PaddleThankYouCopyLicenseKeyButton } from "./ui/PaddleThankYouCopyLicenseKeyButton.tsx";
 import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import { LoadingSection, PurchaseConfirmationColumn } from "./PurchaseConfirmationElements.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface PurchaseActivationStatusProps {
   isLicenseActivated: boolean;
@@ -55,43 +57,43 @@ function PurchaseActivationStatus({
     return (
       <div>
         {isOpen && showConfetti && (
-          <CenteredRow layer="9999" position="relative">
+          <div className="flex items-center justify-center z-[9999] relative">
             <ConfettiExplosion zIndex={9999} />
-          </CenteredRow>
+          </div>
         )}
-        <CenteredRow gap="2" my="4">
+        <div className="flex items-center justify-center gap-2 my-4">
           <CheckCircleIcon className="text-green-500 w-8 h-8" />
-          <Stack textSize="lg" weight="semibold">
-            <Trans id="PnL_Iu" /* Your license is activated */ />
-          </Stack>
-        </CenteredRow>
+          <div className="text-lg font-semibold">
+            <Trans id="Your license is activated" />
+          </div>
+        </div>
         {isLicenseKeyShown && responseData?.licenseKey ? (
-          <Stack my="4">
-            <Stack my="2">
+          <div className="my-4">
+            <div className="my-2">
               <Trans
-                id="WW8EoW"
-                /* Here is your <0>License Key</0>: */ components={{
+                id="Here is your <0>License Key</0>:"
+                components={{
                   0: <b />,
                 }}
               />
-            </Stack>
+            </div>
             <PaddleThankYouCopyLicenseKeyButton
               onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
             >
               {responseData?.licenseKey}
             </PaddleThankYouCopyLicenseKeyButton>
-          </Stack>
+          </div>
         ) : (
-          <Stack textAlign="center">
+          <div className="text-center">
             <UnderlineButton
               data-element-id="paddle-thank-you-view-license-key-button"
               onClick={() => setIsLicenseKeyShown(true)}
             >
-              <Trans id="P9hq9D" /* View license key */ />
+              <Trans id="View license key" />
             </UnderlineButton>
-          </Stack>
+          </div>
         )}
-        <Stack mt="4" textAlign="center">
+        <div className="mt-4 text-center">
           <ActionButton
             data-element-id="paddle-thank-you-continue-button"
             onClick={() => {
@@ -99,42 +101,42 @@ function PurchaseActivationStatus({
               onActivated();
             }}
             type="submit"
-            gap="2"
+            className="gap-2"
           >
             <span>→</span>
             <span>
-              <Trans id="c3b0B0" /* Get Started */ />
+              <Trans id="Get Started" />
             </span>
           </ActionButton>
-        </Stack>
+        </div>
       </div>
     );
   if (isLicenseNotFound) return <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />;
   if (errorMessage)
     return (
-      <Box role="alert" textAlign="center" tone="error">
+      <div role="alert" className="text-center text-red-500">
         {errorMessage}
-      </Box>
+      </div>
     );
   if (isLoading || !responseData) return null;
   return (
     <div>
-      <Stack my="4">
-        <Stack my="2">
+      <div className="my-4">
+        <div className="my-2">
           <Trans
-            id="WW8EoW"
-            /* Here is your <0>License Key</0>: */ components={{
+            id="Here is your <0>License Key</0>:"
+            components={{
               0: <b />,
             }}
           />
-        </Stack>
+        </div>
         <PaddleThankYouCopyLicenseKeyButton
           onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
         >
           {responseData?.licenseKey}
         </PaddleThankYouCopyLicenseKeyButton>
-      </Stack>
-      <Stack mt="4" textAlign="center">
+      </div>
+      <div className="mt-4 text-center">
         <ActionButton
           data-element-id="paddle-thank-you-continue-button"
           onClick={() => {
@@ -142,14 +144,14 @@ function PurchaseActivationStatus({
             onActivated();
           }}
           type="submit"
-          gap="2"
+          className="gap-2"
         >
           <span>→</span>
           <span>
-            <Trans id="xGVfLh" /* Continue */ />
+            <Trans id="Continue" />
           </span>
         </ActionButton>
-      </Stack>
+      </div>
     </div>
   );
 }
@@ -245,12 +247,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }: Purchase
     if (await verifyLicenseKey(licenseKey)) {
       setIsLicenseActivated(true);
       setShowConfetti(true);
-    } else
-      setErrorMessage(
-        CoreI18n._({
-          id: "lYgpBY" /* Sorry, that license key is invalid. */,
-        }),
-      );
+    } else setErrorMessage(CoreI18n._("Sorry, that license key is invalid."));
   };
   useEffect(() => {
     if (responseData) {
@@ -268,40 +265,37 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }: Purchase
       setOpen={() => {}}
       showCloseButton={false}
     >
-      <DialogHeading weight="bold" position="relative">
-        <Trans id="V5NyVB" /* Thank you for your purchase! 🎉 */ />
-      </DialogHeading>
-      <Stack my="2">
+      <h2 className="text-center text-xl font-bold relative">
+        <Trans id="Thank you for your purchase! 🎉" />
+      </h2>
+      <div className="my-2">
         {isLicenseNotFound ? null : (
-          <Stack my="2" textAlign="center">
+          <div className="my-2 text-center">
             <Trans
-              id="-PVlCU"
-              /* The <0>License Key</0> and a <1>Receipt</1> has been sent to your email. */ components={{
+              id="The <0>License Key</0> and a <1>Receipt</1> has been sent to your email."
+              components={{
                 0: <b />,
                 1: <b />,
               }}
             />
-          </Stack>
+          </div>
         )}
-        <CenteredActions gap="2">
+        <div className="text-center flex items-center justify-center gap-2">
           {isLoading ? (
-            <LoadingSection
+            <div
+              className="flex items-center justify-center h-16"
               role="status"
-              aria-label={CoreI18n._({
-                id: "yQE2r9" /* Loading */,
-              })}
+              aria-label={CoreI18n._("Loading")}
             >
               <LoadingSpinner />
-            </LoadingSection>
+            </div>
           ) : responseData?.email ? (
             <PurchaseConfirmationColumn>
-              <Stack weight="medium" textSize="lg">
-                {responseData?.email}
-              </Stack>
+              <div className="font-medium text-lg">{responseData?.email}</div>
             </PurchaseConfirmationColumn>
           ) : null}
-        </CenteredActions>
-      </Stack>
+        </div>
+      </div>
       <PurchaseActivationStatus
         isLicenseActivated={isLicenseActivated}
         isOpen={isOpen}
@@ -316,5 +310,14 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }: Purchase
         isLoading={isLoading}
       />
     </AppDialog>
+  );
+}
+
+function PurchaseConfirmationColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col items-center justify-center gap-2 w-full p-2 rounded-md bg-gray-200 dark:bg-gray-700"
+      {...props}
+    />
   );
 }

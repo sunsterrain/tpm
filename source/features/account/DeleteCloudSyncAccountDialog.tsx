@@ -9,84 +9,34 @@ import Cookies from "js-cookie";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
-import { useEffect, useMemo, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
+
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { DialogFooterButton } from "../../shared/ui/buttons/DialogFooterButton.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Field } from "../../shared/ui/Field.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { FieldProps } from "../../shared/ui/Field.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
+
+import { Field, type FieldProps } from "../../shared/ui/Field.tsx";
+
 import type { CloudUser } from "../../shared/types";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
-
-function DeleteAccountWarningBadge(props: StackProps) {
-  return (
-    <CenteredActions
-      mx="auto"
-      className="h-16 w-16"
-      shrinkNone
-      rounded="full"
-      extraClassName="bg-red-100"
-      {...props}
-    />
-  );
-}
-
-function DeleteCloudSyncAccountDialogHeading(props: ComponentProps<typeof DialogHeading>) {
-  return (
-    <DialogHeading
-      mt="3"
-      mb="6"
-      scale="lg"
-      weight="bold"
-      className="leading-6 text-red-600"
-      {...props}
-    />
-  );
-}
 
 function DeleteCloudSyncAccountConfirmInput(props: FieldProps) {
   return (
     <Field
       variant="ringed"
       layout="borderless"
-      rounded="md"
-      fullWidth
-      fixedSize
-      leading="sm6"
-      lifted
-      scaleSm="sm"
-      className="max-w-[400px] mx-auto relative placeholder:text-gray-400 focus:ring-inset sm:py-1.5 min-h-[36px] max-h-[500px] dark:bg-zinc-600 dark:ring-gray-500 dark:focus:ring-blue-500"
+      className="rounded-md w-full resize-none sm:leading-6 shadow-sm sm:text-sm max-w-[400px] mx-auto relative placeholder:text-gray-400 focus:ring-inset sm:py-1.5 min-h-[36px] max-h-[500px] dark:bg-zinc-600 dark:ring-gray-500 dark:focus:ring-blue-500"
       {...props}
     />
   );
-}
-
-function DeleteColumn(props: StackProps) {
-  return <Column align="center" justify="center" gap="2" textAlign="center" mt="8" {...props} />;
 }
 
 function DeleteCloudSyncAccountConfirmButton(props: ButtonProps) {
   return (
     <Button
       variant="danger"
-      rounded="md"
-      weight="medium"
-      layout="inlineCenter"
-      focusRing
-      transition="colors"
-      scale="sm"
-      padding="md"
-      wrap="nowrap"
-      disabledCursor
-      spaceX="2"
+      className="rounded-md font-medium inline-flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors text-sm px-4 py-2 whitespace-nowrap disabled:cursor-default space-x-2"
       {...props}
     />
   );
@@ -133,11 +83,7 @@ export function DeleteCloudSyncAccountDialog({
       }
       Cookies.remove("typingmindcloud_token");
       window.dispatchEvent(new Event("typingmindcloud_token_changed"));
-      toast.success(
-        CoreI18n._({
-          id: "P5e3Xu" /* Cloud Sync account deleted. */,
-        }),
-      );
+      toast.success(CoreI18n._("Cloud Sync account deleted."));
       setIsDeleting(false);
       setOpen(false);
     } catch (error) {
@@ -155,30 +101,28 @@ export function DeleteCloudSyncAccountDialog({
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <DeleteAccountWarningBadge>
+      <div className="text-center flex items-center justify-center mx-auto h-16 w-16 flex-shrink-0 rounded-full bg-red-100">
         <ExclamationTriangleIcon aria-hidden="true" className="h-8 w-8 text-red-600" />
-      </DeleteAccountWarningBadge>
-      <DeleteCloudSyncAccountDialogHeading>
-        <Trans id="jNPtQ7" /* Delete Cloud Sync account */ />
-      </DeleteCloudSyncAccountDialogHeading>
-      <Stack space="3" textSize="base" textAlign="center">
+      </div>
+      <h2 className="text-center text-lg font-bold mt-3 mb-6 leading-6 text-red-600">
+        <Trans id="Delete Cloud Sync account" />
+      </h2>
+      <div className="space-y-3 text-base text-center">
+        <p>
+          <Trans id="This permanently deletes your Cloud Sync account and signs you out from Cloud Sync on this device." />
+        </p>
+        <p className="font-bold">
+          <Trans id="Your synced cloud data will no longer be accessible." />
+        </p>
+        <p>
+          <Trans id="This action cannot be undone." />
+        </p>
+      </div>
+      <div className="mt-6 space-y-2 text-center">
         <p>
           <Trans
-            id="ac6fgS" /* This permanently deletes your Cloud Sync account and signs you out from Cloud Sync on this... */
-          />
-        </p>
-        <Paragraph weight="bold">
-          <Trans id="_3UNhI" /* Your synced cloud data will no longer be accessible. */ />
-        </Paragraph>
-        <p>
-          <Trans id="2xOCJW" /* This action cannot be undone. */ />
-        </p>
-      </Stack>
-      <Stack mt="6" space="2" textAlign="center">
-        <p>
-          <Trans
-            id="uFBYYg"
-            /* Type "{confirmationValue}" to confirm: */ values={{
+            id={'Type "{confirmationValue}" to confirm:'}
+            values={{
               confirmationValue,
             }}
           />
@@ -192,14 +136,11 @@ export function DeleteCloudSyncAccountDialog({
             setTypedConfirmation(event.target.value);
           }}
         />
-      </Stack>
+      </div>
       {errorMessage ? (
-        <ErrorMessage my="6" layout="center">
-          {" "}
-          {errorMessage}
-        </ErrorMessage>
+        <ErrorMessage className="my-6 text-center"> {errorMessage}</ErrorMessage>
       ) : null}
-      <DeleteColumn>
+      <div className="flex flex-col items-center justify-center gap-2 text-center mt-8">
         <DeleteCloudSyncAccountConfirmButton
           data-element-id="delete-cloud-sync-account-confirm-button"
           onClick={deleteAccount}
@@ -209,12 +150,12 @@ export function DeleteCloudSyncAccountDialog({
             <>
               <LoadingSpinner />
               <span>
-                <Trans id="cnGeoo" /* Delete */ />
+                <Trans id="Delete" />
               </span>
             </>
           ) : (
             <span>
-              <Trans id="GBtlRy" /* Yes, delete account */ />
+              <Trans id="Yes, delete account" />
             </span>
           )}
         </DeleteCloudSyncAccountConfirmButton>
@@ -222,11 +163,11 @@ export function DeleteCloudSyncAccountDialog({
           data-element-id="delete-cloud-sync-account-cancel-button"
           onClick={() => setOpen(false)}
           disabled={isDeleting}
-          mutedText="white"
+          className="disabled:text-white"
         >
-          <Trans id="dEgA5A" /* Cancel */ />
+          <Trans id="Cancel" />
         </DialogFooterButton>
-      </DeleteColumn>
+      </div>
     </AppDialog>
   );
 }

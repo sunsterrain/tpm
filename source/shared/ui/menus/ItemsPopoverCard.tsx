@@ -1,8 +1,12 @@
-import { PopoverCard } from "../PopoverCard.tsx";
-import type { PopoverCardProps } from "../PopoverCard.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { PopoverCard, type PopoverCardProps } from "../PopoverCard.tsx";
 
 export function ItemsPopoverCard(props: PopoverCardProps) {
   return (
-    <PopoverCard surface="popup" rounded="xl" padding="2" layer="60" textSize="sm" {...props} />
+    <PopoverCard
+      surface="popup"
+      {...props}
+      className={joinClassNames("rounded-xl p-2 z-[60] text-sm", props.className)}
+    />
   );
 }

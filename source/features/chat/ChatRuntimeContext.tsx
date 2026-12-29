@@ -1,5 +1,4 @@
-import { createContext, useContext } from "react";
-import type { ReactNode, RefObject } from "react";
+import { createContext, useContext, type ReactNode, type RefObject } from "react";
 import type { chatStorage } from "../../services/storage/ChatStorage.ts";
 import type { HostConfig, LicensePayload } from "../../shared/types";
 
@@ -28,5 +27,4 @@ export function ChatRuntimeContextProvider({
   );
 }
 
-export const useChatRuntimeContext = () =>
-  (useContext(ChatRuntimeContext) || {}) as ChatRuntime;
+export const useChatRuntimeContext = () => (useContext(ChatRuntimeContext) || {}) as ChatRuntime;

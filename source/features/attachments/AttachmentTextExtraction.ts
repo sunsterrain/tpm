@@ -1,12 +1,10 @@
-import type { CacheController } from "../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../chat/generation/generatorTypes.ts";
-import type { Attachment } from "../../shared/types";
+import type { CacheController, BlobStorageController } from "../chat/generation/generatorTypes.ts";
+import type { Attachment, AttachmentMetadata } from "../../shared/types";
 import { fetchResourceBlob, fetchPresignedText } from "./PresignedResourceFetch.ts";
 import { extractPdfText } from "./extractPdfText.ts";
 import { dataUrlToFile, readFileContent } from "./AttachmentContentBuilders.ts";
 import { DOCUMENT_FILE_FORMAT, getFileFormat } from "./FileFormatAndMimeUtilities.ts";
 import { extractTextRange } from "./TextRangeExtractor.ts";
-import type { AttachmentMetadata } from "../../shared/types";
 
 const TEXT_DOCUMENT_FORMATS = new Set([
   DOCUMENT_FILE_FORMAT.PPTX,

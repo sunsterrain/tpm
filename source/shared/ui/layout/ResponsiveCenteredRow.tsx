@@ -1,6 +1,10 @@
-import { Column } from "../Column.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ResponsiveCenteredRow(props: StackProps) {
-  return <Column responsiveRow align="center" justify="center" gap="2" {...props} />;
+export function ResponsiveCenteredRow({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex flex-col sm:flex-row items-center justify-center gap-2 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

@@ -1,28 +1,25 @@
-import type { TextProps } from "../../../shared/ui/Text.tsx";
-import { MultiResponseSelectModeButton } from "./MultiResponseGroupElements.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+import { Button } from "../../../shared/ui/Button.tsx";
+
 import { Trans } from "@lingui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { ResponseIconBadge } from "../ui/ResponseIconBadge.tsx";
+
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.tsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.tsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.tsx";
 import type { Message, ModelBranch } from "../../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 function ResponsePickerIcon({
   primary,
   ...props
-}: Omit<TextProps, "primary"> & { primary: boolean }) {
+}: Omit<ComponentProps<"span">, "primary"> & { primary: boolean }) {
   return (
-    <Text
-      position="relative"
-      ms="-2"
-      className={
+    <span
+      className={`relative -ms-2 ${
         primary
           ? "outline outline-1 outline-green-500 rounded-full border border-white dark:border-gray-600"
           : ""
-      }
+      }`}
       {...props}
     />
   );
@@ -52,7 +49,8 @@ export function ResponsePicker({
   modelInfoByResponse,
 }: ResponsePickerProps) {
   return (
-    <MultiResponseSelectModeButton
+    <Button
+      className="inline-flex items-center justify-center gap-2 text-sm text-gray-500 font-medium hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"
       data-element-id="multi-response-select-mode-button"
       type="button"
       aria-expanded={showsAllResponses}
@@ -78,19 +76,19 @@ export function ResponsePicker({
     >
       {showsAllResponses ? (
         <span>
-          <Trans id="4naYOx" /* Multi-model response */ />
+          <Trans id="Multi-model response" />
         </span>
       ) : (
-        <Text layout="rowStart" ms="2">
+        <span className="flex items-center justify-start ms-2">
           {responses.map((response) => (
             <ResponsePickerIcon
               primary={response.id === message.primaryResponseID}
               key={response.id}
             >
               {response.combined ? (
-                <ResponseIconBadge box="4">
-                  <ArrowRightFromFrameIcon size="3" />
-                </ResponseIconBadge>
+                <span className="flex items-center bg-gray-200 dark:bg-gray-700 h-4 w-4 rounded-full relative justify-center">
+                  <ArrowRightFromFrameIcon className="w-3 h-3" />
+                </span>
               ) : (
                 <ModelAndProviderIcons
                   model={response.model}
@@ -100,9 +98,13 @@ export function ResponsePicker({
               )}
             </ResponsePickerIcon>
           ))}
-        </Text>
+        </span>
       )}
-      {showsAllResponses ? <ChevronDownIcon size="4" /> : <ChevronRightIcon size="4" />}
-    </MultiResponseSelectModeButton>
+      {showsAllResponses ? (
+        <ChevronDownIcon className="w-4 h-4" />
+      ) : (
+        <ChevronRightIcon className="w-4 h-4" />
+      )}
+    </Button>
   );
 }

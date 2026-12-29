@@ -2,19 +2,17 @@ import type { Translate } from "../../../shared/types";
 import { Field } from "../../../shared/ui/Field.tsx";
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.tsx";
 import { Trans } from "@lingui/react";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface GatewayOptionsFieldProps {
   usesTypingMindProxy: boolean;
   setUsesTypingMindProxy: Dispatch<SetStateAction<boolean>>;
-  _: Translate;
+  translate: Translate;
   proxyExpiryHours: number | null;
   setProxyExpiryHours: Dispatch<SetStateAction<number | null>>;
   locked: boolean;
@@ -23,7 +21,7 @@ interface GatewayOptionsFieldProps {
 export function GatewayOptionsField({
   usesTypingMindProxy,
   setUsesTypingMindProxy,
-  _,
+  translate,
   proxyExpiryHours,
   setProxyExpiryHours,
   locked,
@@ -31,58 +29,37 @@ export function GatewayOptionsField({
   return (
     <section>
       <ModelSectionHeading>
-        <Trans id="JXMFn1" /* TypingMind AI Gateway Options */ />
+        <Trans id="TypingMind AI Gateway Options" />
       </ModelSectionHeading>
-      <Paragraph mt="0.5" scale="xs" tone="soft">
-        <Trans
-          id="4iAz2V" /* Route requests through TypingMind's server to bypass browser CORS restrictions. */
-        />
-      </Paragraph>
-      <Stack mt="3" space="3">
+      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+        <Trans id="Route requests through TypingMind's server to bypass browser CORS restrictions." />
+      </p>
+      <div className="mt-3 space-y-3">
         <LabeledToggleSwitch
           data-element-id="custom-model-proxy-checkbox"
           enabled={usesTypingMindProxy}
           setEnabled={setUsesTypingMindProxy}
-          label={_({
-            id: "7aE5UL" /* Route requests via TypingMind Cloud */,
-          })}
+          label={translate("Route requests via TypingMind Cloud")}
         />
         {usesTypingMindProxy ? (
-          <Box space="2" ps="1" ms="12">
+          <div className="space-y-2 ps-1 ms-12">
             <ModelFieldLabel>
-              <Trans id="1x1o1C" /* TypingMind AI Gateway Expiration */ />
+              <Trans id="TypingMind AI Gateway Expiration" />
             </ModelFieldLabel>
-            <Row gap="2" wrapItems>
+            <div className="flex items-center gap-2 flex-wrap">
               <Field
                 as="select"
                 data-element-id="custom-model-proxy-expiration-select"
                 variant="inset"
-                rounded="xl"
-                padding="x4"
-                fullWidth
-                text="sm"
-                borderless
-                h="11"
-                focusRing="2"
-                disabledCursor="default"
-                placeholderOpacity="50"
-                className="!w-auto !pe-8"
+                className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50 !w-auto !pe-8"
                 value={proxyExpiryHours === null ? "never" : "custom"}
                 onChange={(event) =>
                   setProxyExpiryHours(event.target.value === "never" ? null : 24)
                 }
                 disabled={locked}
               >
-                <option value="never">
-                  {_({
-                    id: "O1Aswy" /* Never expires */,
-                  })}
-                </option>
-                <option value="custom">
-                  {_({
-                    id: "80MShm" /* Custom duration */,
-                  })}
-                </option>
+                <option value="never">{translate("Never expires")}</option>
+                <option value="custom">{translate("Custom duration")}</option>
               </Field>
               {proxyExpiryHours !== null ? (
                 <>
@@ -92,16 +69,7 @@ export function GatewayOptionsField({
                     min="1"
                     max="720"
                     variant="inset"
-                    rounded="xl"
-                    padding="x4"
-                    fullWidth
-                    text="sm"
-                    borderless
-                    h="11"
-                    focusRing="2"
-                    disabledCursor="default"
-                    placeholderOpacity="50"
-                    className="!w-24"
+                    className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50 !w-24"
                     value={proxyExpiryHours}
                     onChange={(event) =>
                       setProxyExpiryHours(
@@ -110,26 +78,22 @@ export function GatewayOptionsField({
                     }
                     disabled={locked}
                   />
-                  <Text scale="sm" tone="body">
-                    <Trans id="Wdy_AY" /* hours */ />
-                  </Text>
+                  <span className="text-sm text-slate-600 dark:text-slate-400">
+                    <Trans id="hours" />
+                  </span>
                 </>
               ) : null}
-            </Row>
-            <Paragraph scale="xs" tone="soft">
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {proxyExpiryHours !== null ? (
-                <Trans
-                  id="YRSh_F" /* TypingMind AI Gateway will be automatically disabled after this time (1-720 hours). */
-                />
+                <Trans id="TypingMind AI Gateway will be automatically disabled after this time (1-720 hours)." />
               ) : (
-                <Trans
-                  id="XwEYI2" /* TypingMind AI Gateway will stay enabled until you manually disable it. */
-                />
+                <Trans id="TypingMind AI Gateway will stay enabled until you manually disable it." />
               )}
-            </Paragraph>
-          </Box>
+            </p>
+          </div>
         ) : null}
-      </Stack>
+      </div>
     </section>
   );
 }

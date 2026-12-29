@@ -39,11 +39,7 @@ export function ChatWorkspace({ fatalError = false }: { fatalError?: boolean }) 
   } = workspace;
   if (fatalError) return <ReloadAfterDelay />;
   if (hostConfig.externalAuthError) {
-    const type =
-      hostConfig.externalAuthConfig?.type ||
-      i18n._({
-        id: "rtir7c" /* unknown */,
-      });
+    const type = hostConfig.externalAuthConfig?.type || i18n._("unknown");
     return <WorkspaceLoginError hostConfig={hostConfig} type={type} />;
   }
   if (areThirdPartyCookiesBlocked) return <ThirdPartyCookiesNotice />;
@@ -71,12 +67,12 @@ export function ChatWorkspace({ fatalError = false }: { fatalError?: boolean }) 
         data-element-id="nav-buy-button"
         type="button"
         id="nav-buy-button"
-        hidden
+        className="hidden"
         onClick={() => {
           setOpenBuy(true);
         }}
       >
-        <Trans id="nUFPp3" /* Buy A License */ />
+        <Trans id="Buy A License" />
       </Button>
       <WorkspaceDialogList workspace={workspace} />
 

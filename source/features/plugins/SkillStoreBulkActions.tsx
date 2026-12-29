@@ -1,6 +1,5 @@
-import { Row } from "../../shared/ui/Row.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { Trans, useLingui } from "@lingui/react";
@@ -30,7 +29,7 @@ export function SkillStoreBulkActions({
 }: SkillStoreBulkActionsProps) {
   const { _: translate } = useLingui();
   return (
-    <Row gap="8">
+    <div className="flex items-center gap-8">
       <LabeledCheckbox
         data-element-id="skills-store-select-all-checkbox"
         checked={selectedUUIDs.length === visibleSkills.length}
@@ -41,12 +40,10 @@ export function SkillStoreBulkActions({
             setSelectedUUIDs(visibleSkills.map((skill) => skill.uuid));
           }
         }}
-        label={translate({
-          id: "wgNoIs" /* Select all */,
-        })}
+        label={translate("Select all")}
         disabled={isDisabled}
       />
-      <CenteredRow gap="2" nowrap>
+      <div className="flex items-center justify-center gap-2 whitespace-nowrap">
         <ThemedButton
           icon={isDisabled ? <LoadingSpinner className="text-white" /> : null}
           data-element-id="skills-store-install-selected-button"
@@ -62,7 +59,7 @@ export function SkillStoreBulkActions({
         >
           {isDisabled ? null : (
             <>
-              <Trans id="TKQ7K-" /* Install */ />
+              <Trans id="Install" />
               {" ("}
               {selectedUUIDs.length})
             </>
@@ -79,10 +76,10 @@ export function SkillStoreBulkActions({
           disabled={isDisabled}
         >
           <span>
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </span>
         </ThemedButton>
-      </CenteredRow>
-    </Row>
+      </div>
+    </div>
   );
 }

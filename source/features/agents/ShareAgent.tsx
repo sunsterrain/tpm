@@ -1,7 +1,7 @@
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { getResponseError } from "../../services/api/responseError.ts";
 import { ShareAgentOptions } from "./ShareAgentOptions.tsx";
-import { useState } from "react";
+import { useState, type MouseEventHandler } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 
 import { PublicShareLinkPanel } from "../chat/sharing/PublicShareLinkPanel.tsx";
@@ -13,12 +13,8 @@ import { useAvailablePlugins } from "./SkillArchiveUtilities.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
 import { BoldCenteredError } from "../../shared/ui/layout/BoldCenteredError.tsx";
 import type { Agent } from "../../shared/types";
-import type { MouseEventHandler } from "react";
 
 interface ShareAgentProps {
   character: Agent;
@@ -93,18 +89,18 @@ export function ShareAgent({
   };
   return (
     <div>
-      <DialogHeading>
+      <h2 className="text-center text-xl font-semibold">
         <Trans
-          id="h-U8sH"
-          /* Share Agent: {0} */ values={{
+          id="Share Agent: {0}"
+          values={{
             0: character?.title,
           }}
         />
-      </DialogHeading>
+      </h2>
       {isSharingNotAllowed ? (
-        <Stack mt="2">
+        <div className="mt-2">
           <FeatureUpgradeNotice />
-        </Stack>
+        </div>
       ) : null}
       {link ? (
         <PublicShareLinkPanel

@@ -2,7 +2,7 @@ import type { Plugin } from "../../shared/types";
 import { PluginImportConfirmation } from "./PluginImportConfirmation.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { useRouter } from "next/router";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
@@ -11,14 +11,12 @@ import Cookies from "js-cookie";
 import { useInstalledPlugins } from "./useInstalledPlugins.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
 import { ImportErrorHeading } from "../../shared/ui/text/ImportErrorHeading.tsx";
 import { ImportLoadingHeading } from "../../shared/ui/text/ImportLoadingHeading.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 const unableToImportPluginMessage = {
-  id: "2sahWU" /* Unable to import plugin. Please try again. */,
+  id: "Unable to import plugin. Please try again.",
 };
 
 interface PluginImportDialogProps {
@@ -128,12 +126,12 @@ export function PluginImportDialog({
       open={open}
       setOpen={setOpen}
     >
-      <Stack padding="4">
+      <div className="p-4">
         {isImporting ? (
           <ImportLoadingHeading>
             <LoadingSpinner />
             <span>
-              <Trans id="r53GSi" /* Loading Plugin... */ />
+              <Trans id="Loading Plugin..." />
             </span>
           </ImportLoadingHeading>
         ) : null}
@@ -150,7 +148,7 @@ export function PluginImportDialog({
             isDisabled={isImporting}
           />
         ) : null}
-      </Stack>
+      </div>
     </AppDialog>
   );
 }

@@ -3,6 +3,10 @@ import type { ComponentProps } from "react";
 
 export function SettingsSmallButton(props: ComponentProps<typeof ActionButton>) {
   return (
-    <ActionButton transition="colors" padding="mini" disabledCursor className="mt-3" {...props} />
+    <ActionButton
+      className="transition-colors disabled:cursor-default mt-3"
+      padding="mini"
+      {...props}
+    />
   );
 }

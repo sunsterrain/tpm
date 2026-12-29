@@ -1,6 +1,5 @@
-import { Row } from "../Row.tsx";
 import type { ComponentProps } from "react";
 
-export function AttachmentChipRow(props: ComponentProps<typeof Row>) {
-  return <Row justify="start" gap="2" wrapItems mt="2" {...props} />;
+export function AttachmentChipRow(props: ComponentProps<"div">) {
+  return <div className="flex items-center justify-start gap-2 flex-wrap mt-2" {...props} />;
 }

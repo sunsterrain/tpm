@@ -1,20 +1,25 @@
-import type { AssignedLimit } from "../../../shared/types";
-import type { Model, Translate } from "../../../shared/types";
+import type {
+  AssignedLimit,
+  Model,
+  Translate,
+  ContentPart,
+  DynamicContextEndpoint,
+  Message,
+} from "../../../shared/types";
 import { prepareTrainingFiles } from "./prepareTrainingFiles.ts";
 import { saveAgent } from "./saveAgent.ts";
 import { emptyAgentDefaults } from "../agentsPageHelpers.ts";
 import { generateAgentFields } from "./generateAgentFields.ts";
-import { useEffect } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.ts";
-import { isDeepEqual } from "../../../shared/utils/data.ts";
 import { createAgentSaver } from "./createAgentSaver.ts";
 import { AgentAutoFillPanel } from "./AgentAutoFillPanel.tsx";
-import type { ContentPart, DynamicContextEndpoint, Message } from "../../../shared/types";
 import type { I18n } from "@lingui/core";
-import type { Dispatch, SetStateAction } from "react";
+import lodash from "lodash";
+import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls.ts";
 
 interface UseAgentEditorActionsOptions {
-  _: Translate;
+  translate: Translate;
   allowSelectModelAutoFill: boolean;
   availableModels: Model[];
   getAgentData: () => Record<string, any>;
@@ -64,7 +69,7 @@ interface UseAgentEditorActionsOptions {
 }
 
 export function useAgentEditorActions({
-  _,
+  translate,
   allowSelectModelAutoFill,
   availableModels,
   getAgentData,
@@ -104,22 +109,13 @@ export function useAgentEditorActions({
 }: UseAgentEditorActionsOptions) {
   const getTrainingFiles = () =>
     prepareTrainingFiles({
-      _,
+      translate,
       getAgentData,
     });
-  const releaseBlobURLs = (items: ContentPart[]) => {
-    items.forEach((item) => {
-      const blobURL = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
-      if (blobURL?.startsWith("blob:")) {
-        URL.revokeObjectURL(blobURL);
-      }
-    });
-  };
   const handleSaveAgent = () =>
     saveAgent({
-      _,
+      translate,
       getTrainingFiles,
-      releaseBlobURLs,
       dynamicContextEndpoints,
       i18n,
       limits,
@@ -139,14 +135,13 @@ export function useAgentEditorActions({
   const saveEditedAgent = createAgentSaver({
     agentTitle,
     instruction,
-    _,
+    translate,
     limits,
     avatarURL,
     dynamicContextEndpoints,
     getTrainingFiles,
     onUpdate,
     character,
-    releaseBlobURLs,
     onCancel,
     i18n,
   });
@@ -175,7 +170,7 @@ export function useAgentEditorActions({
   const getAgentFields = (fieldName: string) =>
     generateAgentFields(
       {
-        _,
+        translate,
         getSimpleCompletion,
         i18n,
         availableModels,
@@ -210,19 +205,12 @@ export function useAgentEditorActions({
         ) &&
         (typeof savedCharacter[item] != "object" ||
           typeof agentData[item] != "object" ||
-          !isDeepEqual(savedCharacter[item], agentData[item])),
+          !lodash.isEqual(savedCharacter[item], agentData[item])),
     );
   };
   const closeIfConfirmed = () => {
-    if (
-      !hasUnsavedChanges() ||
-      confirm(
-        _({
-          id: "yxWgYu" /* You will lose all changes, are you sure? */,
-        }),
-      )
-    ) {
-      releaseBlobURLs(trainingFiles);
+    if (!hasUnsavedChanges() || confirm(translate("You will lose all changes, are you sure?"))) {
+      revokeBlobUrls(trainingFiles);
       onCancel();
     }
   };
@@ -260,7 +248,6 @@ export function useAgentEditorActions({
   );
   return {
     amount: halfContextLength,
-    releaseBlobURLs,
     handleSaveAgent,
     handleUpdate: saveEditedAgent,
     closeIfConfirmed,

@@ -3,11 +3,11 @@ import type { Message } from "../../../../shared/types";
 import { READ_KB_DOCUMENT_PLUGIN } from "../../../../shared/constants/ApplicationConstants.ts";
 
 export async function knowledgeBaseChunksContentHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { callID, params }: { callID: string; params: string },
 ) {
   const returnToolError = (message?: string) =>
-    this._toolErrorMessage({
+    generator._toolErrorMessage({
       name: READ_KB_DOCUMENT_PLUGIN.id,
       callID,
       message:
@@ -17,12 +17,12 @@ export async function knowledgeBaseChunksContentHandler(
   try {
     const parsed = JSON.parse(params);
     const { documentID, chunkIndex, chunkCount } = parsed;
-    const knowledgeBaseChunksContent = await this.getKnowledgeBaseChunksContent!({
+    const knowledgeBaseChunksContent = await generator.getKnowledgeBaseChunksContent!({
       documentID,
       chunkIndex,
       chunkCount,
     });
-    return this._toolMessage({
+    return generator._toolMessage({
       name: READ_KB_DOCUMENT_PLUGIN.id,
       callID,
       content: knowledgeBaseChunksContent,

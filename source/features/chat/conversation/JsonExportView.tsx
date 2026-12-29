@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { CopyAndDownloadButtons } from "../../../shared/ui/CopyAndDownloadButtons.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { Highlight } from "./Highlight.tsx";
 import type { ReactNode } from "react";
 
@@ -15,15 +15,13 @@ interface JsonExportViewProps {
 export function JsonExportView({ title, elementIdPrefix, getText, fileName }: JsonExportViewProps) {
   return (
     <div>
-      <Stack textAlign="center" weight="semibold" my="5">
-        {title}
-      </Stack>
+      <div className="text-center font-semibold my-5">{title}</div>
       <CopyAndDownloadButtons
         elementIdPrefix={elementIdPrefix}
         getText={getText}
         mimeType="application/json"
         fileName={fileName}
-        downloadLabel={<Trans id="egdeNe" /* Download .json */ />}
+        downloadLabel={<Trans id="Download .json" />}
       />
       <Highlight language="json">{getText()}</Highlight>
     </div>

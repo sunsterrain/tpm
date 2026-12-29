@@ -1,4 +1,3 @@
-import { Column } from "../../../shared/ui/Column.tsx";
 import { Trans } from "@lingui/react";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import { StartBorderedBlock } from "../../../shared/ui/common/StartBorderedBlock.tsx";
@@ -10,7 +9,7 @@ import type { ModelParameters, Translate } from "../../../shared/types";
 import type { Dispatch, ReactElement, ReactNode, SetStateAction } from "react";
 
 interface AgentEditorStackProps {
-  _: Translate;
+  translate: Translate;
   allowSettingModelParameters: boolean;
   renderBadgeLabel: (label: string | number | null) => ReactNode;
   agentEditorRenderers: (
@@ -30,7 +29,7 @@ interface AgentEditorStackProps {
 }
 
 export function AgentEditorStack({
-  _,
+  translate,
   allowSettingModelParameters,
   renderBadgeLabel,
   agentEditorRenderers,
@@ -45,19 +44,13 @@ export function AgentEditorStack({
   defaultModel,
 }: AgentEditorStackProps) {
   return (
-    <Column gap="1">
+    <div className="flex flex-col gap-1">
       <FormGroupCaption>
-        <Trans id="MjtRXA" /* Base model */ />
+        <Trans id="Base model" />
       </FormGroupCaption>
       {agentEditorRenderers({
         sectionCode: "model-parameters",
-        title: allowSettingModelParameters
-          ? _({
-              id: "2_J7Pw" /* Model & parameters */,
-            })
-          : _({
-              id: "scu3wk" /* Model */,
-            }),
+        title: allowSettingModelParameters ? translate("Model & parameters") : translate("Model"),
         indicator: () => {
           if (isEnforceDefaultModel)
             return renderBadgeLabel(
@@ -67,7 +60,7 @@ export function AgentEditorStack({
         children: (
           <>
             <AgentModelAssignment
-              _={_}
+              translate={translate}
               isEnforceDefaultModel={isEnforceDefaultModel}
               availableModels={availableModels}
               setIsEnforceDefaultModel={setIsEnforceDefaultModel}
@@ -76,14 +69,12 @@ export function AgentEditorStack({
               defaultModel={defaultModel}
             />
             {isEnforceDefaultModel && allowSettingModelParameters ? (
-              <Column gap="2">
+              <div className="flex flex-col gap-2">
                 <div>
                   <LabeledToggleSwitch
                     data-element-id="agents-editor-assign-model-params-checkbox"
                     className="text-gray-200"
-                    label={_({
-                      id: "Yokrq5" /* Assign custom model parameters for this AI agent */,
-                    })}
+                    label={translate("Assign custom model parameters for this AI agent")}
                     enabled={isEnforceModelParameters}
                     setEnabled={setIsEnforceModelParameters}
                   />
@@ -98,11 +89,11 @@ export function AgentEditorStack({
                     />
                   </StartBorderedBlock>
                 ) : null}
-              </Column>
+              </div>
             ) : null}
           </>
         ),
       })}
-    </Column>
+    </div>
   );
 }

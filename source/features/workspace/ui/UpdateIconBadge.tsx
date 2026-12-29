@@ -1,14 +1,9 @@
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function UpdateIconBadge(props: TextProps) {
+export function UpdateIconBadge(props: ComponentProps<"span">) {
   return (
-    <InlineRow
-      tone="soft"
-      rounded="full"
-      fill="slateGlassFaint"
-      box="10"
-      justify="center"
+    <span
+      className="flex items-center text-slate-500 dark:text-slate-400 rounded-full bg-slate-900/5 dark:bg-white/10 h-10 w-10 justify-center"
       {...props}
     />
   );

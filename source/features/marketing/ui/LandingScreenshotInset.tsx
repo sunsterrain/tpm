@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LandingScreenshotInset(props: StackProps) {
-  return <Stack position="relative" fullWidth fullHeight padding="2" {...props} />;
+export function LandingScreenshotInset(props: ComponentProps<"div">) {
+  return <div className="relative w-full h-full p-2" {...props} />;
 }

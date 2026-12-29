@@ -2,35 +2,26 @@ import { tooltip } from "./tooltip.ts";
 import { RawContentPreview } from "./RawContentPreview.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import ReactMarkdown from "react-markdown";
-import { useEffect, useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { joinClassNames } from "../utils/joinClassNames.ts";
 import { EyeFlatIcon, CopySolidIcon } from "../icons/libraryIcons.ts";
 import { CodeSlashIcon } from "../icons/CodeSlashIcon.tsx";
 import { MarkdownMathDetector } from "../utils/MarkdownMathDetector.ts";
-import { Stack } from "./Stack.tsx";
+
 import { CodeBlockButton } from "./buttons/CodeBlockButton.tsx";
 import { PreviewGlyph } from "./icons/PreviewGlyph.tsx";
-import { Column } from "./Column.tsx";
-import type { StackProps } from "./Stack.tsx";
-import type { ComponentProps, MouseEvent, ReactNode } from "react";
 
-function MathBlockColumn(props: StackProps) {
+function MathBlockToolbar(props: ComponentProps<"div">) {
   return (
-    <Column align="end" justify="end" gap="2" textAlign="center" mb="2" responsiveRow {...props} />
-  );
-}
-
-function MathBlockToolbar(props: StackProps) {
-  return (
-    <Stack
-      layout="inline"
-      gap="1"
-      padding="0.5"
-      rounded="md"
-      shadow="sm"
-      ms="auto"
-      isolate
-      className="bg-gray-200 dark:bg-gray-800"
+    <div
+      className="inline-flex gap-1 p-0.5 rounded-md shadow-sm ms-auto isolate bg-gray-200 dark:bg-gray-800"
       {...props}
     />
   );
@@ -59,7 +50,9 @@ function useMarkdownProps({ children, remarkPlugins, rehypePlugins }: UseMarkdow
         : mathPlugins || [
             MarkdownMathDetector,
             {
-              onMath: () => (result.containsMath = true),
+              onMath: () => {
+                result.containsMath = true;
+              },
             },
           ],
     );
@@ -105,7 +98,7 @@ interface MathRendererProps {
 }
 
 export const MathRenderer = (props: MathRendererProps) => {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const components = useMemo(
     () => ({
       code: ({
@@ -160,31 +153,29 @@ export const MathRenderer = (props: MathRendererProps) => {
     [contentHeight, children],
   );
   return showNavbar ? (
-    <Stack mt="4">
-      <MathBlockColumn>
+    <div className="mt-4">
+      <div className="flex flex-col items-end justify-end gap-2 text-center mb-2 sm:flex-row">
         {navbarItem}
         <MathBlockToolbar>
           <CodeBlockButton
             icon={<EyeFlatIcon className="w-4 h-4" />}
             data-element-id="code-block-preview-button"
             type="button"
-            fill={isRawShown ? "transparent" : undefined}
-            ringLine={isRawShown ? "transparent" : undefined}
+            className={`${isRawShown ? "bg-transparent" : ""} ${isRawShown ? "ring-transparent" : ""}`}
             variant={isRawShown ? undefined : "editor"}
             onClick={() => setIsRawShown(false)}
           >
-            <Trans id="rdUucN" /* Preview */ />
+            <Trans id="Preview" />
           </CodeBlockButton>
           <CodeBlockButton
             icon={<CodeSlashIcon className="w-4 h-4" />}
             data-element-id="code-block-source-button"
             type="button"
             variant={isRawShown ? "editor" : undefined}
-            fill={isRawShown ? undefined : "transparent"}
-            ringLine={isRawShown ? undefined : "transparent"}
+            className={`${isRawShown ? "" : "bg-transparent"} ${isRawShown ? "" : "ring-transparent"}`}
             onClick={() => setIsRawShown(true)}
           >
-            <Trans id="wdxz7K" /* Source */ />
+            <Trans id="Source" />
           </CodeBlockButton>
           <CodeBlockButton
             data-element-id="code-block-copy-button"
@@ -196,13 +187,13 @@ export const MathRenderer = (props: MathRendererProps) => {
               navigator.clipboard.writeText(children);
             }}
             {...tooltip(
-              _(
+              translate(
                 isCopied
                   ? {
-                      id: "PiH3UR" /* Copied! */,
+                      id: "Copied!",
                     }
                   : {
-                      id: "NmPNJJ" /* Copy code */,
+                      id: "Copy code",
                     },
               ),
               { place: "top" },
@@ -216,12 +207,7 @@ export const MathRenderer = (props: MathRendererProps) => {
               type="button"
               variant="editor"
               onClick={onPinArtifact}
-              {...tooltip(
-                _({
-                  id: "xgss0e" /* Show in artifacts panel */,
-                }),
-                { place: "top" },
-              )}
+              {...tooltip(translate("Show in artifacts panel"), { place: "top" })}
             >
               <PreviewGlyph />
             </CodeBlockButton>
@@ -232,19 +218,14 @@ export const MathRenderer = (props: MathRendererProps) => {
               type="button"
               variant="editor"
               onClick={onUnpinArtifacts}
-              {...tooltip(
-                _({
-                  id: "enkk1U" /* View inline in chat */,
-                }),
-                { place: "top" },
-              )}
+              {...tooltip(translate("View inline in chat"), { place: "top" })}
             >
               <PreviewGlyph />
             </CodeBlockButton>
           ) : null}
           {navbarTrailingActions}
         </MathBlockToolbar>
-      </MathBlockColumn>
+      </div>
       <div>
         {isRawShown ? (
           rawContentPreview
@@ -252,7 +233,7 @@ export const MathRenderer = (props: MathRendererProps) => {
           <div className={markdownClassName}>{renderedMarkdown}</div>
         )}
       </div>
-    </Stack>
+    </div>
   ) : (
     renderedMarkdown
   );

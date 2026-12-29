@@ -1,8 +1,10 @@
-import { SummaryLine } from "../../../shared/ui/SummaryLine.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function ThinkingSummary(props: TextProps) {
+export function ThinkingSummary({ className, ...props }: ComponentProps<"summary">) {
   return (
-    <SummaryLine layout="inlineRow" tone="captionGray" gap="1" italic cursor="pointer" {...props} />
+    <summary
+      className={`inline-flex items-center text-gray-500 gap-1 italic cursor-pointer ${className ?? ""}`}
+      {...props}
+    />
   );
 }

@@ -1,26 +1,12 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
+import { createIcon } from "./createIcon.tsx";
 import { StrokePath } from "../ui/StrokePath.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
-type SpeakerWavesIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
-  className?: string;
-  width?: string;
-  height?: string;
-};
-
-export function SpeakerWavesIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}: SpeakerWavesIconProps) {
-  return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
-      <g fill="currentColor">
-        <StrokePath d="M5,5.75H2.25c-.828,0-1.5,.672-1.5,1.5v3.5c0,.828,.672,1.5,1.5,1.5h2.75l5.48,3.508c.333,.213,.77-.026,.77-.421V2.664c0-.395-.437-.634-.77-.421l-5.48,3.508Z" />
-        <StrokePath d="M13.914,7.586c.781,.781,.781,2.047,0,2.828" />
-        <StrokePath d="M15.859,5.641c1.855,1.855,1.855,4.863,0,6.718" />
-      </g>
-    </SvgIcon>
-  );
-}
+export const SpeakerWavesIcon = createIcon(
+  "0 0 18 18",
+  <g fill="currentColor">
+    <StrokePath d="M5,5.75H2.25c-.828,0-1.5,.672-1.5,1.5v3.5c0,.828,.672,1.5,1.5,1.5h2.75l5.48,3.508c.333,.213,.77-.026,.77-.421V2.664c0-.395-.437-.634-.77-.421l-5.48,3.508Z" />
+    <StrokePath d="M13.914,7.586c.781,.781,.781,2.047,0,2.828" />
+    <StrokePath d="M15.859,5.641c1.855,1.855,1.855,4.863,0,6.718" />
+  </g>,
+  { width: "18px", height: "18px" },
+);

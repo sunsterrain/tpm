@@ -1,10 +1,9 @@
-import { Row } from "../../shared/ui/Row.tsx";
-import { AccountUserIcon, SettingsCloudAccountMenu } from "./CloudAccountSettingsElements.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Dropdown } from "../../shared/ui/Dropdown.tsx";
+import { type MenuTriggerProps, MenuTrigger } from "../../shared/ui/MenuTrigger.tsx";
+import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.tsx";
+
 import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.tsx";
 import { AnchoredMenuPanel } from "./ui/AnchoredMenuPanel.tsx";
-import { MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { SyncMenuButton } from "./ui/SyncMenuButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { KeyVerticalIcon } from "../../shared/icons/KeyVerticalIcon.tsx";
@@ -33,25 +32,24 @@ export function CloudAccountMenu({
   setIsDeleteCloudSyncAccountDialogOpen,
 }: CloudAccountMenuProps) {
   return (
-    <Row textAlign="start" gap="2" fitWidth>
-      <AccountUserIcon />
-      <Text flex column grow>
-        <Text tone="strong" breakAll>
+    <div className="flex items-center text-start gap-2 w-fit">
+      <UserOutlineIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-300" />
+      <span className="flex flex-col flex-1">
+        <span className="text-slate-900 dark:text-white break-all">
           {cloudUser?.email || cloudUser?.externalUserID}
-        </Text>
-      </Text>
-      <Dropdown position="relative">
+        </span>
+      </span>
+      <Menu as="div" className="relative">
         <SettingsCloudAccountMenu
           data-element-id="settings-cloud-account-menu-button"
           disabled={isBusy}
         >
-          <MoreVerticalIcon size="3.5" />
+          <MoreVerticalIcon className="w-3.5 h-3.5" />
         </SettingsCloudAccountMenu>
         <AnchoredMenuPanel
           data-element-id="settings-cloud-account-menu"
           anchor="bottom end"
-          maxWidth="200px"
-          minWidthSm="200px"
+          className="max-w-[200px] sm:min-w-[200px]"
         >
           <MenuItem>
             <SyncMenuButton
@@ -59,8 +57,8 @@ export function CloudAccountMenu({
               onClick={addPasskey}
               disabled={isBusy}
             >
-              {isBusy ? <LoadingSpinner /> : <KeyVerticalIcon size="4" noShrink />}
-              <Trans id="9iRvvH" /* Add new Passkey */ />
+              {isBusy ? <LoadingSpinner /> : <KeyVerticalIcon className="w-4 h-4 shrink-0" />}
+              <Trans id="Add new Passkey" />
             </SyncMenuButton>
           </MenuItem>
           <MenuItem>
@@ -69,8 +67,8 @@ export function CloudAccountMenu({
               onClick={logOutOtherSessions}
               disabled={isBusy}
             >
-              {isBusy ? <LoadingSpinner /> : <SignOutIcon size="4" noShrink />}
-              <Trans id="8EbbNt" /* Log out of other sessions */ />
+              {isBusy ? <LoadingSpinner /> : <SignOutIcon className="w-4 h-4 shrink-0" />}
+              <Trans id="Log out of other sessions" />
             </DangerMenuItem>
           </MenuItem>
           {isPersonalAccount ? (
@@ -81,12 +79,22 @@ export function CloudAccountMenu({
                 disabled={isBusy}
               >
                 <SmallTrashIcon />
-                <Trans id="ZDGm40" /* Delete account */ />
+                <Trans id="Delete account" />
               </DangerMenuItem>
             </MenuItem>
           ) : null}
         </AnchoredMenuPanel>
-      </Dropdown>
-    </Row>
+      </Menu>
+    </div>
+  );
+}
+
+function SettingsCloudAccountMenu(props: MenuTriggerProps) {
+  return (
+    <MenuTrigger
+      variant="ghost"
+      className="inline-flex items-center justify-center dark:disabled:text-neutral-500 disabled:text-neutral-400 text-slate-900 dark:text-white rounded-lg font-semibold gap-1.5 transition-colors text-sm p-2 aspect-square text-center antialiased focus-visible:outline-offset-2 focus-visible:outline-slate-600 leading-5 disabled:bg-gray-200 -ms-1"
+      {...props}
+    />
   );
 }

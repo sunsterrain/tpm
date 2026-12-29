@@ -1,15 +1,9 @@
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function PromptGroupCaption(props: TextProps) {
+export function PromptGroupCaption(props: ComponentProps<"p">) {
   return (
-    <Paragraph
-      layout="row"
-      gap="2"
-      scale="sm"
-      cursor="default"
-      tone="captionGray"
-      weight="semibold"
+    <p
+      className="flex items-center gap-2 text-sm cursor-default text-gray-500 font-semibold"
       {...props}
     />
   );

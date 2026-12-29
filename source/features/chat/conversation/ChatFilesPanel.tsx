@@ -77,27 +77,19 @@ function ChatFilesPanel({
   const createdAt = messages!.find((message) => message.role === "user")?.createdAt;
   const panelTabs = [
     {
-      label: sharedI18n._({
-        id: "URmyfc" /* Details */,
-      }),
+      label: sharedI18n._("Details"),
       id: "about-this-chat",
     },
     {
-      label: sharedI18n._({
-        id: "sER-bs" /* Files */,
-      }),
+      label: sharedI18n._("Files"),
       id: "files",
     },
     {
-      label: sharedI18n._({
-        id: "Tz0i8g" /* Settings */,
-      }),
+      label: sharedI18n._("Settings"),
       id: "settings",
     },
     {
-      label: sharedI18n._({
-        id: "0caMy7" /* History */,
-      }),
+      label: sharedI18n._("History"),
       id: "history",
     },
   ];

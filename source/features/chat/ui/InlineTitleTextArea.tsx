@@ -1,5 +1,5 @@
-import { GrowingTextArea } from "../../../shared/ui/GrowingTextArea.tsx";
-import type { GrowingTextAreaProps } from "../../../shared/ui/GrowingTextArea.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { GrowingTextArea, type GrowingTextAreaProps } from "../../../shared/ui/GrowingTextArea.tsx";
 
 const ALWAYS_DARK_CLASS = "text-white bg-gray-900";
 const THEMED_CLASS =
@@ -15,13 +15,12 @@ type InlineTitleTextAreaProps = Omit<GrowingTextAreaProps, "alwaysDark" | "type"
 export function InlineTitleTextArea({ alwaysDark, ...props }: InlineTitleTextAreaProps) {
   return (
     <GrowingTextArea
-      text="fine"
-      rounded="sm"
-      fullWidth
-      weight="medium"
-      noBorder
-      className={alwaysDark ? ALWAYS_DARK_CLASS : THEMED_CLASS}
       {...props}
+      className={joinClassNames(
+        "text-base sm:text-sm rounded w-full font-medium border-0",
+        alwaysDark ? ALWAYS_DARK_CLASS : THEMED_CLASS,
+        props.className,
+      )}
     />
   );
 }

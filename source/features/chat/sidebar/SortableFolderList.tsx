@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { normalizeFolderOrder } from "./normalizeFolderOrder.ts";
 import { folderCollisionDetection } from "./folderCollisionDetection.ts";
 import { SidebarChatItem } from "./SidebarChatItem.tsx";
@@ -7,8 +7,6 @@ import { i18n } from "@lingui/core";
 import { DragOverlay } from "@dnd-kit/core";
 import { ChatFolder } from "./ChatFolder.tsx";
 import { Dragging } from "../../../shared/ui/Dragging.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { ReactNode } from "react";
 
 interface ReorderFoldersInput {
   fromID: string;
@@ -105,11 +103,7 @@ export const SortableFolderList = ({
           );
         } catch (error) {
           console.error(error);
-          toast.error(
-            i18n._({
-              id: "nj_JZK" /* Could not move the chat. Please try again. */,
-            }),
-          );
+          toast.error(i18n._("Could not move the chat. Please try again."));
         }
       }
     },
@@ -137,9 +131,9 @@ export const SortableFolderList = ({
     const chat = activeDrag.data?.current?.chat;
     if (chat) {
       return (
-        <Box opacity="half" unselectable>
+        <div className="opacity-50 select-none">
           <SidebarChatItem chat={chat} />
-        </Box>
+        </div>
       );
     }
     return null;
@@ -151,7 +145,7 @@ export const SortableFolderList = ({
       onDragCancel={handleDragCancel}
       collisionDetection={folderCollisionDetection}
     >
-      <Box clickThrough={activeDrag}>{children}</Box>
+      <div className={activeDrag ? "pointer-events-none" : ""}>{children}</div>
       <DragOverlay
         dropAnimation={null}
         style={{

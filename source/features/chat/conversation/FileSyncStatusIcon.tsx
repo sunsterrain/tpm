@@ -1,4 +1,3 @@
-import { Text } from "../../../shared/ui/Text.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { i18n } from "@lingui/core";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
@@ -19,31 +18,23 @@ export function FileSyncStatusIcon({
   textClassName,
 }: FileSyncStatusIconProps) {
   return (
-    <Text
+    <span
       {...tooltip(
         hasBlobID
-          ? i18n._({
-              id: "_6R8Wm" /* Synced to cloud */,
-            })
+          ? i18n._("Synced to cloud")
           : isWaitingForUpload
-            ? i18n._({
-                id: "GX2EO3" /* Syncing to cloud… */,
-              })
-            : i18n._({
-                id: "mMm4ha" /* Stored on this device only */,
-              }),
+            ? i18n._("Syncing to cloud…")
+            : i18n._("Stored on this device only"),
       )}
-      layout="inlineFlex"
-      noShrink
-      className={joinClassNames(textClassName)}
+      className={`inline-flex shrink-0 ${joinClassNames(textClassName) ?? ""}`}
     >
       {hasBlobID ? (
-        <CloudFilledIcon size="4" tone="blue-600 | blue-500" />
+        <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
       ) : isWaitingForUpload ? (
         <LoadingSpinner className="w-4 h-4 text-slate-400 dark:text-slate-500" />
       ) : (
-        <CloudOffIcon size="4" tone="slate-400 | slate-500" />
+        <CloudOffIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
       )}
-    </Text>
+    </span>
   );
 }

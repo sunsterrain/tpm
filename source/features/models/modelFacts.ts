@@ -3,39 +3,25 @@ import type { Model, Translate } from "../../shared/types";
 export function listModelFacts(modelInfo: Model, translate: Translate) {
   return [
     {
-      label: translate({
-        id: "IzB3v0" /* Model ID */,
-      }),
+      label: translate("Model ID"),
       value: modelInfo.modelID,
     },
     {
-      label: translate({
-        id: "aemBRq" /* Provider */,
-      }),
-      value:
-        modelInfo.source ||
-        translate({
-          id: "8Tg_JR" /* Custom */,
-        }),
+      label: translate("Provider"),
+      value: modelInfo.source || translate("Custom"),
     },
     {
-      label: translate({
-        id: "KVpqIC" /* Context length */,
-      }),
+      label: translate("Context length"),
       value: modelInfo.contextLength ? modelInfo.contextLength.toLocaleString() : "?",
     },
     {
-      label: translate({
-        id: "FWZpK9" /* API type */,
-      }),
+      label: translate("API type"),
       value: modelInfo.apiType,
     },
     ...(modelInfo.releaseDate
       ? [
           {
-            label: translate({
-              id: "-yA1gj" /* Release date */,
-            }),
+            label: translate("Release date"),
             value: modelInfo.releaseDate,
           },
         ]
@@ -43,9 +29,7 @@ export function listModelFacts(modelInfo: Model, translate: Translate) {
     ...(modelInfo.knowledgeCutoffDate
       ? [
           {
-            label: translate({
-              id: "t1kI6Z" /* Knowledge cutoff */,
-            }),
+            label: translate("Knowledge cutoff"),
             value: modelInfo.knowledgeCutoffDate,
           },
         ]
@@ -53,9 +37,7 @@ export function listModelFacts(modelInfo: Model, translate: Translate) {
     ...(modelInfo.endpoint && !modelInfo.system
       ? [
           {
-            label: translate({
-              id: "RrAETR" /* API endpoint */,
-            }),
+            label: translate("API endpoint"),
             value: modelInfo.endpoint,
           },
         ]

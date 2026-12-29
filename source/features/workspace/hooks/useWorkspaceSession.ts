@@ -1,12 +1,11 @@
-import type { Dispatch, SetStateAction } from "react";
-import type { Chat } from "../../../shared/types";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useState } from "react";
+import type { Chat, Agent, HostConfig, LicensePayload } from "../../../shared/types";
 import {
   useResetOpenAIProxyAt,
   useCurrentCompletionEndpoint,
 } from "../../providers/providerPreferences.ts";
 import { useSidebarColorHue } from "../../settings/appearancePreferences.ts";
 import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../../shared/utils/colors.ts";
-import { useCallback, useEffect, useState } from "react";
 import { useWorkspaceData } from "./useWorkspaceData.ts";
 import Cookies from "js-cookie";
 import { useWorkspaceChatActions } from "./useWorkspaceChatActions.ts";
@@ -16,7 +15,6 @@ import { setUser } from "@sentry/browser";
 import { useLandingPageCheck } from "./useLandingPageCheck.ts";
 import { useLicenseCheck } from "./useLicenseCheck.ts";
 import { useWorkspacePageEffects } from "./useWorkspacePageEffects.ts";
-import type { Agent, HostConfig, LicensePayload } from "../../../shared/types";
 
 export function useWorkspaceSession({
   autoArchiveOldChats,

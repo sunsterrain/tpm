@@ -1,6 +1,10 @@
+import type { PopoverTriggerProps } from "../../../shared/ui/PopoverTrigger.tsx";
+import { IconPopoverTrigger } from "../../../shared/ui/buttons/IconPopoverTrigger.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+
+import { PopoverCard } from "../../../shared/ui/PopoverCard.tsx";
 import type { Model } from "../../../shared/types";
-import { ChatFilterTrigger } from "./ChatFilterSortElements.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { TabBar } from "../../../shared/ui/TabBar.tsx";
 import { SORT_RECENT_FIRST } from "./sortChatsBySelectedOption.ts";
@@ -14,10 +18,9 @@ import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Popover } from "@headlessui/react";
 import { useMemo, useState } from "react";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { PopTransition } from "../../../shared/ui/PopTransition.tsx";
-import { ActiveFilterDot, ChatFilterSortMenu } from "./ChatFilterSortElements.tsx";
+
 import { ChatFilterOptions } from "./filterSort/ChatFilterOptions.tsx";
 import { ChatSortOptions } from "./filterSort/ChatSortOptions.tsx";
 import { ChatFilterSortButtons } from "./filterSort/ChatFilterSortButtons.tsx";
@@ -66,15 +69,11 @@ export const ChatFilterSort = ({
   const tabList = [
     {
       id: "filter",
-      label: CoreI18n._({
-        id: "o7J4JM" /* Filter */,
-      }),
+      label: CoreI18n._("Filter"),
     },
     {
       id: "sort",
-      label: CoreI18n._({
-        id: "f6Hub0" /* Sort */,
-      }),
+      label: CoreI18n._("Sort"),
     },
   ];
   const selectedTab = tabList.find((tab) => tab.id === activeTabID);
@@ -95,39 +94,37 @@ export const ChatFilterSort = ({
               setDraftSortOption(selectedOption);
               setSearchText("");
             }}
-            aria-label={CoreI18n._({
-              id: "QrWSOW" /* Filter and sort chats */,
-            })}
-            {...tooltip(
-              CoreI18n._({
-                id: "QrWSOW" /* Filter and sort chats */,
-              }),
-            )}
+            aria-label={CoreI18n._("Filter and sort chats")}
+            {...tooltip(CoreI18n._("Filter and sort chats"))}
             alwaysDark={resolvedSidebarTheme === "always-dark"}
             open={open}
           >
-            <CenteredRow position="relative">
-              <FunnelIcon size="5" shrinkNone />
-            </CenteredRow>
-            {hasFiltersOrSort && <ActiveFilterDot />}
+            <div className="flex items-center justify-center relative">
+              <FunnelIcon className="w-5 h-5 flex-shrink-0" />
+            </div>
+            {hasFiltersOrSort && (
+              <span className="h-2 w-2 rounded-full absolute bg-orange-500 bottom-2 end-2" />
+            )}
           </ChatFilterTrigger>
           <PopTransition>
-            <ChatFilterSortMenu
+            <PopoverCard
+              surface="popup"
+              className="rounded-xl p-2 [--anchor-gap:4px] z-[60] antialiased w-[calc(100vw-2rem)] sm:w-[320px] [--anchor-padding:1rem]"
               data-element-id="chat-filter-sort-menu"
               anchor="bottom end"
-              width="screen"
-              wSm="320px"
-              className="[--anchor-padding:1rem]"
             >
-              <Column data-element-id="chat-filter-sort-panel" tone="strong" gap="2">
-                <Box mt="-2" mx="-2">
+              <div
+                data-element-id="chat-filter-sort-panel"
+                className="flex flex-col text-slate-900 dark:text-white gap-2"
+              >
+                <div className="-mt-2 -mx-2">
                   <TabBar
                     data-element-id="chat-filter-sort-tabs"
                     tabList={tabList}
                     selectedTab={selectedTab}
                     setSelectedTab={(tab: any) => setActiveTabID(tab.id)}
                   />
-                </Box>
+                </div>
                 {activeTabID === "filter" ? (
                   <ChatFilterOptions
                     searchText={searchText}
@@ -164,11 +161,31 @@ export const ChatFilterSort = ({
                   setSelectedOption={setSelectedOption}
                   draftSortOption={draftSortOption}
                 />
-              </Column>
-            </ChatFilterSortMenu>
+              </div>
+            </PopoverCard>
           </PopTransition>
         </>
       )}
     </Popover>
   );
 };
+
+type ChatFilterTriggerProps = Omit<PopoverTriggerProps, "alwaysDark" | "open"> & {
+  alwaysDark: boolean;
+  open: boolean;
+};
+
+function ChatFilterTrigger({ alwaysDark, open, ...props }: ChatFilterTriggerProps) {
+  return (
+    <IconPopoverTrigger
+      className={joinClassNames(
+        "relative",
+        alwaysDark
+          ? "text-white sm:hover:bg-white/20"
+          : "text-slate-900 sm:hover:bg-slate-900/20 dark:text-white sm:dark:hover:bg-white/20",
+        alwaysDark ? (open ? "bg-white/25" : "") : open ? "bg-slate-900/25 dark:bg-white/25" : "",
+      )}
+      {...props}
+    />
+  );
+}

@@ -1,10 +1,8 @@
 import { LandingSection } from "./ui/LandingSection.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { GradientDotBadge } from "./ui/GradientDotBadge.tsx";
 import { Trans, useLingui } from "@lingui/react";
-import { LandingPrivacyHeading, LandingSideFigure } from "./LandingPageElements.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { DatabaseKeyIcon } from "../../shared/icons/DatabaseKeyIcon.tsx";
 import { DocumentBlockedIcon } from "../../shared/icons/DocumentBlockedIcon.tsx";
 import { PasswordFieldIcon } from "../authentication/PasswordFieldIcon.tsx";
@@ -17,82 +15,63 @@ interface LandingPrivacySectionProps {
 }
 
 export function LandingPrivacySection({ ctaText, onBuyClick }: LandingPrivacySectionProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <LandingSection maxWidth="6xl">
-      <ResponsiveGrid
-        columns={{
-          base: 1,
-          "@860": 2,
-        }}
-        gap={{
-          base: 10,
-          sm: 16,
-        }}
-      >
-        <Column gap="4">
+    <LandingSection className="max-w-6xl">
+      <div className="grid grid-cols-1 @[860px]:grid-cols-2 gap-10 sm:gap-16">
+        <div className="flex flex-col gap-4">
           <GradientDotBadge>
-            <Trans id="nKiOIS" /* Privacy & Security */ />
+            <Trans id={"Privacy & Security"} />
           </GradientDotBadge>
-          <LandingPrivacyHeading>
+          <h2 className="text-start text-5xl sm:text-6xl font-semibold">
             <Trans
-              id="WydMIq"
-              /* Privacy-first <0>AI workspace</0> */ components={{
-                0: <Text inlineBlock />,
+              id="Privacy-first <0>AI workspace</0>"
+              components={{
+                0: <span className="inline-block" />,
               }}
             />
-          </LandingPrivacyHeading>
-          <LandingSideFigure>
+          </h2>
+          <div className="aspect-square hidden ms-8 @[860px]:block w-[300px]">
             <img loading="lazy" decoding="async" src="/assets/landing-page/McnjaoL.webp" />
-          </LandingSideFigure>
-        </Column>
-        <Column gap="8" mtAt860="16">
+          </div>
+        </div>
+        <div className="flex flex-col gap-8 @[860px]:mt-16">
           {[
             {
-              title: _({
-                id: "kS-qp0" /* Data stored locally by default */,
-              }),
+              title: translate("Data stored locally by default"),
               icon: DatabaseKeyIcon,
-              description: _({
-                id: "91xk7U" /* Your data stays on your device by default, ensuring maximum privacy and security. */,
-              }),
+              description: translate(
+                "Your data stays on your device by default, ensuring maximum privacy and security.",
+              ),
             },
             {
-              title: _({
-                id: "lNEINd" /* No training on your data */,
-              }),
+              title: translate("No training on your data"),
               icon: DocumentBlockedIcon,
-              description: _({
-                id: "oi9JHD" /* Your conversations are never used for AI training, guaranteeing complete confidentiality. */,
-              }),
+              description: translate(
+                "Your conversations are never used for AI training, guaranteeing complete confidentiality.",
+              ),
             },
             {
-              title: _({
-                id: "J4n8Y4" /* Encryption with password */,
-              }),
+              title: translate("Encryption with password"),
               icon: PasswordFieldIcon,
-              description: _({
-                id: "DeOuPK" /* Secure your API credentials with password encryption for an extra layer of protection. */,
-              }),
+              description: translate(
+                "Secure your API credentials with password encryption for an extra layer of protection.",
+              ),
             },
           ].map((item, index) => (
-            <Column textAlign="start" gap="1" key={index}>
+            <div className="flex flex-col text-start gap-1" key={index}>
               <item.icon className="text-slate-500 w-5 h-5 shrink-0" />
-              <Text as="h5" scale="xl2" weight="medium" textSizeSm="3xl">
-                {item.title}
-              </Text>
-              <Text as="p" tone="captionSlate">
-                {item.description}
-              </Text>
-            </Column>
+              <h5 className="text-2xl font-medium sm:text-3xl">{item.title}</h5>
+              <p className="text-slate-600">{item.description}</p>
+            </div>
           ))}
-        </Column>
-      </ResponsiveGrid>
+        </div>
+      </div>
       <LandingBuyLicenseButton
         placement="security"
         ctaText={ctaText}
         onClick={onBuyClick}
-        mx="auto"
+        className="mx-auto"
       />
     </LandingSection>
   );

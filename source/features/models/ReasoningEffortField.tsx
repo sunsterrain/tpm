@@ -1,48 +1,47 @@
-import { useLingui } from "@lingui/react";
+import { useLingui, Trans } from "@lingui/react";
 import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.tsx";
-import { Trans } from "@lingui/react";
 import { ResettableParameterField } from "./ResettableParameterField.tsx";
 import { ModelParameterSelect } from "./ui/ModelParameterSelect.tsx";
 const REASONING_EFFORT_OPTIONS = [
   {
     label: {
-      id: "EdQY6l" /* None */,
+      id: "None",
     },
     value: "none",
   },
   {
     label: {
-      id: "8GG-Pa" /* Minimal */,
+      id: "Minimal",
     },
     value: "minimal",
   },
   {
     label: {
-      id: "nTWWCZ" /* Low */,
+      id: "Low",
     },
     value: "low",
   },
   {
     label: {
-      id: "agPptk" /* Medium */,
+      id: "Medium",
     },
     value: "medium",
   },
   {
     label: {
-      id: "yx_fMc" /* High */,
+      id: "High",
     },
     value: "high",
   },
   {
     label: {
-      id: "3Ski8l" /* Extra High */,
+      id: "Extra High",
     },
     value: "xhigh",
   },
   {
     label: {
-      id: "CK1KXz" /* Max */,
+      id: "Max",
     },
     value: "max",
   },
@@ -73,16 +72,14 @@ export function ReasoningEffortField({
     <ResettableParameterField
       parameterName="reasoningEffort"
       elementIdPrefix="model-settings-reasoning-effort"
-      labelMessageId="wdAQBn" /* Reasoning effort (reasoning models only): {0} */
+      labelMessageId="Reasoning effort (reasoning models only): {0}"
       value={reasoningEffort}
       valueLabel={<CapitalizedText>{reasoningEffort}</CapitalizedText>}
       valueWhenEnabled={"medium"}
       readOnly={readOnly}
       onPatchModelParameters={onPatchModelParameters}
       hint={
-        <Trans
-          id="ZRNIoK" /* Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result... */
-        />
+        <Trans id="Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and fewer tokens used on reasoning in a response. Low uses 25%, Medium uses 50%, and High uses 100% of max tokens for reasoning. None disables reasoning completely." />
       }
     >
       <ModelParameterSelect
@@ -96,7 +93,7 @@ export function ReasoningEffortField({
       >
         {isSupported ? null : (
           <option value={reasoningEffort}>
-            {reasoningEffort} <Trans id="leFaL_" /* (Unsupported) */ />
+            {reasoningEffort} <Trans id="(Unsupported)" />
           </option>
         )}
         {effortOptions.map((option) => (

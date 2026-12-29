@@ -1,7 +1,5 @@
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ChipIconButton } from "./ui/ChipIconButton.tsx";
@@ -31,34 +29,29 @@ export function SharedLinksSelectionBar({
   deletingItemID,
 }: SharedLinksSelectionBarProps) {
   return (
-    <SplitRow
-      gap="4"
-      rounded="xl"
-      fill="mist"
-      px={selectedCount > 0 ? "4" : undefined}
-      py={selectedCount > 0 ? "2" : undefined}
-      padding={selectedCount > 0 ? undefined : "4"}
+    <div
+      className={`flex justify-between items-center gap-4 rounded-xl bg-slate-50 dark:bg-white/5 ${selectedCount > 0 ? "px-4" : ""} ${selectedCount > 0 ? "py-2" : ""} ${selectedCount > 0 ? "" : "p-4"}`}
     >
-      <Row gap="1" tone="bodyLight">
-        <Text weight="semibold">
-          <Trans id="Dil_yn" /* Total: */ />
-        </Text>{" "}
+      <div className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
+        <span className="font-semibold">
+          <Trans id="Total:" />
+        </span>{" "}
         {isLoading ? (
           <LoadingSpinner />
         ) : (
           <span>
             <Trans
-              id="_u-62Z"
-              /* {sortedLinksCount} items */ values={{
+              id="{sortedLinksCount, plural, one {# item} other {# items}}"
+              values={{
                 sortedLinksCount,
               }}
             />
           </span>
         )}
-      </Row>
+      </div>
       {selectedCount > 0 ? (
-        <Row gap="3">
-          <Row gap="2" tone="bodyLight">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <ChipIconButton
               data-element-id="shared-links-clear-selection-button"
               onClick={() => selectAll(false)}
@@ -66,25 +59,13 @@ export function SharedLinksSelectionBar({
               <CompactCloseIcon />
             </ChipIconButton>
             <span>
-              {selectedCount} <Trans id="-6YAwo" /* selected */ />
+              {selectedCount} <Trans id="selected" />
             </span>
-          </Row>
+          </div>
           <ConfirmationButton
             data-element-id="shared-links-delete-selected-button"
             variant="red"
-            greyWhenDisabled="light"
-            layout="inlineCenter"
-            padding="cozy"
-            rounded="lg"
-            weight="medium"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            align="center"
-            wrap="nowrap"
-            position="relative"
-            overflowHidden
-            outlineOffset
+            className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 inline-flex items-center justify-center px-3 py-2 rounded-lg font-medium gap-1.5 transition-colors text-sm text-center whitespace-nowrap relative overflow-hidden focus-visible:outline-offset-2"
             onConfirmed={() => {
               deleteSharedLinks({
                 isDeleteAll: true,
@@ -92,18 +73,12 @@ export function SharedLinksSelectionBar({
             }}
             disabled={selectedCount === 0 || isUpdating}
             confirmText={() => (
-              <Text
-                {...tooltip(
-                  CoreI18n._({
-                    id: "GdhD7H" /* Click again to confirm */,
-                  }),
-                )}
-                tone="white"
-                weight="medium"
-                px="2.5"
+              <span
+                {...tooltip(CoreI18n._("Click again to confirm"))}
+                className="text-white font-medium px-2.5"
               >
-                <Trans id="Aqw8Kb" /* Sure? */ />
-              </Text>
+                <Trans id="Sure?" />
+              </span>
             )}
           >
             {isUpdating && !deletingItemID ? (
@@ -113,10 +88,10 @@ export function SharedLinksSelectionBar({
             ) : (
               <SmallTrashIcon />
             )}
-            <Trans id="cnGeoo" /* Delete */ />
+            <Trans id="Delete" />
           </ConfirmationButton>
-        </Row>
+        </div>
       ) : null}
-    </SplitRow>
+    </div>
   );
 }

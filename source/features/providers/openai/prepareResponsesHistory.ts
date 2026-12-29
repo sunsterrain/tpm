@@ -1,6 +1,7 @@
 import type { ContentPart, Message, Model, ToolCall } from "../../../shared/types";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { SYNCABLE_BLOCK_TYPES } from "../../../shared/constants/ApplicationConstants.ts";
+import { removeUnsupportedParts } from "./removeUnsupportedParts.ts";
 
 /** Leaves out what the Responses API does not know: other roles, our own tool call fields and unsupported content. */
 export function prepareResponsesHistory(messages: Message[], modelInfo: Model) {
@@ -25,7 +26,7 @@ export function prepareResponsesHistory(messages: Message[], modelInfo: Model) {
         ? {
             ...item,
             tool_calls: item.tool_calls.map((tool_call: ToolCall) =>
-              Lodash.default.omit(tool_call, [
+              lodash.omit(tool_call, [
                 "index",
                 "pluginUUID",
                 "pluginFunctionID",
@@ -35,26 +36,7 @@ export function prepareResponsesHistory(messages: Message[], modelInfo: Model) {
           }
         : item,
     )
-    .map((item) => {
-      if (Array.isArray(item.content)) {
-        const supportedParts = item.content.filter((part: ContentPart) =>
-          supportedContentTypes.includes(part.type),
-        );
-        if (supportedParts.length !== item.content.length) {
-          console.warn(
-            `Some content in the message is not supported: ${item.content
-              .filter((part: ContentPart) => !supportedContentTypes.includes(part.type))
-              .map((part: ContentPart) => part.type)
-              .join(", ")}`,
-          );
-        }
-        return {
-          ...item,
-          content: supportedParts,
-        };
-      }
-      return item;
-    })
+    .map((item) => removeUnsupportedParts(item, supportedContentTypes))
     .map((item: any) =>
       item.role === "system" && modelInfo.systemMessageSupported === false
         ? {

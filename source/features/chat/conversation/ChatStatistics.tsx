@@ -1,19 +1,17 @@
+import { AlertCircleIcon } from "../../../shared/icons/AlertCircleIcon.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { EstimatedCostPanel } from "./EstimatedCostPanel.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Heading } from "../../../shared/ui/Heading.tsx";
+
 import { Trans } from "@lingui/react";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
+
 import { StatPanel } from "../ui/StatPanel.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { Panel } from "../ui/Panel.tsx";
 import { StatLabel } from "../../../shared/ui/text/StatLabel.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { i18n as CoreI18n } from "@lingui/core";
 import { HintIcon } from "../ui/HintIcon.tsx";
-import { InfoHintIcon } from "./ChatInfoPanelElements.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { formatBytes } from "../../../shared/utils/text.ts";
 import type { Message, Model } from "../../../shared/types";
 
@@ -41,103 +39,79 @@ export function ChatStatistics({
   showCostEstimation,
 }: ChatStatisticsProps) {
   return (
-    <Stack fullWidth space="2">
-      <Heading tracking="tight" weight="medium">
-        <Trans id="2NbyY_" /* Statistics */ />
-      </Heading>
-      <ResponsiveGrid columns={2} gap={2}>
-        <StatPanel title={<Trans id="X4STYl" /* Total messages */ />}>
+    <div className="w-full space-y-2">
+      <h2 className="tracking-tight font-medium">
+        <Trans id="Statistics" />
+      </h2>
+      <div className="grid grid-cols-2 gap-2">
+        <StatPanel title={<Trans id="Total messages" />}>
           {(allMessages || []).filter((item) => item.role !== "system").length}
         </StatPanel>
-        <StatPanel title={<Trans id="vXYLWC" /* Total tokens spent */ />}>
+        <StatPanel title={<Trans id="Total tokens spent" />}>
           {getLocaleString(totalTokens)}{" "}
-          <Text scale="xs" weight="normal" tone="soft">
-            <Trans id="RMz1kh" /* (estimated) */ />
-          </Text>
+          <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+            <Trans id="(estimated)" />
+          </span>
         </StatPanel>
-        <Panel layout="column" gap="2">
+        <Panel className="flex flex-col gap-2">
           <StatLabel>
-            <Trans id="22YcmH" /* Total tokens cached */ />
+            <Trans id="Total tokens cached" />
           </StatLabel>
           {estimatedCost?.totalCachedTokens ? (
-            <Paragraph tone="strong" weight="semibold" scale="base">
+            <p className="text-slate-900 dark:text-white font-semibold text-base">
               {getLocaleString(estimatedCost?.totalCachedTokens)}
-            </Paragraph>
+            </p>
           ) : modelInfo!.promptCachingSupported ? (
             promptCachingEnabled ? (
-              <Row
+              <div
                 {...tooltip(
-                  CoreI18n._({
-                    id: "V-yWeE" /* Caching is supported but not yet activated for this chat. Some models requires a minimum n... */,
-                  }),
+                  CoreI18n._(
+                    "Caching is supported but not yet activated for this chat. Some models requires a minimum number of tokens to be used before caching is activated.",
+                  ),
                 )}
-                fitWidth
-                cursor="default"
-                justify="start"
-                gap="1"
-                tone="soft"
+                className="flex items-center w-fit cursor-default justify-start gap-1 text-slate-500 dark:text-slate-400"
               >
-                <Trans id="NoNwIX" /* Inactive */ />
+                <Trans id="Inactive" />
                 <HintIcon />
-              </Row>
+              </div>
             ) : (
-              <Row
-                {...tooltip(
-                  CoreI18n._({
-                    id: "offBHa" /* Caching not enabled for this chat. */,
-                  }),
-                )}
-                fitWidth
-                cursor="default"
-                weight="semibold"
-                textSize="base"
-                justify="start"
-                gap="1"
-                tone="soft"
+              <div
+                {...tooltip(CoreI18n._("Caching not enabled for this chat."))}
+                className="flex items-center w-fit cursor-default font-semibold text-base justify-start gap-1 text-slate-500 dark:text-slate-400"
               >
                 0
                 <HintIcon />
-              </Row>
+              </div>
             )
           ) : (
-            <Row
-              {...tooltip(
-                CoreI18n._({
-                  id: "WoAd6M" /* Model does not support prompt caching. */,
-                }),
-              )}
-              fitWidth
-              cursor="default"
-              weight="semibold"
-              textSize="base"
-              justify="start"
-              gap="1"
-              tone="soft"
+            <div
+              {...tooltip(CoreI18n._("Model does not support prompt caching."))}
+              className="flex items-center w-fit cursor-default font-semibold text-base justify-start gap-1 text-slate-500 dark:text-slate-400"
             >
               0
-              <InfoHintIcon />
-            </Row>
+              <AlertCircleIcon className="sm:inline-block hidden w-3.5 h-3.5 shrink-0" />
+            </div>
           )}
         </Panel>
         {estimatedCost?.totalReasoningTokens ? (
-          <StatPanel title={<Trans id="uv692r" /* Reasoning tokens */ />}>
+          <StatPanel title={<Trans id="Reasoning tokens" />}>
             {getLocaleString(estimatedCost?.totalReasoningTokens)}
           </StatPanel>
         ) : null}
         {isTemporaryChat ? null : (
-          <Panel layout="column" gap="2">
+          <Panel className="flex flex-col gap-2">
             <StatLabel>
-              <Trans id="ytTeWV" /* Estimated size */ />
+              <Trans id="Estimated size" />
             </StatLabel>
-            <Box tone="strong" textSize="base" weight="semibold">
+            <div className="text-slate-900 dark:text-white text-base font-semibold">
               {count ? formatBytes(count) : 0}
-            </Box>
+            </div>
           </Panel>
         )}
         {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
           <EstimatedCostPanel totalCostUSD={estimatedCost.totalCostUSD} />
         ) : null}
-      </ResponsiveGrid>
-    </Stack>
+      </div>
+    </div>
   );
 }

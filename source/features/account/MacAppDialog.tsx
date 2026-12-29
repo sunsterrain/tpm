@@ -1,30 +1,16 @@
+import { type ComponentProps, useState } from "react";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
-import { useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
-import { CenteredTitle } from "../../shared/ui/blocks/CenteredTitle.tsx";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
 
-function MacAppDownloadLink(props: TextProps) {
+import { CenteredTitle } from "../../shared/ui/blocks/CenteredTitle.tsx";
+
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
+
+function MacAppDownloadLink(props: ComponentProps<"a">) {
   return (
-    <Anchor
-      layout="inlineRow"
-      tone="white"
-      scale="sm"
-      weight="medium"
-      rounded="md"
-      px="4"
-      py="2"
-      fill="accent"
-      line="transparent"
-      border
-      shadow="sm"
-      className="hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
+    <a
+      className="inline-flex items-center text-white text-sm font-medium rounded-md px-4 py-2 bg-blue-600 border-transparent border shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
       {...props}
     />
   );
@@ -33,20 +19,7 @@ function MacAppDownloadLink(props: TextProps) {
 function MacAppDismissButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="inlineRow"
-      gap="space1"
-      focusRing
-      scale="sm"
-      padding="md"
-      border
-      tone="white"
-      line="transparent"
-      shadow="sm"
-      hoverFill="grayDeep"
-      focusRingColor="gray"
-      className="bg-gray-600 disabled:bg-gray-500"
+      className="rounded-md font-medium inline-flex items-center space-x-1 focus:outline-none focus:ring-2 focus:ring-offset-2 text-sm px-4 py-2 border text-white border-transparent shadow-sm hover:bg-gray-700 focus:ring-gray-500 bg-gray-600 disabled:bg-gray-500"
       {...props}
     />
   );
@@ -73,26 +46,22 @@ export function MacAppDialog() {
       size="lg"
     >
       <CenteredTitle>
-        <Trans id="ls6PRs" /* Upgrade to our new desktop app! */ />
+        <Trans id="Upgrade to our new desktop app!" />
       </CenteredTitle>
-      <Stack my="2" textAlign="start" textSize="sm">
-        <Trans
-          id="D7Tm8N" /* Our new PWA desktop app is faster, more reliable, and receive updates more frequently. Upg... */
-        />
-      </Stack>
-      <Stack my="2" textAlign="start" textSize="sm">
-        <Trans
-          id="Av1IfJ" /* Due to our team's limited capacity, we will no longer provide updates to this Mac app. We... */
-        />
-      </Stack>
-      <CenteredActions mt="4" gap="2">
+      <div className="my-2 text-start text-sm">
+        <Trans id="Our new PWA desktop app is faster, more reliable, and receive updates more frequently. Upgrade now to enjoy the best TypingMind experience!" />
+      </div>
+      <div className="my-2 text-start text-sm">
+        <Trans id="Due to our team's limited capacity, we will no longer provide updates to this Mac app. We recommend you to switch to the new PWA desktop app for the best experience." />
+      </div>
+      <div className="text-center flex items-center justify-center mt-4 gap-2">
         <MacAppDownloadLink
           data-element-id="mac-app-download-link"
           target="_blank"
           href="https://www.typingmind.com/apps"
         >
           <span>
-            <Trans id="mA9qRK" /* Upgrade to PWA desktop app */ />
+            <Trans id="Upgrade to PWA desktop app" />
           </span>
         </MacAppDownloadLink>
         <MacAppDismissButton
@@ -103,10 +72,10 @@ export function MacAppDialog() {
           }}
         >
           <span>
-            <Trans id="Dd7YLj" /* Maybe later */ />
+            <Trans id="Maybe later" />
           </span>
         </MacAppDismissButton>
-      </CenteredActions>
+      </div>
     </AppDialog>
   );
 }

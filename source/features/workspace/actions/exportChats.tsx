@@ -2,8 +2,7 @@ import { downloadBlob } from "../../../shared/utils/downloadFile.ts";
 import { IS_TYPINGMIND_MAC_APP } from "../../../shared/utils/browser.ts";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
 import { ActionButton } from "../../../shared/ui/ActionButton.tsx";
 import { format } from "date-fns";
@@ -22,36 +21,31 @@ export async function exportChats(
     },
   };
   if (IS_TYPINGMIND_MAC_APP) {
-    const copiedMessage = i18n._({
-      id: "N1xAiY" /* Export data copied to clipboard. Please save it to a file manually. */,
-    });
+    const copiedMessage = i18n._(
+      "Export data copied to clipboard. Please save it to a file manually.",
+    );
     try {
       toast((toastItem) => (
-        <SplitRow gap="2" tone="error" weight="semibold">
-          <Text scale="sm">
-            <Trans id="p6dT0Z" /* Please click the "Copy JSON" button to copy the export data */ />
-          </Text>
+        <div className="flex justify-between items-center gap-2 text-red-500 font-semibold">
+          <span className="text-sm">
+            <Trans id={'Please click the "Copy JSON" button to copy the export data'} />
+          </span>
           <ActionButton
             data-element-id="export-copy-json-button"
-            gap="2"
+            className="gap-2 whitespace-nowrap"
             padding="compact"
-            wrap="nowrap"
             onClick={() => {
               navigator.clipboard.writeText(JSON.stringify(exportData));
               toast.dismiss(toastItem.id);
               toast.success(copiedMessage);
             }}
           >
-            <Trans id="kjMqSj" /* Copy JSON */ />
+            <Trans id="Copy JSON" />
           </ActionButton>
-        </SplitRow>
+        </div>
       ));
     } catch (error) {
-      toast.error(
-        i18n._({
-          id: "txJZaW" /* Sorry, there was an issue */,
-        }),
-      );
+      toast.error(i18n._("Sorry, there was an issue"));
     }
   } else {
     const date = new Date();

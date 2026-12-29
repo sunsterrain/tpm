@@ -1,24 +1,12 @@
+import type { ComponentProps } from "react";
 import { SpeechSlider } from "./SpeechSlider.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
-import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function ElevenModelWarning(props: StackProps) {
+import { Trans } from "@lingui/react";
+
+function ElevenModelWarning(props: ComponentProps<"div">) {
   return (
-    <Box
-      line="redSoft"
-      padding="2"
-      rounded="lg"
-      textSize="xs"
-      mt="2"
-      bordered
-      tone="red"
-      fill="danger"
-      className="dark:text-red-500 dark:bg-red-900/10"
+    <div
+      className="border-red-200 dark:border-red-800 p-2 rounded-lg text-xs mt-2 border text-red-600 bg-red-50 dark:text-red-500 dark:bg-red-900/10"
       {...props}
     />
   );
@@ -40,15 +28,15 @@ export function ElevenLabsStabilityField({
   activeModelID,
 }: ElevenLabsStabilityFieldProps) {
   return (
-    <Stack space="1">
-      <SplitRow>
-        <FieldLabel weight="semibold" fixed>
-          <Trans id="_sL-_p" /* Stability */ />
-        </FieldLabel>
-        <Text scale="xs" tone="body">
+    <div className="space-y-1">
+      <div className="flex justify-between items-center">
+        <label className="font-semibold shrink-0">
+          <Trans id="Stability" />
+        </label>
+        <span className="text-xs text-slate-600 dark:text-slate-400">
           {speechSettings?.elevenStability ?? elevenStability}
-        </Text>
-      </SplitRow>
+        </span>
+      </div>
       <SpeechSlider
         elementId="settings-elevenlabs-stability-input"
         settingName="elevenStability"
@@ -58,22 +46,18 @@ export function ElevenLabsStabilityField({
         handleChangeSpeechSetting={handleChangeSpeechSetting}
         savedValue={elevenStability}
         onSaveValue={setElevenStability}
-        startLabel={<Trans id="SjsPQu" /* More variable */ />}
-        endLabel={<Trans id="3xm05L" /* More stable */ />}
+        startLabel={<Trans id="More variable" />}
+        endLabel={<Trans id="More stable" />}
       />
-      <Text as="div" scale="xs" tone="captionGray">
-        <Trans
-          id="6sxUIo" /* Increasing stability will make the voice more consistent between re-generations, but it ca... */
-        />
-      </Text>
+      <div className="text-xs text-gray-500">
+        <Trans id="Increasing stability will make the voice more consistent between re-generations, but it can also make it sounds a bit monotone. On longer text fragments we recommend lowering this value." />
+      </div>
       {activeModelID === "eleven_v3" &&
         ![0, 0.5, 1].includes(parseFloat(speechSettings?.elevenStability ?? elevenStability)) && (
           <ElevenModelWarning>
-            <Trans
-              id="dgxHR7" /* ⚠️ Eleven v3 model only supports Stability values of 0, 0.5, or 1. Please adjust the slide... */
-            />
+            <Trans id="⚠️ Eleven v3 model only supports Stability values of 0, 0.5, or 1. Please adjust the slider to one of these values to avoid errors." />
           </ElevenModelWarning>
         )}
-    </Stack>
+    </div>
   );
 }

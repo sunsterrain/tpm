@@ -5,10 +5,8 @@ export function SpeechPlayerButton(props: ComponentProps<typeof PillButton>) {
   return (
     <PillButton
       variant="card"
-      layout="rowCenter"
-      gap="2"
-      transition="all"
       padding="md"
+      className="flex items-center justify-center gap-2 transition-all"
       {...props}
     />
   );

@@ -1,8 +1,8 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
+import { ArchiveIcon } from "../../shared/icons/libraryIcons.ts";
+
 import { Trans } from "@lingui/react";
 import { SettingsSmallButton } from "./ui/SettingsSmallButton.tsx";
-import { ArchivedChatsIcon } from "./ArchivedChatsIcon.tsx";
+
 import type { MouseEventHandler } from "react";
 
 export function ArchivedChatsButton({
@@ -11,18 +11,23 @@ export function ArchivedChatsButton({
   onViewArchivedChats: MouseEventHandler<HTMLButtonElement>;
 }) {
   return (
-    <Stack my="4">
-      <Heading level={3} scale="xl" weight="bold">
-        <Trans id="-Lpf4M" /* Archived Chats */ />
-      </Heading>
+    <div className="my-4">
+      <h3 className="text-xl font-bold">
+        <Trans id="Archived Chats" />
+      </h3>
       <SettingsSmallButton
-        icon={<ArchivedChatsIcon aria-hidden="true" />}
+        icon={
+          <ArchiveIcon
+            className="me-2 h-4 w-4 text-white group-hover:text-white"
+            aria-hidden="true"
+          />
+        }
         data-element-id="settings-archived-chats-view-button"
         type="button"
         onClick={onViewArchivedChats}
       >
-        <Trans id="f9_4E5" /* View Archived Chats */ />
+        <Trans id="View Archived Chats" />
       </SettingsSmallButton>
-    </Stack>
+    </div>
   );
 }

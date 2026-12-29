@@ -14,7 +14,7 @@ export function OutputToneSettingContainer({
   return (
     <OutputSettingSelect
       elementIdPrefix="output-tone-setting"
-      label={<Trans id="uAQyzk" /* Tone */ />}
+      label={<Trans id="Tone" />}
       value={outputTone}
       onChange={setOutputTone}
       options={OUTPUT_TONES}

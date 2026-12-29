@@ -1,7 +1,7 @@
 import { PromptModelSelect } from "./PromptModelSelect.tsx";
 import { useMemo, useState } from "react";
 import { Trans } from "@lingui/react";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { SelectHint } from "./ui/SelectHint.tsx";
 
 interface SideChatModelFieldProps {
@@ -22,12 +22,14 @@ export function SideChatModelField({
   );
   return (
     <div>
-      <Box tone="strong" textSize="sm" weight="medium">
-        <Trans id="GT89Hv" /* Model for side chat (Ask...) */ />
-      </Box>
+      <div className="text-slate-900 dark:text-white text-sm font-medium">
+        <Trans id="Model for side chat (Ask...)" />
+      </div>
       <SelectHint>
         <Trans
-          id="jkzfTH" /* The model used when you select text in a chat and click "Ask...". By default, side chats u... */
+          id={
+            'The model used when you select text in a chat and click "Ask...". By default, side chats use the current model of the chat. Changing the model inside a side chat window also updates this setting for future side chats.'
+          }
         />
       </SelectHint>
       <PromptModelSelect
@@ -39,7 +41,7 @@ export function SideChatModelField({
           setSelectedModelID(newModelID);
           onUpdate("model", newModelID);
         }}
-        emptyLabel={<Trans id="j9bIiQ" /* Use current chat model */ />}
+        emptyLabel={<Trans id="Use current chat model" />}
       />
     </div>
   );

@@ -21,7 +21,7 @@ export const messageActions = [
     id: "list-more",
     label: "List More",
     note: {
-      id: "wppqhq" /* This will only appear if the AI response includes a list of items. */,
+      id: "This will only appear if the AI response includes a list of items.",
     },
     icon: EqualsIcon,
     dataElementID: "list-more-button",
@@ -38,7 +38,7 @@ export const messageActions = [
     id: "minimap",
     label: "Search In Chat",
     note: {
-      id: "DKi2BK" /* Open a panel to quickly browse old messages in a conversation */,
+      id: "Open a panel to quickly browse old messages in a conversation",
     },
     icon: SearchIcon,
     dataElementID: "minimap-button",
@@ -53,7 +53,7 @@ export const messageActions = [
     id: "reset-chat",
     label: "Reset Chat",
     note: {
-      id: "6BoYGs" /* Revert to the start of the chat and edit the message without creating a new one */,
+      id: "Revert to the start of the chat and edit the message without creating a new one",
     },
     icon: ReturnArrowIcon,
     dataElementID: "reset-chat-button",
@@ -62,7 +62,7 @@ export const messageActions = [
     id: "clear-context",
     label: "Clear Context",
     note: {
-      id: "YCWpuE" /* Make the AI forget all the previous messages in the current chat, you can chat with it lik... */,
+      id: "Make the AI forget all the previous messages in the current chat, you can chat with it like a new conversation",
     },
     icon: EraserIcon,
     dataElementID: "clear-context-button",
@@ -86,7 +86,7 @@ export const COMPOSER_ACTIONS = [
     id: "open-ai-characters",
     title: "AI Agents",
     titleMsg: {
-      id: "uHkL3b" /* AI Agents */,
+      id: "AI Agents",
     },
     icon: ChatbotIcon,
     defaultUnpinned: true,
@@ -95,7 +95,7 @@ export const COMPOSER_ACTIONS = [
     id: "open-prompt-library",
     title: "Prompt Library",
     titleMsg: {
-      id: "MqJtNb" /* Prompt Library */,
+      id: "Prompt Library",
     },
     icon: BookmarkBookIcon,
     defaultUnpinned: true,
@@ -104,7 +104,7 @@ export const COMPOSER_ACTIONS = [
     id: "open-output-settings",
     title: "Style & Instructions",
     titleMsg: {
-      id: "WKm6XW" /* Style & Instructions */,
+      id: "Style & Instructions",
     },
     icon: MagicWandIcon,
     defaultUnpinned: true,
@@ -113,7 +113,7 @@ export const COMPOSER_ACTIONS = [
     id: "upload-files",
     title: "Upload Files",
     titleMsg: {
-      id: "HAKBY9" /* Upload Files */,
+      id: "Upload Files",
     },
     icon: PaperclipIcon,
   },
@@ -121,7 +121,7 @@ export const COMPOSER_ACTIONS = [
     id: "voice-input",
     title: "Send Audio",
     titleMsg: {
-      id: "DyDm_B" /* Send Audio */,
+      id: "Send Audio",
     },
     icon: MicrophoneIcon,
     shortcutID: "openVoiceInput",
@@ -130,7 +130,7 @@ export const COMPOSER_ACTIONS = [
     id: "open-editor",
     title: "Open Editor",
     titleMsg: {
-      id: "-2KIdc" /* Open Editor */,
+      id: "Open Editor",
     },
     icon: PencilLineIcon,
     defaultUnpinned: true,
@@ -139,7 +139,7 @@ export const COMPOSER_ACTIONS = [
     id: "toggle-kb",
     title: "Knowledge Base",
     titleMsg: {
-      id: "yWH3P0" /* Knowledge Base */,
+      id: "Knowledge Base",
     },
     icon: StackedCopyIcon,
     isToggle: true,
@@ -149,7 +149,7 @@ export const COMPOSER_ACTIONS = [
     id: "toggle-thinking",
     title: "Thinking Mode",
     titleMsg: {
-      id: "3wI2Ns" /* Thinking Mode */,
+      id: "Thinking Mode",
     },
     icon: LightbulbIcon,
     isToggle: true,
@@ -158,11 +158,11 @@ export const COMPOSER_ACTIONS = [
     id: "toggle-background-mode",
     title: "Background Mode",
     titleMsg: {
-      id: "jXHzTv" /* Background Mode */,
+      id: "Background Mode",
     },
     icon: ClockDottedIcon,
     note: {
-      id: "LBPV2S" /* Run long running tasks asynchronously in the background. Suitable for reasoning models can... */,
+      id: "Run long running tasks asynchronously in the background. Suitable for reasoning models can take several minutes to solve complex problems. You can close the app and return later to check the progress. Plugins and queued messages are not supported in background mode.",
     },
     isToggle: true,
     defaultUnpinned: true,

@@ -1,15 +1,7 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LandingScreenshotFrame(props: StackProps) {
+export function LandingScreenshotFrame({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack
-      layer="10"
-      position="relative"
-      extraClassName="aspect-[1420/1080]"
-      fullWidth
-      padding="2"
-      {...props}
-    />
+    <div className={`z-10 relative aspect-[1420/1080] w-full p-2 ${className ?? ""}`} {...props} />
   );
 }

@@ -1,27 +1,7 @@
-import { Box } from "../../../shared/ui/Box.tsx";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
 import type { Folder } from "../../../shared/types";
 import type { ReactNode } from "react";
-
-function FolderDropLineTop(props: StackProps) {
-  return (
-    <Box position="absolute" clickThrough insetTo="top" className="inset-x-0 h-1/4" {...props} />
-  );
-}
-
-function FolderDropLineBottom(props: StackProps) {
-  return (
-    <Box position="absolute" clickThrough insetTo="bottom" className="inset-x-0 h-1/4" {...props} />
-  );
-}
-
-function FolderDropLineInside(props: StackProps) {
-  return (
-    <Box position="absolute" clickThrough insetTo="bottom" className="inset-x-0 h-3" {...props} />
-  );
-}
 
 interface FolderRenderHeaderProps {
   folder: Folder;
@@ -73,40 +53,44 @@ export function FolderRenderHeader({ folder, renderHeader, children }: FolderRen
     },
   });
   return (
-    <Box
+    <div
       ref={droppable.setNodeRef}
-      position="relative"
-      rounded={droppable.isOver ? "lg" : undefined}
-      fill={droppable.isOver ? "blue-500/30" : undefined}
+      className={`relative ${droppable.isOver ? "rounded-lg" : ""} ${droppable.isOver ? "bg-blue-500/30" : ""}`}
       style={{
         opacity: isDragging ? 0.3 : undefined,
       }}
     >
-      <Stack ref={setNodeRef} position="relative">
+      <div ref={setNodeRef} className="relative">
         {renderHeader(folder, {
           listeners,
           attributes,
         })}
-        <FolderDropLineTop ref={beforeDroppable.setNodeRef} aria-hidden="true" />
-        <FolderDropLineBottom ref={afterDroppable.setNodeRef} aria-hidden="true" />
-      </Stack>
+        <div
+          className="absolute pointer-events-none top-0 inset-x-0 h-1/4"
+          ref={beforeDroppable.setNodeRef}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute pointer-events-none bottom-0 inset-x-0 h-1/4"
+          ref={afterDroppable.setNodeRef}
+          aria-hidden="true"
+        />
+      </div>
       {children}
-      <FolderDropLineInside ref={afterContentDroppable.setNodeRef} aria-hidden="true" />
+      <div
+        className="absolute pointer-events-none bottom-0 inset-x-0 h-3"
+        ref={afterContentDroppable.setNodeRef}
+        aria-hidden="true"
+      />
       {beforeDroppable.isOver || afterDroppable.isOver || afterContentDroppable.isOver ? (
-        <Box
-          position="absolute"
-          fill="blue-500"
-          clickThrough
-          insetTo="sides"
-          h="0.5"
-          top={beforeDroppable.isOver ? "0" : undefined}
-          bottom={beforeDroppable.isOver ? undefined : "0"}
+        <div
+          className={`absolute bg-blue-500 pointer-events-none inset-x-0 h-0.5 ${beforeDroppable.isOver ? "top-0" : ""} ${beforeDroppable.isOver ? "" : "bottom-0"}`}
           style={{
             marginInlineStart: 16 * folder.depth!,
           }}
           aria-hidden="true"
         />
       ) : null}
-    </Box>
+    </div>
   );
 }

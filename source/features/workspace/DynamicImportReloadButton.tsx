@@ -1,28 +1,14 @@
+import type { ComponentProps } from "react";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function ImportFailureMessage(props: StackProps) {
+function ImportFailureMessage(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="column"
-      align="center"
-      justify="center"
-      gap="2"
-      padding="8"
-      textAlign="center"
-      textSize="sm"
-      tone="grayMuted"
+    <div
+      className="flex flex-col items-center justify-center gap-2 p-8 text-center text-sm text-gray-500 dark:text-gray-400"
       {...props}
     />
-  );
-}
-
-function DynamicImportLoading(props: StackProps) {
-  return (
-    <Stack layout="row" align="center" justify="center" padding="8" tone="grayFaint" {...props} />
   );
 }
 
@@ -36,23 +22,23 @@ export function DynamicImportReloadButton({
   if (error) {
     return (
       <ImportFailureMessage>
-        <Trans id="fWsBTs" /* Something went wrong. Please try again. */ />
+        <Trans id="Something went wrong. Please try again." />
         <LinkButton
           data-element-id="dynamic-import-reload-button"
           type="button"
           onClick={() => window.location.reload()}
-          weight="medium"
+          className="font-medium"
         >
-          <Trans id="HpK_8d" /* Reload */ />
+          <Trans id="Reload" />
         </LinkButton>
       </ImportFailureMessage>
     );
   }
   if (pastDelay) {
     return (
-      <DynamicImportLoading>
+      <div className="flex items-center justify-center p-8 text-gray-400">
         <LoadingSpinner />
-      </DynamicImportLoading>
+      </div>
     );
   }
   return null;

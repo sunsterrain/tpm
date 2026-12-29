@@ -9,8 +9,7 @@ import { MathRenderer } from "../../../../shared/ui/MathRenderer.tsx";
 import { isHtmlOrMarkdownToolMessage } from "../messages.ts";
 import { RawContentPreview } from "../../../../shared/ui/RawContentPreview.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import { MessageOneLinePreview, ResultSummary } from "./ResponseBlockElements.tsx";
+
 import type { Plugin, ContentPart, Message } from "../../../../shared/types";
 import type { createMarkdownComponents } from "../markdown/createMarkdownComponents.tsx";
 import type { Key } from "react";
@@ -96,20 +95,20 @@ export function ToolResponseContent({
     );
   return (
     <details>
-      <ResultSummary>
+      <summary className="text-gray-500 text-sm font-semibold cursor-pointer hover:underline">
         <span>
-          <Trans id="RD6AE9" /* Result */ />
+          <Trans id="Result" />
         </span>
-        <MessageOneLinePreview>
+        <div className="truncate italic text-xs w-full font-normal">
           {typeof message.content == "string" ? message.content : JSON.stringify(message.content)}
-        </MessageOneLinePreview>
-      </ResultSummary>
+        </div>
+      </summary>
       {Array.isArray(message.content) ? (
-        <Stack my="4" space="2">
+        <div className="my-4 space-y-2">
           {message.content.map((block: ContentPart, index: Key) => (
             <ContentBlock block={block} key={index} />
           ))}
-        </Stack>
+        </div>
       ) : (
         <RawContentPreview rawContent={rawContent.replace("<<<<<<\n", "").trim()} />
       )}

@@ -1,6 +1,10 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function WideScreenPlaceholder(props: StackProps) {
-  return <Stack hidden align="center" justify="center" gap="2" fullWidth mx="auto" {...props} />;
+export function WideScreenPlaceholder({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`hidden items-center justify-center gap-2 w-full mx-auto ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

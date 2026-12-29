@@ -1,3 +1,11 @@
+import type {
+  ComponentProps,
+  Dispatch,
+  MouseEvent,
+  MouseEventHandler,
+  SetStateAction,
+} from "react";
+
 import { Trans } from "@lingui/react";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { ModelEditButtons } from "./ModelEditButtons.tsx";
@@ -9,23 +17,15 @@ import { TabBar } from "../../shared/ui/TabBar.tsx";
 
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.tsx";
 
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-
-import { DefaultCard, PricingSection, DefaultSection } from "./ModelDetailsCardElements.tsx";
 import type { Model, Translate } from "../../shared/types";
-import type { Dispatch, MouseEvent, MouseEventHandler, SetStateAction } from "react";
 
 function DefaultModelBadge() {
   return (
     <DefaultSection>
-      <CheckIcon size="4" />
-      <Text scale="xs" weight="semibold">
-        <Trans id="ovBPCi" /* Default */ />
-      </Text>
+      <CheckIcon className="w-4 h-4" />
+      <span className="text-xs font-semibold">
+        <Trans id="Default" />
+      </span>
     </DefaultSection>
   );
 }
@@ -86,22 +86,20 @@ export function ModelDetailsCard({
 }: ModelDetailsCardProps) {
   return (
     <DefaultCard>
-      <Stack px="4" antialiased>
-        <WrappingRow align="center" justify="between" gap="4">
-          <Row justify="start" gap="2">
+      <div className="px-4 antialiased">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center justify-start gap-2">
             <ModelAndProviderIcons
               model={modelInfo.id}
               defaultURL={modelInfo.iconUrl}
               size="rounded-small"
             />
-            <Row gap="2">
-              <Text scale="sm" textSizeSm="base" weight="semibold">
-                {modelInfo.title}
-              </Text>
+            <div className="flex items-center gap-2">
+              <span className="text-sm sm:text-base font-semibold">{modelInfo.title}</span>
               {isDefault ? <DefaultModelBadge /> : null}
-            </Row>
-          </Row>
-          <Row gap="1">
+            </div>
+          </div>
+          <div className="flex items-center gap-1">
             {modelInfo.source || modelInfo.system ? null : (
               <ModelEditButtons
                 onEdit={onEdit}
@@ -122,8 +120,8 @@ export function ModelDetailsCard({
               onToggleMultiDefault={onToggleMultiDefault}
               isDefault={isDefault}
             />
-          </Row>
-        </WrappingRow>
+          </div>
+        </div>
         <TabBar
           data-element-id="models-detail-tab-list"
           tabList={tabList}
@@ -131,16 +129,14 @@ export function ModelDetailsCard({
           setSelectedTab={setSelectedTab}
           disabled={isDuplicating || updateModelSettingLoading}
         />
-      </Stack>
-      <PricingSection>
+      </div>
+      <div className="px-4 pb-6 flex-1 overflow-y-auto custom-scrollbar">
         {selectedTab?.id === "overview" ? (
-          <Column gap="4">
+          <div className="flex flex-col gap-4">
             {modelInfo.details ? (
-              <Text as="div" scale="sm" tone="body">
-                {modelInfo.details}
-              </Text>
+              <div className="text-sm text-slate-600 dark:text-slate-400">{modelInfo.details}</div>
             ) : null}
-            <Stack textSize="sm">
+            <div className="text-sm">
               <ModelSpecifications
                 translate={translate}
                 modelInfo={modelInfo}
@@ -152,13 +148,31 @@ export function ModelDetailsCard({
                 showMore={showMore}
               />
               {showMore ? <ModelJson modelInfo={modelInfo} translate={translate} /> : null}
-            </Stack>
-          </Column>
+            </div>
+          </div>
         ) : null}
         {extraTabs!.map((extraTab: any) =>
           selectedTab?.id === extraTab.id ? <div key={extraTab.id}>{extraTab.content}</div> : null,
         )}
-      </PricingSection>
+      </div>
     </DefaultCard>
+  );
+}
+
+function DefaultCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="@container flex flex-col gap-4 py-4 w-full sm:h-full rounded-xl bg-slate-50 dark:bg-white/5"
+      {...props}
+    />
+  );
+}
+
+function DefaultSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center gap-1 rounded-full py-1 cursor-default ps-1.5 pe-2 bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-200"
+      {...props}
+    />
   );
 }

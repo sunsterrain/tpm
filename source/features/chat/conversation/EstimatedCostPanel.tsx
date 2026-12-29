@@ -1,28 +1,30 @@
+import { AlertCircleIcon } from "../../../shared/icons/AlertCircleIcon.tsx";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { StatLabel } from "../../../shared/ui/text/StatLabel.tsx";
-import { MutedHintIcon } from "../ui/MutedHintIcon.tsx";
+
 import { Panel } from "../ui/Panel.tsx";
-import { StatHeadingRow } from "../ui/StatHeadingRow.tsx";
 
 export function EstimatedCostPanel({ totalCostUSD }: { totalCostUSD: any }) {
   return (
-    <Panel layout="column" gap="2">
+    <Panel className="flex flex-col gap-2">
       <StatLabel>
-        <Trans id="OPndva" /* Estimated cost */ />
+        <Trans id="Estimated cost" />
       </StatLabel>
-      <StatHeadingRow
+      <div
+        className="flex items-center gap-1 w-fit cursor-default font-semibold text-base"
         {...tooltip(
-          i18n._({
-            id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
-          }),
+          i18n._(
+            "Cost are estimated and will not be 100% accurate. Please refer to the billing section of your AI provider dashboard for the actual cost.",
+          ),
         )}
       >
-        <Text tone="strong">{`$${(totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
-        <MutedHintIcon />
-      </StatHeadingRow>
+        <span className="text-slate-900 dark:text-white">{`$${(totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span>
+        <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
+      </div>
     </Panel>
   );
 }

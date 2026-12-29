@@ -1,5 +1,4 @@
-import type { Folder } from "../../../shared/types";
-import type { Chat } from "../../../shared/types";
+import type { Folder, Chat } from "../../../shared/types";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { groupChatsByFolder } from "./sidebarFolders.ts";
 import { buildFolderTree } from "../history/chatList.ts";

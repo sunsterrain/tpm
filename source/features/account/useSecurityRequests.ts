@@ -1,4 +1,4 @@
-import type { Message, Translate } from "../../shared/types";
+import type { Translate } from "../../shared/types";
 import { nextRequestID, setPendingUserID, releasePending } from "./recoveryCodesRequestState.ts";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
 import { getMfaErrorMessage } from "../authentication/MfaVerificationForm.tsx";
@@ -95,11 +95,7 @@ export function useSecurityRequests({
     });
     setLoading(false);
     if (ok) {
-      toast.success(
-        translate({
-          id: "2uXa5J" /* Two-factor authentication turned off. */,
-        }),
-      );
+      toast.success(translate("Two-factor authentication turned off."));
       await refreshStatus();
       handleUpdateState("overview");
     } else
@@ -167,9 +163,7 @@ export function useSecurityRequests({
       return;
     }
     await showOverviewWithMessage({
-      message: translate({
-        id: "E14hKK" /* Passkey renamed. */,
-      }),
+      message: translate("Passkey renamed."),
     });
   };
   const removePasskey = async (mfaProof: any) => {
@@ -185,9 +179,7 @@ export function useSecurityRequests({
     setLoading(false);
     if (ok) {
       await showOverviewWithMessage({
-        message: translate({
-          id: "fdadZs" /* Passkey removed. */,
-        }),
+        message: translate("Passkey removed."),
       });
     } else if (
       !(await handleMissingPasskey({
@@ -216,9 +208,7 @@ export function useSecurityRequests({
     setLoading(false);
     if (ok) {
       await showOverviewWithMessage({
-        message: translate({
-          id: "OBswWE" /* Authenticator app removed. */,
-        }),
+        message: translate("Authenticator app removed."),
       });
     } else if (json?.error === "code_required") {
       setNeedsProof(true);

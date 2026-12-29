@@ -3,46 +3,46 @@ import { Trans } from "@lingui/react";
 export const exportSectionOptions = [
   {
     id: "chats",
-    label: <Trans id="8Q-lLG" /* Chats */ />,
+    label: <Trans id="Chats" />,
   },
   {
     id: "folders",
-    label: <Trans id="HSh8u_" /* Folders */ />,
+    label: <Trans id="Folders" />,
   },
   {
     id: "prompts",
-    label: <Trans id="Qmr3jO" /* Prompts */ />,
+    label: <Trans id="Prompts" />,
   },
   {
     id: "characters",
-    label: <Trans id="8Uv5e6" /* Agents */ />,
+    label: <Trans id="Agents" />,
   },
   {
     id: "plugins",
-    label: <Trans id="ohUJJM" /* Plugins */ />,
+    label: <Trans id="Plugins" />,
   },
   {
     id: "profile",
-    label: <Trans id="vrQQgz" /* Profiles */ />,
+    label: <Trans id="Profiles" />,
   },
   {
     id: "preferences",
-    label: <Trans id="Q6hhn8" /* Preferences */ />,
+    label: <Trans id="Preferences" />,
   },
   {
     id: "modelSettings",
-    label: <Trans id="VdtyvK" /* Model Settings */ />,
+    label: <Trans id="Model Settings" />,
   },
   {
     id: "keyboardShortcuts",
-    label: <Trans id="h7MgpO" /* Keyboard Shortcuts */ />,
+    label: <Trans id="Keyboard Shortcuts" />,
   },
   {
     id: "customModels",
-    label: <Trans id="4OzRwX" /* Custom Models */ />,
+    label: <Trans id="Custom Models" />,
   },
   {
     id: "attachments",
-    label: <Trans id="w_Sphq" /* Attachments */ />,
+    label: <Trans id="Attachments" />,
   },
 ];

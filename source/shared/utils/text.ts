@@ -1,4 +1,5 @@
-import { generateNanoId } from "./generateNanoId.ts";
+import lodash from "lodash";
+import { nanoid } from "nanoid";
 
 interface Searchable {
   id?: string;
@@ -8,71 +9,33 @@ interface Searchable {
 
 const normalizeForSearch = (text: string) => text.toLowerCase().replace(/[\s-()]+/g, "");
 
+function filterBySearch<Item extends Searchable>(
+  items: Item[],
+  text: string | null | undefined,
+  searchedFields: Array<keyof Searchable>,
+  rankedFields: Array<keyof Searchable>,
+): Item[] {
+  if (!items?.length || !text?.trim()) return items;
+  const searchTerms = text.trim().split(/\s+/).map(normalizeForSearch);
+  const wholeText = normalizeForSearch(text);
+  const fieldsInclude = (item: Item, fields: Array<keyof Searchable>, term: string) =>
+    fields.some((field) => normalizeForSearch(item[field] || "").includes(term));
+  const matches = items.filter((item) =>
+    searchTerms.every((searchTerm) => fieldsInclude(item, searchedFields, searchTerm)),
+  );
+  // Items containing the whole search text come first; the rest keep their order.
+  return lodash.sortBy(matches, (item) => (fieldsInclude(item, rankedFields, wholeText) ? 0 : 1));
+}
+
 export const filterByTitleSearch = <Item extends Searchable>(
   items: Item[],
   text?: string | null,
-): Item[] => {
-  if (!items?.length || !text?.trim()) return items;
-  const searchTerms = text
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((item) => normalizeForSearch(item));
-  const normalizedForSearch = normalizeForSearch(text);
-  return items
-    .filter((item) => {
-      const normalizedTitle = normalizeForSearch(item.title || "");
-      return searchTerms.every((searchTerm) => normalizedTitle.includes(searchTerm));
-    })
-    .map((item) => {
-      const score = +!!normalizeForSearch(item.title || "").includes(normalizedForSearch);
-      return {
-        model: item,
-        score,
-      };
-    })
-    .sort((left, right) => right.score - left.score)
-    .map((item) => item.model);
-};
+): Item[] => filterBySearch(items, text, ["title"], ["title"]);
 
 export const filterByTitleOrDescription = <Item extends Searchable>(
   items: Item[],
   text?: string | null,
-): Item[] => {
-  if (!items?.length || !text?.trim()) return items;
-  const searchTerms = text
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((item) => normalizeForSearch(item));
-  const normalizedForSearch = normalizeForSearch(text);
-  return items
-    .filter((item) => {
-      const normalizedTitle = normalizeForSearch(item.title || "");
-      const normalizedDescription = normalizeForSearch(item.description || "");
-      const normalizedId = normalizeForSearch(item.id || "");
-      return searchTerms.every(
-        (searchWord) =>
-          normalizedTitle.includes(searchWord) ||
-          normalizedDescription.includes(searchWord) ||
-          normalizedId.includes(searchWord),
-      );
-    })
-    .map((plugin) => {
-      const normalizedTitle = normalizeForSearch(plugin.title || "");
-      const normalizedDescription = normalizeForSearch(plugin.description || "");
-      return {
-        plugin,
-        score:
-          normalizedTitle.includes(normalizedForSearch) ||
-          normalizedDescription.includes(normalizedForSearch)
-            ? 1
-            : 0,
-      };
-    })
-    .sort((left, right) => right.score - left.score)
-    .map((item) => item.plugin);
-};
+): Item[] => filterBySearch(items, text, ["title", "description", "id"], ["title", "description"]);
 
 export const escapeJsonString = <Value>(text: Value): Value | string =>
   typeof text != "string"
@@ -115,4 +78,4 @@ export const formatTokenCount = (contextLength: number) =>
       ? `${(contextLength / 1000).toFixed(0)}K`
       : contextLength;
 
-export const createShortId = () => generateNanoId(10);
+export const createShortId = () => nanoid(10);

@@ -1,8 +1,5 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function DemoIconTile(props: TextProps) {
-  return (
-    <Text box="5" block extraClassName="bg-slate-900/10" padding="0.5" rounded="md" {...props} />
-  );
+export function DemoIconTile(props: ComponentProps<"span">) {
+  return <span className="h-5 w-5 block bg-slate-900/10 p-0.5 rounded-md" {...props} />;
 }

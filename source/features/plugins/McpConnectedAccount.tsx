@@ -1,9 +1,7 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { SidebarIconButton } from "../settings/ui/SidebarIconButton.tsx";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { TokenExpirationStatus } from "./TokenExpirationStatus.tsx";
 import type { MouseEventHandler } from "react";
 
@@ -31,14 +29,14 @@ export function McpConnectedAccount({
   connectedAccountName,
 }: McpConnectedAccountProps) {
   return (
-    <Box tone="heading" grow textSize="sm">
-      <Paragraph layout="row" gap="1">
-        <SidebarIconButton size="4" tone="green-600 | green-400" />
+    <div className="text-slate-700 dark:text-slate-200 flex-1 text-sm">
+      <p className="flex items-center gap-1">
+        <SidebarIconButton className="w-4 h-4 text-green-600 dark:text-green-400" />
         {via ? (
           onViaTextClicked ? (
             <Trans
-              id="34Ytzl"
-              /* Connected via <0>{via}</0> */ values={{
+              id="Connected via <0>{via}</0>"
+              values={{
                 via,
               }}
               components={{
@@ -47,39 +45,38 @@ export function McpConnectedAccount({
                     data-element-id="mcp-connection-connector-button"
                     onClick={onViaTextClicked}
                     variant="linkSoft"
-                    weight="medium"
-                    cursor="pointer"
+                    className="font-medium cursor-pointer"
                   />
                 ),
               }}
             />
           ) : (
             <Trans
-              id="34Ytzl"
-              /* Connected via <0>{via}</0> */ values={{
+              id="Connected via <0>{via}</0>"
+              values={{
                 via,
               }}
               components={{
-                0: <Text tone="link" weight="medium" />,
+                0: <span className="text-blue-600 dark:text-blue-400 font-medium" />,
               }}
             />
           )
         ) : (
-          <Trans id="QHcLEN" /* Connected */ />
+          <Trans id="Connected" />
         )}
-      </Paragraph>
+      </p>
       {connection.openID ? (
-        <Paragraph scale="xs" mt="1">
+        <p className="text-xs mt-1">
           {[
             connection.openID.name && (
               <span key="name">
                 <Trans
-                  id="Cm4XhN"
-                  /* Name: <0>{openIDName}</0> */ values={{
+                  id="Name: <0>{openIDName}</0>"
+                  values={{
                     openIDName: name,
                   }}
                   components={{
-                    0: <Text weight="medium" />,
+                    0: <span className="font-medium" />,
                   }}
                 />
               </span>
@@ -87,8 +84,8 @@ export function McpConnectedAccount({
             connection.openID.email && (
               <span key="email">
                 <Trans
-                  id="ZTjkx1"
-                  /* Email: {openIDEmail} */ values={{
+                  id="Email: {openIDEmail}"
+                  values={{
                     openIDEmail: email,
                   }}
                 />
@@ -97,12 +94,12 @@ export function McpConnectedAccount({
             connection.openID.preferred_username && (
               <span key="username">
                 <Trans
-                  id="mylc__"
-                  /* Username: <0>{openIDUsername}</0> */ values={{
+                  id="Username: <0>{openIDUsername}</0>"
+                  values={{
                     openIDUsername: preferred_username,
                   }}
                   components={{
-                    0: <Text weight="medium" />,
+                    0: <span className="font-medium" />,
                   }}
                 />
               </span>
@@ -110,12 +107,12 @@ export function McpConnectedAccount({
             connection.openID.sub && (
               <span key="id">
                 <Trans
-                  id="InpekH"
-                  /* ID: <0>{openIDSub}</0> */ values={{
+                  id="ID: <0>{openIDSub}</0>"
+                  values={{
                     openIDSub: sub,
                   }}
                   components={{
-                    0: <Text weight="medium" />,
+                    0: <span className="font-medium" />,
                   }}
                 />
               </span>
@@ -129,18 +126,18 @@ export function McpConnectedAccount({
               </span>
             ))}
           <TokenExpirationStatus expirationInfo={expirationInfo} />
-        </Paragraph>
+        </p>
       ) : connection.connectedAccountName ? (
-        <Paragraph scale="xs" mt="1">
+        <p className="text-xs mt-1">
           <Trans
-            id="HWWO9J"
-            /* Access ID: ...{connectedAccountName} */ values={{
+            id="Access ID: ...{connectedAccountName}"
+            values={{
               connectedAccountName,
             }}
           />
           <TokenExpirationStatus expirationInfo={expirationInfo} />
-        </Paragraph>
+        </p>
       ) : null}
-    </Box>
+    </div>
   );
 }

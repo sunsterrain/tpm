@@ -1,3 +1,7 @@
+import type { FieldProps } from "../../shared/ui/Field.tsx";
+import { TextAreaField } from "../../shared/ui/TextAreaField.tsx";
+import { ContentEditable } from "@lexical/react/LexicalContentEditable";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { useCallback, useRef, useState } from "react";
 import { LexicalComposer } from "@lexical/react/LexicalComposer";
@@ -25,38 +29,23 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { EditorToolbar } from "./EditorToolbar.tsx";
 import { DraftSync } from "./DraftSync.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import {
-  MarkdownEditorRawText,
-  MarkdownEditorRichInput,
-  MarkdownEditorRichPanel,
-} from "./MarkdownEditorElements.tsx";
-import type { ReactNode } from "react";
 
 interface MarkdownEditorProps {
-  defaultValue?: string;
   value?: string;
   maxLength?: number;
   onChange?: ((...args: any[]) => void) | null | undefined;
-  children?: ReactNode;
   toolbarProps?: any;
   className: string | undefined;
 }
 
 export const MarkdownEditor = ({
-  defaultValue,
   value,
   maxLength,
   onChange,
-  children,
   toolbarProps,
   className,
 }: MarkdownEditorProps) => {
-  const editorRef = useRef<HTMLElement | null>(null);
+  const editorRef = useRef<HTMLDivElement | null>(null);
   const textareaRef = useRef<HTMLElement | null>(null);
   const historyRef: any = useRef({
     undo: [],
@@ -69,7 +58,7 @@ export const MarkdownEditor = ({
     setPendingNormalize(null);
     setIsRaw(true);
   };
-  const [localContent, setLocalContent] = useState(value ?? defaultValue);
+  const [localContent, setLocalContent] = useState(value);
   const rawContent = value ?? localContent;
   const handleNormalizationWarning = useCallback(
     (onContinue: any[]) => {
@@ -100,8 +89,8 @@ export const MarkdownEditor = ({
   };
   const [editorKey, setEditorKey] = useState(0);
   return (
-    <Column
-      className={className}
+    <div
+      className={`flex flex-col ${className ?? ""}`}
       onKeyDownCapture={(event) => {
         event.stopPropagation();
         if (isRaw && (event.metaKey || event.ctrlKey) && !event.altKey) {
@@ -118,8 +107,7 @@ export const MarkdownEditor = ({
         initialConfig={{
           theme: editorTheme,
           onError: logEditorError,
-          editorState: () =>
-            $convertFromMarkdownString((value ?? defaultValue)!, canvasMarkdownTransformers),
+          editorState: () => $convertFromMarkdownString(value!, canvasMarkdownTransformers),
           nodes: [
             ListNode,
             ListItemNode,
@@ -159,22 +147,20 @@ export const MarkdownEditor = ({
           setOpen={setOpen}
           showCloseButton={false}
         >
-          <Stack space="4">
-            <Heading scale="lg" weight="semibold">
-              <Trans id="tr6oTt" /* Markdown formatting conflict found */ />
-            </Heading>
-            <Paragraph scale="sm">
-              <Trans
-                id="kq_m9u" /* Your text conflicts with Markdown formatting. You can convert your text to Markdown to con... */
-              />
-            </Paragraph>
-            <WrappingRow justify="end" gap="2">
+          <div className="space-y-4">
+            <h2 className="text-lg font-semibold">
+              <Trans id="Markdown formatting conflict found" />
+            </h2>
+            <p className="text-sm">
+              <Trans id="Your text conflicts with Markdown formatting. You can convert your text to Markdown to continue or use Raw Editor to preserve your original content." />
+            </p>
+            <div className="flex flex-wrap justify-end gap-2">
               <ThemedButton
                 data-element-id="markdown-editor-keep-original-button"
                 theme="transparent"
                 onClick={setOpen}
               >
-                <Trans id="u1ugSu" /* Switch to Raw Editor */ />
+                <Trans id="Switch to Raw Editor" />
               </ThemedButton>
               <ThemedButton
                 data-element-id="markdown-editor-continue-button"
@@ -185,18 +171,16 @@ export const MarkdownEditor = ({
                   setPendingNormalize(null);
                 }}
               >
-                <Trans id="H6igrZ" /* Convert and continue */ />
+                <Trans id="Convert and continue" />
               </ThemedButton>
-            </WrappingRow>
-          </Stack>
+            </div>
+          </div>
         </AppDialog>
         {isRaw ? (
           <MarkdownEditorRawText
             data-element-id="markdown-editor-raw-textarea"
             ref={textareaRef}
-            aria-label={i18n._({
-              id: "-VGsS5" /* Raw Editor */,
-            })}
+            aria-label={i18n._("Raw Editor")}
             autoFocus={true}
             spellCheck={false}
             value={rawContent}
@@ -227,16 +211,16 @@ export const MarkdownEditor = ({
         ) : null}
         <RichTextPlugin
           contentEditable={
-            <MarkdownEditorRichPanel
+            <div
+              className={`relative mt-4 grow markdown-editor ${isRaw ? "hidden" : ""}`}
               data-element-id="markdown-editor-rich-panel"
               ref={editorRef}
-              hidden={isRaw}
               onClick={() => {
                 setEditorKey((previousCount) => previousCount + 1);
               }}
             >
               <MarkdownEditorRichInput data-element-id="markdown-editor-rich-input" />
-            </MarkdownEditorRichPanel>
+            </div>
           }
           ErrorBoundary={LexicalErrorBoundary}
         />
@@ -254,8 +238,25 @@ export const MarkdownEditor = ({
         <ListPlugin />
         <LinkPlugin />
         <CodeHighlightPlugin />
-        {children}
       </LexicalComposer>
-    </Column>
+    </div>
   );
 };
+
+function MarkdownEditorRawText(props: FieldProps) {
+  return (
+    <TextAreaField
+      className="w-full text-sm resize-none bg-transparent mt-4 font-mono border-0 p-2 min-h-[240px] grow text-inherit outline-none focus:ring-0"
+      {...props}
+    />
+  );
+}
+
+function MarkdownEditorRichInput(props: {}) {
+  return (
+    <ContentEditable
+      className="markdown-editor-content isolate prose outline-none p-2 dark:prose-invert break-words prose-sm tm-table !max-w-none"
+      {...props}
+    />
+  );
+}

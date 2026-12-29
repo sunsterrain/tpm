@@ -4,8 +4,7 @@ import { SettingsSectionSummary } from "../../ui/SettingsSectionSummary.tsx";
 import { Trans } from "@lingui/react";
 import { IndentedFormSection } from "../../ui/IndentedFormSection.tsx";
 import { PrefixedSelect } from "../../../../shared/ui/PrefixedSelect.tsx";
-import { AuthenticationSettingsGroup } from "../PluginsEditorModeTabElements.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
+
 import { PluginOAuthConfiguration } from "../../PluginOAuthConfiguration.tsx";
 import { InlineLink } from "../../../../shared/ui/InlineLink.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -13,7 +12,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface PluginAuthenticationSectionProps {
   authenticationTypeOptions: { label: string; value: string }[];
   authenticationType: Record<string, any> | string;
-  _: Translate;
+  translate: Translate;
   setDraftAuthenticationType: (value: string) => void;
   loading: boolean;
   readOnly: boolean | undefined;
@@ -31,7 +30,7 @@ interface PluginAuthenticationSectionProps {
 export function PluginAuthenticationSection({
   authenticationTypeOptions,
   authenticationType,
-  _,
+  translate,
   setDraftAuthenticationType,
   loading,
   readOnly,
@@ -46,11 +45,9 @@ export function PluginAuthenticationSection({
 }: PluginAuthenticationSectionProps) {
   return (
     <PluginsEditorSectionItem data-element-key="authentication">
-      <SettingsSectionSummary title={<Trans id="P8fBlG" /* Authentication */ />}>
+      <SettingsSectionSummary title={<Trans id="Authentication" />}>
         {authenticationTypeOptions.find((item) => item.value === authenticationType)?.label ||
-          _({
-            id: "EdQY6l" /* None */,
-          })}
+          translate("None")}
       </SettingsSectionSummary>
       <IndentedFormSection>
         <PrefixedSelect
@@ -61,14 +58,12 @@ export function PluginAuthenticationSection({
           options={authenticationTypeOptions}
         />
         {authenticationType === "AUTH_TYPE_NONE" ? null : (
-          <AuthenticationSettingsGroup>
+          <div className="border-slate-200 dark:border-white/10 ps-4 ms-1.5 border-s">
             {authenticationType === "AUTH_TYPE_OAUTH" ? (
-              <Stack space="2">
-                <Stack mt="1" tone="body" textSize="sm">
-                  <Trans
-                    id="p_gs19" /* Set up your OAuth connection for this plugin. The user will need to authenticate before us... */
-                  />
-                </Stack>
+              <div className="space-y-2">
+                <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+                  <Trans id="Set up your OAuth connection for this plugin. The user will need to authenticate before using the plugin." />
+                </div>
                 <PluginOAuthConfiguration
                   links={links}
                   oauthConfig={oauthConfig}
@@ -80,16 +75,16 @@ export function PluginAuthenticationSection({
                   sharedOAuthConnections={sharedOAuthConnections}
                   isAdmin={isAdmin}
                 />
-              </Stack>
+              </div>
             ) : authenticationType === "AUTH_TYPE_API_KEY" ? (
-              <Stack space="2" surface="warningNotice">
-                <Stack weight="semibold">
-                  <Trans id="CcJuiO" /* API Key Authentication */ />
-                </Stack>
+              <div className="space-y-2 rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+                <div className="font-semibold">
+                  <Trans id="API Key Authentication" />
+                </div>
                 <div>
                   <Trans
-                    id="ELgLcF"
-                    /* Use <0>User Settings</0> and <1>Variables</1> to setup API Key for this plugin (<2>learn h... */ components={{
+                    id="Use <0>User Settings</0> and <1>Variables</1> to setup API Key for this plugin (<2>learn how</2>)."
+                    components={{
                       0: <b />,
                       1: <b />,
                       2: (
@@ -105,8 +100,8 @@ export function PluginAuthenticationSection({
                   {showTypingMindCustomAds ? (
                     <span>
                       <Trans
-                        id="C15I8F"
-                        /* The plugin's users (you or someone else) will need to provide the API Key under the Settin... */ components={{
+                        id="The plugin's users (you or someone else) will need to provide the API Key under the Settings tab when using the plugin. If you want to create a plugin with your private API key and the plugin's users don't need to provide an API Key when using it, sign up for <0>TypingMind Teams</0> to have access to <1>Server-Side Plugin</1>."
+                        components={{
                           0: (
                             <InlineLink
                               data-element-id="plugins-editor-teams-link"
@@ -128,9 +123,9 @@ export function PluginAuthenticationSection({
                     </span>
                   ) : null}
                 </div>
-              </Stack>
+              </div>
             ) : null}
-          </AuthenticationSettingsGroup>
+          </div>
         )}
       </IndentedFormSection>
     </PluginsEditorSectionItem>

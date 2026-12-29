@@ -1,35 +1,17 @@
-import { Button } from "../../shared/ui/Button.tsx";
-import { useEffect, useState } from "react";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { useLicenseKey } from "./accountPreferences.ts";
 import { capitalize } from "../chat/conversation/messageText.ts";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+
 import type { LicensePayload } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 function CustomLicenseBuyAnotherButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="inlineRow"
-      focusRing
-      transition="all"
-      scale="base"
-      padding="narrow"
-      border
-      tone="white"
-      line="transparent"
-      fill="greenStrong"
-      shadow="sm"
-      group
-      py="3"
-      className="focus:ring-indigo-500 hover:bg-green-500"
+      className="rounded-md font-medium inline-flex items-center focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all text-base px-3 border text-white border-transparent bg-green-600 shadow-sm group py-3 focus:ring-indigo-500 hover:bg-green-500"
       {...props}
     />
   );
@@ -72,15 +54,15 @@ export function CustomLicenseBuyDialog({
       customZ="z-[110]"
     >
       {licenseKey && openLicenseKeyDialog && !isBuyingAnother ? (
-        <Stack my="2" textAlign="center">
-          <Stack textSize="sm" textAlign="center" my="2">
-            <Box weight="bold" tone="successLight">
-              <Trans id="nAl9s9" /* Thank you for your purchase! */ />
-            </Box>
-            <Box tone="captionGray">
+        <div className="my-2 text-center">
+          <div className="text-sm text-center my-2">
+            <div className="font-bold text-green-500">
+              <Trans id="Thank you for your purchase!" />
+            </div>
+            <div className="text-gray-500">
               <Trans
-                id="WQv9_K"
-                /* Your license key is: <0>***{0}</0> */ values={{
+                id="Your license key is: <0>***{0}</0> "
+                values={{
                   0: licenseKey.slice(-4),
                 }}
                 components={{
@@ -91,53 +73,50 @@ export function CustomLicenseBuyDialog({
                 data-element-id="custom-license-buy-change-key-button"
                 onClick={openLicenseKeyDialog}
                 variant="link"
-                inlineBlock
+                className="inline-block"
               >
-                (<Trans id="07FUrc" /* change */ />)
+                (<Trans id="change" />)
               </Button>
-            </Box>
+            </div>
             {licensePayload ? (
               <div>
                 <div>
                   <Trans
-                    id="2LLYJB"
-                    /* You are on the <0>{0}</0> plan */ values={{
+                    id="You are on the <0>{0}</0> plan"
+                    values={{
                       0: capitalize(licensePayload?.payload?.plan || "?"),
                     }}
                     components={{
-                      0: <Text as="b" tone="successLight" />,
+                      0: <b className="text-green-500" />,
                     }}
                   />
                 </div>
               </div>
             ) : null}
-          </Stack>
-          <Stack my="2" textAlign="center">
+          </div>
+          <div className="my-2 text-center">
             <CustomLicenseBuyAnotherButton
               data-element-id="custom-license-buy-another-button"
               onClick={() => setIsBuyingAnother(true)}
             >
-              <Text transition="all" me="2" className="group-hover:scale-125">
-                →
-              </Text>{" "}
-              <Trans id="lAkf2Q" /* Buy Another */ />
+              <span className="transition-all me-2 group-hover:scale-125">→</span>{" "}
+              <Trans id="Buy Another" />
             </CustomLicenseBuyAnotherButton>
-          </Stack>
-        </Stack>
+          </div>
+        </div>
       ) : (
         <>
           {chatRuntimeContext.serverHostConfig?.customPricingEmbedURL ? (
-            <Box
-              as="iframe"
+            <iframe
               src={chatRuntimeContext.serverHostConfig?.customPricingEmbedURL}
               style={{
                 height: 600,
               }}
-              fullWidth
+              className="w-full"
             />
           ) : (
             <div>
-              <Trans id="XrMrNE" /* Coming Soon! */ />
+              <Trans id="Coming Soon!" />
             </div>
           )}
         </>

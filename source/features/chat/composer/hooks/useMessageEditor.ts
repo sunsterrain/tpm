@@ -1,7 +1,6 @@
-import type { Dispatch } from "react";
+import { type Dispatch, useCallback } from "react";
 import type { Attachment, Message, MessageThread } from "../../../../shared/types";
-import { useCallback } from "react";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.ts";
 
 export function useMessageEditor({
@@ -40,7 +39,7 @@ export function useMessageEditor({
         return [
           ...earlierMessages,
           {
-            ...Lodash.default.omit(editedMessage, "outputSettings"),
+            ...lodash.omit(editedMessage, "outputSettings"),
             ...(userMessageOutputSettings
               ? {
                   outputSettings: userMessageOutputSettings,

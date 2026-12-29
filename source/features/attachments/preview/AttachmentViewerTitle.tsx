@@ -1,8 +1,3 @@
-import {
-  AttachmentTitleRow,
-  AttachmentTitle,
-  AttachmentDetailsText,
-} from "./AttachmentViewerPanelElements.tsx";
 import { i18n } from "@lingui/core";
 import { formatBytes } from "../../../shared/utils/text.ts";
 import { Trans } from "@lingui/react";
@@ -30,17 +25,12 @@ export function AttachmentViewerTitle({
   pageCount,
 }: AttachmentViewerTitleProps) {
   return (
-    <AttachmentTitleRow>
-      <AttachmentTitle title={title}>{title}</AttachmentTitle>
-      <AttachmentDetailsText>
-        {fileTypeLabel ||
-          (isImageAttachmentResult
-            ? i18n._({
-                id: "hG89Ed" /* Image */,
-              })
-            : i18n._({
-                id: "J2eKUI" /* File */,
-              }))}
+    <div className="flex min-w-0 flex-1 items-baseline gap-2.5">
+      <h2 className="min-w-0 truncate text-sm font-semibold" title={title}>
+        {title}
+      </h2>
+      <p className="max-w-[45%] shrink-0 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
+        {fileTypeLabel || (isImageAttachmentResult ? i18n._("Image") : i18n._("File"))}
         {metadata.size != null ? (
           <>
             {" · "}
@@ -52,8 +42,8 @@ export function AttachmentViewerTitle({
             {" "}
             {"· "}
             <Trans
-              id="NsP772"
-              /* {totalPages} pages */ values={{
+              id="{totalPages, plural, one {# page} other {# pages}}"
+              values={{
                 totalPages,
               }}
             />
@@ -64,8 +54,8 @@ export function AttachmentViewerTitle({
             {" "}
             {"· "}
             <Trans
-              id="o5Fxma"
-              /* {pageCount} slides */ values={{
+              id="{pageCount, plural, one {# slide} other {# slides}}"
+              values={{
                 pageCount,
               }}
             />
@@ -80,7 +70,7 @@ export function AttachmentViewerTitle({
             {metadata.height}
           </>
         ) : null}
-      </AttachmentDetailsText>
-    </AttachmentTitleRow>
+      </p>
+    </div>
   );
 }

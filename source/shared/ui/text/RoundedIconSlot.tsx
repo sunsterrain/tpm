@@ -1,6 +1,10 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function RoundedIconSlot(props: TextProps) {
-  return <Text layout="row" box="8" noShrink rounded="lg" justify="center" {...props} />;
+export function RoundedIconSlot({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      className={`flex items-center h-8 w-8 shrink-0 rounded-lg justify-center ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

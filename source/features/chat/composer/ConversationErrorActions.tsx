@@ -1,4 +1,3 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
 import { CorsErrorNotice } from "../../providers/CorsErrorNotice.tsx";
 import { PrimaryPillButton } from "../ui/PrimaryPillButton.tsx";
 import { Trans } from "@lingui/react";
@@ -35,7 +34,7 @@ export function ConversationErrorActions({
   regenerateLastMessage,
 }: ConversationErrorActionsProps) {
   return (
-    <Stack textAlign="center" my="4">
+    <div className="text-center my-4">
       {!usesManagedKeysOnly && agentError ? (
         <CorsErrorNotice modelID={agentError?.modelID} modelInfo={modelInfo} />
       ) : null}
@@ -50,12 +49,12 @@ export function ConversationErrorActions({
         >
           {"→ "}
           <span>
-            <Trans id="xGVfLh" /* Continue */ />
+            <Trans id="Continue" />
           </span>
         </PrimaryPillButton>
       ) : agentErrorType === "agent_not_found" ? (
         <PrimaryPillButton
-          icon={<CloseIcon size="4" />}
+          icon={<CloseIcon className="w-4 h-4" />}
           data-element-id="chat-error-remove-agent-button"
           onClick={() => {
             clearErrors();
@@ -66,8 +65,8 @@ export function ConversationErrorActions({
           disabled={loading}
         >
           <Trans
-            id="V69Ifk"
-            /* Remove "{0}" from chat */ values={{
+            id={'Remove "{0}" from chat'}
+            values={{
               0: fallbackCharacter?.title,
             }}
           />
@@ -80,9 +79,9 @@ export function ConversationErrorActions({
           type="submit"
           disabled={loading}
         >
-          <Trans id="6exX-8" /* Regenerate */ />
+          <Trans id="Regenerate" />
         </PrimaryPillButton>
       )}
-    </Stack>
+    </div>
   );
 }

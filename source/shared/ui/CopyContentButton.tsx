@@ -14,15 +14,15 @@ export function CopyContentButton({
   className,
   "data-element-id": elementID = "copy-content-button",
 }: CopyContentButtonProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [isCopied, setIsCopied] = useState(false);
-  const copyLabel = _(
+  const copyLabel = translate(
     isCopied
       ? {
-          id: "PiH3UR" /* Copied! */,
+          id: "Copied!",
         }
       : {
-          id: "he3ygx" /* Copy */,
+          id: "Copy",
         },
   );
   return (
@@ -43,7 +43,7 @@ export function CopyContentButton({
       aria-label={copyLabel}
       {...tooltip(copyLabel)}
     >
-      <CopyIcon size="4" />
+      <CopyIcon className="w-4 h-4" />
     </button>
   );
 }

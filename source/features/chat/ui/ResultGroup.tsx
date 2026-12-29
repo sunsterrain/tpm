@@ -1,4 +1,3 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
 import { StickyListHeader } from "./StickyListHeader.tsx";
 import type { ReactNode } from "react";
 
@@ -6,7 +5,7 @@ export function ResultGroup({ title, children }: { title: ReactNode; children: R
   return (
     <div>
       <StickyListHeader>{title}</StickyListHeader>
-      <Stack space="1">{children}</Stack>
+      <div className="space-y-1">{children}</div>
     </div>
   );
 }

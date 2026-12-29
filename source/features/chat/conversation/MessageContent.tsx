@@ -1,5 +1,5 @@
-import type { Dispatch, SetStateAction } from "react";
-import { Text } from "../../../shared/ui/Text.tsx";
+import { type Dispatch, type SetStateAction, memo, useEffect, useState } from "react";
+
 import { EyeOffIcon } from "../../../shared/icons/EyeOffIcon.tsx";
 import { EyeIcon } from "../../../shared/icons/EyeIcon.tsx";
 import { ClipboardCheckIcon } from "../../../shared/icons/ClipboardCheckIcon.tsx";
@@ -12,7 +12,6 @@ import { useLingui, Trans } from "@lingui/react";
 import { ImageContentBlock, ImageBlock } from "./ImageContentBlock.tsx";
 import { RawContentPreview } from "../../../shared/ui/RawContentPreview.tsx";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
-import { memo, useEffect, useState } from "react";
 import "react-tooltip";
 import { ChecklistFilledIcon } from "../../../shared/icons/ChecklistFilledIcon.tsx";
 import { BranchSplitIcon } from "../../../shared/icons/BranchSplitIcon.tsx";
@@ -31,12 +30,12 @@ import {
   PROVIDER_TOOL_CALL_RESULT_TYPE,
 } from "../../providers/ProviderToolConstants.ts";
 import { GrayItalicNote } from "../ui/GrayItalicNote.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { AttachmentClipIcon } from "../ui/AttachmentClipIcon.tsx";
 import { AttachmentNameLabel } from "../ui/AttachmentNameLabel.tsx";
 import { InlineAlertIcon } from "../../../shared/ui/icons/InlineAlertIcon.tsx";
 import type { ContentPart, Message } from "../../../shared/types";
+import { useResetAfterDelay } from "../../../shared/hooks/useResetAfterDelay.ts";
 
 const MESSAGE_ACTIONS = [
   "edit",
@@ -110,22 +109,12 @@ export const MessageItem = memo(function ({
   selectMode = false,
   onToggleSelectMode,
 }: MessageItemProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const { inlineStartPlace } = useTextDirection();
   const { chatFeatures } = useChatRuntimeContext().serverHostConfig || {};
   const [isCopied, setIsCopied] = useState(false);
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
-  useEffect(() => {
-    let timeoutID: any;
-    if (isConfirmingDelete) {
-      timeoutID = setTimeout(() => {
-        setIsConfirmingDelete(false);
-      }, 2000);
-      return () => {
-        clearTimeout(timeoutID);
-      };
-    }
-  }, [isConfirmingDelete]);
+  useResetAfterDelay(isConfirmingDelete, () => setIsConfirmingDelete(false), 2000);
   useEffect(() => {
     if (isCopied) {
       const timeoutID = setTimeout(() => {
@@ -143,13 +132,7 @@ export const MessageItem = memo(function ({
           Icon: PinOutlineIcon,
           onClick: () => onPin(index),
           id: "pin-message-button",
-          label: pinned
-            ? _({
-                id: "nWMRxa" /* Unpin */,
-              })
-            : _({
-                id: "qVkGWK" /* Pin */,
-              }),
+          label: pinned ? translate("Unpin") : translate("Pin"),
         }
       : null,
     isChatFeatureEnabled("messageActions.delete", chatFeatures) &&
@@ -170,13 +153,7 @@ export const MessageItem = memo(function ({
               setIsConfirmingDelete(true);
             }
           },
-          label: isConfirmingDelete
-            ? _({
-                id: "Aqw8Kb" /* Sure? */,
-              })
-            : _({
-                id: "cnGeoo" /* Delete */,
-              }),
+          label: isConfirmingDelete ? translate("Sure?") : translate("Delete"),
           className: isConfirmingDelete && "!bg-red-500 text-white",
         }
       : null,
@@ -187,13 +164,7 @@ export const MessageItem = memo(function ({
           Icon: CodeFileIcon,
           onClick: () => setShowRaw(!showRaw),
           id: "show-raw-message-button",
-          label: showRaw
-            ? _({
-                id: "2PtsU5" /* Hide raw */,
-              })
-            : _({
-                id: "rlNC9x" /* Show raw */,
-              }),
+          label: showRaw ? translate("Hide raw") : translate("Show raw"),
         }
       : null,
     isChatFeatureEnabled("messageActions.play", chatFeatures) &&
@@ -203,9 +174,7 @@ export const MessageItem = memo(function ({
           Icon: PlayIcon,
           onClick: () => onPlay(index),
           id: "play-message-button",
-          label: _({
-            id: "T91vKp" /* Play */,
-          }),
+          label: translate("Play"),
         }
       : null,
     isChatFeatureEnabled("messageActions.fork", chatFeatures) &&
@@ -215,9 +184,7 @@ export const MessageItem = memo(function ({
           Icon: BranchSplitIcon,
           onClick: () => onForkChat(index),
           id: "fork-chat-message-button",
-          label: _({
-            id: "uNHU5d" /* Fork chat from here */,
-          }),
+          label: translate("Fork chat from here"),
         }
       : null,
     isChatFeatureEnabled("messageActions.copy", chatFeatures) &&
@@ -252,9 +219,7 @@ export const MessageItem = memo(function ({
               }),
             ]);
           },
-          label: _({
-            id: "6SPXYg" /* Copy with formatting */,
-          }),
+          label: translate("Copy with formatting"),
         }
       : null,
     isChatFeatureEnabled("messageActions.exclude-context", chatFeatures) &&
@@ -268,19 +233,15 @@ export const MessageItem = memo(function ({
               exclude: !message.contextClearedAt,
             }),
           label: message.contextClearedAt
-            ? _({
-                id: "8W_ZNi" /* Include in context */,
-              })
-            : _({
-                id: "9q4vMl" /* Exclude from context */,
-              }),
+            ? translate("Include in context")
+            : translate("Exclude from context"),
           tooltip: message.contextClearedAt
-            ? _({
-                id: "G9scfG" /* Include this message in the conversation context so the AI can see it in future responses */,
-              })
-            : _({
-                id: "ljqaqs" /* Exclude this message from the conversation context so the AI won't see it in future respon... */,
-              }),
+            ? translate(
+                "Include this message in the conversation context so the AI can see it in future responses",
+              )
+            : translate(
+                "Exclude this message from the conversation context so the AI won't see it in future responses",
+              ),
         }
       : null,
     onToggleSelectMode
@@ -288,13 +249,7 @@ export const MessageItem = memo(function ({
           Icon: ChecklistFilledIcon,
           id: "toggle-select-mode-button",
           onClick: () => onToggleSelectMode(message.uuid),
-          label: selectMode
-            ? _({
-                id: "fA6s7G" /* Exit select mode */,
-              })
-            : _({
-                id: "XZ1uwK" /* Enter select mode */,
-              }),
+          label: selectMode ? translate("Exit select mode") : translate("Enter select mode"),
         }
       : null,
   ].filter(Boolean);
@@ -308,7 +263,7 @@ export const MessageItem = memo(function ({
       : null;
   return (
     <ResponseTimestampMenu
-      _={_}
+      translate={translate}
       showTimestamp={showTimestamp}
       message={message}
       createdAtLabel={createdAtLabel}
@@ -341,11 +296,11 @@ export function ContentBlock({ block }: { block: ContentPart }) {
   }
   if (block.type === SKILL_RESOURCE_TYPE) {
     return (
-      <AttachmentNameLabel scale="xs">
+      <AttachmentNameLabel className="text-xs">
         <AttachmentClipIcon />
-        <Text breakAll>
+        <span className="break-all">
           {block.skill}/{block.path}
-        </Text>
+        </span>
       </AttachmentNameLabel>
     );
   }
@@ -354,7 +309,7 @@ export function ContentBlock({ block }: { block: ContentPart }) {
   }
   return (
     <GrayItalicNote>
-      <Trans id="Orqrxx" /* Unsupported Content Type */ />
+      <Trans id="Unsupported Content Type" />
     </GrayItalicNote>
   );
 }
@@ -658,17 +613,15 @@ function toDollarMath(text: string) {
 
 export function IncompleteResponseNotice() {
   return (
-    <Stack className="text-yellow-600" textSize="xs" textAlign="start">
-      <Row weight="semibold" mb="1">
+    <div className="text-yellow-600 text-xs text-start">
+      <div className="flex items-center font-semibold mb-1">
         <InlineAlertIcon />
-        <Trans id="0OOM9Q" /* Incomplete Response */ />
-      </Row>
-      <div>
-        <Trans
-          id="5s_HP0" /* The AI response could not be completed due to an internal restriction or limit. Please try... */
-        />
+        <Trans id="Incomplete Response" />
       </div>
-    </Stack>
+      <div>
+        <Trans id="The AI response could not be completed due to an internal restriction or limit. Please try again, adjust your request, or contact support if the issue continues." />
+      </div>
+    </div>
   );
 }
 

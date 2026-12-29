@@ -9,7 +9,7 @@ import { useSiteLocale, buildLocalizedUrl } from "../../application/SiteLocation
 import { useTheme } from "../../application/useTheme.ts";
 import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
-import * as NextHead from "next/head";
+import Head from "next/head";
 import { getThemeStyles } from "../../shared/themes/getThemeStyles.ts";
 import type { HostConfig } from "../../shared/types";
 
@@ -103,7 +103,7 @@ export function PageMetadata({
   canonicalURL,
   darkMode = null,
 }: PageMetadataProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const { isDarkMode } = useTheme();
   const router = useRouter();
   const siteLocale = useSiteLocale();
@@ -116,15 +116,8 @@ export function PageMetadata({
         })
       : null;
   const siteTitle = hostConfig
-    ? hostConfig.brand +
-      " – " +
-      (hostConfig.tagline ||
-        _({
-          id: "w5Zke5" /* Private AI Workspace */,
-        }))
-    : _({
-        id: "dHGVsO" /* TypingMind — Advanced chat UI for AI models */,
-      });
+    ? hostConfig.brand + " – " + (hostConfig.tagline || translate("Private AI Workspace"))
+    : translate("TypingMind — Advanced chat UI for AI models");
   const pageTitle = (showNotification ? "(*) " : "") + (title || siteTitle);
   const siteURL = hostConfig
     ? hostConfig.hostname
@@ -139,15 +132,15 @@ export function PageMetadata({
     hostConfig?.posterURL ||
     text ||
     "https://image.social/get?url=typingmind.com";
-  const defaultDescription = _({
-    id: "_hh0en" /* Chat with AI using your API keys. Pay only for what you use. ChatGPT, Gemini, Claude, and... */,
-  });
+  const defaultDescription = translate(
+    "Chat with AI using your API keys. Pay only for what you use. ChatGPT, Gemini, Claude, and other LLMs supported. The best chat LLM frontend UI for all AI models.",
+  );
   const pageDescription =
     hostConfig?.description || (description === undefined ? defaultDescription : description);
   const href = hostConfig ? "/api/manifest" : "/manifest.json";
   const logoURL = hostConfig?.logoURL;
   return (
-    <NextHead.default>
+    <Head>
       <title>{pageTitle}</title>
       <meta name="title" content={pageTitle} />
       <meta name="description" content={pageDescription} />
@@ -203,6 +196,6 @@ export function PageMetadata({
             : hostConfig.themeSettings.css}
         </style>
       ) : null}
-    </NextHead.default>
+    </Head>
   );
 }

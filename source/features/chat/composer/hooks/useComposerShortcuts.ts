@@ -4,7 +4,7 @@ import { useKeyboardShortcut } from "../../useKeyboardShortcut.ts";
 import { getMessageText } from "../../conversation/messageText.ts";
 import { assertNoInfiniteLoop } from "../../../../shared/utils/asyncTasks.ts";
 import { useEffect } from "react";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 
 export function useComposerShortcuts({
   focusTextInput,
@@ -124,7 +124,7 @@ export function useComposerShortcuts({
       chatController.saveChat((previousChat: any) => ({
         createdAt: previousChat.createdAt || new Date(),
         model: fallbackModel,
-        modelInfo: Lodash.default.pick(modelInfo, ["title", "id", "iconUrl"]),
+        modelInfo: lodash.pick(modelInfo, ["title", "id", "iconUrl"]),
         character: fallbackCharacter
           ? {
               id: fallbackCharacter.id,

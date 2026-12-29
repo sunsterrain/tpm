@@ -1,10 +1,8 @@
-import { Column } from "../../shared/ui/Column.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
 import { Trans } from "@lingui/react";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import type { Dispatch, MouseEvent, ReactNode, SetStateAction } from "react";
@@ -29,62 +27,56 @@ export function PasskeyLoginPanel({
   onStartOver,
 }: PasskeyLoginPanelProps) {
   return (
-    <Column data-element-id="login-mfa-passkey-panel" gap="2">
-      <MutedText as="p">
-        <Trans id="5yiTFj" /* Use your passkey to finish logging in. */ />
-      </MutedText>
+    <div data-element-id="login-mfa-passkey-panel" className="flex flex-col gap-2">
+      <p className="text-sm text-slate-600 dark:text-slate-400">
+        <Trans id="Use your passkey to finish logging in." />
+      </p>
       {allowRecoveryCode ? (
-        <Column align="start">
+        <div className="flex flex-col items-start">
           <TextLinkButton
             type="button"
             data-element-id="login-mfa-use-recovery-code-button"
-            py="2.5"
-            my="-2.5"
+            className="py-2.5 -my-2.5"
             disabled={isPasskeyPending}
             onClick={() => {
               setMfaErrorMessage(null);
               setShowCodeEntry(true);
             }}
           >
-            <Trans id="8wYUzl" /* Use a recovery code instead */ />
+            <Trans id="Use a recovery code instead" />
           </TextLinkButton>
-        </Column>
+        </div>
       ) : null}
       {mfaErrorMessage ? (
-        <Row role="alert" align="start" gap="2" mt="2" surface="errorNotice">
+        <div
+          role="alert"
+          className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+        >
           <InlineWarningIcon />
-          <Stack minZero grow>
-            {mfaErrorMessage}
-          </Stack>
-        </Row>
+          <div className="min-w-0 flex-1">{mfaErrorMessage}</div>
+        </div>
       ) : null}
-      <Column mt="2" gap="2">
+      <div className="flex flex-col mt-2 gap-2">
         <ThemedButton
           data-element-id="login-mfa-passkey-button"
           theme="slate"
-          fullWidth
-          height="11"
+          className="w-full !h-11"
           disabled={isPasskeyPending}
           onClick={() => signInWithPasskey()}
         >
           {isPasskeyPending ? <LoadingSpinner /> : null}
-          {mfaErrorMessage ? (
-            <Trans id="KDw4GX" /* Try again */ />
-          ) : (
-            <Trans id="Zdaw40" /* Log in with passkey */ />
-          )}
+          {mfaErrorMessage ? <Trans id="Try again" /> : <Trans id="Log in with passkey" />}
         </ThemedButton>
         <ThemedButton
           data-element-id="login-mfa-passkey-cancel-button"
           theme="transparent"
-          fullWidth
-          height="11"
+          className="w-full !h-11"
           disabled={isPasskeyPending}
           onClick={onStartOver}
         >
-          <Trans id="dEgA5A" /* Cancel */ />
+          <Trans id="Cancel" />
         </ThemedButton>
-      </Column>
-    </Column>
+      </div>
+    </div>
   );
 }

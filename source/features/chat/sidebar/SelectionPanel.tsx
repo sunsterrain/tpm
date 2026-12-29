@@ -1,8 +1,14 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
+
+import { type MenuTriggerProps, MenuTrigger } from "../../../shared/ui/MenuTrigger.tsx";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
+import { MenuPanel } from "../../../shared/ui/MenuPanel.tsx";
 import { EyeOffIcon } from "../../../shared/icons/EyeOffIcon.tsx";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.tsx";
 import { ChatSparkleIcon } from "../../../shared/icons/ChatSparkleIcon.tsx";
 import { QuoteBubbleIcon } from "../../../shared/icons/QuoteBubbleIcon.tsx";
-import { useEffect, useRef, useState } from "react";
 import { closestKatexElement } from "../conversation/closestKatexElement.ts";
 import {
   useFloatingToolbarPosition,
@@ -11,20 +17,10 @@ import {
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { MenuItem } from "@headlessui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
+import { Menu, MenuItem } from "@headlessui/react";
+
 import { PopTransition } from "../../../shared/ui/PopTransition.tsx";
 import { SelectionActionButton } from "../ui/SelectionActionButton.tsx";
-import {
-  HideMenuCard,
-  QuoteSection,
-  SelectionDivider,
-  SelectionMoreMenuPanel,
-  SelectionMoreTrigger,
-  TextSelectionHideMenuItem,
-  TextSelectionPanelBox,
-} from "./SelectionPanelElements.tsx";
 
 function getSelectedText(selection: Selection | null) {
   const selectedText = selection!.toString();
@@ -80,15 +76,15 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }: Selecti
   const [selectedText, setSelectedText] = useState("");
   const [floatingToolbarPosition] = useFloatingToolbarPosition("top");
   const [, setEnableFloatingToolbar] = useEnableFloatingToolbar(true);
-  const divRef = useRef<HTMLElement | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
   const closeToolbar = () => {
     setEnableFloatingToolbar(false);
     setIsToolbarVisible(false);
     window.getSelection()!.removeAllRanges();
     toast.success(
-      i18n._({
-        id: "XdXFN1" /* Floating toolbar hidden. You can enable it again in Settings > Message Display > Floating... */,
-      }),
+      i18n._(
+        "Floating toolbar hidden. You can enable it again in Settings > Message Display > Floating toolbar.",
+      ),
     );
   };
   useEffect(() => {
@@ -129,7 +125,8 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }: Selecti
   }, [cssSelector, floatingToolbarPosition]);
   if (isToolbarVisible) {
     return (
-      <TextSelectionPanelBox
+      <div
+        className="fixed z-[300] animate-in fade-in slide-in-from-bottom-2 duration-200"
         data-element-id="text-selection-panel"
         ref={divRef}
         style={{
@@ -147,10 +144,14 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }: Selecti
               window.getSelection()!.removeAllRanges();
             }}
           >
-            <QuoteBubbleIcon width="18px" height="18px" tone="slate-500 | slate-400" noShrink />
-            <Text scale="sm" nowrap>
-              <Trans id="ZhhOwV" /* Quote */ />
-            </Text>
+            <QuoteBubbleIcon
+              width="18px"
+              height="18px"
+              className="text-slate-500 dark:text-slate-400 shrink-0"
+            />
+            <span className="text-sm whitespace-nowrap">
+              <Trans id="Quote" />
+            </span>
           </SelectionActionButton>
           <SelectionActionButton
             data-element-id="text-selection-ask-button"
@@ -163,52 +164,83 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }: Selecti
               window.getSelection()!.removeAllRanges();
             }}
           >
-            <ChatSparkleIcon tone="slate-500 | slate-400" noShrink />
-            <Text scale="sm" nowrap>
-              <Trans id="EaH0Xm" /* Ask... */ />
-            </Text>
+            <ChatSparkleIcon className="text-slate-500 dark:text-slate-400 shrink-0" />
+            <span className="text-sm whitespace-nowrap">
+              <Trans id="Ask..." />
+            </span>
           </SelectionActionButton>
-          <SelectionDivider />
-          <Dropdown position="relative">
+          <div className="shrink-0 bg-slate-200 h-4 w-px dark:bg-white/15" />
+          <Menu as="div" className="relative">
             <SelectionMoreTrigger data-element-id="text-selection-more-menu-button">
               <MoreVerticalIcon />
             </SelectionMoreTrigger>
             <PopTransition>
-              <SelectionMoreMenuPanel
+              <MenuPanel
+                className="absolute mt-2 focus:outline-none z-[301]"
                 data-element-id="text-selection-more-menu"
                 anchor={{
                   to: "bottom end",
                 }}
-                layer="301"
               >
-                <HideMenuCard>
+                <div className="ring-1 ring-slate-200 dark:ring-white/[15%] text-slate-900 dark:text-white bg-white dark:bg-[--main-dark-popup-color] p-1 rounded-xl shadow-lg">
                   <MenuItem>
                     {({ focus }) => (
                       <TextSelectionHideMenuItem
                         data-element-id="text-selection-hide-menu-item"
                         onClick={closeToolbar}
-                        group
-                        py="1.5"
-                        minHeight="8"
+                        className="group py-1.5 min-h-8"
                         focus={focus}
                       >
                         <EyeOffIcon
                           width="16px"
                           height="16px"
-                          tone="slate-500 | slate-400"
-                          noShrink
+                          className="text-slate-500 dark:text-slate-400 shrink-0"
                         />
-                        <Trans id="qPpLAS" /* Hide menu */ />
+                        <Trans id="Hide menu" />
                       </TextSelectionHideMenuItem>
                     )}
                   </MenuItem>
-                </HideMenuCard>
-              </SelectionMoreMenuPanel>
+                </div>
+              </MenuPanel>
             </PopTransition>
-          </Dropdown>
+          </Menu>
         </QuoteSection>
-      </TextSelectionPanelBox>
+      </div>
     );
   }
   return null;
+}
+
+function QuoteSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="ring-1 ring-slate-200 dark:ring-white/[15%] text-slate-900 dark:text-white bg-white dark:bg-[--main-dark-popup-color] flex items-center gap-0.5 p-1 rounded-xl shadow-lg"
+      {...props}
+    />
+  );
+}
+
+function SelectionMoreTrigger(props: MenuTriggerProps) {
+  return (
+    <MenuTrigger
+      variant="soft"
+      className="flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 h-8 w-8 text-slate-500 dark:text-slate-400 rounded-lg transition-colors p-1.5 touch-manipulation data-[open]:bg-slate-900/10 dark:data-[open]:bg-white/10"
+      {...props}
+    />
+  );
+}
+
+function TextSelectionHideMenuItem({
+  focus,
+  ...props
+}: Omit<ButtonProps, "focus"> & { focus: boolean }) {
+  return (
+    <Button
+      {...props}
+      className={joinClassNames(
+        `rounded-lg flex items-center gap-1.5 w-full transition-colors text-sm px-2 whitespace-nowrap ${focus ? "bg-slate-900/10 dark:bg-white/10" : ""}`,
+        props.className,
+      )}
+    />
+  );
 }

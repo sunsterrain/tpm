@@ -96,12 +96,11 @@ export function ImportDataSection({
         };
         inputElement.click();
       }}
-      transition="colors"
+      className="transition-colors disabled:cursor-default"
       padding="mini"
-      disabledCursor
       disabled={isProcessing}
     >
-      <Trans id="l3s5ri" /* Import */ />
+      <Trans id="Import" />
     </ActionButton>
   );
 }

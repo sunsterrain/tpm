@@ -1,16 +1,16 @@
 import type { Translate } from "../../../shared/types";
 import type { ReactNode } from "react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ModelApiOptions } from "./ModelApiOptions.tsx";
 import { CustomModelCapabilitiesSection } from "./CustomModelCapabilitiesSection.tsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
+
 import { ModelHeaders } from "./ModelHeaders.tsx";
 import type { useCustomModelForm } from "./useCustomModelForm.ts";
 
 interface CustomModelEditorStackProps {
   form: ReturnType<typeof useCustomModelForm>;
   renderCapabilityCheckbox: (args: Record<string, any> | any[]) => ReactNode;
-  _: Translate;
+  translate: Translate;
   getExamplePlaceholder: (example: string) => void;
   renderCostField: (value: { id: string; label: string }) => any;
   parameterDefinitions: { id: string; title: string; description: string }[];
@@ -22,7 +22,7 @@ interface CustomModelEditorStackProps {
 export function CustomModelEditorStack({
   form,
   renderCapabilityCheckbox,
-  _,
+  translate,
   getExamplePlaceholder,
   renderCostField,
   parameterDefinitions,
@@ -75,8 +75,8 @@ export function CustomModelEditorStack({
   } = form;
 
   return (
-    <Stack pt="4">
-      {selectedTabID === "authentication" ? (
+    <div className="pt-4">
+      {selectedTabID === "authentication" && (
         <ModelApiOptions
           apiType={apiType}
           setAuthType={setAuthType}
@@ -90,15 +90,16 @@ export function CustomModelEditorStack({
           endpoint={endpoint}
           setEndpoint={setEndpoint}
           authType={authType}
-          _={_}
+          translate={translate}
           authHeaderRows={authHeaderRows}
         />
-      ) : selectedTabID === "capabilities" ? (
+      )}
+      {selectedTabID === "capabilities" && (
         <CustomModelCapabilitiesSection
           capabilitiesAutoCheck={capabilitiesAutoCheck}
           setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
           locked={locked}
-          _={_}
+          translate={translate}
           renderCapabilityCheckbox={renderCapabilityCheckbox}
           systemMessageSupported={systemMessageSupported}
           setSystemMessageSupported={setSystemMessageSupported}
@@ -125,44 +126,31 @@ export function CustomModelEditorStack({
           supportedParameters={supportedParameters}
           setSupportedParameters={setSupportedParameters}
         />
-      ) : selectedTabID === "pricing" ? (
-        <ResponsiveGrid
-          columns={{
-            base: 1,
-            md: 2,
-          }}
-          gap={5}
-          gapX={3}
-        >
+      )}
+      {selectedTabID === "pricing" && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 gap-x-3">
           {renderCostField({
             id: "prompt",
-            label: _({
-              id: "jEYe4x" /* Input price */,
-            }),
+            label: translate("Input price"),
           })}
           {renderCostField({
             id: "completion",
-            label: _({
-              id: "EgVu-4" /* Output price */,
-            }),
+            label: translate("Output price"),
           })}
           {renderCostField({
             id: "cache_creation",
-            label: _({
-              id: "l6s3wA" /* Cache write price */,
-            }),
+            label: translate("Cache write price"),
           })}
           {renderCostField({
             id: "cache_read",
-            label: _({
-              id: "YCXpaX" /* Cache read price */,
-            }),
+            label: translate("Cache read price"),
           })}
-        </ResponsiveGrid>
-      ) : selectedTabID === "advanced" ? (
+        </div>
+      )}
+      {selectedTabID === "advanced" && (
         <ModelHeaders
           headerRows={filteredHeaderRows}
-          _={_}
+          translate={translate}
           locked={locked}
           setHeaderRows={setFilteredHeaderRows}
           bodyRows={bodyRows}
@@ -173,7 +161,7 @@ export function CustomModelEditorStack({
           proxyExpiryHours={proxyExpiryHours}
           setProxyExpiryHours={setProxyExpiryHours}
         />
-      ) : undefined}
-    </Stack>
+      )}
+    </div>
   );
 }

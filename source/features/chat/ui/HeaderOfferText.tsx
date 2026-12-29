@@ -1,15 +1,9 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function HeaderOfferText(props: TextProps) {
+export function HeaderOfferText(props: ComponentProps<"span">) {
   return (
-    <Text
-      layout="column"
-      position="relative"
-      leading="none"
-      align="start"
-      justify="center"
-      alignItems="start"
+    <span
+      className="flex flex-col relative leading-none text-start justify-center items-start"
       {...props}
     />
   );

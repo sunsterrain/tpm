@@ -1,12 +1,12 @@
+import { TextLinkButton } from "../../../shared/ui/TextLinkButton.tsx";
 import { Button } from "../../../shared/ui/Button.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
+import { Trans, useLingui } from "@lingui/react";
+
 import { TermLabel } from "../ui/TermLabel.tsx";
 import { TermValue } from "../ui/TermValue.tsx";
 import { SecuritySettingRow } from "../ui/SecuritySettingRow.tsx";
-import { UserSecurityAddAuthenticatorTextLink } from "../AccountSecuritySectionContentElements.tsx";
-import { useLingui } from "@lingui/react";
+
 import type { MouseEventHandler } from "react";
 
 interface AuthenticatorRowProps {
@@ -29,55 +29,48 @@ export function AuthenticatorRow({
 }: AuthenticatorRowProps) {
   const { _: translate } = useLingui();
   return (
-    <SecuritySettingRow data-element-id="user-security-authenticator-row" pb="3">
-      <Stack minZero grow>
+    <SecuritySettingRow data-element-id="user-security-authenticator-row" className="pb-3">
+      <div className="min-w-0 flex-1">
         <TermLabel>
-          <Trans id="H7qgYQ" /* Authenticator app */ />
+          <Trans id="Authenticator app" />
         </TermLabel>
         <TermValue>
           {hasAuthenticator && addedDate ? (
             <Trans
-              id="-4lEiN"
-              /* Added {addedDate} */ values={{
+              id="Added {addedDate}"
+              values={{
                 addedDate,
               }}
             />
           ) : null}
           {hasOnlyPasskeys ? (
-            <Text as="p" data-element-id="user-security-backup-note" breakWords>
-              <Trans
-                id="riZcoL" /* Not set up. Add one to log in where your passkeys don't work, such as the desktop app. */
-              />
-            </Text>
+            <p data-element-id="user-security-backup-note" className="break-words">
+              <Trans id="Not set up. Add one to log in where your passkeys don't work, such as the desktop app." />
+            </p>
           ) : null}
         </TermValue>
-      </Stack>
+      </div>
       {hasAuthenticator && hasPasskeys ? (
         <Button
           type="button"
           data-element-id="user-security-remove-authenticator-button"
-          aria-label={translate({
-            id: "OH33zi" /* Remove authenticator app */,
-          })}
+          aria-label={translate("Remove authenticator app")}
           variant="dangerLink"
-          noShrink
-          py="2.5"
-          my="-2.5"
-          alignSelf="start"
-          alignSelfSm="center"
+          className="shrink-0 py-2.5 -my-2.5 self-start sm:self-center"
           onClick={onRemove}
         >
-          <Trans id="t_YqKh" /* Remove */ />
+          <Trans id="Remove" />
         </Button>
       ) : null}
       {hasAuthenticator ? null : (
-        <UserSecurityAddAuthenticatorTextLink
+        <TextLinkButton
+          className="shrink-0 self-start -my-2.5 py-2.5 sm:self-center"
           type="button"
           data-element-id="user-security-add-authenticator-button"
           onClick={onAdd}
         >
-          <Trans id="ULm7Fz" /* Add an authenticator app */ />
-        </UserSecurityAddAuthenticatorTextLink>
+          <Trans id="Add an authenticator app" />
+        </TextLinkButton>
       )}
     </SecuritySettingRow>
   );

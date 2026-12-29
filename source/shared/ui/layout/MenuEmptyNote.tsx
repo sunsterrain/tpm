@@ -1,6 +1,5 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function MenuEmptyNote(props: StackProps) {
-  return <Stack textSize="sm" textAlign="center" tone="body" py="2" {...props} />;
+export function MenuEmptyNote(props: ComponentProps<"div">) {
+  return <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-2" {...props} />;
 }

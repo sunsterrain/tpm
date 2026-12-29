@@ -1,3 +1,5 @@
+import { Button } from "../../shared/ui/Button.tsx";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { workspaceTabTextOverrides } from "./workspaceTabTextOverrides.ts";
 
@@ -5,7 +7,7 @@ import { useTextDirection } from "../../i18n/useTextDirection.ts";
 import { useLingui } from "@lingui/react";
 
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { WorkspaceExpandButton, WorkspaceTabLabel } from "./WorkspaceBarElements.tsx";
+
 import type { MouseEventHandler } from "react";
 
 export interface WorkspaceTabButtonProps {
@@ -41,13 +43,9 @@ export function WorkspaceTabButton({
   const workspaceTabTextOverride = workspaceTabTextOverrides[i18n.locale] || {};
   const Icon = (active && activeIcon) || icon;
   return (
-    <WorkspaceExpandButton
-      data-element-id={elementID}
-      {...tooltip(expandedMode ? undefined : label, { place: inlineEndPlace })}
-      aria-label={expandedMode ? undefined : label}
-      hidden={hidden}
+    <Button
       className={joinClassNames(
-        "items-center",
+        "transition-colors cursor-default shrink-0 focus:outline-0 items-center",
         expandedMode
           ? "inline-flex rounded-xl px-0.5 py-1.5 flex-col justify-start gap-1 md:gap-1.5 flex-1 md:flex-none md:w-full min-w-[62px] md:min-w-0 h-12 md:min-h-[50px] md:h-fit"
           : "flex rounded-[10px] w-9 h-9 justify-center",
@@ -59,7 +57,11 @@ export function WorkspaceTabButton({
           : active
             ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
             : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20",
+        hidden ? "hidden" : "",
       )}
+      data-element-id={elementID}
+      {...tooltip(expandedMode ? undefined : label, { place: inlineEndPlace })}
+      aria-label={expandedMode ? undefined : label}
       onClick={onClick}
     >
       <Icon
@@ -69,20 +71,15 @@ export function WorkspaceTabButton({
         )}
       />
       {expandedMode ? (
-        <WorkspaceTabLabel
-          weight={active ? "semibold" : "normal"}
-          leading="4"
-          mx="auto"
-          alignSelf="stretch"
-          wMd="58px"
-          className={joinClassNames(
+        <span
+          className={`text-center shrink-0 whitespace-nowrap w-full overflow-hidden leading-4 mx-auto self-stretch md:w-[58px] ${active ? "font-semibold" : "font-normal"} ${joinClassNames(
             "text-ellipsis",
             workspaceTabTextOverride[elementID] || "text-xs",
-          )}
+          )}`}
         >
           {label}
-        </WorkspaceTabLabel>
+        </span>
       ) : null}
-    </WorkspaceExpandButton>
+    </Button>
   );
 }

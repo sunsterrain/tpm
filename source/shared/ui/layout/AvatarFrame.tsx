@@ -1,6 +1,7 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function AvatarFrame(props: StackProps) {
-  return <Stack layout="row" align="center" justify="center" rounded="lg" {...props} />;
+export function AvatarFrame({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div className={`flex items-center justify-center rounded-lg ${className ?? ""}`} {...props} />
+  );
 }

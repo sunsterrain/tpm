@@ -1,20 +1,27 @@
-import { Text } from "../../shared/ui/Text.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.tsx";
 import { PlayIcon } from "../../shared/icons/PlayIcon.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useState } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+  type Ref,
+} from "react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.tsx";
 import { SpeechPlayerControls } from "./SpeechPlayerControls.tsx";
 import { ElevenLabsSpeechPlayer } from "./ElevenLabsSpeechPlayer.tsx";
 import { OpenAISpeechPlayer } from "./OpenAISpeechPlayer.tsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
-import {
-  AudioControlSettingsButton,
-  InMessagePlayButton,
-  PlayRow,
-} from "./SpeechPlayerElements.tsx";
+
 import {
   useElevenStability,
   useElevenClarity,
@@ -26,7 +33,6 @@ import {
   useOpenAISpeechSpeed,
   useSpeechSource,
 } from "./speechPreferences.ts";
-import type { Dispatch, ReactNode, RefObject, SetStateAction, Ref } from "react";
 
 export const DEFAULT_SPEECH_VOLUME = 1;
 function stripMarkdown(text: string) {
@@ -112,7 +118,7 @@ export const SpeechPlayer = forwardRef(function (
   { content, onSettingClick, playOnMount, speechSettings, isOrgAdmin }: SpeechPlayerProps,
   forwardedRef: Ref<any>,
 ) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const spokenText = useMemo(() => stripMarkdown(content), [content]);
   const [speechSource, setSpeechSource] = useSpeechSource("disabled");
   const [isPlaying, setIsPlaying] = useState(false);
@@ -174,34 +180,30 @@ export const SpeechPlayer = forwardRef(function (
         setIsPlaying(true);
       } else if (speechSettings) {
         setErrorMessage(
-          _({
-            id: "u2ugP9" /* ElevenLabs requires an ElevenLabs API Key. Please enter an ElevenLabs API Key to the app a... */,
-          }),
+          translate(
+            "ElevenLabs requires an ElevenLabs API Key. Please enter an ElevenLabs API Key to the app and try again.",
+          ),
         );
       } else if (onSettingClick) {
         onSettingClick();
       }
     } else {
-      setErrorMessage(
-        _({
-          id: "Wzyks2" /* Your browser does not support speech synthesis. */,
-        }),
-      );
+      setErrorMessage(translate("Your browser does not support speech synthesis."));
     }
   };
   useImperativeHandle(forwardedRef, () => ({
     play: playSpeech,
   }));
   return (
-    <PlayRow>
+    <div className="flex items-center justify-start gap-2 flex-wrap w-full group">
       {isPlaying ? null : (
         <InMessagePlayButton
-          icon={<PlayIcon size="18px" noShrink />}
+          icon={<PlayIcon className="w-[18px] h-[18px] shrink-0" />}
           data-element-id="in-message-play-button"
           onClick={playSpeech}
           type="submit"
         >
-          <Trans id="T91vKp" /* Play */ />
+          <Trans id="Play" />
         </InMessagePlayButton>
       )}
       <SpeechSourcePlayer
@@ -213,22 +215,29 @@ export const SpeechPlayer = forwardRef(function (
         handleRefused={handleRefused}
         isOrgAdmin={isOrgAdmin}
       />
-      {errorMessage ? (
-        <Text as="div" tone="error">
-          {errorMessage}
-        </Text>
-      ) : null}
+      {errorMessage ? <div className="text-red-500">{errorMessage}</div> : null}
       {onSettingClick ? (
-        <AudioControlSettingsButton
+        <Button
+          variant="menu"
+          className="focus-visible:outline-slate-500 rounded-lg inline-flex items-center justify-center h-9 w-9 focus-visible:outline-offset-4 group-hover:inline-flex sm:hidden"
           data-element-id="audio-control-settings-button"
           onClick={onSettingClick}
         >
           <ScreenReaderText>
-            <Trans id="Tz0i8g" /* Settings */ />
+            <Trans id="Settings" />
           </ScreenReaderText>
-          <SettingsGearIcon size="5" />
-        </AudioControlSettingsButton>
+          <SettingsGearIcon className="w-5 h-5" />
+        </Button>
       ) : null}
-    </PlayRow>
+    </div>
   );
 });
+
+function InMessagePlayButton(props: ButtonProps) {
+  return (
+    <Button
+      className="flex items-center justify-center text-slate-900 dark:text-white border-slate-400 dark:border-slate-600 focus-visible:outline-slate-500 rounded-lg font-semibold transition-all text-sm text-center border gap-x-1.5 ps-2.5 h-9 leading-5 dark:hover:bg-white/5 dark:active:bg-white/10 hover:bg-slate-900/20 active:bg-slate-900/25 focus-visible:outline-offset-4 tts-play-button pe-3.5"
+      {...props}
+    />
+  );
+}

@@ -1,4 +1,3 @@
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
 import { SkillsStoreItem } from "./SkillsStoreItem.tsx";
 import { AddToStoreCardButton } from "./PluginStoreElements.tsx";
 import { Trans } from "@lingui/react";
@@ -39,15 +38,7 @@ export function SkillStoreResults({
   isDisabled,
 }: SkillStoreResultsProps) {
   return (
-    <ResponsiveGrid
-      columns={{
-        base: 1,
-        "@750": 2,
-        "@1000": 3,
-        "@1500": 4,
-      }}
-      gap={4}
-    >
+    <div className="grid grid-cols-1 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4 gap-4">
       {visibleSkills.map((plugin: any) => {
         return (
           <SkillsStoreItem
@@ -90,9 +81,9 @@ export function SkillStoreResults({
           onClick={onAddNew}
           disabled={locked || isDisabled}
         >
-          <Trans id="C_t3EV" /* Add new skill */ />
+          <Trans id="Add new skill" />
         </AddToStoreCardButton>
       ) : null}
-    </ResponsiveGrid>
+    </div>
   );
 }

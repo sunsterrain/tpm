@@ -121,9 +121,9 @@ export function CloudSubscription({ subscription }: { subscription: any }) {
     if (
       selectedPriceID &&
       window.confirm(
-        i18n._({
-          id: "3VodGg" /* Are you sure you want to change your plan? Your payment method will be charged immediately... */,
-        }),
+        i18n._(
+          "Are you sure you want to change your plan? Your payment method will be charged immediately.",
+        ),
       )
     ) {
       await runSubscriptionRequest({

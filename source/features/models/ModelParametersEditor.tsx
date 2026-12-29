@@ -1,4 +1,3 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { ContextLimitField } from "./ContextLimitField.tsx";
 import { GeminiSafetySettings } from "./GeminiSafetySettings.tsx";
 import { PromptCachingField } from "./PromptCachingField.tsx";
@@ -59,7 +58,7 @@ export function ModelParametersEditor({
     [supportedParameters],
   );
   return (
-    <Box as="fieldset" disabled={readOnly} space="4">
+    <fieldset disabled={readOnly} className="space-y-4">
       {supportedNames.has("contextLimit") && (
         <ContextLimitField
           contextLimit={contextLimit}
@@ -79,67 +78,61 @@ export function ModelParametersEditor({
         <SliderParameterField
           parameterName="presencePenalty"
           elementIdPrefix="model-settings-presence-penalty"
-          labelMessageId="DtKN3n" /* Presence penalty: {0} */
+          labelMessageId="Presence penalty: {0}"
           value={presencePenalty}
           valueWhenEnabled={0}
           readOnly={readOnly}
           onPatchModelParameters={onPatchModelParameters}
           hint={
-            <Trans
-              id="ED63fq" /* How much to penalize new tokens based on whether they appear in the text so far. Increases... */
-            />
+            <Trans id="How much to penalize new tokens based on whether they appear in the text so far. Increases the model's likelihood to talk about new topics." />
           }
           definition={parameterDefinitionsByName.presencePenalty}
           defaultMax={2}
-          lowLabel={<Trans id="kJygHz" /* Balanced */ />}
-          highLabel={<Trans id="9ElpTL" /* Open-minded */ />}
+          lowLabel={<Trans id="Balanced" />}
+          highLabel={<Trans id="Open-minded" />}
         />
       )}
       {supportedNames.has("frequencyPenalty") && (
         <SliderParameterField
           parameterName="frequencyPenalty"
           elementIdPrefix="model-settings-frequency-penalty"
-          labelMessageId="CHoLVk" /* Frequency penalty: {0} */
+          labelMessageId="Frequency penalty: {0}"
           value={frequencyPenalty}
           valueWhenEnabled={0}
           readOnly={readOnly}
           onPatchModelParameters={onPatchModelParameters}
           hint={
-            <Trans
-              id="lIWqIu" /* How much to penalize new tokens based on their existing frequency in the text so far. Decr... */
-            />
+            <Trans id="How much to penalize new tokens based on their existing frequency in the text so far. Decreases the model's likelihood to repeat the same line verbatim." />
           }
           definition={parameterDefinitionsByName.frequencyPenalty}
           defaultMax={2}
-          lowLabel={<Trans id="kJygHz" /* Balanced */ />}
-          highLabel={<Trans id="ypjVz9" /* Less Repetition */ />}
+          lowLabel={<Trans id="Balanced" />}
+          highLabel={<Trans id="Less Repetition" />}
         />
       )}
       {supportedNames.has("topP") && (
         <SliderParameterField
           parameterName="topP"
           elementIdPrefix="model-settings-top-p"
-          labelMessageId="fvdi5P" /* Top P: {0} */
+          labelMessageId="Top P: {0}"
           value={topP}
           valueWhenEnabled={1}
           readOnly={readOnly}
           onPatchModelParameters={onPatchModelParameters}
           hint={
-            <Trans
-              id="p1aRIt" /* An alternative to sampling with temperature, called nucleus sampling, where the model cons... */
-            />
+            <Trans id="An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered." />
           }
           definition={parameterDefinitionsByName.topP}
           defaultMax={1}
-          lowLabel={<Trans id="6LWacs" /* Precise */ />}
-          highLabel={<Trans id="0xD_Jm" /* Creative */ />}
+          lowLabel={<Trans id="Precise" />}
+          highLabel={<Trans id="Creative" />}
         />
       )}
       {supportedNames.has("topK") && (
         <NumberParameterField
           parameterName="topK"
           elementIdPrefix="model-settings-top-k"
-          labelMessageId="VhAZmC" /* Top K: {0} */
+          labelMessageId="Top K: {0}"
           value={topK}
           defaultValue="5"
           definition={parameterDefinitionsByName.topK}
@@ -148,7 +141,9 @@ export function ModelParametersEditor({
           onPatchModelParameters={onPatchModelParameters}
           hint={
             <Trans
-              id="FjIVLO" /* Only sample from the top K options for each subsequent token. Used to remove "long tail" l... */
+              id={
+                'Only sample from the top K options for each subsequent token. Used to remove "long tail" low probability responses. Min: 0'
+              }
             />
           }
         />
@@ -157,15 +152,13 @@ export function ModelParametersEditor({
         <NumberParameterField
           parameterName="maxTokens"
           elementIdPrefix="model-settings-max-tokens"
-          labelMessageId="YUSYqz" /* Max tokens: {0} */
+          labelMessageId="Max tokens: {0}"
           value={maxTokens}
           defaultValue="1000"
           definition={parameterDefinitionsByName.maxTokens}
           readOnly={readOnly}
           onPatchModelParameters={onPatchModelParameters}
-          hint={
-            <Trans id="LSy-DK" /* The maximum number of tokens to generate before stopping. */ />
-          }
+          hint={<Trans id="The maximum number of tokens to generate before stopping." />}
         />
       )}
       {supportedNames.has("safetySettings") && (
@@ -204,6 +197,6 @@ export function ModelParametersEditor({
           onPatchModelParameters={onPatchModelParameters}
         />
       ) : null}
-    </Box>
+    </fieldset>
   );
 }

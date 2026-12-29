@@ -1,4 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import type { ComponentProps, ReactNode } from "react";
+
 import { AgentActionButton } from "./AgentActionButton.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 
@@ -10,21 +11,10 @@ import { ShareNodesIcon } from "../../shared/icons/ShareNodesIcon.tsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
 
 import { GrayPillButton } from "../../shared/ui/buttons/GrayPillButton.tsx";
-import {
-  AgentCardDescription,
-  AgentCardTitleRow,
-  CloneRow,
-  OneAiCharacterBlockSection,
-  PremiumAgentNotice,
-} from "./StaticCategoryNavigationElements.tsx";
+
 import type { Agent } from "../../shared/types";
-import type { ReactNode } from "react";
 
 interface AgentCardProps {
   character: Agent;
@@ -57,37 +47,35 @@ export function AgentCard({
       onClick={() => {
         if (isEditable) onEdit(character);
       }}
-      cursor={isEditable ? "pointer" : "default"}
+      className={isEditable ? "cursor-pointer" : "cursor-default"}
     >
-      <PremiumAgentNotice>
-        <Stack shrinkNone>
+      <div className="flex items-start justify-start gap-4 w-full">
+        <div className="flex-shrink-0">
           <ResolvedImageAndCharacterAvatar character={character} size="medium" />
-        </Stack>
-        <Column align="start" justify="start" gap="1">
-          <AgentCardTitleRow>
-            <Box lineClamp="1" className="[unicode-bidi:plaintext]">
-              {character.title}
-            </Box>
+        </div>
+        <div className="flex flex-col items-start justify-start gap-1">
+          <div className="flex justify-between items-center leading-5 text-lg font-semibold w-full gap-x-2">
+            <div className="line-clamp-1 [unicode-bidi:plaintext]">{character.title}</div>
             {character.premium && !canUsePremiumAgents ? (
-              <Text
+              <span
                 {...tooltip(
-                  i18n._({
-                    id: "gmIkCC" /* This is a premium agent. Please buy a license to chat with it. */,
-                  }),
+                  i18n._("This is a premium agent. Please buy a license to chat with it."),
                 )}
-                tone="warning"
-                ms="auto"
+                className="text-orange-500 ms-auto"
               >
-                <LockFilledIcon size="4" noShrink />
-              </Text>
+                <LockFilledIcon className="w-4 h-4 shrink-0" />
+              </span>
             ) : null}
-          </AgentCardTitleRow>
-          <AgentCardDescription>{character.description}</AgentCardDescription>
-        </Column>
-      </PremiumAgentNotice>
+          </div>
+          <div className="text-xs text-gray-500 line-clamp-2 whitespace-pre-line mb-auto">
+            {character.description}
+          </div>
+        </div>
+      </div>
       <CloneRow>
         {canEdit ? (
-          <Row
+          <div
+            className="flex items-center"
             data-element-id="agents-card-actions-panel"
             data-element-key={character.id}
             onClick={(event) => {
@@ -103,14 +91,14 @@ export function AgentCard({
               />
             ) : null}
             {children}
-          </Row>
+          </div>
         ) : null}
         <GrayPillButton
           data-element-id="chat-with-agent-button"
           onClick={() => onChat(character)}
           style={{ boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px" }}
         >
-          <Trans id="Qy8_Ab" /* Chat now */ />
+          <Trans id="Chat now" />
         </GrayPillButton>
       </CloneRow>
     </OneAiCharacterBlockSection>
@@ -130,27 +118,45 @@ function AgentCardActions({ character, onEdit, onClone, onShare }: AgentCardActi
     <>
       <AgentActionButton
         icon={CopyIcon}
-        tooltipContent={i18n._({ id: "9UQ730" /* Clone */ })}
+        tooltipContent={i18n._("Clone")}
         onClick={() => onClone(character)}
       />
       <AgentActionButton
         disabled={isSystemAgent}
-        disabledContent={i18n._({
-          id: "EqTwmj" /* You cannot edit the system AI agents. Please clone them to make changes. */,
-        })}
+        disabledContent={i18n._(
+          "You cannot edit the system AI agents. Please clone them to make changes.",
+        )}
         icon={EditPencilIcon}
-        tooltipContent={i18n._({ id: "ePK91l" /* Edit */ })}
+        tooltipContent={i18n._("Edit")}
         onClick={() => onEdit(character)}
       />
       <AgentActionButton
         disabled={isSystemAgent}
-        disabledContent={i18n._({
-          id: "kgSpG5" /* You cannot share the system AI agents. Please clone them to share. */,
-        })}
+        disabledContent={i18n._(
+          "You cannot share the system AI agents. Please clone them to share.",
+        )}
         icon={ShareNodesIcon}
-        tooltipContent={i18n._({ id: "Z8lGw6" /* Share */ })}
+        tooltipContent={i18n._("Share")}
         onClick={() => onShare(character)}
       />
     </>
+  );
+}
+
+function OneAiCharacterBlockSection({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex flex-col border-gray-200 dark:border-gray-600 items-start justify-between w-full p-4 rounded-xl text-start overflow-hidden border transition-all hover:shadow-md ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function CloneRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex justify-between items-center gap-5 mt-5 pt-3.5 w-full border-t border-gray-100 dark:border-zinc-800"
+      {...props}
+    />
   );
 }

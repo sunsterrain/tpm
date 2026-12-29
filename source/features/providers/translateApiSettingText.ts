@@ -13,32 +13,26 @@ export function translateApiSettingText({ i18n, text }: { i18n: I18n; text: stri
   const match = text.match(API_KEY_USED_FOR_PATTERN);
   if (match) {
     const [, service] = match;
-    return i18n._({
-      id: "py22SY" /* API key used for {service} requests. */,
-      values: {
-        service,
-      },
+    return i18n._("API key used for {service} requests.", {
+      service,
     });
   }
   const endpointMatch = text.match(API_ENDPOINT_USED_FOR_PATTERN);
   if (endpointMatch) {
     const [, service] = endpointMatch;
-    return i18n._({
-      id: "5GTzet" /* API endpoint used for {service} requests. */,
-      values: {
-        service,
-      },
+    return i18n._("API endpoint used for {service} requests.", {
+      service,
     });
   }
   const routeMatch = text.match(ROUTE_THROUGH_TYPINGMIND_PATTERN);
   if (routeMatch) {
     const [, providerName] = routeMatch;
-    return i18n._({
-      id: "D7tACg" /* Route {providerName} requests through TypingMind. Turn this off if your custom endpoint al... */,
-      values: {
+    return i18n._(
+      "Route {providerName} requests through TypingMind. Turn this off if your custom endpoint already handles requests.",
+      {
         providerName,
       },
-    });
+    );
   }
   return text;
 }

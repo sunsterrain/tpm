@@ -1,11 +1,8 @@
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { Trans, useLingui } from "@lingui/react";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { StorageUsageSummary } from "./StorageUsageSummary.tsx";
 import type { CloudUser, SyncStats } from "../../shared/types";
 
@@ -24,28 +21,28 @@ export function CloudStorageUsagePanel({
   percentFormat,
   onSwitchToAccountSettings,
 }: CloudStorageUsagePanelProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Column gap="2">
-      <Row gap="2" justify={cloudUser?.orgID ? undefined : "between"}>
-        <Row gap="2">
-          <InlineRow scale="xs" weight="medium" gap="1" opacity={syncLoading ? "half" : undefined}>
+    <div className="flex flex-col gap-2">
+      <div className={`flex items-center gap-2 ${cloudUser?.orgID ? "" : "justify-between"}`}>
+        <div className="flex items-center gap-2">
+          <span
+            className={`flex items-center text-xs font-medium gap-1 ${syncLoading ? "opacity-50" : ""}`}
+          >
             <span>{LocalizedFileSizeFormatter(syncStats.totalUsageBytes)}</span>/
             <span>
               {syncStats.limitUsageBytes === Number.MAX_SAFE_INTEGER
-                ? _({
-                    id: "NIuIk1" /* Unlimited */,
-                  })
+                ? translate("Unlimited")
                 : LocalizedFileSizeFormatter(syncStats.limitUsageBytes)}
             </span>
             {syncStats.limitUsageBytes !== Number.MAX_SAFE_INTEGER &&
             syncStats.limitUsageBytes > 0 ? (
-              <Text tone="soft">
+              <span className="text-slate-500 dark:text-slate-400">
                 ({percentFormat.format(syncStats.totalUsageBytes / syncStats.limitUsageBytes)})
-              </Text>
+              </span>
             ) : null}
-          </InlineRow>
-        </Row>
+          </span>
+        </div>
         {syncStats?.isPaid || cloudUser?.orgID ? null : (
           <LinkButton
             data-element-id="settings-cloud-sync-account-settings-button"
@@ -65,15 +62,14 @@ export function CloudStorageUsagePanel({
               }
             }}
             variant="linkHover"
-            weight="semibold"
-            scale="xs"
+            className="font-semibold text-xs"
           >
             {"→ "}
-            <Trans id="ENL1AG" /* Get more storage */ />
+            <Trans id="Get more storage" />
           </LinkButton>
         )}
-      </Row>
-      <SplitRow gap="2">
+      </div>
+      <div className="flex justify-between items-center gap-2">
         {cloudUser?.orgID || !syncStats.storageBreakdown ? null : (
           <StorageUsageSummary
             storageBreakdown={syncStats.storageBreakdown}
@@ -81,7 +77,7 @@ export function CloudStorageUsagePanel({
             syncLoading={syncLoading}
           />
         )}
-      </SplitRow>
-    </Column>
+      </div>
+    </div>
   );
 }

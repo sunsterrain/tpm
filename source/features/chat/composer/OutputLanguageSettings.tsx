@@ -1,6 +1,6 @@
 import { StatusDot } from "../../../shared/ui/StatusDot.tsx";
 import { Trans } from "@lingui/react";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
 import { NameFieldLabel } from "../ui/NameFieldLabel.tsx";
 import { DarkSelectField } from "../ui/DarkSelectField.tsx";
@@ -15,10 +15,10 @@ export function OutputLanguageSettings({
   setOutputLanguage,
 }: OutputLanguageSettingsProps) {
   return (
-    <Column data-element-id="output-language-setting-container" gapY="1">
+    <div data-element-id="output-language-setting-container" className="flex flex-col gap-y-1">
       <NameFieldLabel
         data-element-id="output-language-setting-title"
-        label={<Trans id="vXIe7J" /* Language */ />}
+        label={<Trans id="Language" />}
       >
         {outputLanguage !== "" ? (
           <>
@@ -28,8 +28,7 @@ export function OutputLanguageSettings({
               onClick={() => {
                 setOutputLanguage("");
               }}
-              weight="semibold"
-              scale="sm"
+              className="font-semibold text-sm"
             >
               Reset
             </LinkButton>
@@ -44,7 +43,7 @@ export function OutputLanguageSettings({
         }}
       >
         <option value={""}>
-          <Trans id="ovBPCi" /* Default */ />
+          <Trans id="Default" />
         </option>
         <option value="English">English</option>
         <option value="Spanish">Español</option>
@@ -153,6 +152,6 @@ export function OutputLanguageSettings({
         <option value="Traditional Chinese">繁體中文</option>
         <option value="Japanese">日本語</option>
       </DarkSelectField>
-    </Column>
+    </div>
   );
 }

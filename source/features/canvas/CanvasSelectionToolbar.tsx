@@ -1,10 +1,8 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { $getSelection, $isRangeSelection } from "lexical";
 import { mergeRegister } from "@lexical/utils";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { Box } from "../../shared/ui/Box.tsx";
-import type { ReactNode, RefObject } from "react";
 
 export const CanvasSelectionToolbar = ({
   editorRef,
@@ -15,7 +13,7 @@ export const CanvasSelectionToolbar = ({
 }) => {
   const [lexicalComposerContext] = useLexicalComposerContext();
   const [isVisible, setIsVisible] = useState(false);
-  const divRef = useRef<HTMLElement | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
   const handleSelectionchange = useCallback(() => {
     lexicalComposerContext.getEditorState().read(() => {
       setIsVisible(false);
@@ -126,9 +124,9 @@ export const CanvasSelectionToolbar = ({
   }, [isVisible]);
   return isVisible && editorRef.current
     ? createPortal(
-        <Box ref={divRef} edges="topStart" position="absolute" layer="10">
+        <div ref={divRef} className="top-0 start-0 absolute z-10">
           {children}
-        </Box>,
+        </div>,
         editorRef.current,
       )
     : null;

@@ -1,17 +1,14 @@
-import { Row } from "../../shared/ui/Row.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { OpenInNewIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 import { ImportDataSection } from "./ImportDataSection.tsx";
-import {
-  SettingsDataDeleteAllButton,
-  SettingsDataImportOpenaiButton,
-} from "./DataManagementPanelElements.tsx";
+
 import { ButtonServerIcon } from "./ui/ButtonServerIcon.tsx";
 import { parseImportedChats } from "./parseImportedChats.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { ButtonImportIcon } from "./ui/ButtonImportIcon.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 interface DataActionButtonsProps {
@@ -41,18 +38,17 @@ export function DataActionButtons({
   setShowOpenAIExportHelp,
 }: DataActionButtonsProps) {
   return (
-    <Row my="4" wrapItems gap="2">
+    <div className="flex items-center my-4 flex-wrap gap-2">
       <ActionButton
         icon={<OpenInNewIcon className="w-4 h-4 me-2" />}
         data-element-id="settings-data-export-button"
         onClick={() => setShowExportSelections((wasOpen) => !wasOpen)}
         type="button"
-        transition="colors"
+        className="transition-colors disabled:cursor-default"
         padding="mini"
-        disabledCursor
         disabled={isProcessing}
       >
-        <Trans id="GS-Mus" /* Export */ />
+        <Trans id="Export" />
       </ActionButton>
       <ImportDataSection
         setIsProcessing={setIsProcessing}
@@ -68,11 +64,13 @@ export function DataActionButtons({
         onClick={() => setShowDeleteConfirmation(true)}
         disabled={isProcessing}
       >
-        <Trans id="mP_ptm" /* Delete All Local Data */ />
+        <Trans id="Delete All Local Data" />
       </SettingsDataDeleteAllButton>
       {allowImportFromOpenAI ? (
-        <Row fullWidth gap="2" wrapItems>
-          <SettingsDataImportOpenaiButton
+        <div className="flex items-center w-full gap-2 flex-wrap">
+          <ActionButton
+            className="transition-colors whitespace-nowrap disabled:cursor-default"
+            padding="mini"
             icon={<ButtonImportIcon />}
             data-element-id="settings-data-import-openai-button"
             type="button"
@@ -112,19 +110,26 @@ export function DataActionButtons({
             }}
             disabled={isProcessing}
           >
-            <Trans id="-wwQdk" /* Import From OpenAI */ />
-          </SettingsDataImportOpenaiButton>
+            <Trans id="Import From OpenAI" />
+          </ActionButton>
           <Button
             data-element-id="settings-data-openai-guide-button"
             onClick={() => setShowOpenAIExportHelp((wasOpen) => !wasOpen)}
-            align="center"
-            tone="accentLight"
-            hoverTone="accentStrong"
+            className="text-center text-blue-500 hover:text-blue-700"
           >
-            <Trans id="IHD_ra" /* How to export data from OpenAI? */ />
+            <Trans id="How to export data from OpenAI?" />
           </Button>
-        </Row>
+        </div>
       ) : null}
-    </Row>
+    </div>
+  );
+}
+
+function SettingsDataDeleteAllButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-md font-medium inline-flex items-center focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors text-sm px-2 py-1 border disabled:cursor-default text-white border-transparent shadow-sm disabled:bg-gray-400 bg-orange-600 hover:bg-orange-700 focus:ring-orange-500"
+      {...props}
+    />
   );
 }

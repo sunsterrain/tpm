@@ -2,63 +2,20 @@ import { OpenPackageIcon } from "../../shared/icons/OpenPackageIcon.tsx";
 import { documentFormatFeatures, DocumentFormatIcon } from "./documentFormatFeatures.tsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { RoundedIconSlot } from "../../shared/ui/text/RoundedIconSlot.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ShieldIcon } from "../../shared/icons/ShieldIcon.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
+
 import type { ComponentProps } from "react";
 
-function TypingMindToolboxSection(props: StackProps) {
+function ToolboxIconTile(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="row"
-      align="center"
-      gap="4"
-      padding="4"
-      rounded="xl"
-      className="bg-gradient-to-br from-blue-50 to-white dark:from-blue-500/10 dark:to-white/[0.02]"
+    <div
+      className="text-blue-600 dark:text-blue-400 h-12 w-12 flex items-center justify-center shrink-0 rounded-xl bg-white shadow-sm ring-1 ring-blue-100 dark:bg-blue-400/10 dark:ring-blue-400/20"
       {...props}
     />
   );
-}
-
-function ToolboxIconTile(props: StackProps) {
-  return (
-    <Stack
-      tone="link"
-      box="12"
-      layout="row"
-      align="center"
-      justify="center"
-      noShrink
-      rounded="xl"
-      fill="white"
-      shadow="sm"
-      className="ring-1 ring-blue-100 dark:bg-blue-400/10 dark:ring-blue-400/20"
-      {...props}
-    />
-  );
-}
-
-function TypingMindToolboxHeading(props: ComponentProps<"h3">) {
-  return <h3 className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100" {...props} />;
-}
-
-function ToolboxTagline(props: TextProps) {
-  return <Paragraph flushMargin mt="1" scale="sm" tone="soft" {...props} />;
-}
-
-function ToolboxDescription(props: TextProps) {
-  return <Paragraph flushMargin scale="sm" extraClassName="leading-6" tone="body" {...props} />;
-}
-
-function ToolboxFeatureGrid(props: ComponentProps<typeof ResponsiveGrid>) {
-  return <ResponsiveGrid gap="2.5" className="m-0 list-none p-0" {...props} />;
 }
 
 function ToolboxFeatureItem(props: ComponentProps<"li">) {
@@ -70,30 +27,6 @@ function ToolboxFeatureItem(props: ComponentProps<"li">) {
   );
 }
 
-function ShieldIconRow(props: ComponentProps<typeof Row>) {
-  return (
-    <Row
-      align="start"
-      gap="3"
-      borderTop
-      line="slateLight"
-      pt="4"
-      extraClassName="dark:border-white/10"
-      {...props}
-    />
-  );
-}
-
-function ToolboxShieldIcon(props: ComponentProps<typeof ShieldIcon>) {
-  return (
-    <ShieldIcon className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" {...props} />
-  );
-}
-
-function ToolboxNetworkNote(props: TextProps) {
-  return <Paragraph flushMargin scale="xs" extraClassName="leading-6" tone="soft" {...props} />;
-}
-
 interface LocalInput {
   title: any;
   icon: any;
@@ -101,67 +34,61 @@ interface LocalInput {
 }
 
 export function PluginOAuthCredentialsFormView() {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const { serverHostConfig } = useChatRuntimeContext();
   const managed = serverHostConfig?.managed;
   return (
-    <Stack space="5">
-      <TypingMindToolboxSection>
+    <div className="space-y-5">
+      <div className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-br from-blue-50 to-white dark:from-blue-500/10 dark:to-white/[0.02]">
         <ToolboxIconTile>
           <OpenPackageIcon className="h-7 w-7" />
         </ToolboxIconTile>
         <div>
-          <TypingMindToolboxHeading>
-            <Trans id="F-LOPH" /* TypingMind Toolbox */ />
-          </TypingMindToolboxHeading>
-          <ToolboxTagline>
-            <Trans id="-IKaP2" /* A powerful toolbox for everyday tasks. */ />
-          </ToolboxTagline>
+          <h3 className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100">
+            <Trans id="TypingMind Toolbox" />
+          </h3>
+          <p className="m-0 mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <Trans id="A powerful toolbox for everyday tasks." />
+          </p>
         </div>
-      </TypingMindToolboxSection>
-      <ToolboxDescription>
-        <Trans
-          id="XUSmtV" /* Toolbox gives your AI the tools to work with files, analyze data, and create documents, me... */
-        />{" "}
+      </div>
+      <p className="m-0 text-sm leading-6 text-slate-600 dark:text-slate-400">
+        <Trans id="Toolbox gives your AI the tools to work with files, analyze data, and create documents, media, and visualizations." />{" "}
         {managed ? (
-          <Trans
-            id="Srp5ck" /* Included in TypingMind. Runs in your organization's server sandbox. */
-          />
+          <Trans id="Included in TypingMind. Runs in your organization's server sandbox." />
         ) : (
-          <Trans
-            id="-p1zA3" /* Runs privately in your browser. No server required. Free with TypingMind. */
-          />
+          <Trans id="Runs privately in your browser. No server required. Free with TypingMind." />
         )}
-      </ToolboxDescription>
-      <ToolboxFeatureGrid
-        as="ul"
-        columns={{
-          base: 1,
-          sm: 2,
-        }}
-      >
+      </p>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 m-0 list-none p-0">
         {documentFormatFeatures.map(({ title, icon: Icon, badges }: LocalInput) => (
           <ToolboxFeatureItem key={title.id}>
-            <RoundedIconSlot aria-hidden="true" tone="soft" fill="mist">
+            <RoundedIconSlot
+              aria-hidden="true"
+              className="text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/5"
+            >
               <Icon className="h-5 w-5" />
             </RoundedIconSlot>
-            <Stack minZero>
+            <div className="min-w-0">
               <span>{i18n._(title)}</span>
-              <WrappingRow mt="2" gap="1.5">
+              <div className="flex flex-wrap mt-2 gap-1.5">
                 {badges.map((badge: any) => (
                   <DocumentFormatIcon name={badge} key={badge} />
                 ))}
-              </WrappingRow>
-            </Stack>
+              </div>
+            </div>
           </ToolboxFeatureItem>
         ))}
-      </ToolboxFeatureGrid>
-      <ShieldIconRow>
-        <ToolboxShieldIcon aria-hidden="true" />
-        <ToolboxNetworkNote>
-          <Trans id="2t4RT4" /* Network access is disabled by default. */ />
-        </ToolboxNetworkNote>
-      </ShieldIconRow>
-    </Stack>
+      </ul>
+      <div className="flex items-start gap-3 border-t border-slate-200 pt-4 dark:border-white/10">
+        <ShieldIcon
+          className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400"
+          aria-hidden="true"
+        />
+        <p className="m-0 text-xs leading-6 text-slate-500 dark:text-slate-400">
+          <Trans id="Network access is disabled by default." />
+        </p>
+      </div>
+    </div>
   );
 }

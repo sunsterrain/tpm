@@ -6,38 +6,12 @@ import { syncOptionSections } from "./accountHelpers.ts";
 import { defaultExportSelections } from "../backup/dataTypes.ts";
 import { useSession } from "../../services/sync/Session.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { SmallFaintSpan } from "../../shared/ui/common/SmallFaintSpan.tsx";
-import { Label } from "../../shared/ui/Label.tsx";
+
 import { CheckboxField } from "../../shared/ui/fields/CheckboxField.tsx";
 import { SettingsSectionSummaryLine } from "./ui/SettingsSectionSummaryLine.tsx";
 import { SummaryChevron } from "./ui/SummaryChevron.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import type { ComponentProps } from "react";
-
-function SyncSettingsDetails(props: ComponentProps<"details">) {
-  return (
-    <details
-      className="group gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl"
-      {...props}
-    />
-  );
-}
-
-function SyncOptionGrid(props: ComponentProps<typeof ResponsiveGrid>) {
-  return (
-    <ResponsiveGrid
-      gapX={6}
-      gapY={2}
-      mx="4"
-      pb="4"
-      fullWidth
-      className="max-w-max xs:max-w-[700px]"
-      textAlign="start"
-      {...props}
-    />
-  );
-}
 
 export function SyncOptions() {
   const [syncSettingsEnabledMap, setSyncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
@@ -46,34 +20,26 @@ export function SyncOptions() {
   const { i18n } = useLingui();
   const { scheduleSync } = useSession();
   return (
-    <SyncSettingsDetails>
-      <SettingsSectionSummaryLine padding="4">
-        <Text flex column gap="2">
-          <Text leading="none" scale="base" weight="medium">
-            <Trans id="sfnZ-f" /* Sync Settings */ />
-          </Text>
+    <details className="group gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl">
+      <SettingsSectionSummaryLine className="p-4">
+        <span className="flex flex-col gap-2">
+          <span className="leading-none text-base font-medium">
+            <Trans id="Sync Settings" />
+          </span>
           <SmallFaintSpan>
-            <Trans id="HPQQEj" /* Choose what data to sync across your devices */ />
+            <Trans id="Choose what data to sync across your devices" />
           </SmallFaintSpan>
-        </Text>
+        </span>
         <SummaryChevron />
       </SettingsSectionSummaryLine>
-      <SyncOptionGrid
-        columns={{
-          base: 1,
-          xs: 2,
-        }}
-      >
+      <div className="grid grid-cols-1 xs:grid-cols-2 gap-x-6 gap-y-2 mx-4 pb-4 w-full text-start max-w-max xs:max-w-[700px]">
         {syncOptionSections.map((syncOptionSection) => {
           const isChecked =
             syncSettingsEnabledMap[syncOptionSection.id] ??
             defaultExportSelections[syncOptionSection.id];
           return (
-            <Label
-              layout="row"
-              align="center"
-              gapX="2"
-              spanColsXs={syncOptionSection.fullWidth ? "2" : undefined}
+            <label
+              className={`flex items-center gap-x-2 ${syncOptionSection.fullWidth ? "xs:col-span-2" : ""}`}
               key={syncOptionSection.id}
             >
               <CheckboxField
@@ -90,10 +56,10 @@ export function SyncOptions() {
                 }}
               />
               <span>{i18n._(syncOptionSection.label)}</span>
-            </Label>
+            </label>
           );
         })}
-      </SyncOptionGrid>
-    </SyncSettingsDetails>
+      </div>
+    </details>
   );
 }

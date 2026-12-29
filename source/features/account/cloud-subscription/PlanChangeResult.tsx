@@ -46,8 +46,8 @@ export function PlanChangeResult({ planChange }: { planChange: PlanChange }) {
   if (totals && planChange?.billingCycle && nextBilledDate) {
     return (
       <Trans
-        id="ObsaEi"
-        /* Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurr... */ values={{
+        id="Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurringCharge}</1> {recurringInterval} starting from <2>{nextBilledDate}</2>."
+        values={{
           resultCharge,
           recurringCharge,
           recurringInterval,
@@ -64,8 +64,8 @@ export function PlanChangeResult({ planChange }: { planChange: PlanChange }) {
   if (totals && planChange?.billingCycle) {
     return (
       <Trans
-        id="--pJcP"
-        /* Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurr... */ values={{
+        id="Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurringCharge}</1> {recurringInterval}."
+        values={{
           resultCharge,
           recurringCharge,
           recurringInterval,
@@ -79,8 +79,8 @@ export function PlanChangeResult({ planChange }: { planChange: PlanChange }) {
   }
   return (
     <Trans
-      id="UdJnCk"
-      /* Result: Your payment method will be charged <0>{resultCharge}</0> now. */ values={{
+      id="Result: Your payment method will be charged <0>{resultCharge}</0> now."
+      values={{
         resultCharge,
       }}
       components={{

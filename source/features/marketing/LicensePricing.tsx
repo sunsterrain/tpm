@@ -1,3 +1,12 @@
+import {
+  type ComponentProps,
+  type ElementType,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
+
 import { PricingFeatureLinks } from "./PricingFeatureLinks.tsx";
 import { PurchasedLicensePanel } from "./PurchasedLicensePanel.tsx";
 import { PricingTestimonials } from "./PricingTestimonials.tsx";
@@ -32,21 +41,11 @@ import { useSiteLocale } from "../../i18n/SiteLocaleHook.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { LicenseCostComparison } from "./LicenseCostComparison.tsx";
 
 import { FrequentlyAskedQuestions } from "./FrequentlyAskedQuestions.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-
-import { Box } from "../../shared/ui/Box.tsx";
-
-import {
-  ContinuouslyUpdatedColumn,
-  ContinuouslyUpdatedHeading,
-} from "./LicensePricingElements.tsx";
 import type { LicensePayload } from "../../shared/types";
 
 function readStoredReferralCode() {
@@ -69,7 +68,7 @@ export function LicensePricing({
   licensePayload,
   showBranding = true,
 }: LicensePricingProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const { localizeHref, rememberPageLocale } = useSiteLocale();
   const [licenseKey, setLicenseKey] = useLicenseKey("");
   const [isBuyingAnother, setIsBuyingAnother] = useState(false);
@@ -167,7 +166,7 @@ export function LicensePricing({
   };
   const isPaidLicensePlan = paidLicensePlans.includes(licensePayload?.payload?.plan);
   return (
-    <Box tone="strong" antialiased>
+    <div className="text-slate-900 dark:text-white antialiased">
       {licenseKey && onChangeLicenseKey && !isBuyingAnother ? (
         <PurchasedLicensePanel
           isPaidLicensePlan={isPaidLicensePlan}
@@ -180,7 +179,7 @@ export function LicensePricing({
       ) : (
         <PricingPlanItem
           showBranding={showBranding}
-          translate={_}
+          translate={translate}
           campaign={runningPromotion}
           plans={discountedPlans}
           i18n={i18n}
@@ -203,35 +202,45 @@ export function LicensePricing({
         localizeHref={localizeHref}
       />
       <ContinuouslyUpdatedColumn as="section">
-        <ContinuouslyUpdatedHeading>
-          <Trans id="h902gP" /* Continuously updated */ />
-        </ContinuouslyUpdatedHeading>
-        <Paragraph scale="sm" weight="medium">
+        <h3 className="text-center text-xl sm:text-2xl font-semibold">
+          <Trans id="Continuously updated" />
+        </h3>
+        <p className="text-sm font-medium">
           <Trans
-            id="3-bTLm"
-            /* We've shipped <0>100+</0> updates in the last 6 months. You'll never get left behind on ne... */ components={{
+            id="We've shipped <0>100+</0> updates in the last 6 months. You'll never get left behind on new features and AI capabilities from OpenAI, Anthropic, and Google."
+            components={{
               0: <b />,
             }}
           />
-        </Paragraph>
+        </p>
         <ThemedButton
           data-element-id="pricing-changelog-link"
           theme="white"
-          text="sm"
-          fitWidth
-          mx="auto"
+          className="!text-sm w-fit mx-auto"
           target="_blank"
           as="a"
           href={localizeHref("https://www.typingmind.com/changelog")}
         >
-          <Trans id="wSbUOV" /* View full changelog → */ />
+          <Trans id="View full changelog →" />
         </ThemedButton>
       </ContinuouslyUpdatedColumn>
       <PricingFeatureLinks />
-      <Stack mt="24">
+      <div className="mt-24">
         <FrequentlyAskedQuestions showTitle={true} />
-      </Stack>
+      </div>
       <PricingTooltip />
-    </Box>
+    </div>
+  );
+}
+
+function ContinuouslyUpdatedColumn({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="flex flex-col mt-24 text-white p-4 sm:p-10 gap-4 text-center rounded-3xl bg-[url('/assets/landing-page/cta-bg.webp')] bg-cover bg-top"
+      {...props}
+    />
   );
 }

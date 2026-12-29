@@ -1,15 +1,12 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
 import { ResponsiveTitleBar } from "../../shared/ui/layout/ResponsiveTitleBar.tsx";
-import { KnowledgeBaseHeading, CloudLoginPrompt } from "./FilesElements.tsx";
+
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { CenteredDialogText } from "../../shared/ui/layout/CenteredDialogText.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
 interface KnowledgeBaseFilesHeaderProps {
@@ -30,88 +27,76 @@ export function KnowledgeBaseFilesHeader({
   onLoginCloudSync,
 }: KnowledgeBaseFilesHeaderProps) {
   return (
-    <Column fullWidth fullHeight>
-      <ResponsiveTitleBar padding="6">
+    <div className="flex flex-col w-full h-full">
+      <ResponsiveTitleBar className="p-6">
         <div>
-          <KnowledgeBaseHeading>
+          <h2 className="text-3xl font-bold flex items-center justify-start gap-2">
             <span>
-              <Trans id="yWH3P0" /* Knowledge Base */ />{" "}
+              <Trans id="Knowledge Base" />{" "}
             </span>
-          </KnowledgeBaseHeading>
-          <Stack tone="captionGray" textSize="sm" mt="2">
-            <Trans
-              id="qgyLhK" /* Connect data sources to create a knowledge base for your AI agents */
-            />
-          </Stack>
+          </h2>
+          <div className="text-gray-500 text-sm mt-2">
+            <Trans id="Connect data sources to create a knowledge base for your AI agents" />
+          </div>
         </div>
         <ThemedButton
           data-element-id="kb-files-guide-button"
           onClick={() => setIsOpen(true)}
           theme="blue"
-          nowrap
+          className="whitespace-nowrap"
         >
           <span>
-            <Trans id="8AULTO" /* How it works */ />
+            <Trans id="How it works" />
           </span>
         </ThemedButton>
       </ResponsiveTitleBar>
       {cloudTokenPayload ? (
         <>
           {connectorsFrameURL ? (
-            <Box as="iframe" borderTop line="light" growWide src={connectorsFrameURL} />
+            <iframe className="border-t border-gray-200 flex-grow" src={connectorsFrameURL} />
           ) : (
-            <CenteredRow fullWidth fullHeight>
+            <div className="flex items-center justify-center w-full h-full">
               {isLoading ? <LoadingSpinner /> : null}
-              {errorMessage ? (
-                <Text as="div" tone="error">
-                  {errorMessage}
-                </Text>
-              ) : null}
-            </CenteredRow>
+              {errorMessage ? <div className="text-red-500">{errorMessage}</div> : null}
+            </div>
           )}
         </>
       ) : (
-        <Column align="center" justify="center" growWide>
-          <Box
-            as="img"
+        <div className="flex flex-col items-center justify-center flex-grow">
+          <img
             src="/assets/kb-connections-small.png"
-            fullWidth
-            maxWidth="467px"
-            aspect="895/467"
+            className="w-full max-w-[467px] aspect-[895/467]"
           />
           <CenteredDialogText>
-            <Stack my="4" tone="captionGray" space="2">
+            <div className="my-4 text-gray-500 space-y-2">
               <div>
-                <Trans
-                  id="XviHNU" /* Upload or connect your data. AI agents can lookup documents from your knowledge base when... */
-                />
+                <Trans id="Upload or connect your data. AI agents can lookup documents from your knowledge base when it needs more information to answer questions. Knowledge Base requires an embedding server for data processing, which is provided by TypingMind Cloud." />
               </div>
-            </Stack>
-            <CloudLoginPrompt>
-              <Trans id="Oal4RA" /* Login to TypingMind Cloud to get started */ />
-            </CloudLoginPrompt>
+            </div>
+            <div className="my-4 mb-2 text-sm font-medium">
+              <Trans id="Login to TypingMind Cloud to get started" />
+            </div>
             <ThemedButton data-element-id="kb-files-enable-cloud-button" onClick={onLoginCloudSync}>
               →
               <span>
-                <Trans id="CYhTmg" /* Enable TypingMind Cloud */ />
+                <Trans id="Enable TypingMind Cloud" />
               </span>
             </ThemedButton>
-            <Stack textSize="sm" tone="captionGray" my="4">
-              <TextLink
+            <div className="text-sm text-gray-500 my-4">
+              <a
                 data-element-id="kb-files-docs-link"
                 href="https://docs.typingmind.com/knowledge-base-(rag)"
-                variant="link"
-                weight="semibold"
+                className="hover:underline text-blue-500 font-semibold"
                 target="_blank"
               >
                 {" "}
                 {"→ "}
-                <Trans id="BpKSYw" /* Learn more about Knowledge Base */ />
-              </TextLink>
-            </Stack>
+                <Trans id="Learn more about Knowledge Base" />
+              </a>
+            </div>
           </CenteredDialogText>
-        </Column>
+        </div>
       )}
-    </Column>
+    </div>
   );
 }

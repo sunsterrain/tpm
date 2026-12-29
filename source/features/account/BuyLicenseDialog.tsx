@@ -1,16 +1,11 @@
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { LicensePricing } from "../marketing/LicensePricing.tsx";
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { LandingHero } from "../marketing/LandingHero.tsx";
 import { trackVercelEvent } from "./accountHelpers.ts";
 import { LandingPage } from "../marketing/LandingPage.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import type { LicensePayload } from "../../shared/types";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
 
-function BuyLicenseIntro(props: ComponentProps<typeof ContainerBox>) {
-  return <ContainerBox position="relative" antialiased textAlign="center" mx="auto" {...props} />;
-}
+import type { LicensePayload } from "../../shared/types";
 
 interface BuyLicenseDialogViewProps {
   open: boolean;
@@ -68,7 +63,7 @@ export function BuyLicensePage({
 }: BuyLicensePageProps) {
   const [isBuyLicenseDialogOpen, setIsBuyLicenseDialogOpen] = useState(false);
   return (
-    <BuyLicenseIntro>
+    <div className="@container relative antialiased text-center mx-auto">
       <LandingHero
         title={title}
         description={description}
@@ -102,6 +97,6 @@ export function BuyLicensePage({
         setOpen={setIsBuyLicenseDialogOpen}
         showAlreadyHasLicense={true}
       />
-    </BuyLicenseIntro>
+    </div>
   );
 }

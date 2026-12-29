@@ -25,11 +25,8 @@ export function useModelPresetList(selectedModelIDs: string[]) {
       const nextPresetNumber = toPresetList(previousPresets).length + 1;
       return addPreset(previousPresets, {
         id: `preset_${Date.now()}`,
-        name: i18n._({
-          id: "eew1Oi" /* Preset {nextPresetNumber} */,
-          values: {
-            nextPresetNumber,
-          },
+        name: i18n._("Preset {nextPresetNumber}", {
+          nextPresetNumber,
         }),
         modelIDs,
       });

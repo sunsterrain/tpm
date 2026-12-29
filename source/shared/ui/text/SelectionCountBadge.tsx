@@ -1,16 +1,9 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function SelectionCountBadge(props: TextProps) {
+export function SelectionCountBadge({ className, ...props }: ComponentProps<"span">) {
   return (
-    <Text
-      layout="row"
-      fill="slateGlassStrong"
-      scale="sm"
-      rounded="full"
-      px="1.5"
-      justify="center"
-      className="min-w-5 group-disabled:text-neutral-200 h-5 dark:group-disabled:text-neutral-400"
+    <span
+      className={`flex items-center bg-slate-900/20 dark:bg-white/20 text-sm rounded-full px-1.5 justify-center min-w-5 group-disabled:text-neutral-200 h-5 dark:group-disabled:text-neutral-400 ${className ?? ""}`}
       {...props}
     />
   );

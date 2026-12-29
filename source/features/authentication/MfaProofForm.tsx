@@ -2,11 +2,10 @@ import { AddPasskeyPanel } from "./AddPasskeyPanel.tsx";
 
 import { useLingui } from "@lingui/react";
 import { startRegistration } from "@simplewebauthn/browser";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type MouseEvent, type SetStateAction } from "react";
 
 import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
 import { getMfaErrorMessage, getPasskeyErrorCode } from "./MfaVerificationForm.tsx";
-import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
 const items = [
   "setup_expired",
@@ -40,7 +39,7 @@ export function MfaProofForm({
   hasAuthenticator = true,
   canUsePasskeyProof = false,
 }: MfaProofFormProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [proofStep, setProofStep] = useState(needsCode ? "code" : "intro");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,17 +58,13 @@ export function MfaProofForm({
     method?: string;
   }) => {
     if (json?.error === "passkey_cancelled")
-      return _({
-        id: "K1UwrO" /* Your browser's passkey window was closed or timed out, so no passkey was added. Try again. */,
-      });
+      return translate(
+        "Your browser's passkey window was closed or timed out, so no passkey was added. Try again.",
+      );
     if (json?.error === "passkey_not_verified")
-      return _({
-        id: "4bJvmQ" /* The passkey couldn't be added. Try again. */,
-      });
+      return translate("The passkey couldn't be added. Try again.");
     if (json?.error === "setup_expired")
-      return _({
-        id: "T4PfLC" /* Adding this passkey took too long. Try again. */,
-      });
+      return translate("Adding this passkey took too long. Try again.");
     return getMfaErrorMessage({
       json,
       method,

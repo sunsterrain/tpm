@@ -1,45 +1,39 @@
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { AccountMenuSection } from "../../shared/ui/layout/AccountMenuSection.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function MyAccountSection(props: StackProps) {
-  return <Stack layout="block" weight="semibold" mb="0.5" tone="whiteSoft" {...props} />;
-}
+import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.tsx";
+
+import { AccountMenuSection } from "../../shared/ui/layout/AccountMenuSection.tsx";
 
 export function UserSummary({ user }: { user: any }) {
   if (user) {
     return (
       <AccountMenuSection>
-        <MyAccountSection>
+        <div className="block font-semibold mb-0.5 text-white/80">
           <span className={""}>
             {user.profile?.firstName && user.profile?.lastName ? (
               `${[user.profile?.firstName, user.profile?.lastName].join(" ")}`
             ) : (
-              <Trans id="qhwV2C" /* My Account */ />
+              <Trans id="My Account" />
             )}
           </span>
-        </MyAccountSection>
-        <Box textSize="xs" tone="whiteFaint" breakAll>
+        </div>
+        <div className="text-xs text-white/50 break-all">
           {user?.externalUserData?.provider ? (
-            <Text scale="sm">
+            <span className="text-sm">
               <Trans
-                id="twilsj"
-                /* Connected via <0>{0}</0> */ values={{
+                id="Connected via <0>{0}</0>"
+                values={{
                   0: user.externalUserData?.provider,
                 }}
                 components={{
                   0: <CapitalizedText />,
                 }}
               />
-            </Text>
+            </span>
           ) : (
             user.email || user.externalUserID
           )}
-        </Box>
+        </div>
       </AccountMenuSection>
     );
   }

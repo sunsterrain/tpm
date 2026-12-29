@@ -1,7 +1,6 @@
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../shared/ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
-type ChipIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type ChipIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -14,7 +13,14 @@ export function ChipIcon({
   ...rest
 }: ChipIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <rect
           height="10.5"
@@ -174,6 +180,6 @@ export function ChipIcon({
           y2="5.75"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

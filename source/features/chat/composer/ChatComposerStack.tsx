@@ -8,18 +8,11 @@ import {
   useMessageSelection,
   useChatPanels,
 } from "./context/composerContexts.ts";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { ModelPicker } from "../../models/picker/ModelPicker.tsx";
 import { ConversationActions } from "../conversation/ConversationActions.tsx";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { EnabledPlugins } from "../../plugins/EnabledPlugins.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-
-function ComposerToolbar(props: StackProps) {
-  return <WrappingRow align="center" justify="between" gapX="4" gapY="1" pb="1" {...props} />;
-}
 
 export function ChatComposerStack() {
   const { allowChangeModel, chatFeatures, showBuyButton } = useWorkspaceOptions();
@@ -40,10 +33,13 @@ export function ChatComposerStack() {
   const { modelSettings } = useChatPanels();
 
   return (
-    <ComposerToolbar inert={inert} opacity={inert ? "half" : undefined} grayscale={inert}>
+    <div
+      className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pb-1 ${inert ? "opacity-50" : ""} ${inert ? "grayscale" : ""}`}
+      inert={inert}
+    >
       {isChatFeatureEnabled("modelSettings", chatFeatures) ||
       isChatFeatureEnabled("usePlugins", chatFeatures) ? (
-        <Row gap="1">
+        <div className="flex items-center gap-1">
           {isChatFeatureEnabled("modelSettings", chatFeatures) ? (
             <ModelPicker
               onModelSettingsClick={modelSettings.openModelSettings}
@@ -71,15 +67,10 @@ export function ChatComposerStack() {
               inactive={selectedMultimodelIDs.length <= 1 && !modelInfo.pluginSupported}
             />
           ) : null}
-        </Row>
+        </div>
       ) : null}
-      <Box
-        noShrink
-        transition="all"
-        ms="auto"
-        clickThrough={hasDraftContent || loading || editingIndex !== -1}
-        opacity={hasDraftContent || loading || editingIndex !== -1 ? "none" : "full"}
-        hidden={selectMode}
+      <div
+        className={`shrink-0 transition-all ms-auto ${hasDraftContent || loading || editingIndex !== -1 ? "pointer-events-none" : ""} ${hasDraftContent || loading || editingIndex !== -1 ? "opacity-0" : "opacity-100"} ${selectMode ? "hidden" : ""}`}
       >
         <ConversationActions
           messages={messages}
@@ -87,7 +78,7 @@ export function ChatComposerStack() {
           onNewChatRequested={onNewChatRequested}
           appendReplyAndSubmit={appendReplyAndSubmit}
         />
-      </Box>
-    </ComposerToolbar>
+      </div>
+    </div>
   );
 }

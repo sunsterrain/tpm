@@ -14,7 +14,7 @@ export function OutputWritingSettingContainer({
   return (
     <OutputSettingSelect
       elementIdPrefix="output-writing-setting"
-      label={<Trans id="R2ZXpR" /* Writing Style */ />}
+      label={<Trans id="Writing Style" />}
       value={outputStyle}
       onChange={setOutputStyle}
       options={WRITING_STYLES}

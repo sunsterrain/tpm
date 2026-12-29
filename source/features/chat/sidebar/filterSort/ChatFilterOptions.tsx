@@ -1,14 +1,15 @@
-import type { Model } from "../../../../shared/types"; import { Column } from "../../../../shared/ui/Column.tsx";
+import type { Model } from "../../../../shared/types";
+
 import { SearchInput } from "../../../../shared/ui/SearchInput.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
+
 import { ChatFilterChecklist } from "../ChatFilterChecklist.tsx";
 import { Trans } from "@lingui/react";
 import { ModelAndProviderIcons } from "../../../models/ModelAndProviderIcons.tsx";
 import { SmallIconSlot } from "../../../../shared/ui/text/SmallIconSlot.tsx";
-import { Text } from "../../../../shared/ui/Text.tsx";
+
 import { nameToHexColor } from "../../../../shared/utils/colors.ts";
-import { NoResultsFoundText } from "../ChatFilterSortElements.tsx";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface ChatFilterOptionsProps {
@@ -17,7 +18,7 @@ interface ChatFilterOptionsProps {
   filteredModels: Model[];
   draftModelIDs: string[];
   setDraftModelIDs: Dispatch<SetStateAction<string[]>>;
-  filteredTags: { id: string; name: string; }[];
+  filteredTags: { id: string; name: string }[];
   draftTags: any[];
   setDraftTags: (value: (previousTags: any[]) => any[]) => void;
   hasFilterOptions: boolean;
@@ -36,21 +37,19 @@ export function ChatFilterOptions({
   hasFilterOptions,
 }: ChatFilterOptionsProps) {
   return (
-    <Column gap="2">
+    <div className="flex flex-col gap-2">
       <SearchInput
         data-element-id="chat-filter-search-input"
-        placeholder={CoreI18n._({
-          id: "A1taO8" /* Search */,
-        })}
+        placeholder={CoreI18n._("Search")}
         type="search"
         autoComplete="off"
         value={searchText}
         onChange={(event) => setSearchText(event.target.value)}
       />
-      <Stack maxHeight="260px" overflow="yAuto" scrollbar>
+      <div className="max-h-[260px] overflow-y-auto custom-scrollbar">
         {filteredModels.length > 0 ? (
           <ChatFilterChecklist
-            title={<Trans id="__nm2_" /* Models */ />}
+            title={<Trans id="Models" />}
             items={filteredModels}
             isItemChecked={(model) => draftModelIDs.includes(model.id)}
             onToggleItem={(model, isChecked) =>
@@ -71,7 +70,7 @@ export function ChatFilterOptions({
         ) : null}
         {filteredTags.length > 0 ? (
           <ChatFilterChecklist
-            title={<Trans id="OYHzN1" /* Tags */ />}
+            title={<Trans id="Tags" />}
             items={filteredTags}
             isItemChecked={(chatTag) => draftTags.some((tag) => tag.name === chatTag.name)}
             onToggleItem={(chatTag, isChecked) =>
@@ -84,9 +83,8 @@ export function ChatFilterOptions({
             getItemLabel={(chatTag) => chatTag.name}
             renderItemIcon={(chatTag) => (
               <SmallIconSlot>
-                <Text
-                  box="2.5"
-                  rounded="full"
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: nameToHexColor(chatTag.name) }}
                 />
               </SmallIconSlot>
@@ -97,11 +95,11 @@ export function ChatFilterOptions({
           />
         ) : null}
         {hasFilterOptions ? null : (
-          <NoResultsFoundText>
-            <Trans id="AxPAXW" /* No results found */ />
-          </NoResultsFoundText>
+          <p className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
+            <Trans id="No results found" />
+          </p>
         )}
-      </Stack>
-    </Column>
+      </div>
+    </div>
   );
 }

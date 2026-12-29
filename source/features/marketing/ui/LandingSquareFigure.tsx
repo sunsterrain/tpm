@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LandingSquareFigure(props: StackProps) {
-  return <Stack className="max-w-[450px]" fullWidth mx="auto" squareAspect noShrink {...props} />;
+export function LandingSquareFigure(props: ComponentProps<"div">) {
+  return <div className="max-w-[450px] w-full mx-auto aspect-square shrink-0" {...props} />;
 }

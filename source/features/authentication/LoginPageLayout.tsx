@@ -1,5 +1,5 @@
-import { LoginColumns } from "./LoginPageLayoutElements.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+import type { ComponentProps } from "react";
+
 import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
@@ -8,10 +8,8 @@ import {
 import { MathRenderer } from "../../shared/ui/MathRenderer.tsx";
 import { Tooltip } from "react-tooltip";
 import { OrganizationLogin } from "../organization/OrganizationLogin.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
+
 import { ProseBlock } from "../../shared/ui/common/ProseBlock.tsx";
-import { LoginContainer, LoginLogoFrame, LoginMessage } from "./LoginPageLayoutElements.tsx";
 import type { HostConfig } from "../../shared/types";
 
 export function LoginPageLayout({ hostConfig }: { hostConfig: HostConfig }) {
@@ -20,21 +18,19 @@ export function LoginPageLayout({ hostConfig }: { hostConfig: HostConfig }) {
   return (
     <LoginColumns data-element-id="login-page-bg" hasLoginMessage={hasLoginMessage}>
       <LoginContainer data-element-id="login-container">
-        <Stack textAlign="center" mb="6">
-          <LoginLogoFrame>
-            <Box
-              as="img"
-              rounded="lg"
-              w="10"
+        <div className="text-center mb-6">
+          <div className="mb-4 inline-flex items-center gap-x-2 rounded-lg">
+            <img
+              className="rounded-lg w-10"
               src={hostConfig.logoURL || "/logo.png"}
               alt={hostConfig.name}
             />
-          </LoginLogoFrame>
-          <DialogHeading>
+          </div>
+          <h2 className="text-center text-xl font-semibold">
             {"Login to "}
             {hostConfig.name}
-          </DialogHeading>
-        </Stack>
+          </h2>
+        </div>
         <OrganizationLogin
           hostConfig={hostConfig}
           onLoggedIn={() => {
@@ -50,7 +46,8 @@ export function LoginPageLayout({ hostConfig }: { hostConfig: HostConfig }) {
         }}
       />
       {hasLoginMessage ? (
-        <LoginMessage
+        <div
+          className="grid md:px-10 px-2 max-w-full place-items-center md:overflow-y-auto"
           data-element-id="login-message"
           style={{
             msOverflowStyle: "none",
@@ -67,8 +64,29 @@ export function LoginPageLayout({ hostConfig }: { hostConfig: HostConfig }) {
               {loginMessage}
             </MathRenderer>
           </ProseBlock>
-        </LoginMessage>
+        </div>
       ) : null}
     </LoginColumns>
+  );
+}
+
+function LoginContainer(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="bg-white dark:bg-white/5 w-full p-6 rounded-2xl sm:p-8 antialiased max-w-md m-auto"
+      {...props}
+    />
+  );
+}
+
+function LoginColumns({
+  hasLoginMessage,
+  ...props
+}: Omit<ComponentProps<"div">, "hasLoginMessage"> & { hasLoginMessage: boolean }) {
+  return (
+    <div
+      className={`sm:bg-neutral-100 sm:dark:bg-neutral-900 px-6 py-8 overflow-auto h-screen ${hasLoginMessage ? "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-6" : "flex"}`}
+      {...props}
+    />
   );
 }

@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ShareDoneHeading(props: StackProps) {
-  return <Stack my="4" textSize="lg" textAlign="center" weight="bold" {...props} />;
+export function ShareDoneHeading(props: ComponentProps<"div">) {
+  return <div className="my-4 text-lg text-center font-bold" {...props} />;
 }

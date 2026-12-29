@@ -1,6 +1,4 @@
-import { PremiumIcon } from "./LicensePlanIcons.tsx";
-import { ExtendedIcon } from "./LicensePlanIcons.tsx";
-import { StandardIcon } from "./LicensePlanIcons.tsx";
+import { PremiumIcon, ExtendedIcon, StandardIcon } from "./LicensePlanIcons.tsx";
 import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
 
 export const licensePlans = [
@@ -8,47 +6,47 @@ export const licensePlans = [
     id: "standard",
     name: "Standard",
     subtitle: {
-      id: "Bl5yTT" /* Start with the basics */,
+      id: "Start with the basics",
     },
     featuresHeading: {
-      id: "qbgW-C" /* Highlights */,
+      id: "Highlights",
     },
-    icon: <StandardIcon size="6" noShrink className="text-purple-500 dark:text-purple-400" />,
+    icon: <StandardIcon className="w-6 h-6 shrink-0 text-purple-500 dark:text-purple-400" />,
     price: 39,
     paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_STANDARD_PRICE_ID,
     features: [
       {
         name: {
-          id: "xpoKGG" /* Remove ads/popups */,
+          id: "Remove ads/popups",
         },
       },
       {
         name: {
-          id: "fOApHh" /* Basic chat features */,
+          id: "Basic chat features",
         },
       },
       {
         name: {
-          id: "jkutLw" /* Unlock AI agents */,
+          id: "Unlock AI agents",
         },
         tooltip: {
-          id: "7Yr0Od" /* Unlock all 50+ built-in AI agents, plus create and customize your own. */,
+          id: "Unlock all 50+ built-in AI agents, plus create and customize your own.",
         },
       },
       {
         name: {
-          id: "Mj9U2E" /* Share chats, plugins */,
+          id: "Share chats, plugins",
         },
         tooltip: {
-          id: "Y0XYbn" /* Create public share links for your chats, agents, and plugins. */,
+          id: "Create public share links for your chats, agents, and plugins.",
         },
       },
       {
         name: {
-          id: "gPuz_0" /* Voice input */,
+          id: "Voice input",
         },
         tooltip: {
-          id: "JCdj88" /* Dictate your messages instead of typing them, using your browser or Whisper. */,
+          id: "Dictate your messages instead of typing them, using your browser or Whisper.",
         },
       },
     ],
@@ -57,53 +55,53 @@ export const licensePlans = [
     id: "extended",
     name: "Extended",
     subtitle: {
-      id: "aMpa5e" /* More features */,
+      id: "More features",
     },
     featuresHeading: {
-      id: "rlIAuV" /* Everything from Standard, plus */,
+      id: "Everything from Standard, plus",
     },
-    icon: <ExtendedIcon size="6" noShrink tone="yellow-500" className="dark:text-yellow-400" />,
+    icon: <ExtendedIcon className="w-6 h-6 shrink-0 text-yellow-500 dark:text-yellow-400" />,
     price: 79,
     paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_EXTENDED_PRICE_ID,
     features: [
       {
         name: {
-          id: "AD2cb3" /* Web search */,
+          id: "Web search",
         },
         tooltip: {
-          id: "VuFDmS" /* Access the Web Search plugin that allows AI assistant to access the internet and look up i... */,
+          id: "Access the Web Search plugin that allows AI assistant to access the internet and look up information.",
         },
       },
       {
         name: {
-          id: "pFfOU8" /* Vision / images */,
+          id: "Vision / images",
         },
         tooltip: {
-          id: "sDyIIU" /* Attach images and ask questions. Vision models allow the AI assistant to see and understan... */,
+          id: "Attach images and ask questions. Vision models allow the AI assistant to see and understand images.",
         },
       },
       {
         name: {
-          id: "H2gY7X" /* Image generation */,
+          id: "Image generation",
         },
         tooltip: {
-          id: "n1FV9W" /* Generate or edit images using the GPT Image Editor plugin. Describe a new image or attach... */,
+          id: "Generate or edit images using the GPT Image Editor plugin. Describe a new image or attach one to edit. (Only available on supported models)",
         },
       },
       {
         name: {
-          id: "TTBVi5" /* Text-to-speech */,
+          id: "Text-to-speech",
         },
         tooltip: {
-          id: "stJ7GC" /* An extension that allows AI assistant to speak out loud using ElevenLabs or Browser Text-t... */,
+          id: "An extension that allows AI assistant to speak out loud using ElevenLabs or Browser Text-to-Speech API.",
         },
       },
       {
         name: {
-          id: "4-jlrW" /* Upload documents */,
+          id: "Upload documents",
         },
         tooltip: {
-          id: "j_w_y_" /* Upload pdf, docx, xls, txt, markdown, etc. and ask questions about the content. */,
+          id: "Upload pdf, docx, xls, txt, markdown, etc. and ask questions about the content.",
         },
       },
     ],
@@ -112,20 +110,20 @@ export const licensePlans = [
     id: "premium",
     name: "Premium",
     featuresHeading: {
-      id: "Uawwp7" /* Everything from Extended, plus */,
+      id: "Everything from Extended, plus",
     },
-    icon: <PremiumIcon size="6" noShrink className="text-sky-500 dark:text-sky-400" />,
+    icon: <PremiumIcon className="w-6 h-6 shrink-0 text-sky-500 dark:text-sky-400" />,
     paddlePriceID: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_PREMIUM_PRICE_ID,
     features: [
       {
         name: {
-          id: "G18e0q" /* Multi-model parallel chats */,
+          id: "Multi-model parallel chats",
         },
         shortName: {
-          id: "tYRwZN" /* Multi-model chats */,
+          id: "Multi-model chats",
         },
         tooltip: {
-          id: "m1uVvQ" /* Chat with multiple models in parallel and compare results. */,
+          id: "Chat with multiple models in parallel and compare results.",
         },
         logos: [
           {
@@ -164,37 +162,37 @@ export const licensePlans = [
       },
       {
         name: {
-          id: "kgOS87" /* Projects & folders */,
+          id: "Projects & folders",
         },
         tooltip: {
-          id: "aPBpF6" /* Setup projects with relevant context, documents, and specialized agents. Organize your cha... */,
+          id: "Setup projects with relevant context, documents, and specialized agents. Organize your chats into folders for better management.",
         },
       },
       {
         name: {
-          id: "JXABrV" /* Artifacts & Canvas */,
+          id: "Artifacts & Canvas",
         },
         tooltip: {
-          id: "sjq32Z" /* Display interactive content like charts, animations, and simple apps with HTML/JS/CSS, plu... */,
+          id: "Display interactive content like charts, animations, and simple apps with HTML/JS/CSS, plus write and edit long-form documents and code side by side with the AI assistant.",
         },
       },
       {
         name: {
-          id: "h9yjLC" /* Unlimited plugins & MCPs */,
+          id: "Unlimited plugins & MCPs",
         },
         shortName: {
-          id: "WMrPrH" /* Unlimited plugins */,
+          id: "Unlimited plugins",
         },
         tooltip: {
-          id: "azSvm-" /* Use as many plugins as you want at the same time, install external plugins or create your... */,
+          id: "Use as many plugins as you want at the same time, install external plugins or create your own with JavaScript, connect MCP servers to give the AI assistant access to your own tools and data, and install skills to extend what it can do.",
         },
       },
       {
         name: {
-          id: "bwps6N" /* Free updates */,
+          id: "Free updates",
         },
         tooltip: {
-          id: "FrVDaq" /* Buy once, get all future updates for free. We are committed to continuously improving Typi... */,
+          id: "Buy once, get all future updates for free. We are committed to continuously improving TypingMind.",
         },
       },
     ],

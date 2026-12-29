@@ -1,22 +1,14 @@
+import type { ComponentProps, MouseEvent, RefObject } from "react";
+
 import { Field } from "../../../shared/ui/Field.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { Trans } from "@lingui/react";
-import {
-  CloudSyncSubscriptionPlanItem,
-  CurrentText,
-  CloudSyncSubscriptionQuantityPanel,
-  SelectedQuantityText,
-} from "../PaddleSubscriptionCardElements.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
+
 import { planIntervalLabels, planIntervalPerLabels } from "../accountHelpers.ts";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { QuantityStepButton } from "../ui/QuantityStepButton.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import type { I18n } from "@lingui/core";
-import type { MouseEvent, RefObject } from "react";
 
 function formatStoragePlanPrice({ i18n, plan }: { i18n: I18n; plan: Record<string, any> }) {
   const planIntervalPerLabel = planIntervalPerLabels[plan?.interval];
@@ -65,11 +57,11 @@ export function PlanSelectionStep({
   onNext,
 }: PlanSelectionStepProps) {
   return (
-    <Column ref={containerRef} gap="3">
-      <Paragraph scale="sm" weight="medium">
-        <Trans id="lS-PQK" /* Select a plan: */ />
-      </Paragraph>
-      <Column data-element-id="cloud-sync-subscription-plan-list" gap="2">
+    <div ref={containerRef} className="flex flex-col gap-3">
+      <p className="text-sm font-medium">
+        <Trans id="Select a plan:" />
+      </p>
+      <div data-element-id="cloud-sync-subscription-plan-list" className="flex flex-col gap-2">
         {availablePlans.map((plan) => (
           <CloudSyncSubscriptionPlanItem
             data-element-id="cloud-sync-subscription-plan-item"
@@ -77,7 +69,7 @@ export function PlanSelectionStep({
             selected={selectedPriceID === plan.priceId}
             key={plan.priceId}
           >
-            <Row gap="3">
+            <div className="flex items-center gap-3">
               <Field
                 data-element-id="cloud-sync-subscription-plan-input"
                 type="radio"
@@ -85,41 +77,41 @@ export function PlanSelectionStep({
                 value={plan.priceId}
                 checked={selectedPriceID === plan.priceId}
                 onChange={() => onSelectPlan(plan.priceId)}
-                noShrink
-                className="accent-blue-600"
+                className="shrink-0 accent-blue-600"
               />
-              <SplitRow grow gap="2">
-                <InlineRow scale="sm" weight="medium" gap="1.5">
+              <div className="flex justify-between items-center flex-1 gap-2">
+                <span className="flex items-center text-sm font-medium gap-1.5">
                   {formatStoragePlanLabel({
                     i18n,
                     plan,
                   })}
                   {plan.priceId === currentPriceID ? (
                     <CurrentText>
-                      <Trans id="Hp1l6f" /* Current */ />
+                      <Trans id="Current" />
                     </CurrentText>
                   ) : null}
-                </InlineRow>
-                <Text scale="sm" tone="soft">
+                </span>
+                <span className="text-sm text-slate-500 dark:text-slate-400">
                   {plan.allowQuantity && selectedPriceID === plan.priceId && selectedQuantity > 1
                     ? `${plan.unitPrice} x ${selectedQuantity}`
                     : formatStoragePlanPrice({
                         i18n,
                         plan,
                       })}
-                </Text>
-              </SplitRow>
-            </Row>
+                </span>
+              </div>
+            </div>
             {plan.allowQuantity && selectedPriceID === plan.priceId ? (
-              <CloudSyncSubscriptionQuantityPanel
+              <div
+                className="flex justify-between items-center gap-2 ms-7 pt-1 border-t border-slate-200 dark:border-white/10"
                 data-element-id="cloud-sync-subscription-quantity-panel"
                 onClick={(event) => event.preventDefault()}
               >
-                <Text scale="xs" tone="soft">
-                  <Trans id="u9tf3r" /* Quantity: */ />
-                </Text>
-                <Row gap="2">
-                  <Row gap="1">
+                <span className="text-xs text-slate-500 dark:text-slate-400">
+                  <Trans id="Quantity:" />
+                </span>
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1">
                     <QuantityStepButton
                       data-element-id="cloud-sync-subscription-quantity-decrease-button"
                       type="button"
@@ -128,7 +120,9 @@ export function PlanSelectionStep({
                     >
                       −
                     </QuantityStepButton>
-                    <SelectedQuantityText>{selectedQuantity}</SelectedQuantityText>
+                    <span className="w-8 text-center text-sm font-medium tabular-nums">
+                      {selectedQuantity}
+                    </span>
                     <QuantityStepButton
                       data-element-id="cloud-sync-subscription-quantity-increase-button"
                       type="button"
@@ -137,26 +131,51 @@ export function PlanSelectionStep({
                     >
                       +
                     </QuantityStepButton>
-                  </Row>
-                  <Text scale="xs" tone="soft">
+                  </div>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     ({selectedQuantity * (plan.storageGB || 1)}
                     {" GB)"}
-                  </Text>
-                </Row>
-              </CloudSyncSubscriptionQuantityPanel>
+                  </span>
+                </div>
+              </div>
             ) : null}
           </CloudSyncSubscriptionPlanItem>
         ))}
-      </Column>
-      <Row justify="end" align="none">
+      </div>
+      <div className="flex justify-end">
         <ThemedButton
           data-element-id="cloud-sync-subscription-plan-next-button"
           onClick={onNext}
           disabled={!selectedPriceID || isCurrentPlanSelected}
         >
-          <Trans id="hXzOVo" /* Next */ />
+          <Trans id="Next" />
         </ThemedButton>
-      </Row>
-    </Column>
+      </div>
+    </div>
+  );
+}
+
+function CloudSyncSubscriptionPlanItem({
+  selected,
+  ...props
+}: Omit<ComponentProps<"label">, "selected"> & { selected: boolean }) {
+  return (
+    <label
+      className={`flex flex-col gap-2 p-3 rounded-lg border cursor-pointer transition-colors ${
+        selected
+          ? "border-blue-600 ring-1 ring-blue-600 bg-blue-50 dark:bg-blue-500/10"
+          : "border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5"
+      }`}
+      {...props}
+    />
+  );
+}
+
+function CurrentText(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-blue-600 dark:text-blue-400 text-[10px] font-medium rounded px-1.5 py-0.5 bg-blue-100 dark:bg-blue-500/20"
+      {...props}
+    />
   );
 }

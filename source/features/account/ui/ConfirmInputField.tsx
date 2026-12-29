@@ -1,22 +1,9 @@
-import { Field } from "../../../shared/ui/Field.tsx";
-import type { FieldProps } from "../../../shared/ui/Field.tsx";
+import { Field, type FieldProps } from "../../../shared/ui/Field.tsx";
 
 export function ConfirmInputField(props: FieldProps) {
   return (
     <Field
-      text="fine"
-      greyWhenDisabled
-      tone="strong"
-      hint="slate"
-      rounded="lg"
-      padding="x3"
-      fill="slatePlain"
-      py="2.5"
-      fullHeight
-      lineColor="slate"
-      bordered
-      disabledCursor="default"
-      className="dark:border-white/30 dark:bg-white/20 grow sm:min-w-[300px]"
+      className="text-base sm:text-sm disabled:bg-gray-200 disabled:text-neutral-400 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 rounded-lg px-3 bg-slate-100 py-2.5 h-full border-slate-300 border disabled:cursor-default dark:border-white/30 dark:bg-white/20 grow sm:min-w-[300px]"
       {...props}
     />
   );

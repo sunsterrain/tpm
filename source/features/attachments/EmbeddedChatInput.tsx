@@ -8,14 +8,21 @@ import { fileToAttachment } from "./AttachmentContentBuilders.ts";
 import { estimateTokenCountMemoized } from "./TextRangeExtractor.ts";
 import { saveBlob } from "../../services/storage/ChatStorage.ts";
 import { v4 as uuidv4 } from "uuid";
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ClipboardEvent,
+  type MouseEvent,
+  type Ref,
+} from "react";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { UploadDocumentButtonView } from "./UploadDocumentButtonView.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { WrappingAttachmentRow } from "../../shared/ui/layout/WrappingAttachmentRow.tsx";
 import { SimpleChatMessage } from "./SimpleChatMessage.tsx";
-import type { ClipboardEvent, MouseEvent, RefObject, Ref } from "react";
 
 interface EmbeddedChatInputProps {
   onSend: (content: any) => void;
@@ -118,11 +125,8 @@ export const EmbeddedChatInput = forwardRef(function (
           message: error.message,
         });
         toast.error(
-          translate({
-            id: "Uhcg5w" /* Error: {errorMessage} */,
-            values: {
-              errorMessage,
-            },
+          translate("Error: {errorMessage}", {
+            errorMessage,
           }),
         );
       }
@@ -175,21 +179,19 @@ export const EmbeddedChatInput = forwardRef(function (
           ))}
         </WrappingAttachmentRow>
       ) : null}
-      <Row align="end" justify="center" gap="2">
-        <CenteredRow h="36px">
+      <div className="flex items-end justify-center gap-2">
+        <div className="flex items-center justify-center h-[36px]">
           <UploadDocumentButtonView
             onAttachmentsParsed={(event) => {
               setTextFiles((previousItems) => [...previousItems, ...event]);
             }}
           />
-        </CenteredRow>
+        </div>
         <SimpleChatMessage
           data-element-id="simple-chat-message-input"
           ref={editorRef}
           autoFocus={true}
-          placeholder={translate({
-            id: "Dqo8sL" /* Enter message... */,
-          })}
+          placeholder={translate("Enter message...")}
           value={inputText}
           onChange={(event) => setInputText(event.target.value)}
           disabled={disabled}
@@ -213,7 +215,7 @@ export const EmbeddedChatInput = forwardRef(function (
             submitDocuments();
           }}
         >
-          <Trans id="JlFcis" /* Send */ />
+          <Trans id="Send" />
         </ThemedButton>
         {showRegenerate ? (
           <ThemedButton
@@ -221,16 +223,12 @@ export const EmbeddedChatInput = forwardRef(function (
             disabled={disabled}
             type="submit"
             onClick={onRegenerate}
-            {...tooltip(
-              translate({
-                id: "6exX-8" /* Regenerate */,
-              }),
-            )}
+            {...tooltip(translate("Regenerate"))}
           >
-            <RepeatIcon size="5" />
+            <RepeatIcon className="w-5 h-5" />
           </ThemedButton>
         ) : null}
-      </Row>
+      </div>
     </div>
   );
 });

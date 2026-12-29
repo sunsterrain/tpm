@@ -2,7 +2,7 @@ import { useDebouncedValue } from "../../../shared/hooks/InteractionHooks.ts";
 import { useMemo } from "react";
 import { estimateTokenCountMemoized } from "../../attachments/TextRangeExtractor.ts";
 import { estimatePromptCostUSD } from "../../models/modelPricing.ts";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { Trans } from "@lingui/react";
 import { useShowNextMessageContentTokens } from "../chatPreferences.ts";
 import type { Model } from "../../../shared/types";
@@ -38,15 +38,15 @@ export const MessageCostEstimate = ({
   );
   if (showNextMessageContentTokens) {
     return (
-      <Paragraph tone="captionGray" scale="xs" className={className}>
+      <p className={`text-gray-500 text-xs ${className ?? ""}`}>
         <Trans
-          id="lo2Y4Y"
-          /* ~{estimatedTokens} tokens */ values={{
+          id="{estimatedTokens, plural, one {~# token} other {~# tokens}}"
+          values={{
             estimatedTokens,
           }}
         />{" "}
         {estimatedCost ? <span>(${estimatedCost})</span> : null}
-      </Paragraph>
+      </p>
     );
   }
   return null;

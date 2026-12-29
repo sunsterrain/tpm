@@ -27,7 +27,7 @@ export function OpenAISpeechPlayer({
   speechSettings,
   isOrgAdmin,
 }: OpenAISpeechPlayerProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(OPENAI_SPEECH_VOICES[0]);
   const [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel("tts-1");
   const [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
@@ -72,9 +72,9 @@ export function OpenAISpeechPlayer({
           });
         }
         return {
-          errorMessage: _({
-            id: "BLqwK7" /* OpenAI Text-to-speech requires an OpenAI API Key. Please enter an OpenAI API Key to the ap... */,
-          }),
+          errorMessage: translate(
+            "OpenAI Text-to-speech requires an OpenAI API Key. Please enter an OpenAI API Key to the app and try again.",
+          ),
         };
       }}
       allowDownload={isChatFeatureEnabled("downloadTextToSpeech", chatFeatures)}

@@ -2,16 +2,9 @@ import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
 import type { Folder } from "../../../shared/types";
 import type { SetStateAction } from "react";
-
-function FolderDeleteMessage(props: StackProps) {
-  return <Stack textAlign="center" textSize="sm" tone="gray" mb="4" {...props} />;
-}
 
 interface FolderDeleteDialogProps {
   open: boolean;
@@ -39,8 +32,8 @@ export function FolderDeleteDialog({
   if (subfoldersCount > 0 && chatsCount > 0) {
     message = (
       <Trans
-        id="8oH0sZ"
-        /* This will delete {subfoldersCount} subfolders and {chatsCount} chats */ values={{
+        id="This will delete {subfoldersCount, plural, one {# subfolder} other {# subfolders}} and {chatsCount, plural, one {# chat} other {# chats}}"
+        values={{
           subfoldersCount,
           chatsCount,
         }}
@@ -49,8 +42,8 @@ export function FolderDeleteDialog({
   } else if (subfoldersCount > 0) {
     message = (
       <Trans
-        id="Uk3MeX"
-        /* This will delete {subfoldersCount} subfolders */ values={{
+        id="This will delete {subfoldersCount, plural, one {# subfolder} other {# subfolders}}"
+        values={{
           subfoldersCount,
         }}
       />
@@ -58,8 +51,8 @@ export function FolderDeleteDialog({
   } else if (chatsCount > 0) {
     message = (
       <Trans
-        id="l_Y5BD"
-        /* This will delete {chatsCount} chats */ values={{
+        id="This will delete {chatsCount, plural, one {# chat} other {# chats}}"
+        values={{
           chatsCount,
         }}
       />
@@ -72,11 +65,11 @@ export function FolderDeleteDialog({
       open={open}
       setOpen={setOpen}
     >
-      <Column space="2">
-        <Text layout="center" scale="base">
+      <div className="flex flex-col space-y-2">
+        <span className="text-center text-base">
           <Trans
-            id="iByrXX"
-            /* Are you sure you want to delete<0/><1>{0}</1>? */ values={{
+            id="Are you sure you want to delete<0/><1>{0}</1>?"
+            values={{
               0: localizeExamplesFolderTitle(folder),
             }}
             components={{
@@ -84,8 +77,8 @@ export function FolderDeleteDialog({
               1: <b />,
             }}
           />
-        </Text>
-        <FolderDeleteMessage>{message}</FolderDeleteMessage>
+        </span>
+        <div className="text-center text-sm text-gray-600 dark:text-gray-400 mb-4">{message}</div>
         <ThemedButton
           data-element-id="folder-delete-confirm-button"
           onClick={() => {
@@ -95,21 +88,19 @@ export function FolderDeleteDialog({
             setOpen(false);
           }}
           theme="red"
-          fullWidth
-          className="cursor-default"
+          className="w-full cursor-default"
         >
-          <Trans id="cnGeoo" /* Delete */ />
+          <Trans id="Delete" />
         </ThemedButton>
         <ThemedButton
           data-element-id="folder-delete-cancel-button"
           onClick={() => setOpen(false)}
           theme="transparent"
-          fullWidth
-          className="cursor-default"
+          className="w-full cursor-default"
         >
-          <Trans id="dEgA5A" /* Cancel */ />
+          <Trans id="Cancel" />
         </ThemedButton>
-      </Column>
+      </div>
     </AppDialog>
   );
 }

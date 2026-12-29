@@ -1,4 +1,4 @@
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { resolveApiOrigin } from "../../../services/api/appUrls.ts";
 import {
   PROVIDER_TOOL_CALL_TYPE,
@@ -13,16 +13,12 @@ const CODE_EXECUTION_RESULT_TYPES = [
   "text_editor_code_execution_tool_result",
 ];
 
-export const getAnthropicCodeExecutionOriginalCall = ({ block }: { block: Attachment }) =>
-  block
-    ? block.type === PROVIDER_TOOL_CALL_TYPE &&
-      block.name === PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION
-      ? block.originalCall
-      : block.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
-          block.name === PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION
-        ? block.originalResult
-        : block
-    : block;
+export const getAnthropicCodeExecutionOriginalCall = ({ block }: { block: Attachment }) => {
+  if (block?.name !== PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION) return block;
+  if (block.type === PROVIDER_TOOL_CALL_TYPE) return block.originalCall;
+  if (block.type === PROVIDER_TOOL_CALL_RESULT_TYPE) return block.originalResult;
+  return block;
+};
 
 export const buildClaudeFileContentUrl = ({
   endpoint,
@@ -130,8 +126,8 @@ const CALLER_KEYS: Record<string, any> = {
 
 function sanitizeBlockSource(blockSource: ContentPart) {
   if (!blockSource || typeof blockSource != "object") return blockSource;
-  const message = Lodash.default.pickBy(
-    Lodash.default.pick(blockSource, SOURCE_KEYS[blockSource.type] || []),
+  const message = lodash.pickBy(
+    lodash.pick(blockSource, SOURCE_KEYS[blockSource.type] || []),
     (fieldValue: any) => fieldValue != null,
   );
   if (Array.isArray(message.content)) {
@@ -150,15 +146,15 @@ function pickClaudeContentBlock({ block, role }: { block: ContentPart; role: any
     return null;
   const contentBlockKey = CONTENT_BLOCK_KEYS[block?.type];
   if (!contentBlockKey) return null;
-  const pickedBlock = Lodash.default.pickBy(
-    Lodash.default.pick(block, contentBlockKey),
+  const pickedBlock = lodash.pickBy(
+    lodash.pick(block, contentBlockKey),
     (fieldValue: any) => fieldValue != null,
   );
   if (pickedBlock.cache_control) {
     cache_control = pickedBlock.cache_control;
     pickedBlock.cache_control = cache_control
-      ? Lodash.default.pickBy(
-          Lodash.default.pick(cache_control, ["type", "ttl"]),
+      ? lodash.pickBy(
+          lodash.pick(cache_control, ["type", "ttl"]),
           (fieldValue: any) => fieldValue != null,
         )
       : cache_control;
@@ -170,8 +166,8 @@ function pickClaudeContentBlock({ block, role }: { block: ContentPart; role: any
     caller = pickedBlock.caller;
     pickedBlock.caller =
       caller && typeof caller == "object"
-        ? Lodash.default.pickBy(
-            Lodash.default.pick(caller, CALLER_KEYS[caller.type] || []),
+        ? lodash.pickBy(
+            lodash.pick(caller, CALLER_KEYS[caller.type] || []),
             (fieldValue: any) => fieldValue != null,
           )
         : caller;

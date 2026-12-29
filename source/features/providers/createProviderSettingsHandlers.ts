@@ -16,7 +16,7 @@ export function createProviderSettingsHandlers({
   onPatchSettings,
   i18n,
   draftSettingsByProviderID,
-  _,
+  translate,
   onCompleted,
   onTestSettings,
 }: {
@@ -27,7 +27,7 @@ export function createProviderSettingsHandlers({
   onPatchSettings: (...args: any[]) => any;
   i18n: I18n;
   draftSettingsByProviderID: Record<string, any>;
-  _: Translate;
+  translate: Translate;
   onCompleted: () => void;
   onTestSettings: (...args: any[]) => any;
 }) {
@@ -123,14 +123,11 @@ export function createProviderSettingsHandlers({
     if (providedRequiredSetting) {
       setProviderError({
         providerID: provider.id,
-        error: _({
-          id: "qz0KKG" /* {0} cannot be empty. */,
-          values: {
-            0: translateApiSettingText({
-              i18n,
-              text: providedRequiredSetting.label,
-            }),
-          },
+        error: translate("{0} cannot be empty.", {
+          0: translateApiSettingText({
+            i18n,
+            text: providedRequiredSetting.label,
+          }),
         }),
       });
       return;
@@ -148,9 +145,7 @@ export function createProviderSettingsHandlers({
             provider,
             settings: draftSettings,
           }),
-          successMessage: _({
-            id: "seU89R" /* Provider settings updated. */,
-          }),
+          successMessage: translate("Provider settings updated."),
         })
       ) {
         onCompleted?.();
@@ -158,9 +153,7 @@ export function createProviderSettingsHandlers({
     } else {
       setProviderError({
         providerID: provider.id,
-        error: _({
-          id: "uqMh5_" /* Please enter a value before saving. */,
-        }),
+        error: translate("Please enter a value before saving."),
       });
     }
   };
@@ -182,11 +175,7 @@ export function createProviderSettingsHandlers({
             draftSettings: draftSettingsByProviderID[provider.id] || {},
           }),
         });
-        toast.success(
-          _({
-            id: "7U78Tk" /* Connection successful. */,
-          }),
-        );
+        toast.success(translate("Connection successful."));
       } catch (error: any) {
         setProviderError({
           providerID: provider.id,

@@ -4,6 +4,7 @@ import { fetchUrl } from "../../shared/utils/PublicNetworkAddressValidation.ts";
 import { isKnownProviderApiUrl } from "../../shared/constants/ApplicationConstants.ts";
 import { getCorsProxyPath } from "../../services/browser/RuntimeEnvironment.ts";
 import { MODEL_CATALOG } from "./providerCatalogConstants.ts";
+import type { ModelResponseGenerator } from "../chat/generation/ModelResponseGenerator.ts";
 
 const normalizeAnthropicModelID = (modelID: string) =>
   String(modelID || "")
@@ -83,10 +84,10 @@ async function testProviderAPIKey(providerInfoWithSettings: any) {
 
 export async function testProviderConnection({
   providerInfoWithSettings,
-  testModel,
+  generator,
 }: {
   providerInfoWithSettings: any;
-  testModel: (value: { modelID: string }) => void;
+  generator: Pick<ModelResponseGenerator, "getFirstResponseMessage">;
 }) {
   if (!providerInfoWithSettings?.testAPIKeyEndpoint && !providerInfoWithSettings?.testModelID)
     throw Error("No test method defined for this provider");
@@ -95,11 +96,12 @@ export async function testProviderConnection({
       if (await testProviderAPIKey(providerInfoWithSettings)) return true;
       throw Error("Invalid API key or the API key has been revoked.");
     } catch (error) {
-      if (!providerInfoWithSettings?.testModelID || !testModel) throw error;
+      if (!providerInfoWithSettings?.testModelID) throw error;
     }
   }
-  await testModel({
-    modelID: providerInfoWithSettings.testModelID,
+  await generator.getFirstResponseMessage({
+    model: providerInfoWithSettings.testModelID,
+    historyMessages: [{ role: "user", content: "Hello" }],
   });
   return true;
 }
@@ -825,7 +827,7 @@ export const getProvidedRequiredSettings = ({
 }) =>
   splitProviderSettings(provider).requiredSettings.filter(
     (requiredSetting) =>
-      Object.prototype.hasOwnProperty.call(draftSettings || {}, requiredSetting.name) &&
+      Object.hasOwn(draftSettings || {}, requiredSetting.name) &&
       !trimIfString(draftSettings[requiredSetting.name]),
   );
 

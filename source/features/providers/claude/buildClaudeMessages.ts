@@ -1,16 +1,18 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
 import type { Message } from "../../../shared/types";
 import { claudeMessageFields, sanitizeClaudeContentBlocks } from "./ClaudeMessageConversion.ts";
 import { joinTextParts } from "../../chat/generation/ContextWindowTruncation.ts";
 import { summarizeAttachmentSizes } from "../../attachments/attachmentUploads.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { convertClaudeContentBlock } from "./convertClaudeContentBlock.ts";
 
 function pickClaudeMessageFields(items: any[] = []) {
   return items.map((item) => {
-    const message = Lodash.default.pickBy(
-      Lodash.default.pick(item, claudeMessageFields[item.role] || []),
+    const message = lodash.pickBy(
+      lodash.pick(item, claudeMessageFields[item.role] || []),
       (fieldValue: any) => fieldValue != null,
     );
     if (Array.isArray(message.content)) {

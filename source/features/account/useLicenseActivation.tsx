@@ -1,4 +1,4 @@
-import { i18n as CoreI18n } from "@lingui/core";
+import { i18n as CoreI18n, type I18n } from "@lingui/core";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { MaximumDevicesError } from "./MaximumDevicesError.tsx";
@@ -6,15 +6,14 @@ import { requestLicenseActivation } from "./license.ts";
 import { getAppStorage } from "../../services/storage/Storage.ts";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
-import type { I18n } from "@lingui/core";
 
 const normalizeKey = (licenseKey: string) => (licenseKey || "").trim().toUpperCase();
 
 function getDeviceUnlinkedMessage({ i18n, userMessage }: { i18n: I18n; userMessage: string }) {
   if (userMessage) return handleI18nMessage({ i18n, message: userMessage });
-  return CoreI18n._({
-    id: "XvQUAU" /* This device is currently linked with an existing license key. Please unlink it first befor... */,
-  });
+  return CoreI18n._(
+    "This device is currently linked with an existing license key. Please unlink it first before activating another license key.",
+  );
 }
 
 interface UseLicenseActivationOptions {
@@ -44,11 +43,7 @@ export function useLicenseActivation({
       });
       if (response.status >= 500) {
         await response.text();
-        setErrorMessage(
-          CoreI18n._({
-            id: "0O2epA" /* Could not connect to License Server. Please try again later. */,
-          }),
-        );
+        setErrorMessage(CoreI18n._("Could not connect to License Server. Please try again later."));
         return;
       }
       if (response.status >= 400) {

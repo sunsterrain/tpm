@@ -1,11 +1,9 @@
-import type { Dispatch, SetStateAction } from "react";
-import type { Agent, Plugin } from "../../../shared/types";
-import { useCallback, useMemo } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useMemo } from "react";
+import type { Agent, Plugin, Chat, HostConfig, LicensePayload } from "../../../shared/types";
 import { shareTypes } from "../../backup/dataTypes.ts";
 import { hasPlanFeature } from "../../account/license.ts";
 import { isChatFeatureEnabled } from "../../chat/chatFeatures.ts";
 import { exportChats } from "../actions/exportChats.tsx";
-import type { Chat, HostConfig, LicensePayload } from "../../../shared/types";
 
 export function useWorkspaceActions({
   isFirstMessageLink,

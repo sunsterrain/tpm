@@ -1,6 +1,5 @@
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction, useCallback, useImperativeHandle } from "react";
 import type { Message } from "../../../shared/types";
-import { useCallback, useImperativeHandle } from "react";
 
 /** Loads more messages and scrolls to a message, also when it is not loaded yet. */
 export function useMessageScrolling({
@@ -16,7 +15,7 @@ export function useMessageScrolling({
   ref,
 }: {
   chatScrollerRef: { current: any };
-  setVisibleRange: Dispatch<SetStateAction<{ start: number; end: number; }>>;
+  setVisibleRange: Dispatch<SetStateAction<{ start: number; end: number }>>;
   messagesPerLoad: number;
   messages: Message[];
   setFocusedMessageUUID: (value: any) => void;

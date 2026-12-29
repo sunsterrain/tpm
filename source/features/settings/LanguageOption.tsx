@@ -1,14 +1,13 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { LocaleFlag } from "../../i18n/LocaleFlag.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { TruncatedCaption } from "../../shared/ui/text/TruncatedCaption.tsx";
-import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
+
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { SvgIconProps } from "../../shared/ui/SvgIcon.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
+
 import type { ComponentProps } from "react";
 
 function LanguageOptionFrame({
@@ -17,33 +16,16 @@ function LanguageOptionFrame({
 }: Omit<ButtonProps, "selected"> & { selected: boolean }) {
   return (
     <Button
-      rounded="xl"
-      layout="row"
-      gap="2"
-      fullWidth
-      transition="colors"
-      align="start"
-      border
-      outlineOffset
-      ring
-      padding="y2"
-      outlineColor="blue"
-      outlineWidth="2"
-      px="2.5"
-      minWidthNone
-      className={
-        selected
-          ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:border-blue-500 dark:bg-blue-500/10 dark:ring-blue-500"
-          : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/5"
-      }
       {...props}
+      className={joinClassNames(
+        `rounded-xl flex items-center gap-2 w-full transition-colors text-start border focus-visible:outline-offset-2 focus-visible:outline py-2 focus-visible:outline-blue-600 focus-visible:outline-2 px-2.5 min-w-0 ${
+          selected
+            ? "border-blue-600 bg-blue-50 ring-1 ring-blue-600 dark:border-blue-500 dark:bg-blue-500/10 dark:ring-blue-500"
+            : "border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/5"
+        }`,
+        props.className,
+      )}
     />
-  );
-}
-
-function LanguageFlagFrame(props: TextProps) {
-  return (
-    <InlineRow noShrink position="relative" w="5" justify="center" className="h-6" {...props} />
   );
 }
 
@@ -53,12 +35,6 @@ function SelectedLanguageCheck(props: ComponentProps<typeof CheckCircleFilledIco
       className="absolute -bottom-1 -end-1 h-3.5 w-3.5 rounded-full bg-white text-blue-600 dark:bg-zinc-950 dark:text-blue-500"
       {...props}
     />
-  );
-}
-
-function LanguageLoadingSpinner(props: SvgIconProps) {
-  return (
-    <LoadingSpinner className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-500" {...props} />
   );
 }
 
@@ -79,20 +55,28 @@ export function LanguageOption({ language, selected, switching, onSelect }: Lang
       aria-current={selected ? "true" : undefined}
       aria-busy={switching ? "true" : undefined}
       onClick={() => onSelect(locale)}
-      minHeight="14"
+      className="min-h-14"
       selected={selected}
     >
-      <LanguageFlagFrame aria-hidden="true">
+      <span
+        className="flex items-center shrink-0 relative w-5 justify-center h-6"
+        aria-hidden="true"
+      >
         <LocaleFlag locale={locale} size="small" />
         {selected ? <SelectedLanguageCheck /> : null}
-      </LanguageFlagFrame>
-      <Text minZero grow>
-        <TruncatedTitle lang={showsNativeName ? locale : undefined} block weight="medium">
+      </span>
+      <span className="min-w-0 flex-1">
+        <span
+          lang={showsNativeName ? locale : undefined}
+          className="text-sm font-medium text-slate-900 dark:text-white truncate block"
+        >
           {showsNativeName ? nativeName : name}
-        </TruncatedTitle>
+        </span>
         {showsNativeName ? <TruncatedCaption>{name}</TruncatedCaption> : null}
-      </Text>
-      {switching ? <LanguageLoadingSpinner /> : null}
+      </span>
+      {switching ? (
+        <LoadingSpinner className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-500" />
+      ) : null}
     </LanguageOptionFrame>
   );
 }

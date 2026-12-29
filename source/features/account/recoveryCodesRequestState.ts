@@ -35,7 +35,10 @@ export const releasePending = (releasedUserID: string) => {
 let signedInUserID: any = null;
 let lastRequestID = 0;
 let latestRequestID = 0;
-export const nextRequestID = () => (lastRequestID += 1);
+export const nextRequestID = () => {
+  lastRequestID += 1;
+  return lastRequestID;
+};
 export function applyRecoveryCodesFromRequest({
   userID,
   requestID,

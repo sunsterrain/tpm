@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function StoreEmptyNote(props: StackProps) {
-  return <Stack textSize="sm" tone="soft" padding="2" textAlign="center" {...props} />;
+export function StoreEmptyNote(props: ComponentProps<"div">) {
+  return <div className="text-sm text-slate-500 dark:text-slate-400 p-2 text-center" {...props} />;
 }

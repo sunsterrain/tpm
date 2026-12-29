@@ -1,32 +1,16 @@
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import type { Agent } from "../../shared/types";
-
-function StoreAgentCard(props: StackProps) {
-  return <Box line="slate" highlight="glass" rounded="xl" bordered group {...props} />;
-}
-
-function StoreAgentCardBody(props: ComponentProps<typeof Row>) {
-  return <Row padding="4" justify="start" gap="2" fullWidth {...props} />;
-}
-
-function StoreAgentDescription(props: StackProps) {
-  return <Stack weight="normal" textSize="xs" tone="captionGray" lineClamp="2" mt="1" {...props} />;
-}
+import { toggleInList } from "../../shared/utils/toggleSelection.ts";
 
 interface AgentStoreResultsProps {
   searchText: string;
@@ -49,66 +33,52 @@ export function AgentStoreResults({
   setSelectedAgentIDs,
   onSelected,
 }: AgentStoreResultsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <ContainerBox overflow="auto" my="2">
+    <div className="@container overflow-auto my-2">
       {searchText && matchingAgents.length === 0 ? (
-        <Box textAlign="center" tone="captionGray">
-          <Trans id="pvU-A0" /* No agents found */ />
-        </Box>
+        <div className="text-center text-gray-500">
+          <Trans id="No agents found" />
+        </div>
       ) : null}
-      <Stack my="4" space="8">
+      <div className="my-4 space-y-8">
         {agentsByCategory.map((item) => (
           <div className="scroll-mt-32 md:scroll-mt-[7.3rem]" id={item.id} key={item.id}>
-            <Stack textSize="2xl" weight="semibold" mb="4">
-              {item.title}
-            </Stack>
-            <ResponsiveGrid
-              columns={{
-                base: 1,
-                "@750": 2,
-                "@1000": 3,
-                "@1500": 4,
-              }}
-              gap={4}
-            >
+            <div className="text-2xl font-semibold mb-4">{item.title}</div>
+            <div className="grid grid-cols-1 @[750px]:grid-cols-2 @[1000px]:grid-cols-3 @[1500px]:grid-cols-4 gap-4">
               {item.data.map((character: Agent) => (
-                <StoreAgentCard key={character.id}>
-                  <SplitRow overflow="hidden">
-                    <StoreAgentCardBody>
-                      <Stack shrinkNone>
+                <div
+                  className="border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 rounded-xl border group"
+                  key={character.id}
+                >
+                  <div className="flex justify-between items-center overflow-hidden">
+                    <div className="flex items-center p-4 justify-start gap-2 w-full">
+                      <div className="flex-shrink-0">
                         <ResolvedImageAndCharacterAvatar character={character} size="medium" />
-                      </Stack>
-                      <Stack fullWidth>
-                        <Row justify="start" gap="1" wrapItems>
-                          <Stack weight="semibold">{character.title}</Stack>
-                        </Row>
-                        <StoreAgentDescription>{character.description}</StoreAgentDescription>
-                      </Stack>
-                    </StoreAgentCardBody>
-                    <Stack padding="4">
+                      </div>
+                      <div className="w-full">
+                        <div className="flex items-center justify-start gap-1 flex-wrap">
+                          <div className="font-semibold">{character.title}</div>
+                        </div>
+                        <div className="font-normal text-xs text-gray-500 line-clamp-2 mt-1">
+                          {character.description}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-4">
                       {installedIDs.includes(character.id) ? (
-                        <CenteredRow gap="2" textSize="sm">
-                          <CheckIcon tone="green-500" />
-                        </CenteredRow>
+                        <div className="flex items-center justify-center gap-2 text-sm">
+                          <CheckIcon className="text-green-500" />
+                        </div>
                       ) : isSelectingMultiple ? (
                         <LabeledCheckbox
                           data-element-id="agents-store-agent-checkbox"
                           data-element-key={character.id}
                           checked={selectedAgentIDs.includes(character.id)}
                           onChange={() => {
-                            if (selectedAgentIDs.includes(character.id)) {
-                              setSelectedAgentIDs((previousItems) =>
-                                previousItems.filter(
-                                  (previousItem) => previousItem !== character.id,
-                                ),
-                              );
-                            } else {
-                              setSelectedAgentIDs((previousItems) => [
-                                ...previousItems,
-                                character.id,
-                              ]);
-                            }
+                            setSelectedAgentIDs((previousItems) =>
+                              toggleInList(previousItems, character.id),
+                            );
                           }}
                         />
                       ) : (
@@ -119,26 +89,22 @@ export function AgentStoreResults({
                             onSelected([character.id]);
                             setSelectedAgentIDs([]);
                           }}
-                          {...tooltip(
-                            _({
-                              id: "TKQ7K-" /* Install */,
-                            }),
-                          )}
+                          {...tooltip(translate("Install"))}
                           variant="success"
-                          gap="2"
+                          className="gap-2"
                           padding="compact"
                         >
                           <PlusIcon />
                         </ActionButton>
                       )}
-                    </Stack>
-                  </SplitRow>
-                </StoreAgentCard>
+                    </div>
+                  </div>
+                </div>
               ))}
-            </ResponsiveGrid>
+            </div>
           </div>
         ))}
-      </Stack>
-    </ContainerBox>
+      </div>
+    </div>
   );
 }

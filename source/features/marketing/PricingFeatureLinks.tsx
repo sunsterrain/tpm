@@ -1,38 +1,38 @@
-import { Column } from "../../shared/ui/Column.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
+import type { ComponentProps, ElementType } from "react";
+
+import { BrandLogo } from "./ui/BrandLogo.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
-import {
-  PricingFeatureColumns,
-  PricingFeatureGroup,
-  PricingFeatureHeading,
-  PricingBrandLogo,
-  PricingFeatureList,
-} from "./LicensePricingElements.tsx";
+
 import { pricingSections } from "./pricingSections.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.tsx";
-import type { ElementType } from "react";
 
 export function PricingFeatureLinks() {
   const { i18n } = useLingui();
   return (
-    <Column as="section" mt="24" paddingSm="2" gap="8">
-      <DialogHeading scale="xl3" textSizeSm="4xl">
-        <Trans id="I8g_BK" /* Explore all features */ />
-      </DialogHeading>
-      <PricingFeatureColumns>
+    <section className="flex flex-col mt-24 sm:p-2 gap-8">
+      <h2 className="text-center text-3xl font-semibold sm:text-4xl">
+        <Trans id="Explore all features" />
+      </h2>
+      <div className="w-full gap-x-10 columns-1 sm:columns-2">
         {pricingSections.map((pricingSection) => (
-          <PricingFeatureGroup key={pricingSection.title.id}>
-            <PricingFeatureHeading>{i18n._(pricingSection.title)}</PricingFeatureHeading>
+          <div
+            className="mb-6 break-inside-avoid cursor-default text-start"
+            key={pricingSection.title.id}
+          >
+            <h3 className="pb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {i18n._(pricingSection.title)}
+            </h3>
             <ul>
               {pricingSection.items.map((PricingSectionItem: any) => (
-                <SplitRow as="li" py="1.5" key={PricingSectionItem.label.id}>
-                  <Text scale="sm">{i18n._(PricingSectionItem.label)}</Text>
+                <li
+                  className="flex justify-between items-center py-1.5"
+                  key={PricingSectionItem.label.id}
+                >
+                  <span className="text-sm">{i18n._(PricingSectionItem.label)}</span>
                   {PricingSectionItem.icons ? (
-                    <InlineRow gap="1" noShrink>
+                    <span className="flex items-center gap-1 shrink-0">
                       {PricingSectionItem.icons.map((Icon: ElementType<any>, index: number) => (
                         <Icon
                           aria-hidden="true"
@@ -42,9 +42,9 @@ export function PricingFeatureLinks() {
                           key={index}
                         />
                       ))}
-                    </InlineRow>
+                    </span>
                   ) : PricingSectionItem.logos ? (
-                    <InlineRow gap="1" noShrink>
+                    <span className="flex items-center gap-1 shrink-0">
                       {PricingSectionItem.logos.map((logo: any) => {
                         if (logo.icon)
                           return (
@@ -64,24 +64,23 @@ export function PricingFeatureLinks() {
                           );
                         if (logo.text)
                           return (
-                            <Text
-                              scale="8px"
-                              weight="semibold"
-                              rounded="base"
-                              px="1.5"
-                              py="0.5px"
-                              uppercase
-                              className={logo.color}
+                            <span
+                              className={`text-[8px] font-semibold rounded px-1.5 py-[0.5px] uppercase ${logo.color ?? ""}`}
                               key={logo.text}
                             >
                               {logo.text}
-                            </Text>
+                            </span>
                           );
                         return (
-                          <PricingBrandLogo name={logo.sprite} alt={logo.alt} key={logo.alt} />
+                          <BrandLogo
+                            className="block h-4 w-4 shrink-0 overflow-hidden rounded-full bg-white"
+                            name={logo.sprite}
+                            alt={logo.alt}
+                            key={logo.alt}
+                          />
                         );
                       })}
-                    </InlineRow>
+                    </span>
                   ) : (
                     <PricingSectionItem.icon
                       aria-hidden="true"
@@ -90,22 +89,31 @@ export function PricingFeatureLinks() {
                       height="100%"
                     />
                   )}
-                </SplitRow>
+                </li>
               ))}
             </ul>
-          </PricingFeatureGroup>
+          </div>
         ))}
-      </PricingFeatureColumns>
-      <Row justify="center" mt="-6" align="none">
+      </div>
+      <div className="flex justify-center -mt-6">
         <PricingFeatureList
           data-element-id="pricing-feature-list-link"
           href="https://docs.typingmind.com/feature-list"
           target="_blank"
         >
-          <Trans id="EVqBJV" /* Explore all available features */ />
+          <Trans id="Explore all available features" />
           <SmallArrowRight />
         </PricingFeatureList>
-      </Row>
-    </Column>
+      </div>
+    </section>
+  );
+}
+
+function PricingFeatureList(props: ComponentProps<"a">) {
+  return (
+    <a
+      className="text-blue-600 dark:text-blue-400 flex items-center font-medium gap-1 transition-all text-center w-fit justify-center hover:underline mx-auto"
+      {...props}
+    />
   );
 }

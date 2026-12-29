@@ -1,8 +1,7 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
 type ArrowDownFromBarIconProps = Omit<
-  SvgIconProps,
+  ComponentProps<"svg">,
   "fill" | "secondaryfill" | "width" | "height"
 > & {
   fill?: string;
@@ -20,7 +19,13 @@ export const ArrowDownFromBarIcon = function ({
 }: ArrowDownFromBarIconProps) {
   secondaryfill = secondaryfill || fill;
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill={fill}>
         <polyline
           fill="none"
@@ -56,6 +61,6 @@ export const ArrowDownFromBarIcon = function ({
           y="2.25"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

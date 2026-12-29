@@ -1,25 +1,13 @@
-import { Box } from "../../../shared/ui/Box.tsx";
 import { FILE_FORMAT } from "../FileFormatAndMimeUtilities.ts";
 
-import { Stack } from "../../../shared/ui/Stack.tsx";
 import type { ReactNode, SyntheticEvent } from "react";
 
 /** The scrollable, centred area an image, sound or video is shown in. */
 function AttachmentMediaFrame({ children }: { children: ReactNode }) {
   return (
-    <Stack
-      layout="row"
-      minHeightZero
-      grow
-      align="center"
-      justify="center"
-      overflow="auto"
-      fill="slateMist"
-      padding="4"
-      extraClassName="dark:bg-zinc-800"
-    >
+    <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-slate-100 p-4 dark:bg-zinc-800">
       {children}
-    </Stack>
+    </div>
   );
 }
 
@@ -32,15 +20,11 @@ interface AttachmentImagePreviewProps {
 export function AttachmentImagePreview({ src, alt, onError }: AttachmentImagePreviewProps) {
   return (
     <AttachmentMediaFrame>
-      <Box
-        as="img"
+      <img
         src={src}
         alt={alt}
         onError={onError}
-        rounded="lg"
-        maxWidth="full"
-        fit="contain"
-        maxHeight="full"
+        className="rounded-lg max-w-full object-contain max-h-full"
       />
     </AttachmentMediaFrame>
   );
@@ -61,27 +45,21 @@ export function AttachmentPlayerPreview({
   return (
     <AttachmentMediaFrame>
       {previewFormat === FILE_FORMAT.AUDIO ? (
-        <Box
-          as="audio"
+        <audio
           data-element-id="attachment-viewer-audio"
           controls={true}
           src={src}
           onError={onError}
-          fullWidth
-          maxWidth="md"
+          className="w-full max-w-md"
         />
       ) : (
-        <Box
-          as="video"
+        <video
           data-element-id="attachment-viewer-video"
           controls={true}
           playsInline={true}
           src={src}
           onError={onError}
-          rounded="lg"
-          fill="black"
-          maxWidth="full"
-          maxHeight="full"
+          className="rounded-lg bg-black max-w-full max-h-full"
         />
       )}
     </AttachmentMediaFrame>

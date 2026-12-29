@@ -1,19 +1,12 @@
+import type { ComponentProps } from "react";
 import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.ts";
 import classNames from "classnames";
 import { RuleLine } from "../ui/RuleLine.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
 
-function HistoryDateText(props: TextProps) {
+function HistoryDateText(props: ComponentProps<"span">) {
   return (
-    <Text
-      antialiased
-      className="min-w-none sm:min-w-[240px]"
-      scale="xs"
-      layout="center"
-      px="2"
-      extraClassName="leading-[18px]"
-      tone="body"
+    <span
+      className="antialiased min-w-none sm:min-w-[240px] text-xs text-center px-2 leading-[18px] text-slate-600 dark:text-slate-400"
       {...props}
     />
   );

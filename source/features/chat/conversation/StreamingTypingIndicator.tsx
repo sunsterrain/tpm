@@ -1,6 +1,6 @@
 import { hasTextContent } from "./MessageContent.tsx";
 import { AssistantTypingIndicator } from "./AssistantTypingIndicator.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import type { Message } from "../../../shared/types";
 
 /** Whether the answer coming in is plain text and not a plugin call. */
@@ -21,9 +21,8 @@ export function StreamingTypingIndicator({
   contentWidth,
 }: StreamingTypingIndicatorProps) {
   return (
-    <Stack
-      mx="auto"
-      mt="4"
+    <div
+      className="mx-auto mt-4"
       style={{
         maxWidth: contentWidth,
       }}
@@ -33,6 +32,6 @@ export function StreamingTypingIndicator({
         isAssistantTyping={true}
         assistantTitle={assistantTitle}
       />
-    </Stack>
+    </div>
   );
 }

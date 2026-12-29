@@ -5,13 +5,6 @@ import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AdminLimitsProgressList } from "./AdminLimitsProgressList.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-
-function NoUsageLimitsNote(props: StackProps) {
-  return <Stack py="8" textAlign="center" textSize="sm" tone="bodyLight" {...props} />;
-}
 
 function useUsageLimitProgress({ userID }: { userID?: string | number | boolean } = {}) {
   const url = userID
@@ -58,25 +51,25 @@ export function UsageLimitProgress({ userID }: { userID?: string | number | bool
   });
   const hasEntities = data?.entities.length > 0;
   return (
-    <Stack space="2">
+    <div className="space-y-2">
       {error ? <InlineErrorMessage message={error} /> : null}
       {loading && !data ? (
-        <CenteredRow my="10">
+        <div className="flex items-center justify-center my-10">
           <LoadingSpinner />
-        </CenteredRow>
+        </div>
       ) : null}
       {data && hasEntities ? (
         <AdminLimitsProgressList entities={data.entities} loading={loading} onRefresh={refresh} />
       ) : null}
       {data && !hasEntities ? (
-        <NoUsageLimitsNote>
+        <div className="py-8 text-center text-sm text-slate-600 dark:text-slate-300">
           {userID ? (
-            <Trans id="2DlS4f" /* No usage limits apply to this user. */ />
+            <Trans id="No usage limits apply to this user." />
           ) : (
-            <Trans id="4ciclj" /* No usage limits apply to your account. */ />
+            <Trans id="No usage limits apply to your account." />
           )}
-        </NoUsageLimitsNote>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

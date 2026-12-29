@@ -1,6 +1,10 @@
-import { Row } from "../Row.tsx";
 import type { ComponentProps } from "react";
 
-export function AnimatedTabTrack(props: ComponentProps<typeof Row>) {
-  return <Row position="relative" rounded="xl" shrinkNone transition="all" {...props} />;
+export function AnimatedTabTrack({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex items-center relative rounded-xl flex-shrink-0 transition-all ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

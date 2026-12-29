@@ -1,7 +1,6 @@
-import { Column } from "../../../shared/ui/Column.tsx";
 import { ProjectFieldHeading } from "./ProjectFieldHeading.tsx";
 import { i18n } from "@lingui/core";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUploader.tsx";
 import { v4 as uuidv4 } from "uuid";
 import { AttachmentChipRow } from "../../../shared/ui/layout/AttachmentChipRow.tsx";
@@ -24,16 +23,14 @@ export function ProjectFilesField({
   files,
 }: ProjectFilesFieldProps) {
   return (
-    <Column gap="2">
+    <div className="flex flex-col gap-2">
       <ProjectFieldHeading
-        title={i18n._({
-          id: "IK1rrU" /* Project documents */,
-        })}
-        description={i18n._({
-          id: "vadr8e" /* These files will be embeded directly to the system instruction for all chats in this proje... */,
-        })}
+        title={i18n._("Project documents")}
+        description={i18n._(
+          "These files will be embeded directly to the system instruction for all chats in this project.",
+        )}
       />
-      <Stack textAlign="start">
+      <div className="text-start">
         <TrainingDataFileUploader
           forceUploadFile={forceUploadFile}
           storeAsMemoryBlob={!forceUploadFile}
@@ -49,7 +46,7 @@ export function ProjectFilesField({
             ]);
           }}
         />
-      </Stack>
+      </div>
       {files.length > 0 ? (
         <AttachmentChipRow>
           {files.map((attachmentFile, index) => (
@@ -67,6 +64,6 @@ export function ProjectFilesField({
           ))}
         </AttachmentChipRow>
       ) : null}
-    </Column>
+    </div>
   );
 }

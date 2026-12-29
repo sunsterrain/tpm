@@ -1,21 +1,9 @@
-import { Stack } from "./Stack.tsx";
-import type { StackProps } from "./Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function AlertCircleIconSection(props: StackProps) {
+export function AlertCircleIconSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      tone="dangerSoft"
-      layout="row"
-      align="start"
-      gap="2"
-      rounded="lg"
-      textSize="sm"
-      px="3"
-      py="2"
-      bordered
-      line="danger"
-      fill="danger"
-      className="dark:border-red-700/50 dark:bg-red-900/30"
+    <div
+      className="text-red-700 dark:text-red-300 flex items-start gap-2 rounded-lg text-sm px-3 py-2 border border-red-200 bg-red-50 dark:border-red-700/50 dark:bg-red-900/30"
       {...props}
     />
   );

@@ -1,3 +1,16 @@
+import {
+  type ComponentProps,
+  type ElementType,
+  type MouseEventHandler,
+  type ReactNode,
+  useMemo,
+  useState,
+} from "react";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
+import { FolderIcon } from "../../shared/icons/FolderIcon.tsx";
+
+import { DocumentIcon } from "../../shared/icons/DocumentIcon.tsx";
 import { DisclosureChevron } from "../../shared/ui/DisclosureChevron.tsx";
 import { TabBar } from "../../shared/ui/TabBar.tsx";
 import { Trans, useLingui } from "@lingui/react";
@@ -5,24 +18,13 @@ import {
   PluginSkillInstructions,
   PluginSkillOverview,
 } from "../plugins/PluginDetailsAndSettings.tsx";
-import { useMemo, useState } from "react";
 import { formatBytes } from "../../shared/utils/text.ts";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { DetailsEmptyNote } from "../../shared/ui/text/DetailsEmptyNote.tsx";
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.tsx";
-import {
-  SkillFileIcon,
-  SkillFileRow,
-  SkillFileSize,
-  SkillFolderFileCount,
-  SkillFolderIcon,
-  SkillResourcesDirToggle,
-  SkillTreePanel,
-} from "./SkillResourcesTreeElements.tsx";
+
 import type { Plugin } from "../../shared/types";
-import type { MouseEventHandler, ReactNode } from "react";
+import { toggleInSet } from "../../shared/utils/toggleSelection.ts";
 
 const countFiles = (node: any) => {
   let length = node.files.length;
@@ -56,12 +58,12 @@ function SkillResourcesDirItemView({
           paddingInlineStart: `${20 * depth + 4}px`,
         }}
       >
-        <DisclosureChevron size="3.5" noShrink expanded={expanded} />
-        <SkillFolderIcon />
-        <Text truncate grow layout="start">
-          {name}
-        </Text>
-        <SkillFolderFileCount>{fileCount}</SkillFolderFileCount>
+        <DisclosureChevron className="w-3.5 h-3.5 shrink-0" expanded={expanded} />
+        <FolderIcon className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400" />
+        <span className="truncate flex-1 text-start">{name}</span>
+        <span className="shrink-0 text-xs text-slate-400 dark:text-slate-500 tabular-nums">
+          {fileCount}
+        </span>
       </SkillResourcesDirToggle>
     </li>
   );
@@ -70,19 +72,22 @@ function SkillResourcesDirItemView({
 function SkillFileItem({ file, depth }: { file: any; depth: number }) {
   return (
     <li>
-      <SkillFileRow
+      <div
+        className="flex items-center w-full gap-2.5 text-sm font-mono py-1.5 rounded text-slate-700 dark:text-slate-300"
         style={{
           paddingInlineStart: `${20 * depth + 10}px`,
         }}
       >
-        <SkillFileIcon />
-        <Text truncate grow layout="start" title={file.path}>
+        <DocumentIcon className="w-4 h-4 shrink-0 text-slate-400 dark:text-slate-500" />
+        <span className="truncate flex-1 text-start" title={file.path}>
           {file.name}
-        </Text>
+        </span>
         {typeof file.size == "number" ? (
-          <SkillFileSize>{formatBytes(file.size)}</SkillFileSize>
+          <span className="text-slate-500 text-xs shrink-0 tabular-nums dark:text-slate-500">
+            {formatBytes(file.size)}
+          </span>
         ) : null}
-      </SkillFileRow>
+      </div>
     </li>
   );
 }
@@ -183,75 +188,81 @@ function PluginResources({ plugin: openedSkill }: { plugin: Plugin }) {
         depth={0}
         expandedPaths={expandedPaths}
         toggle={(folderPath) => {
-          setExpandedPaths((previousExpandedPaths) => {
-            const previousExpandedPathsSet = new Set(previousExpandedPaths);
-            if (previousExpandedPathsSet.has(folderPath)) {
-              previousExpandedPathsSet.delete(folderPath);
-            } else {
-              previousExpandedPathsSet.add(folderPath);
-            }
-            return previousExpandedPathsSet;
-          });
+          setExpandedPaths((previousItems) => toggleInSet(previousItems, folderPath));
         }}
       />
     </SkillTreePanel>
   ) : (
     <DetailsEmptyNote>
-      <Trans id="bYVlQk" /* This skill has no bundled files. */ />
+      <Trans id="This skill has no bundled files." />
     </DetailsEmptyNote>
   );
 }
 
 export function SkillResourcesTree({ openedSkill }: { openedSkill: Plugin }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const length = openedSkill?.skill?.resourcesIndex?.length || 0;
   const tabList = useMemo(() => {
     const items = [
       {
         id: "Overview",
-        label: _({
-          id: "6_dCYd" /* Overview */,
-        }),
+        label: translate("Overview"),
       },
       {
         id: "Instructions",
-        label: _({
-          id: "NxHkkp" /* Instructions */,
-        }),
+        label: translate("Instructions"),
       },
     ];
     if (length > 0) {
       items.push({
         id: "Resources",
-        label: _({
-          id: "Jis3S5" /* Resources ({resourceCount}) */,
-          values: {
-            resourceCount: length,
-          },
+        label: translate("Resources ({resourceCount})", {
+          resourceCount: length,
         }),
       });
     }
     return items;
-  }, [length, _]);
+  }, [length, translate]);
   const [selectedResourceID, setSelectedResourceID] = useState("Overview");
   const selectedResource = tabList.find((tab) => tab.id === selectedResourceID) || tabList[0];
   return (
-    <Column fullHeight minHeightZero>
-      <Stack noShrink>
+    <div className="flex flex-col h-full min-h-0">
+      <div className="shrink-0">
         <TabBar
           data-element-id="skills-detail-tab"
           tabList={tabList}
           selectedTab={selectedResource}
           setSelectedTab={(selectedTab: any) => setSelectedResourceID(selectedTab.id)}
         />
-      </Stack>
-      <ScrollingPane mt="4">
+      </div>
+      <ScrollingPane className="mt-4">
         {selectedResource.id === "Overview" ? <PluginSkillOverview plugin={openedSkill} /> : null}
         {selectedResource.id === "Instructions" ? (
           <PluginSkillInstructions plugin={openedSkill} />
         ) : null}
         {selectedResource.id === "Resources" ? <PluginResources plugin={openedSkill} /> : null}
       </ScrollingPane>
-    </Column>
+    </div>
+  );
+}
+
+function SkillResourcesDirToggle(props: ButtonProps) {
+  return (
+    <Button
+      className="flex items-center text-slate-700 dark:text-slate-200 rounded font-medium w-full text-sm py-1.5 px-1 gap-2.5 hover:bg-slate-100 dark:hover:bg-white/5"
+      {...props}
+    />
+  );
+}
+
+function SkillTreePanel({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="bg-slate-50 dark:bg-white/5 p-3 rounded-xl overflow-y-auto custom-scrollbar min-h-0 h-full"
+      {...props}
+    />
   );
 }

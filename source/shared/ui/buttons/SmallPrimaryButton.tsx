@@ -1,17 +1,15 @@
-import { Button } from "../Button.tsx";
-import type { ButtonProps } from "../Button.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { Button, type ButtonProps } from "../Button.tsx";
 
 export function SmallPrimaryButton(props: ButtonProps) {
   return (
     <Button
       variant="primary"
-      rounded="md"
-      weight="medium"
-      layout="rowCenter"
-      gap="2"
-      focusRing
-      scale="sm"
       {...props}
+      className={joinClassNames(
+        "rounded-md font-medium flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 text-sm",
+        props.className,
+      )}
     />
   );
 }

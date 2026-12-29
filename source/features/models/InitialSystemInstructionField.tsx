@@ -1,12 +1,9 @@
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import {
-  InitialSystemInstructionSection,
-  NewSystemInstructionTextArea,
-} from "./ModelSettingsDialogElements.tsx";
+import type { FieldProps } from "../../shared/ui/Field.tsx";
+import { TextAreaField } from "../../shared/ui/TextAreaField.tsx";
+
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { defaultSystemPrompt } from "../chat/generation/prompts.ts";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { i18n } from "@lingui/core";
 
 interface InitialSystemInstructionFieldProps {
@@ -26,34 +23,31 @@ export function InitialSystemInstructionField({
 }: InitialSystemInstructionFieldProps) {
   return (
     <div>
-      <SplitRow>
-        <InitialSystemInstructionSection>
-          <Trans id="MfdckZ" /* Initial System Instruction */ />{" "}
+      <div className="flex justify-between items-center">
+        <div className="block text-sm font-medium leading-6">
+          <Trans id="Initial System Instruction" />{" "}
           <LinkButton
             data-element-id="model-settings-system-instruction-reset-button"
             onClick={() => setInputText(defaultSystemPrompt)}
-            scale="xs"
+            className="text-xs"
           >
-            (<Trans id="L-rMC9" /* Reset to default */ />)
+            (<Trans id="Reset to default" />)
           </LinkButton>
-        </InitialSystemInstructionSection>
-        <TextLink
+        </div>
+        <a
           data-element-id="model-settings-system-instruction-help-link"
-          className="text-xs"
-          variant="link"
+          className="text-xs hover:underline text-blue-500"
           target="_blank"
           rel="noreferrer noopener"
           href={links?.initialSystemInstructionGuide || "/guide/initial-system-instruction"}
         >
-          <Trans id="zwWKhA" /* Learn more */ />
+          <Trans id="Learn more" />
           {" →"}
-        </TextLink>
-      </SplitRow>
+        </a>
+      </div>
       <NewSystemInstructionTextArea
         data-element-id="new-system-instruction"
-        placeholder={i18n._({
-          id: "rHUldn" /* You are a helpful AI assistant. */,
-        })}
+        placeholder={i18n._("You are a helpful AI assistant.")}
         value={inputText}
         rows={3}
         onChange={(event) => setInputText(event.target.value)}
@@ -65,5 +59,17 @@ export function InitialSystemInstructionField({
         }}
       />
     </div>
+  );
+}
+
+function NewSystemInstructionTextArea(props: FieldProps) {
+  return (
+    <TextAreaField
+      variant="ringed"
+      scale="selectCompact"
+      layout="borderless"
+      className="rounded-md dark:bg-zinc-800 mt-2 disabled:text-gray-500 dark:ring-gray-500 dark:focus:ring-blue-500"
+      {...props}
+    />
   );
 }

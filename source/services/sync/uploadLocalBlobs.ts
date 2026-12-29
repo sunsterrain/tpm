@@ -5,8 +5,7 @@ import { chatStorage, getBlob, recordBlobUploadOnChat } from "../storage/ChatSto
 import PQueue from "p-queue";
 import { captureException } from "@sentry/browser";
 import { SyncUploadError, UnexpectedUploadError } from "./Session.ts";
-import type { Chat } from "../../shared/types";
-import type { Folder } from "../../shared/types";
+import type { Chat, Folder } from "../../shared/types";
 
 /** A file kept on this device that still has to be uploaded, and the item it belongs to. */
 interface LocalBlobUpload {

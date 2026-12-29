@@ -1,6 +1,5 @@
 import { joinClassNames } from "../utils/joinClassNames.ts";
-import { Row } from "./Row.tsx";
-import { Text } from "./Text.tsx";
+
 import { TabCornerDot } from "./text/TabCornerDot.tsx";
 import { UnderlinedTabButton } from "./buttons/UnderlinedTabButton.tsx";
 import type { Dispatch, SetStateAction } from "react";
@@ -28,49 +27,39 @@ export function TabBar({
   "data-element-id": elementID,
 }: TabBarProps) {
   return (
-    <Row
-      as="ul"
+    <ul
       role="tablist"
       data-element-id={elementID}
-      gap="2"
-      overflow="auto"
-      antialiased
-      scrollbar
-      className={joinClassNames(
+      className={`flex gap-2 overflow-auto antialiased custom-scrollbar ${joinClassNames(
         inline ? "shrink-0" : "w-full border-b border-slate-200 dark:border-white/20",
         className,
-      )}
-      align="none"
+      )}`}
     >
       {tabList.map((tab) => (
-        <Row as="li" justify="end" key={tab.id} align="none">
+        <li className="flex justify-end" key={tab.id}>
           <UnderlinedTabButton
             type="button"
             data-element-id="tab-bar-tab"
             data-element-key={tab.id}
-            position="relative"
-            py="4"
-            borderBottom="2"
+            className="relative py-4 border-b-2"
             selected={selectedTab?.id === tab.id}
             theme={theme}
             onClick={() => setSelectedTab(tab)}
             disabled={disabled}
           >
-            <Text scale="sm" weight="semibold" nowrap>
-              {tab.label}
-            </Text>
+            <span className="text-sm font-semibold whitespace-nowrap">{tab.label}</span>
             {tab.hasIndicator ? (
               tab.indicatorStatus === "error" ? (
-                <TabCornerDot fill="dot">
-                  <Text rounded="full" position="absolute" fill="dot" edges="all" ping />
+                <TabCornerDot className="bg-red-500">
+                  <span className="rounded-full absolute bg-red-500 inset-0 animate-ping" />
                 </TabCornerDot>
               ) : (
-                <TabCornerDot fill="green" />
+                <TabCornerDot className="bg-green-500" />
               )
             ) : null}
           </UnderlinedTabButton>
-        </Row>
+        </li>
       ))}
-    </Row>
+    </ul>
   );
 }

@@ -1,5 +1,4 @@
-import type { ProviderTool } from "../../../shared/types";
-import type { Model } from "../../../shared/types";
+import type { ProviderTool, Model } from "../../../shared/types";
 import { resolveProviderTools, mergeByName } from "./OpenAIChatCompletionsAdapter.ts";
 import { applyModelParameters } from "../applyModelParameters.ts";
 

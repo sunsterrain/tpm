@@ -1,20 +1,16 @@
+import type { ComponentProps, Dispatch, MouseEventHandler, SetStateAction } from "react";
+
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+
 import { CloudStoragePlanOptions } from "./CloudStoragePlanOptions.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import {
-  TypingMindCloudColumn,
-  CloudStorageTitle,
-  CloudStorageShowMoreButton,
-  CloudStorageBuyButton,
-  StorageBalanceText,
-  StoragePlanTerms,
-} from "./CloudStoragePlansElements.tsx";
+
 import { CloudFilledIcon } from "../../shared/icons/CloudFilledIcon.tsx";
 import { FeatureItem } from "./ui/FeatureItem.tsx";
 import { Trans } from "@lingui/react";
 
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
 import { RocketIcon } from "../../shared/icons/RocketIcon.tsx";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface CloudStoragePlanCardProps {
   showExpandControl: boolean;
@@ -40,13 +36,12 @@ export function CloudStoragePlanCard({
   balanceText,
 }: CloudStoragePlanCardProps) {
   return (
-    <Column
-      gap="5"
-      mx={showExpandControl ? "4" : undefined}
-      pb={showExpandControl ? "4" : undefined}
+    <div
+      className={`flex flex-col gap-5 ${showExpandControl ? "mx-4" : ""} ${showExpandControl ? "pb-4" : ""}`}
     >
       <TypingMindCloudColumn>
-        <CloudStorageTitle
+        <p
+          className="antialiased text-xl font-semibold tracking-tight flex items-center justify-start gap-2"
           data-element-id="cloud-storage-title-button"
           onClick={() => {
             window.__DEBUG_COUNTER = (window.__DEBUG_COUNTER || 0) + 1;
@@ -55,51 +50,60 @@ export function CloudStoragePlanCard({
             }
           }}
         >
-          <CloudFilledIcon size="8" />
+          <CloudFilledIcon className="w-8 h-8" />
           <span>TypingMind Cloud</span>
-        </CloudStorageTitle>
-        <Column gap="2">
+        </p>
+        <div className="flex flex-col gap-2">
           <FeatureItem>
-            <Trans id="2UeFj9" /* Backup & sync data across devices */ />
+            <Trans id={"Backup & sync data across devices"} />
           </FeatureItem>
           <FeatureItem>
-            <Trans id="RQg3Qq" /* Knowledge base & embedding processing */ />
+            <Trans id={"Knowledge base & embedding processing"} />
           </FeatureItem>
           <FeatureItem>
-            <Trans id="bbwmyn" /* Simple license management via email */ />
+            <Trans id="Simple license management via email" />
           </FeatureItem>
-        </Column>
+        </div>
       </TypingMindCloudColumn>
       <CloudStoragePlanOptions
         isShowingAll={isShowingAll}
         storage={storage}
         setStorage={setStorage}
       />
-      <SplitRow direction="row" gap="2">
+      <div className="flex justify-between items-center flex-row gap-2">
         {isShowingAll ? null : (
-          <CloudStorageShowMoreButton
+          <LinkButton
+            variant="linkSoft"
+            className="flex items-center justify-center gap-1 w-fit"
             data-element-id="cloud-storage-show-more-button"
             onClick={() => setIsShowingAll(true)}
           >
-            <Trans id="i5gfd6" /* Need more storage? */ />
-          </CloudStorageShowMoreButton>
+            <Trans id="Need more storage?" />
+          </LinkButton>
         )}
         <CloudStorageBuyButton
           loading={isStartingCheckout}
-          icon={<RocketIcon size="4" />}
+          icon={<RocketIcon className="w-4 h-4" />}
           data-element-id="cloud-storage-buy-button"
           type="button"
           onClick={startCheckout}
           disabled={isStartingCheckout}
         >
-          <Trans id="IURrEe" /* Upgrade now */ />
+          <Trans id="Upgrade now" />
         </CloudStorageBuyButton>
-      </SplitRow>
-      {balanceText ? <StorageBalanceText role="alert">{balanceText}</StorageBalanceText> : null}
-      <StoragePlanTerms>
+      </div>
+      {balanceText ? (
+        <div
+          className="text-red-600 dark:text-red-400 text-sm text-center text-balance"
+          role="alert"
+        >
+          {balanceText}
+        </div>
+      ) : null}
+      <div className="text-xs text-start text-slate-500 dark:text-slate-300">
         <Trans
-          id="vVFBZQ"
-          /* Fair use bandwidth included. Upgrade or cancel anytime. By making a purchase, you agree wi... */ components={{
+          id="Fair use bandwidth included. Upgrade or cancel anytime. By making a purchase, you agree with our <0><1>Privacy Policy</1></0>  and <2><3>Terms of Service</3></2>."
+          components={{
             0: (
               <a
                 data-element-id="cloud-storage-privacy-link"
@@ -118,7 +122,26 @@ export function CloudStoragePlanCard({
             3: <u />,
           }}
         />
-      </StoragePlanTerms>
-    </Column>
+      </div>
+    </div>
+  );
+}
+
+function TypingMindCloudColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col items-center justify-between gap-4 relative p-4 rounded-2xl h-full text-white bg-gradient-to-br from-blue-700 to-blue-600"
+      {...props}
+    />
+  );
+}
+
+function CloudStorageBuyButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="blue"
+      className="rounded-lg font-medium inline-flex items-center justify-center gap-2 transition-colors text-sm px-3 py-2 text-center whitespace-nowrap relative overflow-hidden focus-visible:outline-offset-2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 ms-auto"
+      {...props}
+    />
   );
 }

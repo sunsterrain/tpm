@@ -1,6 +1,6 @@
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
-import type { DropdownProps } from "../../../shared/ui/Dropdown.tsx";
+import { Menu } from "@headlessui/react";
+import type { ComponentProps } from "react";
 
-export function EditorDropdown(props: DropdownProps) {
-  return <Dropdown position="relative" layout="row" align="start" pushEnd layer="10" {...props} />;
+export function EditorDropdown(props: ComponentProps<typeof Menu>) {
+  return <Menu as="div" className="relative flex text-start ms-auto z-10" {...props} />;
 }

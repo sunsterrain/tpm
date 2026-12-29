@@ -1,11 +1,10 @@
-import { generateNanoId } from "../../shared/utils/generateNanoId.ts";
+import { nanoid } from "nanoid";
 import { McpConnectorSetup } from "./McpConnectorSetup.tsx";
 import { useLingui } from "@lingui/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { DateTimeFormatting } from "../../i18n/DateTimeFormatting.ts";
 import { useMcpConnector } from "./McpConnectorProvider.tsx";
 import { useLastConnectorChecked } from "./pluginPreferences.ts";
-import type { MouseEvent } from "react";
 
 const DEFAULT_PORTS = [50880, 50881];
 const ALLOWED_URL_SCHEMES = ["http", "https"];
@@ -79,12 +78,9 @@ export function McpSetupPanel({ onDoneClick }: { onDoneClick: (event: MouseEvent
         const status = response.status;
         const responseText = (await response.text()).substring(0, 100);
         setConnectorCheckError(
-          translate({
-            id: "HwILdj" /* Server returned status: {status} - {text} */,
-            values: {
-              status,
-              text: responseText,
-            },
+          translate("Server returned status: {status} - {text}", {
+            status,
+            text: responseText,
           }),
         );
         return;
@@ -108,22 +104,14 @@ export function McpSetupPanel({ onDoneClick }: { onDoneClick: (event: MouseEvent
   };
   const checkConnectorURL = async () => {
     if (!connectorURL) {
-      setErrorMessage(
-        translate({
-          id: "uNn7c1" /* Please enter a server URL */,
-        }),
-      );
+      setErrorMessage(translate("Please enter a server URL"));
       setConnectionStatus("error");
       return;
     }
     try {
       new URL(connectorURL);
     } catch (error) {
-      setErrorMessage(
-        translate({
-          id: "dQP_IT" /* Invalid URL format */,
-        }),
-      );
+      setErrorMessage(translate("Invalid URL format"));
       setConnectionStatus("error");
       return;
     }
@@ -143,11 +131,8 @@ export function McpSetupPanel({ onDoneClick }: { onDoneClick: (event: MouseEvent
       } else {
         const { status } = response;
         setErrorMessage(
-          translate({
-            id: "stPAUx" /* Server returned status: {status} */,
-            values: {
-              status,
-            },
+          translate("Server returned status: {status}", {
+            status,
           }),
         );
         setConnectionStatus("error");
@@ -155,18 +140,15 @@ export function McpSetupPanel({ onDoneClick }: { onDoneClick: (event: MouseEvent
     } catch (error: any) {
       const { message } = error;
       setErrorMessage(
-        translate({
-          id: "w0zKT8" /* Connection failed: {message} */,
-          values: {
-            message,
-          },
+        translate("Connection failed: {message}", {
+          message,
         }),
       );
       setConnectionStatus("error");
     }
   };
   const selectConnectorType = (selectedType: string) => {
-    const newAuthToken = generateNanoId();
+    const newAuthToken = nanoid();
     setConnectorType(selectedType);
     stopPolling();
     setConnectorAuthToken("");

@@ -4,7 +4,7 @@ import { useClampedSpeechVolume } from "./speechPlayerHelpers.ts";
 import { PauseIcon, PlaySolidIcon, SquareSolidIcon } from "../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 import { useRef, useState } from "react";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { SpeechPlayerButton } from "./ui/SpeechPlayerButton.tsx";
 
 interface SpeechPlayerControlsProps {
@@ -80,7 +80,7 @@ export function SpeechPlayerControls({
     });
   };
   return (
-    <CenteredRow gap="2" wrapItems>
+    <div className="flex items-center justify-center gap-2 flex-wrap">
       {playbackState.speaking && !playbackState.paused && (
         <SpeechPlayerButton
           icon={<PauseIcon className="w-4 h-4" />}
@@ -91,7 +91,7 @@ export function SpeechPlayerControls({
           }}
           type="submit"
         >
-          <Trans id="IgrLD_" /* Pause */ />
+          <Trans id="Pause" />
         </SpeechPlayerButton>
       )}
       {playbackState.paused && (
@@ -104,7 +104,7 @@ export function SpeechPlayerControls({
           }}
           type="submit"
         >
-          <Trans id="v39wLo" /* Resume */ />
+          <Trans id="Resume" />
         </SpeechPlayerButton>
       )}
       {playbackState.speaking && (
@@ -117,9 +117,9 @@ export function SpeechPlayerControls({
           }}
           type="submit"
         >
-          <Trans id="ygCKqB" /* Stop */ />
+          <Trans id="Stop" />
         </SpeechPlayerButton>
       )}
-    </CenteredRow>
+    </div>
   );
 }

@@ -1,7 +1,8 @@
+import { TextAreaField } from "../../shared/ui/TextAreaField.tsx";
 import { useLingui, Trans } from "@lingui/react";
 
 import { FormFieldLabel } from "./ui/FormFieldLabel.tsx";
-import { McpNewDescriptionText } from "./McpConnectionFormElements.tsx";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface McpDescriptionFieldProps {
@@ -16,9 +17,13 @@ export function McpDescriptionField({ value, onChange, disabled }: McpDescriptio
   return (
     <div>
       <FormFieldLabel htmlFor="mcp-description">
-        <Trans id="m1x-M6" /* Description (Markdown supported) */ />
+        <Trans id="Description (Markdown supported)" />
       </FormFieldLabel>
-      <McpNewDescriptionText
+      <TextAreaField
+        variant="inset"
+        scale="tall"
+        className="rounded-lg resize-y"
+        layout="plain"
         data-element-id="mcp-new-description-textarea"
         id="mcp-description"
         value={value}
@@ -32,9 +37,7 @@ export function McpDescriptionField({ value, onChange, disabled }: McpDescriptio
             }
           }
         }}
-        placeholder={translate({
-          id: "wDLneH" /* Enter a detailed description for this MCP connection... */,
-        })}
+        placeholder={translate("Enter a detailed description for this MCP connection...")}
         rows={4}
         disabled={disabled}
       />

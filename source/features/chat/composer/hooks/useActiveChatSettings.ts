@@ -1,24 +1,23 @@
-import type { Chat } from "../../../../shared/types";
-import type { Dispatch } from "react";
 import type {
+  Chat,
   Agent,
   Attachment,
   Message,
   Model,
   Plugin,
   ModelParameters,
+  SyncStats,
 } from "../../../../shared/types";
+import { type Dispatch, useCallback, useEffect, useMemo } from "react";
 import { defaultExportSelections } from "../../../backup/dataTypes.ts";
 import { countOutputSettingsChars } from "../../generation/prompts.ts";
 import { isChatFeatureEnabled } from "../../chatFeatures.ts";
-import { useCallback, useEffect, useMemo } from "react";
 import Cookies from "js-cookie";
 import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { LIMIT_BY } from "../../../account/UsageLimitUtilities.ts";
 import { getProviderApiType } from "../../../providers/ProviderCatalog.ts";
 import { mergeByName } from "../../../providers/openai/OpenAIChatCompletionsAdapter.ts";
-import * as Lodash from "lodash";
-import type { SyncStats } from "../../../../shared/types";
+import lodash from "lodash";
 
 export function useActiveChatSettings({
   messageHistoryRef,
@@ -266,7 +265,7 @@ export function useActiveChatSettings({
         .map((item) => item?.function?.name)
         .filter(Boolean)
         .map((item) => allPlugins.find((plugin: Plugin) => plugin.id === item))
-        .map((item) => Lodash.default.pick(item, ["id", "uuid", "title", "emoji", "iconURL"])),
+        .map((item) => lodash.pick(item, ["id", "uuid", "title", "emoji", "iconURL"])),
     [messages, allPlugins],
   );
   const activeModelParameters = useMemo(

@@ -1,4 +1,3 @@
-import { ResetRow } from "../ChatFilterSortElements.tsx";
 import { ThemedButton } from "../../../../shared/ui/ThemedButton.tsx";
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 import { chatFilterButtonClasses } from "../chatFilterButtonClasses.ts";
@@ -41,7 +40,7 @@ export function ChatFilterSortButtons({
   draftSortOption,
 }: ChatFilterSortButtonsProps) {
   return (
-    <ResetRow>
+    <div className="flex items-center pt-2 border-t border-slate-200 dark:border-slate-700 justify-end gap-1">
       <ThemedButton
         data-element-id="chat-filter-sort-reset-button"
         theme="transparent"
@@ -52,7 +51,7 @@ export function ChatFilterSortButtons({
           setDraftSortOption(SORT_RECENT_FIRST);
         }}
       >
-        <Trans id="OfhWJH" /* Reset */ />
+        <Trans id="Reset" />
       </ThemedButton>
       <ThemedButton
         data-element-id="chat-filter-sort-cancel-button"
@@ -66,7 +65,7 @@ export function ChatFilterSortButtons({
           close();
         }}
       >
-        <Trans id="dEgA5A" /* Cancel */ />
+        <Trans id="Cancel" />
       </ThemedButton>
       <ThemedButton
         data-element-id="chat-filter-sort-apply-button"
@@ -79,8 +78,8 @@ export function ChatFilterSortButtons({
           close();
         }}
       >
-        <Trans id="DB8zMK" /* Apply */ />
+        <Trans id="Apply" />
       </ThemedButton>
-    </ResetRow>
+    </div>
   );
 }

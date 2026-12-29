@@ -1,8 +1,10 @@
-import { Row } from "../../../shared/ui/Row.tsx";
 import type { ComponentProps } from "react";
 
-export function StrongSettingHeading(props: ComponentProps<typeof Row>) {
+export function StrongSettingHeading(props: ComponentProps<"div">) {
   return (
-    <Row antialiased textSize="sm" weight="semibold" gap="2" tone="strong" leading="5" {...props} />
+    <div
+      className="flex items-center antialiased text-sm font-semibold gap-2 text-slate-900 dark:text-white leading-5"
+      {...props}
+    />
   );
 }

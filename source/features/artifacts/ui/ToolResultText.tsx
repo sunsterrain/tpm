@@ -1,14 +1,9 @@
-import { Preformatted } from "../../../shared/ui/Preformatted.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function ToolResultText(props: TextProps) {
+export function ToolResultText({ className, ...props }: ComponentProps<"pre">) {
   return (
-    <Preformatted
-      wrapText="keepAndWrap"
-      scale="xs"
-      rounded="md"
-      scroll="x"
-      className="p-2"
+    <pre
+      className={`whitespace-pre-wrap break-words text-xs rounded-md overflow-x-auto p-2 ${className ?? ""}`}
       {...props}
     />
   );

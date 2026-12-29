@@ -1,11 +1,9 @@
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import { NeedHelpCreatingPluginsRow } from "../PluginEditorElements.tsx";
 import { OpenBookIcon } from "../../../shared/icons/OpenBookIcon.tsx";
 import { Trans } from "@lingui/react";
 import { InlineLink } from "../../../shared/ui/InlineLink.tsx";
 import { PluginEditorActions } from "../PluginEditorActions.tsx";
 import { BuiltInPluginActions } from "../BuiltInPluginActions.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import type { Plugin } from "../../../shared/types";
 import type { usePluginDraft } from "../usePluginDraft.ts";
 import type { MouseEvent } from "react";
@@ -33,11 +31,11 @@ export function PluginEditorToolbar({
 }: PluginEditorToolbarProps) {
   const { links, error, saveBuiltPlugin } = draft;
   return (
-    <WrappingRow align="center" justify="between" gap="3">
-      <NeedHelpCreatingPluginsRow>
-        <OpenBookIcon size="4" noShrink />
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-slate-600 dark:text-slate-400">
+        <OpenBookIcon className="w-4 h-4 shrink-0" />
         <span>
-          <Trans id="KwhrYp" /* Need help creating plugins? */ />
+          <Trans id="Need help creating plugins?" />
         </span>
         <InlineLink
           data-element-id="plugins-editor-docs-link"
@@ -45,9 +43,9 @@ export function PluginEditorToolbar({
           target="_blank"
           rel="noreferrer"
         >
-          <Trans id="MWCRtg" /* Read Developer Documentation */ />
+          <Trans id="Read Developer Documentation" />
         </InlineLink>
-      </NeedHelpCreatingPluginsRow>
+      </div>
       {isAdmin ? (
         <PluginEditorActions
           error={error}
@@ -68,12 +66,12 @@ export function PluginEditorToolbar({
             onSave={saveBuiltPlugin}
           />
           {error ? (
-            <Stack fullWidth surface="errorNotice">
+            <div className="w-full rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400">
               {error}
-            </Stack>
+            </div>
           ) : null}
         </>
       )}
-    </WrappingRow>
+    </div>
   );
 }

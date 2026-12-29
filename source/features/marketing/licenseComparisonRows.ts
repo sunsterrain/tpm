@@ -1,78 +1,78 @@
 export const licenseComparisonRows = [
   {
     label: {
-      id: "aHCEmh" /* Pricing */,
+      id: "Pricing",
     },
     typingmind: [
       {
-        id: "MGgH5S" /* $39 once + */,
+        id: "$39 once + ",
       },
       {
         text: {
-          id: "InBwyd" /* pay per API use */,
+          id: "pay per API use",
         },
         tooltip: {
-          id: "-vFmCV" /* You only pay TypingMind once. After that you pay the AI provider directly for your API usa... */,
+          id: "You only pay TypingMind once. After that you pay the AI provider directly for your API usage — TypingMind doesn't add a markup or charge anything per request. Got free API credits from OpenAI, Anthropic, Google or AWS? You can use those too.",
         },
       },
     ],
     subs: {
-      id: "see08R" /* $20/mo · $240/yr forever */,
+      id: "$20/mo · $240/yr forever",
     },
   },
   {
     label: {
-      id: "__nm2_" /* Models */,
+      id: "Models",
     },
     typingmind: {
-      id: "l_VEbq" /* OpenAI, Claude, Gemini + 20 more */,
+      id: "OpenAI, Claude, Gemini + 20 more",
     },
     subs: {
-      id: "P1yEjM" /* Single vendor only */,
+      id: "Single vendor only",
     },
   },
   {
     label: {
-      id: "aDxqlT" /* Usage caps */,
+      id: "Usage caps",
     },
     typingmind: {
-      id: "GAAwwX" /* None — pay per token */,
+      id: "None — pay per token",
     },
     subs: {
-      id: "IwOzmU" /* Throttled by plan */,
+      id: "Throttled by plan",
     },
   },
   {
     label: {
-      id: "NvufZC" /* Plugins & agents */,
+      id: "Plugins & agents",
     },
     typingmind: {
-      id: "RZ2SmU" /* 50+ agents, custom plugins, MCPs, Skills, RAG */,
+      id: "50+ agents, custom plugins, MCPs, Skills, RAG",
     },
     subs: {
-      id: "SzjhV8" /* Vendor's ecosystem only */,
+      id: "Vendor's ecosystem only",
     },
   },
   {
     label: {
-      id: "bSN5G4" /* Cloud credits */,
+      id: "Cloud credits",
     },
     typingmind: {
-      id: "VB6_Jw" /* Use AWS, Azure, GCP, OpenRouter, Vercel AI Gateway credits */,
+      id: "Use AWS, Azure, GCP, OpenRouter, Vercel AI Gateway credits",
     },
     subs: {
-      id: "7aaD1O" /* Not supported */,
+      id: "Not supported",
     },
   },
   {
     label: {
-      id: "aSWuGn" /* Self-host */,
+      id: "Self-host",
     },
     typingmind: {
-      id: "X5nyOy" /* Yes (for teams) */,
+      id: "Yes (for teams)",
     },
     subs: {
-      id: "1UzENP" /* No */,
+      id: "No",
     },
   },
 ];

@@ -1,5 +1,4 @@
-import type { Dispatch, SetStateAction } from "react";
-import { useEffect } from "react";
+import { type Dispatch, type SetStateAction, useEffect } from "react";
 import { subscribeToSyncEvents } from "../actions/subscribeToSyncEvents.ts";
 import { isOwnAppUrl } from "../../../services/browser/RuntimeEnvironment.ts";
 import type { Agent, HostConfig } from "../../../shared/types";

@@ -1,6 +1,5 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function MethodFieldColumn(props: StackProps) {
-  return <Stack noShrink fullWidth className="sm:w-40" space="2" {...props} />;
+export function MethodFieldColumn(props: ComponentProps<"div">) {
+  return <div className="shrink-0 w-full sm:w-40 space-y-2" {...props} />;
 }

@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 import { checkEndpointReachability } from "../../providers/checkEndpointReachability.ts";
 
 export async function importModelJson({
-  _,
+  translate,
   hasAWSCredentials,
   runModelTest,
   customModelTestingOptions,
@@ -14,7 +14,7 @@ export async function importModelJson({
   apiType,
   jsonText,
 }: {
-  _: Translate;
+  translate: Translate;
   hasAWSCredentials: (customModelInfo: Record<string, any>) => boolean;
   runModelTest: (...args: any[]) => any;
   customModelTestingOptions: Record<string, any>;
@@ -28,21 +28,12 @@ export async function importModelJson({
   let modelInfo = customModelTestingOptions;
   if (entryMethodID === "import-json") {
     const parseModelJSON = (json: string) => {
-      if (!json || json.length < 1)
-        throw Error(
-          _({
-            id: "bTU6b0" /* Please enter JSON content! */,
-          }),
-        );
+      if (!json || json.length < 1) throw Error(translate("Please enter JSON content!"));
       let parsedJson: Record<string, any> = {};
       try {
         parsedJson = JSON.parse(json);
       } catch {
-        throw Error(
-          _({
-            id: "DlNlmg" /* Invalid JSON! */,
-          }),
-        );
+        throw Error(translate("Invalid JSON!"));
       }
       const requiredKeys = [
         "title",
@@ -55,17 +46,9 @@ export async function importModelJson({
       ].filter(Boolean);
       const headerKeys = ["key", "value"];
       const bodyKeys = ["key", "value", "type"];
-      if (
-        !requiredKeys.every((item: any) => Object.prototype.hasOwnProperty.call(parsedJson, item))
-      ) {
-        const matchingModel = requiredKeys.find(
-          (item: any) => !Object.prototype.hasOwnProperty.call(parsedJson, item),
-        );
-        throw Error(
-          _({
-            id: "lRVSrT" /* Missing required key: */,
-          }) + ` ${matchingModel}`,
-        );
+      if (!requiredKeys.every((item: any) => Object.hasOwn(parsedJson, item))) {
+        const matchingModel = requiredKeys.find((item: any) => !Object.hasOwn(parsedJson, item));
+        throw Error(translate("Missing required key:") + ` ${matchingModel}`);
       }
       if (
         parsedJson.headerRows &&
@@ -74,11 +57,7 @@ export async function importModelJson({
           headerKeys.every((headerKey) => headerKey in headerRow),
         )
       )
-        throw Error(
-          _({
-            id: "ZHX2Nv" /* Each item of "headerRows" must include all required keys! */,
-          }),
-        );
+        throw Error(translate('Each item of "headerRows" must include all required keys!'));
       if (
         parsedJson.bodyRows &&
         parsedJson.bodyRows.length > 0 &&
@@ -86,16 +65,12 @@ export async function importModelJson({
           bodyKeys.every((bodyKey) => bodyKey in bodyRow),
         )
       )
-        throw Error(
-          _({
-            id: "OvyFOO" /* Each item of "bodyRows" must include all required keys! */,
-          }),
-        );
+        throw Error(translate('Each item of "bodyRows" must include all required keys!'));
       if (parsedJson.apiType === "bedrock-claude" && !hasAWSCredentials(parsedJson))
         throw Error(
-          _({
-            id: "EsZXjW" /* For Bedrock Claude models, you must include "awsAccessKey", "awsSecretKey", "awsRegion" pr... */,
-          }),
+          translate(
+            'For Bedrock Claude models, you must include "awsAccessKey", "awsSecretKey", "awsRegion" properties in the "headerRows"!',
+          ),
         );
       return parsedJson;
     };
@@ -122,9 +97,9 @@ export async function importModelJson({
     !hasAWSCredentials(customModelTestingOptions)
   )
     throw Error(
-      _({
-        id: "KtsNzw" /* "awsAccessKey", "awsSecretKey", "awsRegion" properties are required for Bedrock Claude mod... */,
-      }),
+      translate(
+        '"awsAccessKey", "awsSecretKey", "awsRegion" properties are required for Bedrock Claude models!',
+      ),
     );
   const testOutcome = await runModelTest({
     modelInfo,
@@ -139,12 +114,12 @@ export async function importModelJson({
   const endpoint = modelInfo.endpoint;
   if (testOutcome?.serverError?.code === "endpoint_not_allowed" && endpoint)
     throw Error(
-      _({
-        id: "68WwLM" /* Sorry, TypingMind AI Gateway does not support the endpoint "{endpointToCheck}" yet. Please... */,
-        values: {
+      translate(
+        'Sorry, TypingMind AI Gateway does not support the endpoint "{endpointToCheck}" yet. Please contact support if you think we should add it.',
+        {
           endpointToCheck: endpoint,
         },
-      }),
+      ),
     );
   const canUseProxy = !!(
     modelInfo.useTypingMindProxy &&
@@ -158,18 +133,16 @@ export async function importModelJson({
     (await checkEndpointReachability(endpoint)).isCORSBlocked
   ) {
     setSelectedTabID("advanced");
-    throw Object.assign(
-      Error(
-        _({
-          id: "cefIJ3" /* The API request was blocked by CORS. The endpoint doesn't allow direct browser requests. E... */,
-        }),
+    throw Error(
+      translate(
+        'The API request was blocked by CORS. The endpoint doesn\'t allow direct browser requests. Enable "Route requests via TypingMind Cloud" in the Advanced section to route requests through our server.',
       ),
     );
   }
   throw Error(
     testOutcome?.error ||
-      _({
-        id: "Yyo7E4" /* Unable to use the API. Check console logs and network requests for more information. */,
-      }),
+      translate(
+        "Unable to use the API. Check console logs and network requests for more information.",
+      ),
   );
 }

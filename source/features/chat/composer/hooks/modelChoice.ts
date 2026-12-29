@@ -1,6 +1,6 @@
 import type { Model } from "../../../../shared/types";
 /** Whether a model is installed and the organisation has not switched it off. */
-export function isModelAvailable(
+function isModelAvailable(
   modelInfo: Model | undefined,
   { installedModels, orgModelSettings }: { installedModels: Model[]; orgModelSettings: any },
 ) {
@@ -22,7 +22,7 @@ export function chooseTitleModel({
   usesManagedKeysOnly,
   availability,
 }: {
-  currentModel: Model & { isUsingFallbackModel?: boolean | undefined; };
+  currentModel: Model & { isUsingFallbackModel?: boolean | undefined };
   preferredModel?: Model;
   cheapFallback?: Model;
   usesManagedKeysOnly?: boolean;
@@ -45,7 +45,7 @@ export function chooseSideChatModel({
   usesManagedKeysOnly,
   availability,
 }: {
-  currentModel: Model & { isUsingFallbackModel?: boolean | undefined; };
+  currentModel: Model & { isUsingFallbackModel?: boolean | undefined };
   preferredModel?: Model;
   canChooseModel: boolean;
   usesManagedKeysOnly?: boolean;

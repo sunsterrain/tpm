@@ -1,11 +1,13 @@
-import type { Plugin, ContentPart } from "../../../../shared/types";
+import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
+import type { Plugin, ContentPart, PluginImplementation } from "../../../../shared/types";
 import { PluginOutputUploadError } from "../ModelResponse.ts";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
 import { getExtensionFromMimeType } from "../../../attachments/AttachmentContentBuilders.ts";
 import { ATTACHMENT_REF_TYPE } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { formatAttachmentDescription } from "../../../attachments/AttachmentPromptFormatter.ts";
 import { v4 as uuidv4 } from "uuid";
-import type { PluginImplementation } from "../../../../shared/types";
+import { processToolContentBlocks } from "./processToolContentBlocks.ts";
+import { saveOutputAttachments } from "./saveOutputAttachments.ts";
 
 const getPluginOutputSource = (plugin: Plugin, callID: string) => ({
   kind: BLOCK_SOURCE.PLUGIN_OUTPUT,
@@ -48,14 +50,14 @@ function toImageAttachment(image: any, callID: string) {
  * Returns the text that tells the model which files were made.
  */
 export async function savePluginCardImages(
-  toolRunner: any,
+  generator: ModelResponseGenerator,
   { response, plugin, callID }: { response: any; plugin: Plugin; callID: string },
 ) {
   try {
     const cardBlocks = response.cards.map((card: any) =>
       isUnsavedImageData(card) ? toImageAttachment(card.image, callID) : card,
     );
-    const { blocks, records } = await toolRunner._saveOutputAttachments({
+    const { blocks, records } = await saveOutputAttachments(generator, {
       blocks: cardBlocks,
       source: getPluginOutputSource(plugin, callID),
     });
@@ -84,7 +86,7 @@ export async function savePluginCardImages(
 
 /** Works out what the model is told (`text`) and what is kept with the message (`responseText`). */
 export async function describePluginOutput(
-  toolRunner: any,
+  generator: ModelResponseGenerator,
   {
     response,
     outputType,
@@ -122,7 +124,7 @@ export async function describePluginOutput(
         throw Error(
           "Structured output must be an object with a content array of blocks, each with a type.",
         );
-      outputText = await toolRunner._processToolContentBlocks({
+      outputText = await processToolContentBlocks(generator, {
         content: response.content,
         callID,
         pluginItem: plugin,

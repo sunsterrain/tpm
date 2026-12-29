@@ -1,55 +1,29 @@
+import { type ComponentProps, useEffect, useState } from "react";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.tsx";
 import { Trans } from "@lingui/react";
-import { useEffect, useState } from "react";
 import { SYNCABLE_BLOCK_TYPES } from "../../shared/constants/ApplicationConstants.ts";
 import { readCachedFileBlob } from "./PresignedResourceFetch.ts";
 import { getBlobPresignTokens } from "./getBlobPresignTokens.ts";
 import { getBlobObjectURL } from "../../services/storage/ChatStorage.ts";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
+
 import type { Attachment } from "../../shared/types";
 
-function UnknownAttachmentSection(props: StackProps) {
+function UnknownAttachmentSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      line="slate"
-      layout="row"
-      align="center"
-      justify="center"
-      gap="2"
-      position="relative"
-      padding="2"
-      bordered
-      fullHeight
-      fitWidth
-      fill="white"
-      className="group/attachment dark:bg-slate-950/90 border-1 rounded-[8px]"
+    <div
+      className="border-slate-200 dark:border-slate-700 flex items-center justify-center gap-2 relative p-2 border h-full w-fit bg-white group/attachment dark:bg-slate-950/90 border-1 rounded-[8px]"
       {...props}
     />
   );
 }
 
-function AttachmentLoadError(props: StackProps) {
+function AttachmentLoadError(props: ComponentProps<"div">) {
   return (
-    <Stack
-      tone="body"
-      fill="slate"
-      layout="row"
-      align="center"
-      justify="center"
-      rounded="base"
-      shrinkNone
-      squareAspect
-      className="h-[44px]"
+    <div
+      className="text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/10 flex items-center justify-center rounded flex-shrink-0 aspect-square h-[44px]"
       {...props}
     />
   );
-}
-
-function UnknownAttachmentCard(props: StackProps) {
-  return <Box tone="strong" textSize="sm" weight="medium" truncate leading="5" {...props} />;
 }
 
 export function useAttachmentBlobUrl(attachment: Attachment | undefined) {
@@ -177,24 +151,24 @@ export function AttachmentBlobUrlHook({
       <div>
         <UnknownAttachmentSection>
           <AttachmentLoadError>
-            <WarningTriangleIcon size="5" tone="red-500" />
+            <WarningTriangleIcon className="w-5 h-5 text-red-500" />
           </AttachmentLoadError>
-          <Column>
-            <Column align="start" maxWidth="300px">
-              <UnknownAttachmentCard>
+          <div className="flex flex-col">
+            <div className="flex flex-col items-start max-w-[300px]">
+              <div className="text-slate-900 dark:text-white text-sm font-medium truncate leading-5">
                 {attachment.metadata?.name ? (
                   <span>{attachment.metadata?.name}</span>
                 ) : (
                   <span>
-                    <Trans id="KtqjcQ" /* Unknown Attachment */ />
+                    <Trans id="Unknown Attachment" />
                   </span>
                 )}
-              </UnknownAttachmentCard>
-              <Box tone="strong" textSize="xs" leading="tight">
-                <Trans id="_p3htb" /* Unable to load attachment. */ />
-              </Box>
-            </Column>
-          </Column>
+              </div>
+              <div className="text-slate-900 dark:text-white text-xs leading-tight">
+                <Trans id="Unable to load attachment." />
+              </div>
+            </div>
+          </div>
         </UnknownAttachmentSection>
       </div>
     );

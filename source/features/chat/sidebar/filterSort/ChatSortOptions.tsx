@@ -1,9 +1,9 @@
-import { Column } from "../../../../shared/ui/Column.tsx";
-import { SortByCard, ChatFilterSortOption } from "../ChatFilterSortElements.tsx";
+import { Field } from "../../../../shared/ui/Field.tsx";
+
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
+
 import { chatSortOptions } from "../chatSortOptions.ts";
-import { Text } from "../../../../shared/ui/Text.tsx";
+
 import type { I18n } from "@lingui/core";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -19,46 +19,32 @@ export function ChatSortOptions({
   i18n,
 }: ChatSortOptionsProps) {
   return (
-    <Column gap="2">
-      <SortByCard>
-        <Trans id="_HgF9q" /* Sort by */ />
-      </SortByCard>
-      <Stack
+    <div className="flex flex-col gap-2">
+      <div className="text-slate-600 dark:text-slate-400 uppercase tracking-wide text-xs font-semibold pt-1 px-2">
+        <Trans id="Sort by" />
+      </div>
+      <div
         data-element-id="chat-filter-sort-options-list"
-        maxHeight="200px"
-        overflow="yAuto"
-        scrollbar
+        className="max-h-[200px] overflow-y-auto custom-scrollbar"
       >
         {chatSortOptions.map((chatSortOption) => (
-          <Text
-            as="label"
+          <label
             data-element-id="chat-filter-sort-option-item"
             data-element-key={chatSortOption.id}
-            layout="row"
-            scale="base"
-            gap="2"
-            rounded="10px"
-            px="2"
-            py="1.5"
-            fullWidth
-            transition="colors"
-            cursor="pointer"
-            textSizeSm="sm"
-            className="hover:bg-slate-900/10 dark:hover:bg-white/20 active:bg-slate-900/[15%] dark:active:bg-white/25"
+            className="flex items-center text-base gap-2 rounded-[10px] px-2 py-1.5 w-full transition-colors cursor-pointer sm:text-sm hover:bg-slate-900/10 dark:hover:bg-white/20 active:bg-slate-900/[15%] dark:active:bg-white/25"
             key={chatSortOption.id}
           >
-            <ChatFilterSortOption
+            <Field
+              className="w-5 bg-slate-100 focus:ring-blue-600 h-5 border-slate-400 text-blue-600 cursor-pointer"
               data-element-id="chat-filter-sort-option-input"
               type="radio"
               checked={chatSortOption.id === draftSortOption}
               onChange={() => setDraftSortOption(chatSortOption.id)}
             />
-            <Text truncate weight="semibold">
-              {i18n._(chatSortOption.name)}
-            </Text>
-          </Text>
+            <span className="truncate font-semibold">{i18n._(chatSortOption.name)}</span>
+          </label>
         ))}
-      </Stack>
-    </Column>
+      </div>
+    </div>
   );
 }

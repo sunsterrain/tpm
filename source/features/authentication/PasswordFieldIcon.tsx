@@ -1,7 +1,6 @@
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../shared/ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
-type PasswordFieldIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type PasswordFieldIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -14,7 +13,14 @@ export function PasswordFieldIcon({
   ...rest
 }: PasswordFieldIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g
         fill="none"
         strokeLinecap="round"
@@ -28,6 +34,6 @@ export function PasswordFieldIcon({
         <rect x="10.75" y="12.25" width={6} height={4} rx={1} ry={1} />
         <path d="M12.25,12.25v-2c0-.828,.672-1.5,1.5-1.5h0c.828,0,1.5,.672,1.5,1.5v2" />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

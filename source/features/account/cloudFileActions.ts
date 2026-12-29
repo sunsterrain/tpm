@@ -1,10 +1,9 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { I18n } from "@lingui/core";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { getApiOrigin } from "../../services/api/appUrls.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { toast } from "react-hot-toast";
-import { i18n as CoreI18n } from "@lingui/core";
 import type { HostConfig } from "../../shared/types";
 
 /** Sends a request to the cloud storage service. `action` is the last part of the address. */
@@ -87,7 +86,7 @@ export function createCloudFileActions({
       onFinished?.();
     }
   };
-  const getDeletedMessage = () => CoreI18n._({ id: "uNTuV6" /* Deleted successfully! */ });
+  const getDeletedMessage = () => CoreI18n._("Deleted successfully!");
   /** Reloads the deleted files, and goes back one page when the current page is now empty. */
   const reloadDeletedFiles = async () => {
     const result = await loadFiles({ selectedType: dataType, selectedDeletedType });
@@ -134,12 +133,12 @@ export function createCloudFileActions({
     restoreFiles: (files: File[]) =>
       changeDeletedFiles(files, {
         action: "/restore",
-        successMessage: () => CoreI18n._({ id: "wg0w_G" /* Restored successfully! */ }),
+        successMessage: () => CoreI18n._("Restored successfully!"),
       }),
     permanentlyDeleteFiles: (files: File[]) =>
       changeDeletedFiles(files, {
         action: "/permanent-delete",
-        successMessage: () => CoreI18n._({ id: "WUFbV_" /* Permanently deleted! */ }),
+        successMessage: () => CoreI18n._("Permanently deleted!"),
         onFinished: () => setDeletingItemID(null),
       }),
   };

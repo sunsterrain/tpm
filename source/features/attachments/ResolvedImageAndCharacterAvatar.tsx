@@ -1,11 +1,9 @@
 import { UserFilledIcon } from "../../shared/icons/UserFilledIcon.tsx";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { getBlobPresignTokens } from "./getBlobPresignTokens.ts";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { FOLLOW_APP_THEME } from "../../shared/constants/ApplicationConstants.ts";
 import { useResolvedSidebarTheme } from "../settings/useResolvedSidebarTheme.ts";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import type { ComponentProps } from "react";
 
 function removePresignParameters(url: string | undefined) {
   if (!url) return url;
@@ -107,18 +105,17 @@ const placeholderIconSizeClasses: Record<string, any> = {
 function AvatarPlaceholder({ size }: { size: string }) {
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
-    <CenteredRow
+    <div
       data-element-id="current-character-avatar"
-      shrinkNone
-      className={joinClassNames(
+      className={`flex items-center justify-center flex-shrink-0 ${joinClassNames(
         resolvedSidebarTheme === "always-dark"
           ? "text-slate-500 bg-slate-200"
           : "text-slate-700 bg-slate-300 dark:text-slate-500 dark:bg-slate-200",
         avatarSizeClasses[size],
-      )}
+      )}`}
     >
       <UserFilledIcon className={placeholderIconSizeClasses[size]} />
-    </CenteredRow>
+    </div>
   );
 }
 

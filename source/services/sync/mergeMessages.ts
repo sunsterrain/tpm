@@ -1,5 +1,4 @@
-import type { Message } from "../../shared/types";
-import type { ModelBranch } from "../../shared/types";
+import type { Message, ModelBranch } from "../../shared/types";
 
 function getRemoteMessagesByID(messages: Message[]) {
   const result: Record<string, any> = {};
@@ -70,7 +69,7 @@ export const mergeMessages = ({
   };
 };
 
-export const mergeResponses = ({
+const mergeResponses = ({
   remoteResponses,
   localResponses,
   deletedMessageUUIDs,

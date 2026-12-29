@@ -1,7 +1,9 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
+import { IconButton } from "../../../shared/ui/IconButton.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { MultiResponseTab, UnreadResponseDot } from "./MultiResponseGroupElements.tsx";
+
 import { ResponseIconBadge } from "../ui/ResponseIconBadge.tsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.tsx";
 import { CornerModelIcon } from "../ui/CornerModelIcon.tsx";
@@ -10,11 +12,13 @@ import { RedCornerDot } from "../ui/RedCornerDot.tsx";
 import { useLingui } from "@lingui/react";
 import type { Message, ModelBranch } from "../../../shared/types";
 
-function ResponseTabIcon({ primary, ...props }: Omit<TextProps, "primary"> & { primary: boolean }) {
+function ResponseTabIcon({
+  primary,
+  ...props
+}: Omit<ComponentProps<"span">, "primary"> & { primary: boolean }) {
   return (
-    <Text
-      position="relative"
-      className={primary ? "outline outline-2 outline-green-500 rounded-full outline-offset-2" : ""}
+    <span
+      className={`relative ${primary ? "outline outline-2 outline-green-500 rounded-full outline-offset-2" : ""}`}
       {...props}
     />
   );
@@ -43,11 +47,8 @@ export function ResponseTab({
       data-element-id="multi-response-tab"
       data-element-key={response.id}
       {...tooltip(
-        (response.combined
-          ? translate({
-              id: "ahsC2t" /* Finalized by */,
-            })
-          : "") + modelInfoByResponse[response.id]?.title || response.model,
+        (response.combined ? translate("Finalized by ") : "") +
+          modelInfoByResponse[response.id]?.title || response.model,
       )}
       onClick={() => onShow(response.id)}
       selected={response.id === activeResponseID}
@@ -73,8 +74,27 @@ export function ResponseTab({
           />
         )}
         {response.error ? <RedCornerDot /> : null}
-        {streamingResponses[response.id] ? <UnreadResponseDot /> : null}
+        {streamingResponses[response.id] ? (
+          <span className="bottom-0 end-0 h-2 w-2 rounded-full absolute bg-green-500 animate-pulse" />
+        ) : null}
       </ResponseTabIcon>
     </MultiResponseTab>
+  );
+}
+
+type MultiResponseTabProps = Omit<ComponentProps<typeof IconButton>, "selected"> & {
+  selected: boolean;
+};
+
+function MultiResponseTab({ selected, ...props }: MultiResponseTabProps) {
+  return (
+    <IconButton
+      className={joinClassNames(
+        "flex items-center justify-start gap-2 transition-colors whitespace-nowrap sm:p-2 border-b-2",
+        selected ? "border-blue-500" : "border-transparent hover:border-blue-300",
+      )}
+      padding="icon"
+      {...props}
+    />
   );
 }

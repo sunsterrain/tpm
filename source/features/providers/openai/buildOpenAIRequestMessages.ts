@@ -1,12 +1,14 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
 import type { ContentPart, Message, Model } from "../../../shared/types";
 import {
   chatContentTypesByRole,
   chatContentPartFields,
   allowedMessageKeysByRole,
 } from "./OpenAIChatCompletionsAdapter.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { buildChatCompletionsMessages } from "./buildChatCompletionsMessages.ts";
 import { restoreReasoningDetails } from "./restoreReasoningDetails.ts";
 function pickContentPartFields({
@@ -18,19 +20,19 @@ function pickContentPartFields({
 }) {
   const fieldsByTypeEntry = fieldsByType[contentPart?.type];
   if (!fieldsByTypeEntry) return null;
-  const pickedContentPart = Lodash.default.pickBy(
-    Lodash.default.pick(contentPart, fieldsByTypeEntry),
+  const pickedContentPart = lodash.pickBy(
+    lodash.pick(contentPart, fieldsByTypeEntry),
     (fieldValue: any) => fieldValue != null,
   );
   if (contentPart.type === "image_url") {
-    pickedContentPart.image_url = Lodash.default.pickBy(
-      Lodash.default.pick(contentPart.image_url, ["url", "detail"]),
+    pickedContentPart.image_url = lodash.pickBy(
+      lodash.pick(contentPart.image_url, ["url", "detail"]),
       (fieldValue: any) => fieldValue != null,
     );
   }
   if (contentPart.type === "file") {
-    pickedContentPart.file = Lodash.default.pickBy(
-      Lodash.default.pick(contentPart.file, ["file_data", "file_id", "filename"]),
+    pickedContentPart.file = lodash.pickBy(
+      lodash.pick(contentPart.file, ["file_data", "file_id", "filename"]),
       (fieldValue: any) => fieldValue != null,
     );
   }
@@ -78,8 +80,8 @@ function pickSupportedMessageFields(
       ...(allowedMessageKeysByRole[sourceMessage.role] || []),
       ...extraSupportedMessageProperties,
     ];
-    const message = Lodash.default.pickBy(
-      Lodash.default.pick(sourceMessage, allowedMessageKeys),
+    const message = lodash.pickBy(
+      lodash.pick(sourceMessage, allowedMessageKeys),
       (fieldValue: any) => fieldValue != null,
     );
     if ("content" in message) {
@@ -93,13 +95,13 @@ function pickSupportedMessageFields(
       toolCalls = message.tool_calls;
       message.tool_calls = Array.isArray(toolCalls)
         ? toolCalls.map((toolCall) =>
-            Lodash.default.pickBy(
+            lodash.pickBy(
               {
                 id: toolCall.id,
                 type: toolCall.type,
                 function: toolCall.function
-                  ? Lodash.default.pickBy(
-                      Lodash.default.pick(toolCall.function, ["name", "arguments"]),
+                  ? lodash.pickBy(
+                      lodash.pick(toolCall.function, ["name", "arguments"]),
                       (fieldValue: any) => fieldValue != null,
                     )
                   : undefined,
@@ -110,8 +112,8 @@ function pickSupportedMessageFields(
         : toolCalls;
     }
     if (message.function_call) {
-      message.function_call = Lodash.default.pickBy(
-        Lodash.default.pick(message.function_call, ["name", "arguments"]),
+      message.function_call = lodash.pickBy(
+        lodash.pick(message.function_call, ["name", "arguments"]),
         (fieldValue: any) => fieldValue != null,
       );
     }

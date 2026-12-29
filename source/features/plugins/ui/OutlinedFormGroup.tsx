@@ -1,6 +1,10 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function OutlinedFormGroup(props: StackProps) {
-  return <Stack rounded="xl" bordered line="slateGlass" padding="4" space="4" {...props} />;
+export function OutlinedFormGroup(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="rounded-xl border border-slate-200 dark:border-white/10 p-4 space-y-4"
+      {...props}
+    />
+  );
 }

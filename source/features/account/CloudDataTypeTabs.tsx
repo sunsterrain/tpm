@@ -9,10 +9,10 @@ import { RobotChatIcon } from "../../shared/icons/RobotChatIcon.tsx";
 import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.tsx";
 import { StackedDocumentsIcon } from "../../shared/icons/StackedDocumentsIcon.tsx";
 import { ExpandingRowButton } from "./ui/ExpandingRowButton.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+
 import { DarkIconBadge } from "./ui/DarkIconBadge.tsx";
 import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeFormatter.ts";
-import { StorageLimitTag } from "./CloudSyncSettingsElements.tsx";
+
 import { SmallChevronRight } from "./ui/SmallChevronRight.tsx";
 import type { CloudUser, SyncStats } from "../../shared/types";
 
@@ -41,7 +41,7 @@ export function CloudDataTypeTabs({
   return (
     <div>
       <TinyGroupCaption>
-        <Trans id="a8bOgs" /* CLOUD DATA */ />
+        <Trans id="CLOUD DATA" />
       </TinyGroupCaption>
       <DividedColumn>
         {[
@@ -91,27 +91,29 @@ export function CloudDataTypeTabs({
               onClick={() => handleChangeType(item.value)}
               key={item.value}
             >
-              <InlineRow gap="2">
+              <span className="flex items-center gap-2">
                 <DarkIconBadge>
                   <Icon className="w-3.5 h-3.5" />
                 </DarkIconBadge>
                 <span>{i18n._(DATA_TYPE_LABEL_MESSAGES[item.value])}</span>
-              </InlineRow>
-              <InlineRow gap="2" tone="bodyLight" opacity={loading ? "half" : undefined}>
+              </span>
+              <span
+                className={`flex items-center gap-2 text-slate-600 dark:text-slate-300 ${loading ? "opacity-50" : ""}`}
+              >
                 {storageBreakdown ? (
                   <>
                     <span>{LocalizedFileSizeFormatter(limitUsageBytes)}</span>
                     {cloudUser?.orgID ? null : (
-                      <StorageLimitTag>
+                      <span className="text-xs bg-slate-900/10 dark:bg-white/10 rounded-md px-1.5 py-0.5 text-slate-600 dark:text-slate-300">
                         {syncStats.limitUsageBytes > 0
                           ? percentFormat.format(limitUsageBytes / syncStats.limitUsageBytes)
                           : wholePercentFormat.format(0)}
-                      </StorageLimitTag>
+                      </span>
                     )}
                   </>
                 ) : null}
                 <SmallChevronRight />
-              </InlineRow>
+              </span>
             </ExpandingRowButton>
           );
         })}

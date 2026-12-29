@@ -1,19 +1,11 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  RecoveryCodesColumn,
-  QrCodeFrame,
-  QrCodeErrorText,
-  SetupKeySection,
-  ManualKeyRow,
-  MfaSetupKeyCodeText,
-} from "./MfaRecoveryCodesPanelElements.tsx";
+import type { ComponentProps, MouseEvent } from "react";
+
 import { Trans, useLingui } from "@lingui/react";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.tsx";
-import type { MouseEvent } from "react";
 
 interface AuthenticatorSetupStepProps {
   qrCodeURL: string;
@@ -30,39 +22,33 @@ export function AuthenticatorSetupStep({
   setupDetails,
   copySetupSecret,
 }: AuthenticatorSetupStepProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <RecoveryCodesColumn>
+    <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start sm:gap-5">
       <QrCodeFrame>
         {qrCodeURL && !isStarting ? (
-          <Box
-            as="img"
+          <img
             src={qrCodeURL}
-            alt={_({
-              id: "fx_ldP" /* QR code to add TypingMind to your authenticator app */,
-            })}
-            fullWidth
-            fullHeight
+            alt={translate("QR code to add TypingMind to your authenticator app")}
+            className="w-full h-full"
           />
         ) : hasQRCodeFailed ? (
-          <QrCodeErrorText>
-            <Trans id="BO_nbg" /* Couldn't show the QR code. Enter the key instead. */ />
-          </QrCodeErrorText>
+          <p className="px-2 text-center text-xs text-slate-600">
+            <Trans id="Couldn't show the QR code. Enter the key instead." />
+          </p>
         ) : (
           <LoadingSpinner />
         )}
       </QrCodeFrame>
-      <SetupKeySection>
+      <div className="min-w-0 flex-1 space-y-3 text-sm">
         <div>
           <FormLabel as="div">
-            <Trans id="5Onwpd" /* Setup key */ />
+            <Trans id="Setup key" />
           </FormLabel>
-          <Paragraph mt="0.5" look="muted">
-            <Trans
-              id="SaiVRo" /* If you can't scan the QR code, enter this key in your authenticator app. */
-            />
-          </Paragraph>
-          <ManualKeyRow>
+          <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+            <Trans id="If you can't scan the QR code, enter this key in your authenticator app." />
+          </p>
+          <div className="flex items-center mt-1.5 gap-2 rounded-xl bg-slate-100 py-1 ps-3 pe-1 dark:bg-white/10">
             <MfaSetupKeyCodeText data-element-id="mfa-setup-key">
               {setupDetails?.secret
                 ? setupDetails.secret
@@ -77,15 +63,31 @@ export function AuthenticatorSetupStep({
               theme="transparent"
               onClick={copySetupSecret}
               disabled={!setupDetails?.secret}
-              aria-label={_({
-                id: "PeJVpn" /* Copy setup key */,
-              })}
+              aria-label={translate("Copy setup key")}
             >
               <SmallClipboardIcon />
             </ThemedButton>
-          </ManualKeyRow>
+          </div>
         </div>
-      </SetupKeySection>
-    </RecoveryCodesColumn>
+      </div>
+    </div>
+  );
+}
+
+function QrCodeFrame(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="border-slate-200 dark:border-white/10 flex items-center justify-center shrink-0 p-1 rounded-xl border bg-white w-40 h-40"
+      {...props}
+    />
+  );
+}
+
+function MfaSetupKeyCodeText(props: ComponentProps<"code">) {
+  return (
+    <code
+      className="text-slate-900 dark:text-white text-sm min-w-0 flex-1 break-words font-mono min-h-[2.5rem]"
+      {...props}
+    />
   );
 }

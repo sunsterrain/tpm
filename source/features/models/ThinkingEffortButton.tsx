@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { RadialIndicatorIcon } from "../../shared/icons/RadialIndicatorIcon.tsx";
 import { thinkingEffortOptions } from "./thinkingEffortOptions.ts";
@@ -9,50 +10,30 @@ import { Menu, MenuItem } from "@headlessui/react";
 import { ReasoningEffortBadge } from "./ReasoningEffortBadge.tsx";
 import { Fragment } from "react";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { PopTransition } from "../../shared/ui/PopTransition.tsx";
 import { ComposerToggleButton } from "../../shared/ui/buttons/ComposerToggleButton.tsx";
 import { FolderMenuPanel } from "../../shared/ui/menus/FolderMenuPanel.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import { MenuTrigger } from "../../shared/ui/MenuTrigger.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { MenuTriggerProps } from "../../shared/ui/MenuTrigger.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
+import { MenuTrigger, type MenuTriggerProps } from "../../shared/ui/MenuTrigger.tsx";
 
 function ToggleThinkingButton(props: MenuTriggerProps) {
   return (
     <MenuTrigger
       variant="menu"
-      layout="inlineCenter"
-      mutedWhenDisabled
-      box="9"
-      rounded="lg"
-      gap="1.5"
-      position="relative"
-      outlineColor="blue"
       {...props}
+      className={joinClassNames(
+        "inline-flex items-center justify-center dark:disabled:text-neutral-500 disabled:text-neutral-400 h-9 w-9 rounded-lg gap-1.5 relative focus-visible:outline-blue-600",
+        props.className,
+      )}
     />
   );
-}
-
-function ReasoningEffortText(props: TextProps) {
-  return <Text weight="semibold" tone="soft" scale="xs" caps {...props} />;
 }
 
 function ModelSettingsThinkingEffortMenuItem(props: ButtonProps) {
   return (
     <Button
-      menuFocus
-      rounded="md"
-      layout="row"
-      gap="2"
-      fullWidth
-      scale="sm"
-      padding="slim"
-      cursor="default"
-      tone="strong"
-      group
+      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 rounded-md flex items-center gap-2 w-full text-sm px-2 py-2 cursor-default text-slate-900 dark:text-white group"
       {...props}
     />
   );
@@ -87,18 +68,12 @@ export function ThinkingEffortButton({
       }}
       data-element-id="toggle-thinking-button"
       variant="tinted"
-      {...tooltip(
-        i18n._({
-          id: "mQepIa" /* Disable thinking mode */,
-        }),
-      )}
+      {...tooltip(i18n._("Disable thinking mode"))}
       aria-pressed={true}
-      aria-label={i18n._({
-        id: "aXYSXE" /* Toggle thinking mode */,
-      })}
+      aria-label={i18n._("Toggle thinking mode")}
     >
       <ScreenReaderText>
-        <Trans id="mQepIa" /* Disable thinking mode */ />
+        <Trans id="Disable thinking mode" />
       </ScreenReaderText>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
       <ReasoningEffortBadge effort={isKnownEffort ? reasoningEffort : null} />
@@ -107,18 +82,12 @@ export function ThinkingEffortButton({
     <Menu as={Fragment}>
       <ToggleThinkingButton
         data-element-id="toggle-thinking-button"
-        {...tooltip(
-          i18n._({
-            id: "9B5tBr" /* Enable thinking mode */,
-          }),
-        )}
+        {...tooltip(i18n._("Enable thinking mode"))}
         aria-pressed={false}
-        aria-label={i18n._({
-          id: "aXYSXE" /* Toggle thinking mode */,
-        })}
+        aria-label={i18n._("Toggle thinking mode")}
       >
         <ScreenReaderText>
-          <Trans id="9B5tBr" /* Enable thinking mode */ />
+          <Trans id="Enable thinking mode" />
         </ScreenReaderText>
         <LightbulbIcon className="w-5 h-5 flex-shrink-0" />
       </ToggleThinkingButton>
@@ -127,11 +96,11 @@ export function ThinkingEffortButton({
           data-element-id="model-settings-thinking-effort-menu"
           anchor="bottom start"
         >
-          <Stack px="2" py="1.5" mb="1">
-            <ReasoningEffortText>
-              <Trans id="UTt_Ta" /* Reasoning Effort */ />
-            </ReasoningEffortText>
-          </Stack>
+          <div className="px-2 py-1.5 mb-1">
+            <span className="font-semibold text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wide">
+              <Trans id="Reasoning Effort" />
+            </span>
+          </div>
           {availableOptions.map((item) => (
             <MenuItem key={item.value}>
               <ModelSettingsThinkingEffortMenuItem

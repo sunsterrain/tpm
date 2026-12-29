@@ -7,27 +7,27 @@ import {
 import { tryParseJson } from "../../../../shared/utils/data.ts";
 
 export async function memoryCmdHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { callID, params }: { callID: string; params: Record<string, any> },
 ) {
   try {
     const commandResult = runMemoryCommand({
-      store: await this._getMemoryStore(),
+      store: await generator._getMemoryStore(),
       params,
-      scopes: this._memoryScopes,
-      sourceChatID: this._memoryChatID,
-      agentID: this._memoryAgentID,
-      projectID: this._memoryProjectID,
-      allowedScopes: this._memoryAllowedScopes,
+      scopes: generator._memoryScopes,
+      sourceChatID: generator._memoryChatID,
+      agentID: generator._memoryAgentID,
+      projectID: generator._memoryProjectID,
+      allowedScopes: generator._memoryAllowedScopes,
     });
     if (commandResult.store) {
-      this._memoryStore = commandResult.store;
-      this._sendEvent("memoryUpdated", {
+      generator._memoryStore = commandResult.store;
+      generator._sendEvent("memoryUpdated", {
         action: commandResult.action,
         memory: commandResult.memory,
       });
     }
-    return this._toolMessage({
+    return generator._toolMessage({
       name: MEMORY_COMMAND_FUNCTION_ID,
       callID,
       content: commandResult.content,
@@ -39,7 +39,7 @@ export async function memoryCmdHandler(
     });
   } catch (error: any) {
     console.error("memory command error", error);
-    return this._toolErrorMessage({
+    return generator._toolErrorMessage({
       name: MEMORY_COMMAND_FUNCTION_ID,
       callID,
       message: error.message || "Unable to run memory command.",

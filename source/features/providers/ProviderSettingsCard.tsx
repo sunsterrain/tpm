@@ -1,4 +1,7 @@
-import { ProviderSettingsFrame } from "./ProviderSettingsCardElements.tsx";
+import { type ComponentProps, type MouseEvent, type SubmitEvent, useState } from "react";
+
+import { Button } from "../../shared/ui/Button.tsx";
+
 import { ProviderCardLayout } from "./ProviderCardLayout.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -9,24 +12,12 @@ import { SecretEditButton } from "./SecretEditButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
 import { ProviderSettingsActionsMenu } from "./ProviderSettingsActionsMenu.tsx";
 import { ProviderSettingsSecretEditButton } from "./ProviderSettingsSecretEditButton.tsx";
 
 import { ProviderSettingsFieldToggle } from "./ProviderSettingsFieldToggle.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
 
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-
-import {
-  ProviderOptionalSettings,
-  ProviderSettingsCardAdvancedButton,
-} from "./ProviderSettingsCardElements.tsx";
 import type { Provider, ProviderSettingDefinition } from "../../shared/types";
-import type { MouseEvent, SubmitEvent } from "react";
 
 interface ProviderSettingsCardProps {
   provider: Provider;
@@ -92,14 +83,14 @@ export function ProviderSettingsCard({
     ) : null;
   const statusOrMenu =
     loading && !editing ? (
-      <CenteredRow box="9">
+      <div className="flex items-center justify-center h-9 w-9">
         <LoadingSpinner width={20} height={20} />
-      </CenteredRow>
+      </div>
     ) : (
       actionsMenu
     );
   const requiredFields = (
-    <Stack minZero grow space="2">
+    <div className="min-w-0 flex-1 space-y-2">
       {requiredSettings.map((requiredSetting, index) => (
         <ProviderSettingsSecretEditButton
           provider={provider}
@@ -113,23 +104,21 @@ export function ProviderSettingsCard({
           key={requiredSetting.name}
         />
       ))}
-    </Stack>
+    </div>
   );
   const editActions =
     canClearSavedSetting || actionsMenu ? (
-      <Row noShrink gap="1">
+      <div className="flex items-center shrink-0 gap-1">
         {canClearSavedSetting ? (
           <SecretEditButton
             data-element-id="provider-settings-card-edit-button"
             disabled={loading}
             onClick={() => onSettingFieldChange?.(matchingRequiredSetting.name, "")}
-            label={translate({
-              id: "ePK91l" /* Edit */,
-            })}
+            label={translate("Edit")}
           />
         ) : null}
-        {statusOrMenu ? <Box from="medium">{statusOrMenu}</Box> : null}
-      </Row>
+        {statusOrMenu ? <div className="hidden md:flex">{statusOrMenu}</div> : null}
+      </div>
     ) : null;
   return (
     <ProviderSettingsFrame
@@ -148,13 +137,13 @@ export function ProviderSettingsCard({
         editActions={editActions}
       />
       {optionalSettings.length > 0 ? (
-        <Box psMd={variant === "popup" ? undefined : "198px"}>
-          <ProviderSettingsCardAdvancedButton
+        <div className={variant === "popup" ? "" : "md:ps-[198px]"}>
+          <Button
+            className={`font-semibold flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 disabled:opacity-50 ${!loading ? "hover:underline" : ""}`}
             data-element-id="provider-settings-card-advanced-button"
             type="button"
             disabled={loading}
             onClick={() => setIsAdvancedOpen((previousFlag) => !previousFlag)}
-            underlineOnHover={!loading}
           >
             {isAdvancedOpen ? (
               <ChevronDownIcon width={12} height={12} />
@@ -162,13 +151,13 @@ export function ProviderSettingsCard({
               <ChevronRightIcon width={12} height={12} />
             )}
             {isAdvancedOpen ? (
-              <Trans id="NNnsM0" /* Hide advanced options */ />
+              <Trans id="Hide advanced options" />
             ) : (
-              <Trans id="WwlM8F" /* Show advanced options */ />
+              <Trans id="Show advanced options" />
             )}
-          </ProviderSettingsCardAdvancedButton>
+          </Button>
           {isAdvancedOpen ? (
-            <ProviderOptionalSettings>
+            <div className="border-slate-200 dark:border-white/10 space-y-4 pt-3 ps-4 ms-1.5 border-s">
               {optionalSettings.map((optionalSetting) => (
                 <ProviderSettingsFieldToggle
                   provider={provider}
@@ -180,17 +169,13 @@ export function ProviderSettingsCard({
                   key={optionalSetting.name}
                 />
               ))}
-            </ProviderOptionalSettings>
+            </div>
           ) : null}
-        </Box>
+        </div>
       ) : null}
       {editing ? (
-        <Row
-          gap="2"
-          mt="2"
-          direction={variant === "popup" ? "row-reverse" : undefined}
-          psMd={variant === "popup" ? undefined : "198px"}
-          align="none"
+        <div
+          className={`flex gap-2 mt-2 ${variant === "popup" ? "flex-row-reverse" : ""} ${variant === "popup" ? "" : "md:ps-[198px]"}`}
         >
           <>
             <ThemedButton
@@ -198,39 +183,51 @@ export function ProviderSettingsCard({
               type="submit"
               theme="slate"
               disabled={loading}
-              grow="equal"
-              className="md:flex-none"
+              className="flex-1 md:flex-none"
             >
               {loading ? (
                 <LoadingSpinner width={16} height={16} />
               ) : (
                 <CheckIcon width={16} height={16} />
               )}
-              {shouldTest ? (
-                <Trans id="S7g7Xb" /* Test & Save */ />
-              ) : (
-                <Trans id="tfDRzk" /* Save */ />
-              )}
+              {shouldTest ? <Trans id={"Test & Save"} /> : <Trans id="Save" />}
             </ThemedButton>
             <ThemedButton
               data-element-id="provider-settings-card-cancel-button"
               type="button"
               theme="transparent"
               disabled={loading}
-              grow="equal"
-              className="md:flex-none"
+              className="flex-1 md:flex-none"
               onClick={onCancel}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ThemedButton>
           </>
-        </Row>
+        </div>
       ) : null}
       {error ? (
-        <Paragraph tone="danger" scale="sm" mt="1" psMd={variant === "popup" ? undefined : "198px"}>
+        <p
+          className={`text-red-600 dark:text-red-400 text-sm mt-1 ${variant === "popup" ? "" : "md:ps-[198px]"}`}
+        >
           {error}
-        </Paragraph>
+        </p>
       ) : null}
     </ProviderSettingsFrame>
+  );
+}
+
+function ProviderSettingsFrame({
+  plain,
+  ...props
+}: Omit<ComponentProps<"form">, "plain"> & { plain: boolean }) {
+  return (
+    <form
+      className={`flex flex-col gap-2 ${
+        plain
+          ? ""
+          : "rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-transparent"
+      }`}
+      {...props}
+    />
   );
 }

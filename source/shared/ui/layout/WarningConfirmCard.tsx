@@ -1,15 +1,9 @@
-import { Box } from "../Box.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function WarningConfirmCard(props: StackProps) {
+export function WarningConfirmCard({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Box
-      line="yellow"
-      padding="4"
-      rounded="xl"
-      bordered
-      fill="warning"
-      className="dark:bg-yellow-900/30"
+    <div
+      className={`border-yellow-400 dark:border-yellow-400/60 p-4 rounded-xl border bg-yellow-50 dark:bg-yellow-900/30 ${className ?? ""}`}
       {...props}
     />
   );

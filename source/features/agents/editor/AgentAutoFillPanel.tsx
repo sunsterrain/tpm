@@ -1,8 +1,7 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import type { Model } from "../../../shared/types";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 import { SpinnerIcon, MagicWandDuotoneIcon } from "../../../shared/icons/libraryIcons.ts";
 import { Trans } from "@lingui/react";
 import { Listbox } from "@headlessui/react";
@@ -12,14 +11,11 @@ function AgentsEditorAutoFillButton(props: ButtonProps) {
   return (
     <Button
       variant="primaryFlat"
-      weight="medium"
-      layout="row"
-      gap="1"
-      scale="xs"
-      padding="mini"
-      wrap="nowrap"
-      position="relative"
       {...props}
+      className={joinClassNames(
+        "font-medium flex items-center gap-1 text-xs px-2 py-1 whitespace-nowrap relative",
+        props.className,
+      )}
     />
   );
 }
@@ -49,14 +45,10 @@ export function AgentAutoFillPanel({
   availableModels,
 }: AgentAutoFillPanelProps) {
   return (
-    <Box
-      as="fieldset"
+    <fieldset
       data-element-id="agents-editor-auto-fill-panel"
       data-element-key={fieldName}
-      layout="inline"
-      align="center"
-      rounded="lg"
-      fadedWhenDisabled
+      className="inline-flex items-center rounded-lg disabled:opacity-50"
       disabled={!agentTitle.trim() || isGeneratingFields}
     >
       <AgentsEditorAutoFillButton
@@ -69,16 +61,10 @@ export function AgentAutoFillPanel({
         }
         data-element-id="agents-editor-auto-fill-button"
         onClick={() => getAgentFields(fieldName)}
-        fitHeight
-        roundedStart="md"
-        focusLayer="10"
-        focusVisibleRing="2"
-        joined={allowSelectModelAutoFill ? "start" : undefined}
-        roundedEnd={allowSelectModelAutoFill ? undefined : "md"}
-        className="focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900"
+        className={`h-fit rounded-s-md focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900 ${allowSelectModelAutoFill ? "rounded-e-none" : ""} ${allowSelectModelAutoFill ? "" : "rounded-e-md"}`}
       >
-        <Trans id="xBo-m8" /* Auto fill */ />
-        {canFillWithAI ? null : <Text ms="1">🔒</Text>}
+        <Trans id="Auto fill" />
+        {canFillWithAI ? null : <span className="ms-1">🔒</span>}
       </AgentsEditorAutoFillButton>
       {allowSelectModelAutoFill ? (
         <Listbox value={getModelToAutoFillCharacter} onChange={setModelToAutoFillCharacter}>
@@ -88,6 +74,6 @@ export function AgentAutoFillPanel({
           />
         </Listbox>
       ) : null}
-    </Box>
+    </fieldset>
   );
 }

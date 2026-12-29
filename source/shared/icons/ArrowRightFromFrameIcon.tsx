@@ -1,9 +1,8 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 import { StrokePath } from "../ui/StrokePath.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
 type ArrowRightFromFrameIconProps = Omit<
-  SvgIconProps,
+  ComponentProps<"svg">,
   "fill" | "secondaryfill" | "width" | "height"
 > & {
   fill?: string;
@@ -21,7 +20,13 @@ export const ArrowRightFromFrameIcon = function ({
 }: ArrowRightFromFrameIconProps) {
   secondaryfill = secondaryfill || fill;
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill={fill}>
         <StrokePath
           d="M9.5,9l-2.172-3.752c-.358-.618-1.017-.998-1.731-.998H2.75"
@@ -51,6 +56,6 @@ export const ArrowRightFromFrameIcon = function ({
           strokeWidth="1.5"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

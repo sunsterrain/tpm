@@ -1,10 +1,9 @@
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import type { SvgIconProps } from "../../shared/ui/SvgIcon.tsx";
+
 import type { ComponentProps } from "react";
 
-type HalfStarIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type HalfStarIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -17,7 +16,14 @@ function HalfStarIcon({
   ...rest
 }: HalfStarIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <path
           opacity="0.4"
@@ -25,7 +31,7 @@ function HalfStarIcon({
         />
         <path d="M9.00001 1.03419C8.72711 1.03419 8.45409 1.1621 8.32709 1.418L6.2617 5.6035L1.6426 6.2749C1.3594 6.3159 1.125 6.5137 1.0371 6.7852C0.948201 7.0567 1.0225 7.355 1.2266 7.5542L4.5694 10.8125L3.77941 15.4131C3.73151 15.6943 3.84681 15.979 4.07731 16.147C4.30781 16.314 4.61442 16.3365 4.86732 16.2041L9.0001 14.0322L9.00001 1.03419Z" />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }
 
@@ -42,13 +48,13 @@ export const StarRating = ({ rating, size = "h-4 w-4", ...rest }: StarRatingProp
       stars.push(
         <span {...rest} key={index}>
           {index < rating && rating < index + 1 ? (
-            <HalfStarIcon noShrink className={size} aria-hidden="true" />
+            <HalfStarIcon className={joinClassNames("shrink-0", size)} aria-hidden="true" />
           ) : (
-            <StarFilledIcon noShrink className={size} aria-hidden="true" />
+            <StarFilledIcon className={joinClassNames("shrink-0", size)} aria-hidden="true" />
           )}
         </span>,
       );
     }
   }
-  return <Row gapX="0.5">{stars}</Row>;
+  return <div className="flex items-center gap-x-0.5">{stars}</div>;
 };

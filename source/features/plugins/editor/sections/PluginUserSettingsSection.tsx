@@ -1,12 +1,13 @@
+import { TextLinkButton } from "../../../../shared/ui/TextLinkButton.tsx";
 import type { Translate } from "../../../../shared/types";
 import { PluginsEditorSectionItem } from "../PluginsEditorSectionItem.tsx";
 import { SettingsSectionSummary } from "../../ui/SettingsSectionSummary.tsx";
 import { Trans } from "@lingui/react";
 import { tryParseJson } from "../../../../shared/utils/data.ts";
 import { IndentedFormSection } from "../../ui/IndentedFormSection.tsx";
-import { MutedText } from "../../../../shared/ui/MutedText.tsx";
+
 import { InlineLink } from "../../../../shared/ui/InlineLink.tsx";
-import { PluginsEditorFillExampleSettingsTextLink } from "../PluginsEditorModeTabElements.tsx";
+
 import { EXAMPLE_USER_SETTINGS, validateUserSettings } from "../../pluginDefinitions.ts";
 import { StyledTextarea } from "../../../../shared/ui/StyledTextarea.tsx";
 import { ParserOverridingErrorMessageView } from "../../ParserOverridingErrorMessageView.tsx";
@@ -14,7 +15,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 interface PluginUserSettingsSectionProps {
   userSettingsJSON: string | null;
-  _: Translate;
+  translate: Translate;
   links: any;
   setUserSettingsJSON: Dispatch<SetStateAction<string | null>>;
   loading: boolean;
@@ -24,7 +25,7 @@ interface PluginUserSettingsSectionProps {
 /** Settings each user fills in, written as JSON. */
 export function PluginUserSettingsSection({
   userSettingsJSON,
-  _,
+  translate,
   links,
   setUserSettingsJSON,
   loading,
@@ -32,25 +33,23 @@ export function PluginUserSettingsSection({
 }: PluginUserSettingsSectionProps) {
   return (
     <PluginsEditorSectionItem data-element-key="user-settings">
-      <SettingsSectionSummary title={<Trans id="lcDO4m" /* User settings */ />}>
+      <SettingsSectionSummary title={<Trans id="User settings" />}>
         {tryParseJson(userSettingsJSON)?.length ? (
           <Trans
-            id="OgxyfT"
-            /* {0} settings */ values={{
+            id="{0, plural, one {# setting} other {# settings}}"
+            values={{
               0: tryParseJson(userSettingsJSON).length,
             }}
           />
         ) : (
-          _({
-            id: "EdQY6l" /* None */,
-          })
+          translate("None")
         )}
       </SettingsSectionSummary>
       <IndentedFormSection>
-        <MutedText>
+        <div className="text-sm text-slate-600 dark:text-slate-400">
           <Trans
-            id="ikLQLQ"
-            /* User-specific settings that will be passed to the plugin when it is called. Must be a vali... */ components={{
+            id="User-specific settings that will be passed to the plugin when it is called. Must be a valid JSON. <0>See Example JSON and instruction here.</0>"
+            components={{
               0: (
                 <InlineLink
                   data-element-id="plugins-editor-user-settings-docs-link"
@@ -61,18 +60,17 @@ export function PluginUserSettingsSection({
               ),
             }}
           />
-        </MutedText>
+        </div>
         <div>
-          <PluginsEditorFillExampleSettingsTextLink
+          <TextLinkButton
+            className="ms-auto flex items-end mb-2"
             data-element-id="plugins-editor-fill-example-settings-button"
             type="button"
             onClick={() => {
               if (
                 !userSettingsJSON?.trim() ||
                 window.confirm(
-                  _({
-                    id: "QhTPx2" /* This will replace your existing user settings. Are you sure? */,
-                  }),
+                  translate("This will replace your existing user settings. Are you sure?"),
                 )
               ) {
                 setUserSettingsJSON(JSON.stringify(EXAMPLE_USER_SETTINGS, null, 2));
@@ -80,15 +78,13 @@ export function PluginUserSettingsSection({
             }}
             disabled={loading || readOnly}
           >
-            <Trans id="GSpCHF" /* Fill example user settings */ />
-          </PluginsEditorFillExampleSettingsTextLink>
+            <Trans id="Fill example user settings" />
+          </TextLinkButton>
           <StyledTextarea
             data-element-id="plugins-editor-user-settings-textarea"
             id="plugin-user-settings"
             disabled={loading || readOnly}
-            placeholder={_({
-              id: "Yj2_Tk" /* Add your JSON here... */,
-            })}
+            placeholder={translate("Add your JSON here...")}
             autoComplete="off"
             rows={5}
             value={userSettingsJSON!}

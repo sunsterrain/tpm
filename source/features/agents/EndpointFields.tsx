@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { EndpointCacheAndHeaderOptions } from "./EndpointCacheAndHeaderOptions.tsx";
 import { EndpointCachePolicyField } from "./EndpointCachePolicyField.tsx";
 
-import { Stack } from "../../shared/ui/Stack.tsx";
 import { ResponsiveFormRow } from "../../shared/ui/layout/ResponsiveFormRow.tsx";
 import { MethodFieldColumn } from "../../shared/ui/layout/MethodFieldColumn.tsx";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
@@ -15,8 +14,7 @@ import { StyledTextarea } from "../../shared/ui/StyledTextarea.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import type { DynamicContextEndpoint } from "../../shared/types";
 
 interface EndpointFieldsProps {
@@ -38,13 +36,13 @@ export function EndpointFields({
   testEndpoint,
   errorMessage,
 }: EndpointFieldsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       <ResponsiveFormRow>
         <MethodFieldColumn>
           <FormLabel as="div">
-            <Trans id="bHXYoC" /* HTTP Method */ />
+            <Trans id="HTTP Method" />
           </FormLabel>
           <PrefixedSelect
             data-element-id="dynamic-context-endpoint-method-select"
@@ -56,9 +54,9 @@ export function EndpointFields({
             options={endpointMethodOptions}
           />
         </MethodFieldColumn>
-        <Stack fullWidth minZero space="2">
+        <div className="w-full min-w-0 space-y-2">
           <FormLabel as="div">
-            <Trans id="T3juzf" /* Endpoint URL */ />
+            <Trans id="Endpoint URL" />
           </FormLabel>
           <StyledTextInput
             data-element-id="dynamic-context-endpoint-url-input"
@@ -69,7 +67,7 @@ export function EndpointFields({
             }}
             disabled={showLoadingSpinner || disabled}
           />
-        </Stack>
+        </div>
       </ResponsiveFormRow>
       <EndpointCacheAndHeaderOptions
         endpoint={endpoint}
@@ -92,7 +90,7 @@ export function EndpointFields({
             showLoadingSpinner ? (
               <LoadingSpinner className="w-4 h-4" />
             ) : (
-              <ArrowRightIcon size="4" />
+              <ArrowRightIcon className="w-4 h-4" />
             )
           }
           data-element-id="dynamic-context-endpoint-test-button"
@@ -100,36 +98,34 @@ export function EndpointFields({
             testEndpoint();
           }}
           type="submit"
-          text="sm"
+          className="!text-sm"
           disabled={showLoadingSpinner || disabled}
         >
-          <Trans id="NFYITQ" /* Test Endpoint */ />
+          <Trans id="Test Endpoint" />
         </ThemedButton>
       </div>
       {errorMessage ? (
-        <Stack space="2">
+        <div className="space-y-2">
           {errorMessage.error ? (
-            <Text as="div" scale="sm" tone="danger" weight="semibold">
-              <Trans id="sCG3Yu" /* Endpoint Test Failed: */ />
-            </Text>
+            <div className="text-sm text-red-600 dark:text-red-400 font-semibold">
+              <Trans id="Endpoint Test Failed:" />
+            </div>
           ) : (
             <>
-              <Text as="div" scale="sm" tone="positive" weight="semibold">
-                <Trans id="Wagt7O" /* Endpoint Test Success: */ />
+              <div className="text-sm text-green-600 dark:text-green-400 font-semibold">
+                <Trans id="Endpoint Test Success:" />
                 {" ("}
                 <Trans
-                  id="IPXOXm"
-                  /* {0} characters */ values={{
+                  id="{0, plural, one {# character} other {# characters}}"
+                  values={{
                     0: errorMessage.text?.length || 0,
                   }}
                 />
                 )
-              </Text>
-              <MutedText>
-                <Trans
-                  id="mIHRS_" /* Note: The content of the API response will be injected to the system prompt, keep your API... */
-                />
-              </MutedText>
+              </div>
+              <div className="text-sm text-slate-600 dark:text-slate-400">
+                <Trans id="Note: The content of the API response will be injected to the system prompt, keep your API response short to avoid exceeding the context limit. The best response format is Markdown or Formatted JSON. API responses that are longer than 15% of the model context length will be truncated automatically." />
+              </div>
             </>
           )}
           {errorMessage.error ? (
@@ -147,8 +143,8 @@ export function EndpointFields({
               readOnly={true}
             />
           )}
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

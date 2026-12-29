@@ -1,5 +1,4 @@
 import type { Message, SummarySelection } from "../../../shared/types";
-import { cloneValue } from "../../../shared/utils/data.ts";
 
 /** Marks the last usable block, so the provider caches everything before it. */
 export function addPromptCacheControl({
@@ -9,7 +8,7 @@ export function addPromptCacheControl({
   messages: Message[];
   mode?: string;
 }): Message[] {
-  const preparedMessages = cloneValue(messages);
+  const preparedMessages = structuredClone(messages);
   const cacheControl: { type: "ephemeral"; ttl?: string } = {
     type: "ephemeral",
     ttl: mode,

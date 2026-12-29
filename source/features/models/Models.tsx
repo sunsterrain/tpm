@@ -69,24 +69,18 @@ function Models({}: {}) {
     const items = [
       {
         id: "model-list",
-        label: i18n._({
-          id: "__nm2_" /* Models */,
-        }),
+        label: i18n._("Models"),
       },
     ];
     if (!managed) {
       items.push({
         id: "api-keys",
-        label: i18n._({
-          id: "5h8ooz" /* API keys */,
-        }),
+        label: i18n._("API keys"),
       });
     }
     items.push({
       id: "global-settings",
-      label: i18n._({
-        id: "qENI8q" /* Global settings */,
-      }),
+      label: i18n._("Global settings"),
     });
     return items;
   }, [managed]);
@@ -183,23 +177,12 @@ function Models({}: {}) {
     try {
       await testProviderConnection({
         providerInfoWithSettings: providerEndpoints,
-        testModel: ({ modelID }) =>
-          generator.getFirstResponseMessage({
-            model: modelID,
-            historyMessages: [
-              {
-                role: "user",
-                content: "Hello",
-              },
-            ],
-          }),
+        generator,
       });
     } catch (error: any) {
       throw Error(
         error?.message ||
-          i18n._({
-            id: "7zzUYe" /* Could not connect to the API. Please check your settings and try again. */,
-          }),
+          i18n._("Could not connect to the API. Please check your settings and try again."),
       );
     }
   };

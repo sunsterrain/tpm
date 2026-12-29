@@ -1,39 +1,13 @@
+import type { ComponentProps } from "react";
 import type { Model } from "../../../shared/types";
 import { ChevronDownSmallIcon } from "../../../shared/icons/libraryIcons.ts";
 import { ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { CheckIcon } from "@heroicons/react/20/solid";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
 
-function ModelOptionTitle(props: TextProps) {
-  return (
-    <Text
-      block
-      truncate
-      weight="normal"
-      className="group-data-[selected]:font-semibold"
-      {...props}
-    />
-  );
-}
-
-function ModelOptionCheck(props: TextProps) {
-  return (
-    <Text
-      layout="row"
-      tone="accentLight"
-      position="absolute"
-      edges="row"
-      ps="1.5"
-      insetTo="start"
-      {...props}
-    />
-  );
-}
-
-type AgentsEditorAutoFillModelButtonProps = Omit<StackProps, "availableModels" | "modelID"> & {
+type AgentsEditorAutoFillModelButtonProps = Omit<
+  ComponentProps<"div">,
+  "availableModels" | "modelID"
+> & {
   availableModels: Model[];
   modelID: string;
 };
@@ -45,7 +19,7 @@ export function AgentsEditorAutoFillModelButton({
   ...listboxProps
 }: AgentsEditorAutoFillModelButtonProps) {
   return (
-    <Box position="relative" fitHeight {...listboxProps}>
+    <div className="relative h-fit" {...listboxProps}>
       <ListboxButton
         data-element-id="agents-editor-auto-fill-model-button"
         className="h-fit relative flex gap-1 items-center rounded-e-md border-s border-blue-800 bg-blue-600 px-2 py-1 text-xs font-medium text-white hover:bg-blue-700 focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900"
@@ -65,15 +39,17 @@ export function AgentsEditorAutoFillModelButton({
             className="text-sm group relative cursor-default select-none py-1.5 ps-6 pe-4 text-gray-900 dark:text-white dark:data-[focus]:bg-gray-700 data-[focus]:bg-gray-100 rounded-md transition-all"
             key={model.id}
           >
-            <ModelOptionTitle>{model.title}</ModelOptionTitle>
+            <span className="block truncate font-normal group-data-[selected]:font-semibold">
+              {model.title}
+            </span>
             {model.id === modelID ? (
-              <ModelOptionCheck>
+              <span className="flex items-center text-blue-500 absolute inset-y-0 ps-1.5 start-0">
                 <CheckIcon aria-hidden="true" className="h-4 w-4" />
-              </ModelOptionCheck>
+              </span>
             ) : null}
           </ListboxOption>
         ))}
       </ListboxOptions>
-    </Box>
+    </div>
   );
 }

@@ -1,18 +1,9 @@
-import { Stack } from "./Stack.tsx";
-import { Preformatted } from "./Preformatted.tsx";
-import type { TextProps } from "./Text.tsx";
+import type { ComponentProps } from "react";
 
-export function RawContentText(props: TextProps) {
+function RawContentText(props: ComponentProps<"pre">) {
   return (
-    <Preformatted
-      fill="grayZinc"
-      line="zinc"
-      scale="sm"
-      rounded="base"
-      mb="2"
-      padding="4"
-      border
-      scroll="auto"
+    <pre
+      className="bg-gray-100 dark:bg-zinc-800 border-gray-200 dark:border-zinc-700 text-sm rounded mb-2 p-4 border overflow-auto"
       {...props}
     />
   );
@@ -25,8 +16,8 @@ interface RawContentPreviewProps {
 
 export function RawContentPreview({ rawContent, style }: RawContentPreviewProps) {
   return (
-    <Stack pb="6">
+    <div className="pb-6">
       <RawContentText style={style}>{rawContent}</RawContentText>
-    </Stack>
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import { getPluginFunctions } from "../../../../services/storage/ChatStorage.ts"
 import { PluginMCPConnectionError, AuthenticationRequiredError } from "../ModelResponse.ts";
 
 export async function extractFunctionsFromPlugin(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { plugin, contextVariables }: { plugin: Plugin; contextVariables?: Record<string, any> },
 ) {
   return (
@@ -25,16 +25,16 @@ export async function extractFunctionsFromPlugin(
         }
         if (pluginFunction.implementationType === "mcp_http") {
           let items;
-          if (!this.getMCPClientWithLock)
+          if (!generator.getMCPClientWithLock)
             throw new PluginMCPConnectionError(
               "Remote MCP connection is not supported for this session",
             );
           try {
-            items = await this.cacheController!({
+            items = await generator.cacheController!({
               cacheKey: `plugin-tool-list-${plugin.id}-${contextVariables?.chatID}`,
               cacheGroup: "plugin-tool-list",
               fn: () =>
-                this.getMCPClientWithLock!(
+                generator.getMCPClientWithLock!(
                   plugin.id,
                   async (client: any) => await client.getTools(),
                 ),
@@ -66,14 +66,14 @@ export async function extractFunctionsFromPlugin(
         }
         if (pluginFunction.implementationType === "mcp") {
           let items;
-          const connectorClient = await this._getPluginMCPConnectorClient(plugin);
-          const oauthToken = await this._getPluginOAuthToken(plugin);
+          const connectorClient = await generator._getPluginMCPConnectorClient(plugin);
+          const oauthToken = await generator._getPluginOAuthToken(plugin);
           try {
             items = await connectorClient.getTools({
               serverID:
                 pluginFunction.mcpDetails?.staticServerID ||
                 `${plugin.uuid}_${pluginFunction.mcpDetails?.id}`,
-              serverConfig: await this._getPluginFunctionMCPServerConfigWithVariables({
+              serverConfig: await generator._getPluginFunctionMCPServerConfigWithVariables({
                 plugin,
                 pluginFunction,
                 contextVariables: contextVariables!,

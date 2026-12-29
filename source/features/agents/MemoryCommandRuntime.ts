@@ -1,5 +1,4 @@
-import type { Memory } from "../../shared/types";
-import type { Agent, ContentPart } from "../../shared/types";
+import type { Memory, Agent, ContentPart, MemorySettings } from "../../shared/types";
 import { saveMemoryPage } from "./saveMemoryPage.ts";
 import { searchMemories } from "./searchMemories.ts";
 import {
@@ -8,7 +7,6 @@ import {
   getMemoryTitleAndDescription,
   filterMemoriesByScopes,
 } from "./memoryCommandRuntimeHelpers.ts";
-import type { MemorySettings } from "../../shared/types";
 
 const MAX_MEMORY_OUTPUT_LENGTH = 4000;
 export const MEMORY_COMMAND_FUNCTION_ID = "fn_memory_cmd";
@@ -30,10 +28,7 @@ export const DEFAULT_MEMORY_SETTINGS = {
 };
 
 export const EMPTY_MEMORIES: any[] = [];
-const MEMORY_DESCRIPTION_MAX_CHARS = 300;
-const MEMORY_READ_MAX_LINES = 1000;
-const MEMORY_PAGE_MAX_CHARS = 100_000;
-const MEMORY_TITLE_MAX_CHARS = 100;
+
 export const loadMemoriesForScopes = async ({
   getMemoriesByEntity,
   scopes,

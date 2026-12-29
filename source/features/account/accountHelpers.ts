@@ -1,10 +1,9 @@
-import type { I18n } from "@lingui/core";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import { resolveLocaleAlias } from "../../i18n/Localization.ts";
 import {
   CLOUD_STORAGE_1GB_PRODUCT_IDS,
   CLOUD_STORAGE_5GB_PRODUCT_IDS,
 } from "../../shared/constants/ApplicationConstants.ts";
-import { i18n as CoreI18n } from "@lingui/core";
 import { getTrackingApiOrigin } from "../../services/browser/RuntimeEnvironment.ts";
 import { v4 as uuidv4 } from "uuid";
 import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.ts";
@@ -12,79 +11,79 @@ import { roundToBillions, REFERRAL_BONUS_CAP_TOKENS } from "./UsageLimitUtilitie
 
 const DATE_PERIODS: Record<string, any> = {
   day: {
-    id: "jhzPKy" /* / {count} days */,
+    id: "{count, plural, one {/ day} other {/ # days}}",
   },
   week: {
-    id: "Ve0d9u" /* / {count} weeks */,
+    id: "{count, plural, one {/ week} other {/ # weeks}}",
   },
   month: {
-    id: "vmg-Vl" /* / {count} months */,
+    id: "{count, plural, one {/ month} other {/ # months}}",
   },
   year: {
-    id: "9gtzQe" /* / {count} years */,
+    id: "{count, plural, one {/ year} other {/ # years}}",
   },
 };
 
 export const billingIntervalLabels: Record<string, any> = {
   day: {
-    id: "JkyZo0" /* every {count} days */,
+    id: "{count, plural, one {every day} other {every # days}}",
   },
   week: {
-    id: "TRkqBr" /* every {count} weeks */,
+    id: "{count, plural, one {every week} other {every # weeks}}",
   },
   month: {
-    id: "dx9mue" /* every {count} months */,
+    id: "{count, plural, one {every month} other {every # months}}",
   },
   year: {
-    id: "3UgkCz" /* every {count} years */,
+    id: "{count, plural, one {every year} other {every # years}}",
   },
 };
 
 const statusLabels: Record<string, any> = {
   active: {
-    id: "F6pfE9" /* Active */,
+    id: "Active",
   },
   trialing: {
-    id: "nDGpcY" /* Trialing */,
+    id: "Trialing",
   },
   past_due: {
-    id: "BFjW8X" /* Past due */,
+    id: "Past due",
   },
   canceled: {
-    id: "GGWsTU" /* Canceled */,
+    id: "Canceled",
   },
   cancelled: {
-    id: "GGWsTU" /* Canceled */,
+    id: "Canceled",
   },
   unpaid: {
-    id: "7yiFvZ" /* Unpaid */,
+    id: "Unpaid",
   },
   incomplete: {
-    id: "mtGDyy" /* Incomplete */,
+    id: "Incomplete",
   },
   incomplete_expired: {
-    id: "M1RnFv" /* Expired */,
+    id: "Expired",
   },
   paused: {
-    id: "URAE3q" /* Paused */,
+    id: "Paused",
   },
 };
 
 export const planIntervalLabels: Record<string, any> = {
   month: {
-    id: "4yIVFc" /* {storageGB} GB Monthly */,
+    id: "{storageGB} GB Monthly",
   },
   year: {
-    id: "gak-iS" /* {storageGB} GB Yearly */,
+    id: "{storageGB} GB Yearly",
   },
 };
 
 export const planIntervalPerLabels: Record<string, any> = {
   month: {
-    id: "cWiydO" /* {price}/month */,
+    id: "{price}/month",
   },
   year: {
-    id: "6qfyUG" /* {price}/year */,
+    id: "{price}/year",
   },
 };
 
@@ -137,11 +136,11 @@ export function resolveI18nLocale(i18n: I18n) {
 
 export const defaultCloudFilesSection = "chat";
 export const cloudPlanIsBilledThroughStripeMessage = {
-  id: "WR9573" /* Your Cloud plan is billed through Stripe. Cancel it in Settings > Cloud Sync & Backup firs... */,
+  id: "Your Cloud plan is billed through Stripe. Cancel it in Settings > Cloud Sync & Backup first.",
 };
 
 export const stripeCloudPlanEndsAtEndMessage = {
-  id: "b5sUkO" /* Your Stripe Cloud plan ends at the end of its billing period. You can buy storage here aft... */,
+  id: "Your Stripe Cloud plan ends at the end of its billing period. You can buy storage here after that.",
 };
 
 export function formatPaddleAmount(total: any, currencyCode: string) {
@@ -156,18 +155,12 @@ export function formatStripeAmount(subscriptionItemAmount: number, subscriptionI
 
 export function getCloudStoragePlanName(subscriptionItemProduct: string) {
   if (CLOUD_STORAGE_1GB_PRODUCT_IDS.includes(subscriptionItemProduct)) {
-    return CoreI18n._({
-      id: "8Y3p3U" /* Add-on: TypingMind Cloud (1 GB) */,
-    });
+    return CoreI18n._("Add-on: TypingMind Cloud (1 GB)");
   }
   if (CLOUD_STORAGE_5GB_PRODUCT_IDS.includes(subscriptionItemProduct)) {
-    return CoreI18n._({
-      id: "cZ63sX" /* Add-on: TypingMind Cloud (5 GB) */,
-    });
+    return CoreI18n._("Add-on: TypingMind Cloud (5 GB)");
   }
-  return CoreI18n._({
-    id: "Ef7StM" /* Unknown */,
-  });
+  return CoreI18n._("Unknown");
 }
 
 export function getSubscriptionItemProduct(dataEntry: any) {
@@ -186,74 +179,74 @@ export const syncOptionSections = [
   {
     id: "chats",
     label: {
-      id: "8Q-lLG" /* Chats */,
+      id: "Chats",
     },
   },
   {
     id: "prompts",
     label: {
-      id: "Qmr3jO" /* Prompts */,
+      id: "Prompts",
     },
   },
   {
     id: "characters",
     label: {
-      id: "uHkL3b" /* AI Agents */,
+      id: "AI Agents",
     },
   },
   {
     id: "plugins",
     label: {
-      id: "ohUJJM" /* Plugins */,
+      id: "Plugins",
     },
   },
   {
     id: "profile",
     label: {
-      id: "vrQQgz" /* Profiles */,
+      id: "Profiles",
     },
   },
   {
     id: "preferences",
     label: {
-      id: "Q6hhn8" /* Preferences */,
+      id: "Preferences",
     },
   },
   {
     id: "modelSettings",
     label: {
-      id: "VdtyvK" /* Model Settings */,
+      id: "Model Settings",
     },
   },
   {
     id: "keyboardShortcuts",
     label: {
-      id: "h7MgpO" /* Keyboard Shortcuts */,
+      id: "Keyboard Shortcuts",
     },
   },
   {
     id: "customModels",
     label: {
-      id: "4OzRwX" /* Custom Models */,
+      id: "Custom Models",
     },
   },
   {
     id: "pluginSettings",
     label: {
-      id: "eKHY3W" /* Plugin Settings */,
+      id: "Plugin Settings",
     },
   },
   {
     id: "attachments",
     label: {
-      id: "8xZzPt" /* Attachments (Images, Files, etc.) */,
+      id: "Attachments (Images, Files, etc.)",
     },
     fullWidth: true,
   },
   {
     id: "apiKeys",
     label: {
-      id: "5ghbeJ" /* API Keys & License Key */,
+      id: "API Keys & License Key",
     },
   },
 ];

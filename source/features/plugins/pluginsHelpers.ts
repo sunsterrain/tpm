@@ -22,13 +22,13 @@ export const responseTransformOptions = [
   {
     value: "jmes",
     label: {
-      id: "V32Sm1" /* JMESPath Transform */,
+      id: "JMESPath Transform",
     },
   },
   {
     value: "handlebars",
     label: {
-      id: "uiSVe4" /* Handlebars.js Template */,
+      id: "Handlebars.js Template",
     },
   },
 ];
@@ -47,14 +47,14 @@ export const pluginFunctionTypeOptions = [
     value: "javascript",
     label: "JavaScript Code",
     labelMsg: {
-      id: "4Esz3l" /* JavaScript Code */,
+      id: "JavaScript Code",
     },
   },
   {
     value: "http",
     label: "HTTP Action",
     labelMsg: {
-      id: "qvRppp" /* HTTP Action */,
+      id: "HTTP Action",
     },
   },
   {
@@ -71,7 +71,7 @@ export const oauthBodyFormatOptions = [
   {
     value: "urlencoded",
     labelMsg: {
-      id: "laM5OG" /* URL encoded */,
+      id: "URL encoded",
     },
   },
 ];
@@ -81,14 +81,14 @@ export const authTypeOptions = [
     value: "AUTH_TYPE_NONE",
     label: "None",
     labelMsg: {
-      id: "EdQY6l" /* None */,
+      id: "None",
     },
   },
   {
     value: "AUTH_TYPE_API_KEY",
     label: "API Key",
     labelMsg: {
-      id: "yRnk5W" /* API Key */,
+      id: "API Key",
     },
   },
   {

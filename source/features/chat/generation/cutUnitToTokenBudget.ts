@@ -1,5 +1,4 @@
 import type { Message } from "../../../shared/types";
-import type { ContentPart } from "../../../shared/types";
 import { getTextParts } from "./contextWindowTruncationHelpers.ts";
 import { cutMessageText } from "./cutMessageText.ts";
 

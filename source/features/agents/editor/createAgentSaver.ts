@@ -1,54 +1,49 @@
-import type { AssignedLimit } from "../../../shared/types";
+import type {
+  AssignedLimit,
+  Agent,
+  Translate,
+  ContentPart,
+  DynamicContextEndpoint,
+} from "../../../shared/types";
 import type { I18n } from "@lingui/core";
-import type { Agent, Translate } from "../../../shared/types";
 import { toast } from "react-hot-toast";
 import { isRuleMissingUserTags } from "../agentsPageHelpers.ts";
 import { networkTroubleMessage } from "../../../shared/constants/errorMessages.ts";
-import type { ContentPart, DynamicContextEndpoint } from "../../../shared/types";
+import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls.ts";
 
 /** Check the fields of the agent, then save it. */
 export function createAgentSaver({
   agentTitle,
   instruction,
-  _,
+  translate,
   limits,
   avatarURL,
   dynamicContextEndpoints,
   getTrainingFiles,
   onUpdate,
   character,
-  releaseBlobURLs,
   onCancel,
   i18n,
 }: {
   agentTitle: string;
   instruction: string;
-  _: Translate;
+  translate: Translate;
   limits: AssignedLimit[];
   avatarURL: string;
   dynamicContextEndpoints: DynamicContextEndpoint[];
   getTrainingFiles: () => Promise<{ payload: any; memoryBlobURLs: ContentPart[] }>;
   onUpdate: (...args: any[]) => any;
   character: Agent;
-  releaseBlobURLs: (items: ContentPart[]) => void;
   onCancel: () => void;
   i18n: I18n;
 }) {
   const saveEditedAgent = async () => {
     if (!agentTitle || !instruction) {
-      toast.error(
-        _({
-          id: "Q9vh8b" /* Title and System instruction cannot be empty! */,
-        }),
-      );
+      toast.error(translate("Title and System instruction cannot be empty!"));
       return;
     }
     if (limits.some(isRuleMissingUserTags)) {
-      toast.error(
-        _({
-          id: "nNcJGb" /* Select at least one user group for each usage limit. */,
-        }),
-      );
+      toast.error(translate("Select at least one user group for each usage limit."));
       return;
     }
     if (
@@ -57,11 +52,7 @@ export function createAgentSaver({
       !avatarURL.startsWith("https://") &&
       !avatarURL.startsWith("/assets/ai-characters")
     ) {
-      toast.error(
-        _({
-          id: "NI0r0N" /* Profile picture URL must starts with http:// or https:// */,
-        }),
-      );
+      toast.error(translate("Profile picture URL must starts with http:// or https://"));
       return;
     }
     if (
@@ -71,11 +62,7 @@ export function createAgentSaver({
           (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
       )
     ) {
-      toast.error(
-        _({
-          id: "NdMF3Q" /* All Dynamic Context Endpoints must have a name and a URL */,
-        }),
-      );
+      toast.error(translate("All Dynamic Context Endpoints must have a name and a URL"));
       return;
     }
     try {
@@ -89,7 +76,7 @@ export function createAgentSaver({
           throwOnError: true,
         },
       );
-      releaseBlobURLs(memoryBlobURLs);
+      revokeBlobUrls(memoryBlobURLs);
       onCancel();
     } catch (error: any) {
       console.error("Error updating character:", error);

@@ -1,6 +1,5 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function CenteredLoadingArea(props: StackProps) {
-  return <Stack pt="8" pb="8" layout="row" align="center" justify="center" {...props} />;
+export function CenteredLoadingArea(props: ComponentProps<"div">) {
+  return <div className="pt-8 pb-8 flex items-center justify-center" {...props} />;
 }

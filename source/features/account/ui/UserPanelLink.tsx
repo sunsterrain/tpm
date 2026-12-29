@@ -1,21 +1,9 @@
-import { Anchor } from "../../../shared/ui/Anchor.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function UserPanelLink(props: TextProps) {
+export function UserPanelLink(props: ComponentProps<"a">) {
   return (
-    <Anchor
-      layout="rowStart"
-      tone="whiteSoft"
-      gap="2"
-      rounded="md"
-      px="4"
-      py="2"
-      fullWidth
-      fill="whiteGlass"
-      transition="colors"
-      align="start"
-      cursor="default"
-      hoverFill="whiteGlassPlain"
+    <a
+      className="flex items-center justify-start text-white/80 gap-2 rounded-md px-4 py-2 w-full bg-white/10 transition-colors text-start cursor-default hover:bg-white/20"
       {...props}
     />
   );

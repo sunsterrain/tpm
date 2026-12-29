@@ -1,33 +1,12 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import type { ComponentProps } from "react";
 import { useTheme } from "../../application/useTheme.ts";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
+
 import type { HostConfig } from "../../shared/types";
 
-function BrandNameSection(props: StackProps) {
+function BrandNameSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      tone="black"
-      layout="row"
-      align="center"
-      justify="center"
-      gap="2"
-      weight="semibold"
-      className="text-4xl sm:text-5xl"
-      {...props}
-    />
-  );
-}
-
-function BrandTaglineCard(props: StackProps) {
-  return (
-    <Box
-      tone="black"
-      textSize="base"
-      textAlign="center"
-      my="4"
-      className="font-light sm:text-xl sm:my-6"
+    <div
+      className="text-black dark:text-white flex items-center justify-center gap-2 font-semibold text-4xl sm:text-5xl"
       {...props}
     />
   );
@@ -42,26 +21,21 @@ export function CustomBrandSectionContainer({
 }) {
   const { isDarkMode } = useTheme();
   return (
-    <CenteredRow
+    <div
       data-element-id="custom-brand-section-container"
-      pb="6"
-      px="6"
-      pt={align === "top" ? "6" : "calc(50svh-200px)"}
+      className={`flex items-center justify-center pb-6 px-6 ${align === "top" ? "pt-6" : "pt-[calc(50svh-200px)]"}`}
     >
       {hostConfig.bannerURL ? (
-        <Box
-          as="img"
+        <img
           src={(isDarkMode && hostConfig.darkBannerURL) || hostConfig.bannerURL}
           alt={hostConfig.brand}
           data-element-id="brand-banner"
-          fullWidth
-          maxWidth="600px"
+          className="w-full max-w-[600px]"
         />
       ) : (
         <div>
-          <CenteredRow spaceX="2">
-            <Box
-              as="img"
+          <div className="flex items-center justify-center space-x-2">
+            <img
               src={
                 (isDarkMode && hostConfig.darkLogoURL) ||
                 hostConfig.logoURL ||
@@ -69,17 +43,20 @@ export function CustomBrandSectionContainer({
               }
               alt={hostConfig.brand}
               data-element-id="brand-icon"
-              box="12"
-              rounded="lg"
-              fit="cover"
+              className="h-12 w-12 rounded-lg object-cover"
             />
             <BrandNameSection data-element-id="brand-name">
               <span>{hostConfig.brand}</span>
             </BrandNameSection>
-          </CenteredRow>
-          <BrandTaglineCard data-element-id="brand-tagline">{hostConfig.tagline}</BrandTaglineCard>
+          </div>
+          <div
+            className="text-black dark:text-white text-base text-center my-4 font-light sm:text-xl sm:my-6"
+            data-element-id="brand-tagline"
+          >
+            {hostConfig.tagline}
+          </div>
         </div>
       )}
-    </CenteredRow>
+    </div>
   );
 }

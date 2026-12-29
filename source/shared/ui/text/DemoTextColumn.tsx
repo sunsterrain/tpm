@@ -1,6 +1,5 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function DemoTextColumn(props: TextProps) {
-  return <Text flex column gap="2" fullWidth {...props} />;
+export function DemoTextColumn({ className, ...props }: ComponentProps<"span">) {
+  return <span className={`flex flex-col gap-2 w-full ${className ?? ""}`} {...props} />;
 }

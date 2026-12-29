@@ -67,11 +67,6 @@ export const getLicenseFallbackUrl = () =>
     productionURL: "https://www.typingcloud.com",
   });
 
-export const getMcpConnectOrigin = () => {
-  const configuredURL = getConfiguredURL(SharedEnvironment.sharedEnv.NEXT_PUBLIC_MCP_CONNECT_URL);
-  return configuredURL || (isProduction() ? "https://mcp-connect.typingmind.com" : "");
-};
-
 export const RuntimeEnvironment = () =>
   isProduction()
     ? `${getCloudUrl()}/api/openai-proxy/v1/chat/completions`

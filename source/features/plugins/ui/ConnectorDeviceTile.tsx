@@ -1,18 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ConnectorDeviceTile(props: StackProps) {
+export function ConnectorDeviceTile({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack
-      box="14"
-      layout="row"
-      align="center"
-      justify="center"
-      padding="3"
-      rounded="lg"
-      bordered
-      shrinkNone
-      className="sm:w-16 sm:h-16"
+    <div
+      className={`h-14 w-14 flex items-center justify-center p-3 rounded-lg border flex-shrink-0 sm:w-16 sm:h-16 ${className ?? ""}`}
       {...props}
     />
   );

@@ -1,9 +1,8 @@
 import { clickDownloadLink } from "../utils/downloadFile.ts";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Trans } from "@lingui/react";
-import { Stack } from "./Stack.tsx";
+
 import { PillButton } from "./PillButton.tsx";
-import type { ReactNode } from "react";
 
 interface CopyAndDownloadButtonsProps {
   elementIdPrefix: string;
@@ -38,13 +37,13 @@ export function CopyAndDownloadButtons({
   };
 
   return (
-    <Stack textAlign="center" spaceX="2">
+    <div className="text-center space-x-2">
       <PillButton data-element-id={`${elementIdPrefix}-copy-button`} onClick={handleCopy}>
-        {isCopied ? <Trans id="PiH3UR" /* Copied! */ /> : <Trans id="EXTouI" /* Copy Content */ />}
+        {isCopied ? <Trans id="Copied!" /> : <Trans id="Copy Content" />}
       </PillButton>
       <PillButton data-element-id={`${elementIdPrefix}-download-button`} onClick={handleDownload}>
         {downloadLabel}
       </PillButton>
-    </Stack>
+    </div>
   );
 }

@@ -1,6 +1,5 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function BoldCenteredError(props: StackProps) {
-  return <Stack textSize="sm" weight="semibold" tone="error" textAlign="center" {...props} />;
+export function BoldCenteredError(props: ComponentProps<"div">) {
+  return <div className="text-sm font-semibold text-red-500 text-center" {...props} />;
 }

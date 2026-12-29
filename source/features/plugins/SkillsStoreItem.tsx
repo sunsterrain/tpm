@@ -4,34 +4,18 @@ import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { PluginIcon } from "./PluginIcon.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { InstalledMark } from "./ui/InstalledMark.tsx";
 import { StoreItemCard } from "./ui/StoreItemCard.tsx";
 import { TwoLineDescription } from "../../shared/ui/layout/TwoLineDescription.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 import type { ChangeEventHandler, MouseEvent } from "react";
 
 function SkillsStoreItemInstallButton(props: ButtonProps) {
   return (
     <Button
-      rounded="lg"
-      weight="semibold"
-      layout="rowCenter"
-      gap="2"
-      scale="sm"
-      padding="narrow"
-      wrap="nowrap"
-      border
-      disabledCursor
+      className="rounded-lg font-semibold flex items-center justify-center gap-2 text-sm px-3 whitespace-nowrap border disabled:cursor-default border-slate-400 dark:border-slate-600 h-9 disabled:bg-transparent disabled:text-slate-500 dark:disabled:text-slate-400 dark:text-white"
       variant="toolbar"
-      line="slateDeep"
-      h="9"
-      disabledFill="clear"
-      className="disabled:text-slate-500 dark:disabled:text-slate-400 dark:text-white"
       {...props}
     />
   );
@@ -64,18 +48,16 @@ export function SkillsStoreItem({
       data-element-key={plugin.uuid}
       onClick={onCardClick}
     >
-      <SplitRow overflow="hidden" gap="4">
-        <Row justify="start" gap="4" fullWidth>
-          <Stack shrinkNone>
+      <div className="flex justify-between items-center overflow-hidden gap-4">
+        <div className="flex items-center justify-start gap-4 w-full">
+          <div className="flex-shrink-0">
             <PluginIcon plugin={plugin} size="medium" />
-          </Stack>
-          <Stack fullWidth space="1">
-            <Paragraph scale="sm" weight="semibold" lineClamp="2">
-              {plugin.title}
-            </Paragraph>
+          </div>
+          <div className="w-full space-y-1">
+            <p className="text-sm font-semibold line-clamp-2">{plugin.title}</p>
             <TwoLineDescription>{plugin.skill?.description || ""}</TwoLineDescription>
-          </Stack>
-        </Row>
+          </div>
+        </div>
         {multiSelectMode ? (
           <div
             data-element-id="skills-store-item-select-panel"
@@ -89,12 +71,12 @@ export function SkillsStoreItem({
             />
           </div>
         ) : null}
-      </SplitRow>
+      </div>
       {multiSelectMode ? null : (
         <div>
           {installed ? (
             <InstalledMark>
-              <CheckIcon size="4" />
+              <CheckIcon className="w-4 h-4" />
             </InstalledMark>
           ) : (
             <SkillsStoreItemInstallButton
@@ -107,7 +89,7 @@ export function SkillsStoreItem({
               }}
               disabled={installing}
             >
-              {installing ? <LoadingSpinner /> : <Trans id="TKQ7K-" /* Install */ />}
+              {installing ? <LoadingSpinner /> : <Trans id="Install" />}
             </SkillsStoreItemInstallButton>
           )}
         </div>

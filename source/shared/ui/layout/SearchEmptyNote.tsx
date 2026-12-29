@@ -1,8 +1,10 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function SearchEmptyNote(props: StackProps) {
+export function SearchEmptyNote({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack padding="2" textAlign="center" antialiased cursor="default" tone="body" {...props} />
+    <div
+      className={`p-2 text-center antialiased cursor-default text-slate-600 dark:text-slate-400 ${className ?? ""}`}
+      {...props}
+    />
   );
 }

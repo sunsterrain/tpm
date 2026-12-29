@@ -1,4 +1,4 @@
-import * as UaParserJs from "ua-parser-js";
+import UAParser from "ua-parser-js";
 
 export function isTouchDevice() {
   return (
@@ -21,14 +21,14 @@ export function isMacOS() {
 }
 
 export const isSafariBrowser = () => {
-  const name = new UaParserJs.default(navigator.userAgent).getBrowser().name || "";
+  const name = new UAParser(navigator.userAgent).getBrowser().name || "";
   return /Safari/i.test(name);
 };
 
 export const isWideViewport = () => window.innerWidth > 768;
 export const getDeviceInstanceName = () => {
   if (window.navigator.userAgent.includes("TypingMindMac")) return window.navigator.userAgent;
-  const userAgentParser = new UaParserJs.default(window.navigator.userAgent);
+  const userAgentParser = new UAParser(window.navigator.userAgent);
   return [
     userAgentParser.getOS()?.name,
     userAgentParser.getOS()?.version,

@@ -1,4 +1,5 @@
-import { Box } from "../../../shared/ui/Box.tsx";
+import type { ComponentProps, MouseEvent, MouseEventHandler, ReactNode, RefObject } from "react";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChatItemActionsPanel } from "./ChatItemActionsPanel.tsx";
 import { ChatItemPreview } from "./ChatItemPreview.tsx";
@@ -14,17 +15,11 @@ import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImage
 
 import { i18n } from "@lingui/core";
 
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-
-import { Text } from "../../../shared/ui/Text.tsx";
-
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.tsx";
 
 import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.tsx";
-import { NewChatColumn, NewChatSection, ChatItemFrame } from "./ChatItemSelectPanelElements.tsx";
+
 import type { Chat } from "../../../shared/types";
-import type { MouseEvent, MouseEventHandler, ReactNode, RefObject } from "react";
 
 interface ChatItemLeadingControlProps {
   loading: boolean;
@@ -47,9 +42,11 @@ function ChatItemLeadingControl({
 }: ChatItemLeadingControlProps) {
   if (loading)
     return (
-      <CenteredRow shrinkNone box={thin ? "4" : "9"}>
+      <div
+        className={`flex items-center justify-center flex-shrink-0 ${thin ? "h-4 w-4" : "h-9 w-9"}`}
+      >
         <LoadingSpinner />
-      </CenteredRow>
+      </div>
     );
   if (onCheck)
     return (
@@ -59,20 +56,20 @@ function ChatItemLeadingControl({
         onClick={(event) => event.stopPropagation()}
       >
         <div data-element-id="chat-item-select-button" onClick={(event) => onCheck(chat, event)}>
-          <Box clickThrough>
+          <div className="pointer-events-none">
             <CheckboxField
               data-element-id="chat-item-select-checkbox"
               type="checkbox"
               checked={checked}
               onChange={() => {}}
             />
-          </Box>
+          </div>
         </div>
       </div>
     );
   if (thin) return null;
   return (
-    <Box shrinkNone tone="grayPale">
+    <div className="flex-shrink-0 text-gray-300">
       {chat.character?.avatarURL ? (
         <ResolvedImageAndCharacterAvatar character={chat.character} size="rounded-medium" />
       ) : overrideBotAvatarURL ? (
@@ -84,7 +81,7 @@ function ChatItemLeadingControl({
           defaultURL={chat.modelInfo?.iconUrl || fallbackAvatarURL}
         />
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -166,7 +163,7 @@ export function ChatItemSelectPanel({
           onSelect?.(chat);
         }
       }}
-      rounded={thin ? "lg" : "xl"}
+      className={thin ? "rounded-lg" : "rounded-xl"}
       alwaysDark={resolvedSidebarTheme === "always-dark"}
       selected={selected}
       role="button"
@@ -187,8 +184,8 @@ export function ChatItemSelectPanel({
         overrideBotAvatarURL={overrideBotAvatarURL}
         fallbackAvatarURL={fallbackAvatarURL}
       />
-      <NewChatColumn>
-        <CenteredRow gap="2.5">
+      <div className="flex flex-col gap-y-1 text-start w-full min-w-0">
+        <div className="flex items-center justify-center gap-2.5">
           {isRenaming ? (
             <InlineTitleTextArea
               data-element-id="chat-item-title-textarea"
@@ -214,55 +211,44 @@ export function ChatItemSelectPanel({
                 }
               }}
               onChange={(event) => setChatTitle(event.target.value)}
-              py="px"
-              px="0.5"
-              focusRing="2"
-              ring="2"
-              ringLine="blue-600"
+              className="py-px px-0.5 focus:ring-2 ring-2 ring-blue-600"
               alwaysDark={resolvedSidebarTheme === "always-dark"}
             />
           ) : (
-            <NewChatSection weight={selected ? "semibold" : "normal"} italic={!chat.title}>
-              {highlightedTitle ||
-                chatTitle ||
-                i18n._({
-                  id: "q2-WzE" /* New Chat */,
-                })}
-            </NewChatSection>
+            <div
+              className={`w-full text-sm truncate [unicode-bidi:plaintext] ${selected ? "font-semibold" : "font-normal"} ${!chat.title ? "italic" : ""}`}
+            >
+              {highlightedTitle || chatTitle || i18n._("New Chat")}
+            </div>
           )}
           {syncFailureReason ? (
-            <Text
-              shrinkNone
-              tone="error"
+            <span
+              className="flex-shrink-0 text-red-500"
               role="img"
               aria-label={getSyncFailureLabel()}
               {...tooltip(getSyncFailureLabel())}
             >
-              <SmallWarningTriangleIcon size="4" />
-            </Text>
+              <SmallWarningTriangleIcon className="w-4 h-4" />
+            </span>
           ) : null}
-          <Row justify="start" gap="1.5">
+          <div className="flex items-center justify-start gap-1.5">
             {isRenaming ? (
-              <CenteredRow gapX="0.5">
+              <div className="flex items-center justify-center gap-x-0.5">
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-confirm-button"
                   icon={CheckIcon}
                   onClick={saveTitle}
                   size="small"
-                  aria-label={i18n._({
-                    id: "WADQsp" /* Confirm changes */,
-                  })}
+                  aria-label={i18n._("Confirm changes")}
                 />
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-cancel-button"
                   icon={CloseIcon}
                   onClick={cancelRename}
                   size="small"
-                  aria-label={i18n._({
-                    id: "ifkrYE" /* Cancel changes */,
-                  })}
+                  aria-label={i18n._("Cancel changes")}
                 />
-              </CenteredRow>
+              </div>
             ) : (
               <ChatItemActionsPanel
                 onDelete={onDelete}
@@ -280,8 +266,8 @@ export function ChatItemSelectPanel({
                 onOpenShareChatPopup={onOpenShareChatPopup}
               />
             )}
-          </Row>
-        </CenteredRow>
+          </div>
+        </div>
         {thin ? null : (
           <ChatItemPreview
             chat={chat}
@@ -290,7 +276,30 @@ export function ChatItemSelectPanel({
             highlightedPreview={highlightedPreview}
           />
         )}
-      </NewChatColumn>
+      </div>
     </ChatItemFrame>
+  );
+}
+
+type ChatItemFrameProps = Omit<ComponentProps<"div">, "alwaysDark" | "selected" | "tabIndex"> & {
+  alwaysDark: boolean;
+  selected: boolean;
+  tabIndex?: any;
+};
+
+function ChatItemFrame({ alwaysDark, selected, className, ...props }: ChatItemFrameProps) {
+  return (
+    <div
+      className={`flex items-center justify-start w-full min-w-0 p-2 text-sm gap-x-2 group cursor-default ${
+        alwaysDark
+          ? selected
+            ? "bg-white/20 text-white"
+            : "text-white pointer-fine:hover:bg-white/10 sm:active:bg-white/20"
+          : selected
+            ? "bg-slate-900/15 text-slate-900 dark:bg-white/20 dark:text-white"
+            : "pointer-fine:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:text-white pointer-fine:dark:hover:bg-white/10 sm:dark:active:bg-white/20"
+      } ${className ?? ""}`}
+      {...props}
+    />
   );
 }

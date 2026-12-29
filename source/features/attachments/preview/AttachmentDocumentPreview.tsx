@@ -5,9 +5,6 @@ import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
 
-import { Stack } from "../../../shared/ui/Stack.tsx";
-
-import { LoadingPreviewRow } from "./AttachmentViewerPanelElements.tsx";
 import type { Dispatch, ElementType, RefObject, SetStateAction } from "react";
 
 interface AttachmentDocumentPreviewProps {
@@ -49,14 +46,7 @@ export function AttachmentDocumentPreview({
   handlePageChange,
 }: AttachmentDocumentPreviewProps) {
   return (
-    <Stack
-      layout="column"
-      grow
-      position="relative"
-      minHeightZero
-      fill="slateMist"
-      className="dark:bg-zinc-800"
-    >
+    <div className="flex flex-col flex-1 relative min-h-0 bg-slate-100 dark:bg-zinc-800">
       {isSourceView && blob ? (
         <TextBlobPreview
           blob={blob}
@@ -72,11 +62,8 @@ export function AttachmentDocumentPreview({
         <DocumentPreviewView
           ref={pdfViewerRef}
           src={preview}
-          title={i18n._({
-            id: "KmmyNb" /* {name} preview */,
-            values: {
-              name: title,
-            },
+          title={i18n._("{name} preview", {
+            name: title,
           })}
           blob={blob}
           onLoad={handleDocumentPreviewLoad}
@@ -86,11 +73,14 @@ export function AttachmentDocumentPreview({
         />
       ) : null}
       {loadStatus === "loading" ? (
-        <LoadingPreviewRow role="status">
+        <div
+          className="flex items-center justify-center gap-2 absolute text-sm bg-slate-100 inset-0 dark:bg-zinc-800"
+          role="status"
+        >
           <LoadingSpinner />
-          <Trans id="nSgEqx" /* Loading preview… */ />
-        </LoadingPreviewRow>
+          <Trans id="Loading preview…" />
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

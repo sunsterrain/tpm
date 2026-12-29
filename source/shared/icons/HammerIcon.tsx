@@ -1,14 +1,19 @@
+import type { ComponentProps } from "react";
 import { StrokePath } from "../ui/StrokePath.tsx";
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
-export function HammerIcon(props: SvgIconProps) {
+export function HammerIcon(props: ComponentProps<"svg">) {
   const fill = props.fill || "currentColor";
   const secondaryfill = (props as any).secondaryfill || fill;
   const width = props.width || "1em";
   const height = props.height || "1em";
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...props}
+    >
       <g fill={fill}>
         <StrokePath
           d="M11.529,8.721l-6.563,6.563c-.621,.621-1.629,.621-2.25,0h0c-.621-.621-.621-1.629,0-2.25l6.563-6.563"
@@ -19,6 +24,6 @@ export function HammerIcon(props: SvgIconProps) {
           stroke={secondaryfill}
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

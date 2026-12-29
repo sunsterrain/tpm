@@ -10,49 +10,49 @@ export const DATA_TYPE_LABELS: Record<string, any> = {
 
 export const DATA_TYPE_LABEL_MESSAGES: Record<string, any> = {
   CHAT: {
-    id: "8Q-lLG" /* Chats */,
+    id: "Chats",
   },
   PROMPT: {
-    id: "Qmr3jO" /* Prompts */,
+    id: "Prompts",
   },
   CHARACTER: {
-    id: "8Uv5e6" /* Agents */,
+    id: "Agents",
   },
   PLUGIN: {
-    id: "ohUJJM" /* Plugins */,
+    id: "Plugins",
   },
   BLOB: {
-    id: "sER-bs" /* Files */,
+    id: "Files",
   },
   KB: {
-    id: "FIkhWn" /* KB */,
+    id: "KB",
   },
   RECENTLY_DELETED: {
-    id: "lQhbeI" /* Recently deleted */,
+    id: "Recently deleted",
   },
 };
 
 export const RESOURCE_TYPE_LABEL_MESSAGES: Record<string, any> = {
   CHAT: {
-    id: "5j4DOc" /* chats */,
+    id: "chats",
   },
   PROMPT: {
-    id: "Ad1kG_" /* prompts */,
+    id: "prompts",
   },
   CHARACTER: {
-    id: "ftfADk" /* agents */,
+    id: "agents",
   },
   PLUGIN: {
-    id: "eTB1Zi" /* plugins */,
+    id: "plugins",
   },
   BLOB: {
-    id: "49BbAW" /* files */,
+    id: "files",
   },
   KB: {
-    id: "MwRsd_" /* kb */,
+    id: "kb",
   },
   RECENTLY_DELETED: {
-    id: "y3o7dq" /* recently deleted */,
+    id: "recently deleted",
   },
 };
 

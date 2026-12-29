@@ -142,24 +142,9 @@ export function MemoryBrowser() {
   }, [scopeFilter, scopeOptions, agentIDs, projectIDs]);
   const getScope = useCallback(
     ({ scope, entityID }: { scope: any; entityID: string }) => {
-      if (scope === "global")
-        return i18n._({
-          id: "2GT3Hf" /* Global */,
-        });
-      if (scope === "agent")
-        return (
-          agentTitlesByID.get(entityID) ||
-          i18n._({
-            id: "Ef7StM" /* Unknown */,
-          })
-        );
-      if (scope === "project")
-        return (
-          projectTitlesByID.get(entityID) ||
-          i18n._({
-            id: "Ef7StM" /* Unknown */,
-          })
-        );
+      if (scope === "global") return i18n._("Global");
+      if (scope === "agent") return agentTitlesByID.get(entityID) || i18n._("Unknown");
+      if (scope === "project") return projectTitlesByID.get(entityID) || i18n._("Unknown");
       return scope;
     },
     [agentTitlesByID, projectTitlesByID],
@@ -194,27 +179,19 @@ export function MemoryBrowser() {
     () => [
       {
         value: "all",
-        label: i18n._({
-          id: "pcp7Qu" /* All memories */,
-        }),
+        label: i18n._("All memories"),
       },
       {
         value: MEMORY_SCOPE_GLOBAL,
-        label: i18n._({
-          id: "2GT3Hf" /* Global */,
-        }),
+        label: i18n._("Global"),
       },
       {
         value: MEMORY_SCOPE_AGENT,
-        label: i18n._({
-          id: "iEQQyu" /* Agent */,
-        }),
+        label: i18n._("Agent"),
       },
       {
         value: MEMORY_SCOPE_PROJECT,
-        label: i18n._({
-          id: "e0NrBM" /* Project */,
-        }),
+        label: i18n._("Project"),
       },
     ],
     [],
@@ -234,13 +211,7 @@ export function MemoryBrowser() {
     scheduleSync();
   };
   const emptyMessage =
-    store.length === 0
-      ? i18n._({
-          id: "Tpp4Di" /* Nothing saved yet. */,
-        })
-      : i18n._({
-          id: "1EWoXy" /* No matching memories. */,
-        });
+    store.length === 0 ? i18n._("Nothing saved yet.") : i18n._("No matching memories.");
   return (
     <MemoryResults
       searchText={searchText}

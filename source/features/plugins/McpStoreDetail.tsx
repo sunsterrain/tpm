@@ -1,31 +1,19 @@
-import type { Plugin, Translate } from "../../shared/types"; import { Box } from "../../shared/ui/Box.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import type { Plugin, Translate } from "../../shared/types";
+
 import { McpStoreDetailContent } from "./McpStoreDetailContent.tsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { getPluginIconUrl } from "./pluginsHelpers.ts";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 
 import { ScrollingPane } from "../../shared/ui/layout/ScrollingPane.tsx";
 import { SmallLoadingSpinner } from "./ui/SmallLoadingSpinner.tsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.tsx";
 import { StoreTitleRow } from "./ui/StoreTitleRow.tsx";
-import {
-  InstallRow,
-  McpServerIcon,
-  McpServerTitle,
-  McpToolNameTag,
-  McpsStoreDetailShowAllToolsButton,
-} from "./McpStoreDetailElements.tsx";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface McpStoreDetailProps {
@@ -62,8 +50,8 @@ export function McpStoreDetail({
   showAllTools,
 }: McpStoreDetailProps) {
   return (
-    <Column fullHeight minHeightZero>
-      <StoreTitleRow pt={headerLeading ? "4" : undefined}>
+    <div className="flex flex-col h-full min-h-0">
+      <StoreTitleRow className={headerLeading ? "pt-4" : ""}>
         <LinkButton
           data-element-id="mcps-store-detail-breadcrumb-button"
           onClick={() => {
@@ -73,18 +61,17 @@ export function McpStoreDetail({
           }}
           variant="linkMuted"
         >
-          <Trans id="-45XiS" /* MCPs */ />
+          <Trans id="MCPs" />
         </LinkButton>
-        <Text tone="body">/</Text>
-        <Paragraph tone="strong" weight="semibold">
-          {selectedServer.name}
-        </Paragraph>
+        <span className="text-slate-600 dark:text-slate-400">/</span>
+        <p className="text-slate-900 dark:text-white font-semibold">{selectedServer.name}</p>
       </StoreTitleRow>
-      <ScrollingPane mb="8">
-        <InstallRow>
-          <Row align="start" gap="3" grow>
+      <ScrollingPane className="mb-8">
+        <div className="flex justify-between items-start gap-4 mb-6 flex-wrap">
+          <div className="flex items-start gap-3 flex-1">
             {getPluginIconUrl(selectedServer) ? (
-              <McpServerIcon
+              <img
+                className="w-12 h-12 rounded-lg object-contain flex-shrink-0"
                 src={getPluginIconUrl(selectedServer)}
                 alt={selectedServer.name}
                 onError={(event: any) => {
@@ -92,11 +79,11 @@ export function McpStoreDetail({
                 }}
               />
             ) : null}
-            <Stack grow>
-              <McpServerTitle>{selectedServer.name}</McpServerTitle>
-              <Paragraph tone="gray">{selectedServer.oneLiner}</Paragraph>
-            </Stack>
-          </Row>
+            <div className="flex-1">
+              <h3 className="text-xl font-semibold mb-1">{selectedServer.name}</h3>
+              <p className="text-gray-600 dark:text-gray-400">{selectedServer.oneLiner}</p>
+            </div>
+          </div>
           <ThemedButton
             data-element-id="mcps-store-detail-install-button"
             onClick={() => handleAddConnections(selectedServer)}
@@ -105,18 +92,11 @@ export function McpStoreDetail({
             className="flex-shrink-0"
           >
             {isAddingConnection ? <SmallLoadingSpinner /> : <SmallPlusIcon />}
-            <Trans id="TKQ7K-" /* Install */ />
+            <Trans id="Install" />
           </ThemedButton>
-        </InstallRow>
-        <Box as="hr" my="6" />
-        <ResponsiveGrid
-          columns={{
-            base: 1,
-            lg: 2,
-          }}
-          gap={6}
-          textSize="sm"
-        >
+        </div>
+        <hr className="my-6" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-sm">
           <McpStoreDetailContent
             selectedServer={selectedServer}
             setIsExpanded={setIsExpanded}
@@ -125,62 +105,67 @@ export function McpStoreDetail({
             oauthCallbackURL={oauthCallbackURL}
             translate={translate}
           />
-          <Stack space="4">
+          <div className="space-y-4">
             {selectedServer.url ? (
               <div>
-                <Heading level={4} weight="semibold" mb="1">
-                  <Trans id="drkIWs" /* Connector URL */ />
-                </Heading>
-                <Text as="div" tone="grayLabel">
-                  <TextLink
+                <h4 className="font-semibold mb-1">
+                  <Trans id="Connector URL" />
+                </h4>
+                <div className="text-gray-700 dark:text-gray-300">
+                  <a
                     data-element-id="mcps-store-detail-url-link"
                     href={selectedServer.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="link"
-                    className="break-all"
+                    className="hover:underline text-blue-500 break-all"
                   >
                     {selectedServer.url}
-                  </TextLink>
-                </Text>
+                  </a>
+                </div>
               </div>
             ) : null}
             {selectedServer.toolNames && selectedServer.toolNames.length > 0 ? (
               <div>
-                <Heading level={4} weight="semibold" mb="2">
+                <h4 className="font-semibold mb-2">
                   <Trans
-                    id="zBszy4"
-                    /* Available Tools ({toolCount}) */ values={{
+                    id="Available Tools ({toolCount})"
+                    values={{
                       toolCount,
                     }}
                   />
-                </Heading>
-                <WrappingRow gap="2">
+                </h4>
+                <div className="flex flex-wrap gap-2">
                   {(showAllTools
                     ? selectedServer.toolNames
                     : selectedServer.toolNames.slice(0, 20)
                   ).map((toolName: any) => (
-                    <McpToolNameTag key={toolName}>{toolName}</McpToolNameTag>
+                    <span
+                      className="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-sm"
+                      key={toolName}
+                    >
+                      {toolName}
+                    </span>
                   ))}
                   {selectedServer.toolNames.length > 20 && !showAllTools && (
-                    <McpsStoreDetailShowAllToolsButton
+                    <Button
+                      className="px-2 py-1 text-gray-500 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 text-sm cursor-pointer hover:underline"
                       data-element-id="mcps-store-detail-show-all-tools-button"
                       onClick={() => setShowAllTools(true)}
                     >
                       <Trans
-                        id="EuqigI"
-                        /* +{hiddenToolCount} more */ values={{
+                        id="+{hiddenToolCount} more"
+                        values={{
                           hiddenToolCount: toolCount - 20,
                         }}
                       />
-                    </McpsStoreDetailShowAllToolsButton>
+                    </Button>
                   )}
-                </WrappingRow>
+                </div>
               </div>
             ) : null}
-          </Stack>
-        </ResponsiveGrid>
+          </div>
+        </div>
       </ScrollingPane>
-    </Column>
+    </div>
   );
 }

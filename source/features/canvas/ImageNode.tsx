@@ -13,7 +13,7 @@ export function $createImageNode({ altText, src, key }: $createImageNodeInput) {
 }
 
 /** Turns a pasted `<img>` into an image in the editor. */
-export function convertMarkdownImage({ alt, src }: { alt?: string | null | undefined; src?: any }) {
+function convertMarkdownImage({ alt, src }: { alt?: string | null | undefined; src?: any }) {
   return { node: $createImageNode({ altText: alt, src }) };
 }
 

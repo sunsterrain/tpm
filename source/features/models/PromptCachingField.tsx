@@ -2,8 +2,7 @@ import { ParameterField } from "./ui/ParameterField.tsx";
 import { labelClassName } from "./parameterLabelClass.ts";
 import { Trans } from "@lingui/react";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ModelParameterSelect } from "./ui/ModelParameterSelect.tsx";
 
 interface PromptCachingFieldProps {
@@ -18,7 +17,7 @@ export function PromptCachingField({
   return (
     <ParameterField
       labelClassName={labelClassName}
-      label={<Trans id="g0_9nA" /* Prompt caching */ />}
+      label={<Trans id="Prompt caching" />}
       action={
         <ConfigurableToggleSwitch
           data-element-id="model-settings-prompt-caching-toggle"
@@ -32,18 +31,14 @@ export function PromptCachingField({
         />
       }
       hint={
-        <Trans
-          id="eVwtTb" /* Enables caching of prompts to reduce token usage in long conversations. Initial setup requ... */
-        />
+        <Trans id="Enables caching of prompts to reduce token usage in long conversations. Initial setup requires extra tokens but provides significant savings later. Model support and minimum token requirements vary by provider." />
       }
     >
       {promptCachingEnabled ? (
-        <Column gap="2">
-          <Text as="div" scale="xs" tone="body">
-            <Trans
-              id="4D6PdY" /* The extended caching option comes with a higher cost compared to the standard option, but... */
-            />
-          </Text>
+        <div className="flex flex-col gap-2">
+          <div className="text-xs text-slate-600 dark:text-slate-400">
+            <Trans id="The extended caching option comes with a higher cost compared to the standard option, but it offers an extended caching duration. If the provider does not support extended caching, the system will default to the standard option." />
+          </div>
           <ModelParameterSelect
             data-element-id="promt-caching-select"
             value={promptCachingEnabled === "extended" ? "extended" : "standard"}
@@ -54,13 +49,13 @@ export function PromptCachingField({
             }
           >
             <option value="standard">
-              <Trans id="TJBHlP" /* Standard */ />
+              <Trans id="Standard" />
             </option>
             <option value="extended">
-              <Trans id="HtEG00" /* Extended */ />
+              <Trans id="Extended" />
             </option>
           </ModelParameterSelect>
-        </Column>
+        </div>
       ) : null}
     </ParameterField>
   );

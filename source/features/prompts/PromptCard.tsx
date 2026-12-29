@@ -1,18 +1,9 @@
+import type { ComponentProps, ReactNode } from "react";
+
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import type { Prompt } from "../../shared/types";
-import type { ReactNode } from "react";
 import { PromptCardSummary } from "./PromptCardSummary.tsx";
-
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-
-import { Text } from "../../shared/ui/Text.tsx";
-
-import {
-  PromptCardDescription,
-  PromptLibraryPromptActionsPanel,
-  PromptLibraryPromptItemColumn,
-  PromptLibraryPromptTagButton,
-} from "./PromptLibraryElements.tsx";
 
 import { FavoritePromptButton, OwnPromptActions } from "./PromptCardActions.tsx";
 import { UsePromptButton } from "./UsePromptButton.tsx";
@@ -47,14 +38,14 @@ export function PromptCard({
     <PromptLibraryPromptItemColumn
       data-element-id="prompt-library-prompt-item"
       data-element-key={prompt.id}
-      cursor={prompt.isOrgPrompt ? "default" : "pointer"}
+      className={prompt.isOrgPrompt ? "cursor-default" : "cursor-pointer"}
       onClick={() => {
         if (!prompt.isOrgPrompt) {
           editPrompt(prompt);
         }
       }}
     >
-      <Column gap="3">
+      <div className="flex flex-col gap-3">
         <PromptCardSummary
           promptListLayout={promptListLayout}
           prompt={prompt}
@@ -64,18 +55,21 @@ export function PromptCard({
           applyPrompt={applyPrompt}
         />
         {prompt.description || prompt.tags?.length! > 0 ? (
-          <Row gap="4" justify={promptListLayout === "list" ? undefined : "between"}>
+          <div
+            className={`flex items-center gap-4 ${promptListLayout === "list" ? "" : "justify-between"}`}
+          >
             {prompt.description ? (
-              <PromptCardDescription
+              <p
+                className="text-sm line-clamp-1 first-letter:capitalize text-gray-800 dark:text-gray-300"
                 style={{
                   overflowWrap: "anywhere",
                 }}
               >
                 {prompt.descriptionMsg ? i18n._(prompt.descriptionMsg) : prompt.description}
-              </PromptCardDescription>
+              </p>
             ) : null}
             {prompt.tags?.length ? (
-              <Row gap="1">
+              <div className="flex items-center gap-1">
                 {prompt.tags.slice(0, 3).map((tag: any) => (
                   <PromptLibraryPromptTagButton
                     data-element-id="prompt-library-prompt-tag-button"
@@ -90,33 +84,60 @@ export function PromptCard({
                   </PromptLibraryPromptTagButton>
                 ))}
                 {prompt.tags.length > 3 && (
-                  <Text scale="xs" tone="grayMuted">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
                     +{prompt.tags.length - 3}
-                  </Text>
+                  </span>
                 )}
-              </Row>
+              </div>
             ) : null}
-          </Row>
+          </div>
         ) : null}
-      </Column>
+      </div>
       <PromptLibraryPromptActionsPanel
         data-element-id="prompt-library-prompt-actions-panel"
         data-element-key={prompt.id}
         onClick={(event) => {
           event.stopPropagation();
         }}
-        from={promptListLayout === "list" ? "onlyPhone" : undefined}
+        className={promptListLayout === "list" ? "sm:hidden" : ""}
       >
-        <Row>
+        <div className="flex items-center">
           <FavoritePromptButton prompt={prompt} toggleFavorite={toggleFavorite} />
           {prompt.isOrgPrompt ? null : (
-            <Row>
+            <div className="flex items-center">
               <OwnPromptActions {...ownActions} />
-            </Row>
+            </div>
           )}
-        </Row>
+        </div>
         <UsePromptButton prompt={prompt} applyPrompt={applyPrompt} />
       </PromptLibraryPromptActionsPanel>
     </PromptLibraryPromptItemColumn>
+  );
+}
+
+function PromptLibraryPromptItemColumn({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex flex-col justify-between gap-4 w-full p-4 rounded-xl border h-full group border-gray-200 dark:border-gray-600 transition-all hover:shadow-md ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function PromptLibraryPromptTagButton(props: ButtonProps) {
+  return (
+    <Button
+      className="inline-flex items-center px-2 py-1 text-gray-700 dark:text-gray-300 rounded-md font-medium transition-all text-xs gap-x-1.5 whitespace-normal sm:whitespace-nowrap ring-1 ring-inset ring-gray-200 hover:bg-gray-50 focus-visible:outline-gray-600 dark:hover:bg-gray-600/30 dark:ring-gray-600"
+      {...props}
+    />
+  );
+}
+
+function PromptLibraryPromptActionsPanel({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`items-center justify-between gap-4 w-full pt-3 border-t flex border-gray-100 dark:border-zinc-800 ${className ?? ""}`}
+      {...props}
+    />
   );
 }

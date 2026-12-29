@@ -1,6 +1,5 @@
-import { Column } from "../../../shared/ui/Column.tsx";
 import { ProjectFieldHeading } from "./ProjectFieldHeading.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
+
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { ConfigurableToggleSwitch } from "../../../shared/ui/ConfigurableToggleSwitch.tsx";
@@ -21,16 +20,14 @@ export function ProjectMemoryField({
   enableProject,
 }: ProjectMemoryFieldProps) {
   return (
-    <Column gap="2">
+    <div className="flex flex-col gap-2">
       <ProjectFieldHeading
         title={
-          <InlineRow gap="1">
-            <Trans id="v8o-Rn" /* Memory */ />
-          </InlineRow>
+          <span className="flex items-center gap-1">
+            <Trans id="Memory" />
+          </span>
         }
-        description={i18n._({
-          id: "rPHtpe" /* Allow this project to use memories shared across its chats. */,
-        })}
+        description={i18n._("Allow this project to use memories shared across its chats.")}
       />
       <ConfigurableToggleSwitch
         data-element-id="project-settings-memory-toggle"
@@ -38,20 +35,16 @@ export function ProjectMemoryField({
         allowShrink={true}
         size="small"
         labelClassName="text-sm font-medium"
-        label={i18n._({
-          id: "m66F3F" /* Use memory for this project */,
-        })}
+        label={i18n._("Use memory for this project")}
         enabled={memoryEnabled}
         setEnabled={setMemoryEnabled}
         locked={locked}
       />
       {enableProject ? null : (
         <AmberNotice>
-          <Trans
-            id="nQ0KdV" /* Project scoped memory is not enabled. Go to Memory > Settings and enable it to use this fe... */
-          />
+          <Trans id="Project scoped memory is not enabled. Go to Memory > Settings and enable it to use this feature." />
         </AmberNotice>
       )}
-    </Column>
+    </div>
   );
 }

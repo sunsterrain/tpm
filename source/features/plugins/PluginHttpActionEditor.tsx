@@ -1,5 +1,5 @@
 import { PluginHttpRequestFields } from "./PluginHttpRequestFields.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -10,12 +10,11 @@ import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
 import { httpMethodOptions } from "./pluginsHelpers.ts";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { MethodFieldColumn } from "../../shared/ui/layout/MethodFieldColumn.tsx";
 import { ResponsiveFormRow } from "../../shared/ui/layout/ResponsiveFormRow.tsx";
 import type { HttpAction } from "../../shared/types";
@@ -51,7 +50,7 @@ export function PluginHttpActionEditor({
   readOnly,
   hideDetails,
 }: PluginHttpActionEditorProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [isTesting, setIsTesting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<any>(null);
   const [isChecked, setIsChecked] = useState(false);
@@ -62,9 +61,7 @@ export function PluginHttpActionEditor({
     if (json && !isJSONObject(json)) {
       setIsTesting(false);
       setErrorMessage({
-        error: _({
-          id: "ECmZ6p" /* Failed: Test Variables must be a valid JSON object. */,
-        }),
+        error: translate("Failed: Test Variables must be a valid JSON object."),
       });
       return;
     }
@@ -87,37 +84,36 @@ export function PluginHttpActionEditor({
   };
   const methodHasBody = (inputValue: string) => ["POST", "PUT", "PATCH"].includes(inputValue);
   return (
-    <Stack space="4" padding="4" surface="borderedCard">
-      <MutedText>
+    <div className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10">
+      <div className="text-sm text-slate-600 dark:text-slate-400">
         <div>
-          <Trans id="TJCWpw" /* Available variables */ />
+          <Trans id="Available variables" />
           {":"}{" "}
           {variables.length
             ? variables.map((variable) => (
-                <Text as="code" look="inlineCode" mx="0.5" key={variable}>{`{${variable}}`}</Text>
+                <code
+                  className="rounded bg-slate-900/10 dark:bg-white/10 px-1 py-0.5 text-xs mx-0.5"
+                  key={variable}
+                >{`{${variable}}`}</code>
               ))
-            : _({
-                id: "DzGwzA" /* (No variables) */,
-              })}
+            : translate("(No variables)")}
           {"."}{" "}
-          <Trans
-            id="2kRU2j" /* You can use these variables in Request URL, Request Body, and Request Headers. */
-          />{" "}
+          <Trans id="You can use these variables in Request URL, Request Body, and Request Headers." />{" "}
           <InlineLink
             data-element-id="plugins-action-variables-docs-link"
             href="/plugins-docs"
             target="_blank"
           >
-            <Trans id="zwWKhA" /* Learn more */ />
+            <Trans id="Learn more" />
           </InlineLink>
         </div>
-      </MutedText>
+      </div>
       {hideDetails ? null : (
         <>
           <ResponsiveFormRow>
             <MethodFieldColumn>
               <FormLabel as="div">
-                <Trans id="bHXYoC" /* HTTP Method */ />
+                <Trans id="HTTP Method" />
               </FormLabel>
               <PrefixedSelect
                 data-element-id="plugins-action-method-select"
@@ -132,9 +128,9 @@ export function PluginHttpActionEditor({
                 options={httpMethodOptions}
               />
             </MethodFieldColumn>
-            <Stack fullWidth minZero space="2">
+            <div className="w-full min-w-0 space-y-2">
               <FormLabel as="div">
-                <Trans id="T3juzf" /* Endpoint URL */ />
+                <Trans id="Endpoint URL" />
               </FormLabel>
               <StyledTextInput
                 data-element-id="plugins-action-url-input"
@@ -146,7 +142,7 @@ export function PluginHttpActionEditor({
                 }}
                 disabled={isTesting || readOnly}
               />
-            </Stack>
+            </div>
           </ResponsiveFormRow>
           <PluginHttpRequestFields
             httpAction={httpAction}
@@ -158,9 +154,9 @@ export function PluginHttpActionEditor({
         </>
       )}
       {isChecked ? (
-        <Stack space="2">
+        <div className="space-y-2">
           <FormLabel as="div">
-            <Trans id="cQfI46" /* Test Variables (JSON) */ />
+            <Trans id="Test Variables (JSON)" />
           </FormLabel>
           <StyledTextarea
             data-element-id="plugins-action-test-variables-textarea"
@@ -174,20 +170,26 @@ export function PluginHttpActionEditor({
             }}
             disabled={isTesting}
           />
-        </Stack>
+        </div>
       ) : null}
-      <WrappingRow align="center" gapX="4" gapY="2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <ThemedButton
-          icon={isTesting ? <LoadingSpinner className="w-4 h-4" /> : <ArrowRightIcon size="4" />}
+          icon={
+            isTesting ? (
+              <LoadingSpinner className="w-4 h-4" />
+            ) : (
+              <ArrowRightIcon className="w-4 h-4" />
+            )
+          }
           data-element-id="plugins-action-test-button"
           onClick={() => {
             runTest();
           }}
           type="submit"
-          text="sm"
+          className="!text-sm"
           disabled={isTesting}
         >
-          <Trans id="md0FZu" /* Send test request */ />
+          <Trans id="Send test request" />
         </ThemedButton>
         <LabeledCheckbox
           data-element-id="plugins-action-add-test-variables-checkbox"
@@ -209,28 +211,28 @@ export function PluginHttpActionEditor({
           }}
           disabled={isTesting}
           labelClassName="text-sm"
-          label={<Trans id="QfjSf_" /* Add test variables */ />}
+          label={<Trans id="Add test variables" />}
         />
-      </WrappingRow>
+      </div>
       {errorMessage ? (
-        <Stack space="2">
+        <div className="space-y-2">
           {errorMessage.error ? (
-            <Text as="div" scale="sm" tone="danger" weight="semibold">
-              <Trans id="sCG3Yu" /* Endpoint Test Failed: */ />
-            </Text>
+            <div className="text-sm text-red-600 dark:text-red-400 font-semibold">
+              <Trans id="Endpoint Test Failed:" />
+            </div>
           ) : (
             <>
-              <Text as="div" scale="sm" tone="positive" weight="semibold">
-                <Trans id="Wagt7O" /* Endpoint Test Success: */ />
+              <div className="text-sm text-green-600 dark:text-green-400 font-semibold">
+                <Trans id="Endpoint Test Success:" />
                 {" ("}
                 <Trans
-                  id="IPXOXm"
-                  /* {0} characters */ values={{
+                  id="{0, plural, one {# character} other {# characters}}"
+                  values={{
                     0: errorMessage.text?.length || 0,
                   }}
                 />
                 )
-              </Text>
+              </div>
             </>
           )}
           {errorMessage.error ? (
@@ -248,8 +250,8 @@ export function PluginHttpActionEditor({
               readOnly={true}
             />
           )}
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

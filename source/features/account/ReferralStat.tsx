@@ -1,7 +1,3 @@
-import { ReferralStatCard } from "./AccountElements.tsx";
-import { ReferralStatLabel } from "./AccountElements.tsx";
-import { ReferralStatValue } from "./AccountElements.tsx";
-
 export function ReferralStat({
   label,
   friendsPurchased,
@@ -10,9 +6,13 @@ export function ReferralStat({
   friendsPurchased: string;
 }) {
   return (
-    <ReferralStatCard>
-      <ReferralStatLabel>{label}</ReferralStatLabel>
-      <ReferralStatValue>{friendsPurchased}</ReferralStatValue>
-    </ReferralStatCard>
+    <div className="border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 rounded-2xl px-5 py-4 border">
+      <div className="text-slate-500 dark:text-slate-400 uppercase tracking-wide text-xs font-semibold">
+        {label}
+      </div>
+      <div className="text-slate-900 dark:text-white text-2xl font-bold mt-1">
+        {friendsPurchased}
+      </div>
+    </div>
   );
 }

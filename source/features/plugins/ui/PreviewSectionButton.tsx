@@ -1,18 +1,14 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function PreviewSectionButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="semibold"
-      layout="row"
-      gap="1.5"
-      scale="base"
-      padding="slim"
-      align="start"
-      tone="strong"
       {...props}
+      className={joinClassNames(
+        "rounded-md font-semibold flex items-center gap-1.5 text-base px-2 py-2 text-start text-slate-900 dark:text-white",
+        props.className,
+      )}
     />
   );
 }

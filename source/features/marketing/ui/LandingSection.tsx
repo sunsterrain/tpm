@@ -1,6 +1,7 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LandingSection(props: StackProps) {
-  return <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" {...props} />;
+export function LandingSection({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div className={`px-4 sm:px-6 lg:px-8 mx-auto space-y-10 ${className ?? ""}`} {...props} />
+  );
 }

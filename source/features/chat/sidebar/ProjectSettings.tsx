@@ -1,3 +1,6 @@
+import type { FieldProps } from "../../../shared/ui/Field.tsx";
+import { TextAreaField } from "../../../shared/ui/TextAreaField.tsx";
+import { FolderOpenIcon } from "./FolderOpenIcon.tsx";
 import { useMemorySettings } from "../../agents/agentPreferences.ts";
 import { useSyncSettingsEnabledMap } from "../../backup/syncPreferences.ts";
 import { DynamicContextEndpointEditor } from "../../agents/DynamicContextEndpointEditor.tsx";
@@ -14,15 +17,7 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo } from "react";
 import { AgentSelector } from "../../agents/AgentSelector.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import {
-  DynamicContextCard,
-  NewSystemInstructionTextArea,
-  ProjectSettingsFolderIcon,
-} from "./ProjectSettingsElements.tsx";
+
 import { ProjectFieldHeading } from "./ProjectFieldHeading.tsx";
 import { useProjectSettingsForm } from "./useProjectSettingsForm.ts";
 import { ProjectTitleField } from "./ProjectTitleField.tsx";
@@ -99,9 +94,12 @@ export function ProjectSettings({
   if (!folder) return null;
   const locked = !chatRuntimeContext.userCanUse("project");
   return (
-    <Column gapY="4">
-      <Row justify="start" gap="2">
-        <ProjectSettingsFolderIcon aria-hidden="true" />
+    <div className="flex flex-col gap-y-4">
+      <div className="flex items-center justify-start gap-2">
+        <FolderOpenIcon
+          className="text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"
+          aria-hidden="true"
+        />
         <ProjectTitleField
           isEditingTitle={isEditingTitle}
           folderTitle={folderTitle}
@@ -110,49 +108,35 @@ export function ProjectSettings({
           folder={folder}
           locked={locked}
         />
-      </Row>
-      <Box tone="body">
-        <Trans
-          id="0_N6LP" /* Every chat within the project will have access to the system instructions and documents as... */
-        />
-      </Box>
+      </div>
+      <div className="text-slate-600 dark:text-slate-400">
+        <Trans id="Every chat within the project will have access to the system instructions and documents assigned below." />
+      </div>
       {locked ? <FeatureUpgradeNotice /> : null}
-      <ResponsiveGrid
-        columns={{
-          base: 1,
-          lg: 2,
-        }}
-        gap={6}
-      >
-        <Column gap="2">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="flex flex-col gap-2">
           <ProjectFieldHeading
-            title={i18n._({
-              id: "XC1WDF" /* Project context & instructions */,
-            })}
-            description={i18n._({
-              id: "g6OdIQ" /* This will be appended to the system instruction for all chats in this project. Note that t... */,
-            })}
+            title={i18n._("Project context & instructions")}
+            description={i18n._(
+              'This will be appended to the system instruction for all chats in this project. Note that this does not override, but "appended" on top of the global system instruction and agent-specific instructions.',
+            )}
           />
           <NewSystemInstructionTextArea
             data-element-id="new-system-instruction"
-            placeholder={i18n._({
-              id: "ktuiaA" /* E.g., Use ReactJS/TailwindCSS for all code output. */,
-            })}
+            placeholder={i18n._("E.g., Use ReactJS/TailwindCSS for all code output.")}
             value={draftSystemMessage}
             onChange={(event) => setDraftSystemMessage(event.target.value)}
             disabled={locked}
           />
-        </Column>
-        <Column gap="4">
+        </div>
+        <div className="flex flex-col gap-4">
           {isModelSettingsEnabled ? (
-            <Column gap="2">
+            <div className="flex flex-col gap-2">
               <ProjectFieldHeading
-                title={i18n._({
-                  id: "473JrP" /* Starting model */,
-                })}
-                description={i18n._({
-                  id: "6b-97c" /* The model to start new chats with. When you create a new chat within this project, it will... */,
-                })}
+                title={i18n._("Starting model")}
+                description={i18n._(
+                  "The model to start new chats with. When you create a new chat within this project, it will start with this model. You can change to another model manually anytime.",
+                )}
               />
               <ModelSelector
                 size="small"
@@ -164,28 +148,24 @@ export function ProjectSettings({
                 allModels={[
                   {
                     id: "",
-                    title: i18n._({
-                      id: "vAKr5N" /* Use global default */,
-                    }),
+                    title: i18n._("Use global default"),
                   } as Model,
                   ...installedModels,
                 ]}
               />
-            </Column>
+            </div>
           ) : null}
-          <Column gap="2">
+          <div className="flex flex-col gap-2">
             <ProjectFieldHeading
-              title={i18n._({
-                id: "c8gY9W" /* Assigned AI agent */,
-              })}
+              title={i18n._("Assigned AI agent")}
               description={
                 isModelSettingsEnabled
-                  ? i18n._({
-                      id: "XYFDKq" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
-                    })
-                  : i18n._({
-                      id: "ehOKt_" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
-                    })
+                  ? i18n._(
+                      "If selected, new chats within this project will start with the selected AI agent. You can still change the AI agent for each individual chat if needed. Note: if the AI agent already has an assigned model, it will override the starting model setting.",
+                    )
+                  : i18n._(
+                      "If selected, new chats within this project will start with the selected AI agent. You can still change the AI agent for each individual chat if needed.",
+                    )
               }
             />
             <AgentSelector
@@ -195,15 +175,13 @@ export function ProjectSettings({
               allAgents={[
                 {
                   id: "",
-                  title: i18n._({
-                    id: "GJ5Aft" /* (No assigned AI agent) */,
-                  }),
+                  title: i18n._("(No assigned AI agent)"),
                 },
                 ...allAgents,
               ]}
               size="small"
             />
-          </Column>
+          </div>
           {showMemorySection ? (
             <ProjectMemoryField
               memoryEnabled={memoryEnabled}
@@ -220,9 +198,9 @@ export function ProjectSettings({
           />
           {showDynamicContextSection ? (
             <div>
-              <DynamicContextCard>
-                <Trans id="tonI3H" /* Dynamic context */ />
-              </DynamicContextCard>
+              <div className="text-slate-900 dark:text-white text-sm font-semibold antialiased leading-6">
+                <Trans id="Dynamic context" />
+              </div>
               <DynamicContextEndpointEditor
                 disabled={locked}
                 dynamicContextEndpoints={dynamicContextEndpoints}
@@ -231,13 +209,24 @@ export function ProjectSettings({
               />
             </div>
           ) : null}
-        </Column>
-      </ResponsiveGrid>
+        </div>
+      </div>
       <ProjectSettingsFooter
         hasUnsavedChanges={hasUnsavedChanges}
         discardChanges={discardChanges}
         saveProjectSettings={saveProjectSettings}
       />
-    </Column>
+    </div>
+  );
+}
+
+function NewSystemInstructionTextArea(props: FieldProps) {
+  return (
+    <TextAreaField
+      variant="soft15"
+      layout="filled"
+      className="dark:disabled:bg-gray-700 dark:disabled:text-neutral-500 dark:disabled:opacity-50 text-base sm:text-sm disabled:bg-gray-200 disabled:text-neutral-400 rounded-xl w-full font-normal mt-2 leading-normal block flex-grow p-2.5 min-h-[280px] max-h-[400px]"
+      {...props}
+    />
   );
 }

@@ -1,15 +1,7 @@
-import { Box } from "./Box.tsx";
-import { Stack } from "./Stack.tsx";
-import { Row } from "./Row.tsx";
 import { ToggleDescription } from "./layout/ToggleDescription.tsx";
 import { ToggleSwitchControl } from "./ToggleSwitchControl.tsx";
-import { Label } from "./Label.tsx";
-import type { StackProps } from "./Stack.tsx";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
 
-function SwitchLabel(props: StackProps) {
-  return <Label layout="inline" align="center" justify="start" fullWidth shrinkNone {...props} />;
-}
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 interface LabeledToggleSwitchProps {
   locked?: boolean;
@@ -34,8 +26,12 @@ export function LabeledToggleSwitch({
   "data-element-key": elementKey,
 }: LabeledToggleSwitchProps) {
   return (
-    <Row data-element-id={elementID} data-element-key={elementKey} justify="start">
-      <SwitchLabel>
+    <div
+      data-element-id={elementID}
+      data-element-key={elementKey}
+      className="flex items-center justify-start"
+    >
+      <label className="inline-flex items-center justify-start w-full flex-shrink-0">
         <ToggleSwitchControl
           look="filled"
           size={small ? "small" : "medium"}
@@ -44,12 +40,12 @@ export function LabeledToggleSwitch({
           setEnabled={setEnabled}
         />
         {label ? (
-          <Stack fullWidth>
-            <Box ms="2">{label}</Box>
+          <div className="w-full">
+            <div className="ms-2">{label}</div>
             <ToggleDescription>{description}</ToggleDescription>
-          </Stack>
+          </div>
         ) : null}
-      </SwitchLabel>
-    </Row>
+      </label>
+    </div>
   );
 }

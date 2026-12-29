@@ -1,14 +1,14 @@
-import { FolderChoiceButton } from "./FolderSelectDialogElements.tsx";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+import { IconButton } from "../../../shared/ui/IconButton.tsx";
+
 import { FolderDepthLines } from "./FolderDepthLines.tsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
+
 import { FolderChoiceIcon } from "../ui/FolderChoiceIcon.tsx";
-import { FolderSelectItem, FolderSelectRootButton } from "./FolderSelectDialogElements.tsx";
+
 import type { Folder } from "../../../shared/types";
 import type { SetStateAction } from "react";
 
@@ -38,29 +38,29 @@ export function FolderSelectDialog({
       data-element-id="folder-select-dialog"
       open={open}
       setOpen={setOpen}
-      title={<Trans id="JCPOml" /* Move to folder */ />}
+      title={<Trans id="Move to folder" />}
     >
-      <Column
+      <div
         data-element-id="folder-select-list"
-        mt="4"
-        maxHeight="calc(100vh-400px)"
-        overflow="yAuto"
+        className="flex flex-col mt-4 max-h-[calc(100vh-400px)] overflow-y-auto"
       >
-        <FolderSelectRootButton
+        <IconButton
+          className="hover:bg-gray-300 hover:dark:bg-gray-700 duration-300 rounded-md text-start"
           data-element-id="folder-select-root-button"
           onClick={() => updateOpen("ROOT")}
         >
-          <InlineRow fullWidth spaceX="2">
+          <span className="flex items-center w-full space-x-2">
             <FolderChoiceIcon />
-            <Text truncate minZero>
-              <Trans id="8uJpao" /* (Root) */ />
-            </Text>
-          </InlineRow>
-        </FolderSelectRootButton>
+            <span className="truncate min-w-0">
+              <Trans id="(Root)" />
+            </span>
+          </span>
+        </IconButton>
         {folders.map((folder) => {
           const isDisabled = excludedFolderIDs.includes(folder.id);
           return (
-            <FolderSelectItem
+            <div
+              className="relative bg-white sticky dark:bg-zinc-950"
               data-element-id="folder-select-item"
               data-element-key={folder.id}
               style={{
@@ -82,20 +82,33 @@ export function FolderSelectDialog({
                   paddingInlineStart: `calc(0.5rem + ${16 * folder.depth!}px)`,
                 }}
               >
-                <InlineRow fullWidth spaceX="2">
+                <span className="flex items-center w-full space-x-2">
                   <FolderChoiceIcon />
-                  <Text truncate minZero>
-                    {localizeExamplesFolderTitle(folder) ||
-                      i18n._({
-                        id: "e43Ana" /* (Untitled) */,
-                      })}
-                  </Text>
-                </InlineRow>
+                  <span className="truncate min-w-0">
+                    {localizeExamplesFolderTitle(folder) || i18n._("(Untitled)")}
+                  </span>
+                </span>
               </FolderChoiceButton>
-            </FolderSelectItem>
+            </div>
           );
         })}
-      </Column>
+      </div>
     </AppDialog>
+  );
+}
+
+function FolderChoiceButton({
+  isDisabled,
+  ...props
+}: Omit<ButtonProps, "isDisabled"> & { isDisabled: boolean }) {
+  return (
+    <Button
+      className={`rounded-md w-full py-2 text-start relative pe-2 duration-300 ${
+        isDisabled
+          ? "opacity-50 cursor-not-allowed"
+          : "hover:bg-black/10 dark:hover:bg-white/20 cursor-default"
+      }`}
+      {...props}
+    />
   );
 }

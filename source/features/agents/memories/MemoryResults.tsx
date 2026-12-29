@@ -1,50 +1,24 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
 import { SearchInput } from "../../../shared/ui/SearchInput.tsx";
 import { i18n } from "@lingui/core";
 import { PrefixedSelect } from "../../../shared/ui/PrefixedSelect.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Button } from "../../../shared/ui/Button.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
+
 import { getMemoryScopeLabel, memoryScopeStyles } from "../memoriesHelpers.ts";
 import { formatDistanceToNow } from "date-fns";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { MemoryTagChip } from "../ui/MemoryTagChip.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
 import { MemoryDetailDialog } from "../MemoryDetailDialog.tsx";
 import type { getMemoryTitleAndDescription } from "../memoryCommandRuntimeHelpers.ts";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
 
-function MemoriesEmptyMessage(props: StackProps) {
+function MemoriesEmptyMessage(props: ComponentProps<"div">) {
   return (
-    <Box
-      tone="soft"
-      fullWidth
-      rounded="xl"
-      textSize="sm"
-      textAlign="center"
-      px="4"
-      py="8"
-      dashed
-      sideLine="thick"
-      className="border-slate-300 dark:border-slate-600"
-      {...props}
-    />
-  );
-}
-
-function MemoryItem(props: ComponentProps<typeof Row>) {
-  return (
-    <Row
-      gap="3"
-      rounded="xl"
-      px="2"
-      py="2"
-      className="hover:bg-slate-100 dark:hover:bg-white/10"
+    <div
+      className="text-slate-500 dark:text-slate-400 w-full rounded-xl text-sm text-center px-4 py-8 border-dashed border-2 border-slate-300 dark:border-slate-600"
       {...props}
     />
   );
@@ -53,26 +27,10 @@ function MemoryItem(props: ComponentProps<typeof Row>) {
 function MemoryItemOpenButton(props: ButtonProps) {
   return (
     <Button
-      layout="plainRow"
-      gap="3"
-      align="start"
-      cursor="pointer"
-      grow
-      minWidthNone
-      className="items-start"
+      className="flex gap-3 text-start cursor-pointer flex-1 min-w-0 items-start"
       {...props}
     />
   );
-}
-
-function MemoryItemTitle(props: StackProps) {
-  return (
-    <Box weight="semibold" truncate tone="slateStrong" className="dark:text-slate-100" {...props} />
-  );
-}
-
-function MemorySearchRow(props: StackProps) {
-  return <WrappingRow mt="1" align="center" gapX="2" gapY="1" {...props} />;
 }
 
 function getUpdatedLabel(timestamp: number) {
@@ -115,16 +73,14 @@ export function MemoryResults({
   memory,
 }: MemoryResultsProps) {
   return (
-    <Stack space="5">
-      <Row fullWidth minZero gap="2">
+    <div className="space-y-5">
+      <div className="flex items-center w-full min-w-0 gap-2">
         <SearchInput
           data-element-id="memory-search-input"
           containerClassName="min-w-0 flex-1"
           value={searchText}
           onChange={(event) => setSearchText(event.target.value)}
-          placeholder={i18n._({
-            id: "r99gSl" /* Find memories */,
-          })}
+          placeholder={i18n._("Find memories")}
         />
         <PrefixedSelect
           data-element-id="memory-scope-filter-select"
@@ -134,11 +90,11 @@ export function MemoryResults({
           containerClassName="!w-auto !min-w-0 !grow-0 shrink-0"
           className="!w-auto"
         />
-      </Row>
+      </div>
       {sortedMemories.length === 0 ? (
         <MemoriesEmptyMessage>{emptyMessage}</MemoriesEmptyMessage>
       ) : (
-        <Stack as="ul" space="1">
+        <ul className="space-y-1">
           {sortedMemories.map((item) => {
             const memoryScopeLabel =
               item.scope === "global"
@@ -151,8 +107,8 @@ export function MemoryResults({
             const memoryScopeStyle = memoryScopeStyles[item.scope] || memoryScopeStyles.global;
             const Icon = memoryScopeStyle.Icon;
             return (
-              <MemoryItem
-                as="li"
+              <li
+                className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-slate-100 dark:hover:bg-white/10"
                 data-element-id="memory-item"
                 data-element-key={item.id}
                 key={item.id}
@@ -162,47 +118,41 @@ export function MemoryResults({
                   type="button"
                   onClick={() => setMemory(item)}
                 >
-                  <CenteredRow
-                    noShrink
-                    rounded="lg"
-                    mt="0.5"
-                    box="8"
-                    className={memoryScopeStyle.className}
+                  <div
+                    className={`flex items-center justify-center shrink-0 rounded-lg mt-0.5 h-8 w-8 ${memoryScopeStyle.className ?? ""}`}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
-                  </CenteredRow>
-                  <Stack minZero>
-                    <MemoryItemTitle>{memoryDetailsByID.get(item.id)!.title}</MemoryItemTitle>
-                    <MemorySearchRow>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-semibold truncate text-slate-900 dark:text-slate-100">
+                      {memoryDetailsByID.get(item.id)!.title}
+                    </div>
+                    <div className="flex flex-wrap mt-1 items-center gap-x-2 gap-y-1">
                       <MemoryTagChip>{memoryScopeLabel}</MemoryTagChip>
                       {updatedLabel ? (
-                        <Text scale="xs" tone="soft">
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
                           <Trans
-                            id="arb7Bd"
-                            /* Updated {updatedLabel} */ values={{
+                            id="Updated {updatedLabel}"
+                            values={{
                               updatedLabel,
                             }}
                           />
-                        </Text>
+                        </span>
                       ) : null}
-                    </MemorySearchRow>
-                  </Stack>
+                    </div>
+                  </div>
                 </MemoryItemOpenButton>
                 <ConfirmationButton
                   data-element-id="memory-item-delete-button"
-                  weight="medium"
-                  scale="sm"
-                  noShrink
-                  tone="error"
-                  underlineOnHover
+                  className="font-medium text-sm shrink-0 text-red-500 hover:underline"
                   onConfirmed={() => deleteMemory(item)}
                 >
-                  <Trans id="cnGeoo" /* Delete */ />
+                  <Trans id="Delete" />
                 </ConfirmationButton>
-              </MemoryItem>
+              </li>
             );
           })}
-        </Stack>
+        </ul>
       )}
       <MemoryDetailDialog
         memory={memory}
@@ -213,6 +163,6 @@ export function MemoryResults({
           }
         }}
       />
-    </Stack>
+    </div>
   );
 }

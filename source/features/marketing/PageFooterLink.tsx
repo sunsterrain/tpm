@@ -1,37 +1,13 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
+import type { ComponentProps, MouseEvent } from "react";
+
 import { ArrowUpRightCurvedIcon } from "../../shared/icons/ArrowUpRightCurvedIcon.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
+
 import type { I18n } from "@lingui/core";
-import type { MouseEvent, ComponentProps } from "react";
 
-function FooterLinkCaption(props: TextProps) {
-  return <Paragraph weight="medium" scale="xs" tone="grayFaint" uppercase {...props} />;
-}
-
-function PageFooter(props: TextProps) {
+function PageFooter(props: ComponentProps<"a">) {
   return (
-    <Anchor
-      tone="white"
-      scale="sm"
-      block
-      py="1"
-      position="relative"
-      fullWidth
-      transition="all"
-      fullHeight
-      hoverTone="accentPlain"
-      group
-      {...props}
-    />
-  );
-}
-
-function FooterLinkArrow(props: ComponentProps<typeof ArrowUpRightCurvedIcon>) {
-  return (
-    <ArrowUpRightCurvedIcon
-      className="absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4"
+    <a
+      className="text-white text-sm block py-1 relative w-full transition-all h-full hover:text-blue-500 group"
       {...props}
     />
   );
@@ -79,8 +55,8 @@ export const PageFooterLink = ({
     };
   });
   return (
-    <Stack textAlign="start" space="2">
-      <FooterLinkCaption>{name}</FooterLinkCaption>
+    <div className="text-start space-y-2">
+      <p className="font-medium text-xs text-gray-400 uppercase">{name}</p>
       <ul>
         {links.map((link, index) => (
           <li key={index}>
@@ -97,11 +73,13 @@ export const PageFooterLink = ({
                 i18n,
                 item: link,
               })}
-              {link.newTab ? <FooterLinkArrow /> : null}
+              {link.newTab ? (
+                <ArrowUpRightCurvedIcon className="absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4" />
+              ) : null}
             </PageFooter>
           </li>
         ))}
       </ul>
-    </Stack>
+    </div>
   );
 };

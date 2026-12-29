@@ -1,8 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { I18n } from "@lingui/core";
+import { type I18n, i18n as sharedI18n } from "@lingui/core";
 import type { Attachment } from "../../../shared/types";
 import { toast } from "react-hot-toast";
-import { i18n as sharedI18n } from "@lingui/core";
 import { getBlobObjectURL } from "../../../services/storage/ChatStorage.ts";
 import { clickDownloadLink } from "../../../shared/utils/downloadFile.ts";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
@@ -25,13 +24,7 @@ export function createFileDownloader({
         try {
           response = await fetch(attachment.syncURL);
         } catch (error) {
-          toast.error(
-            i18n._(
-              sharedI18n._({
-                id: "fCIzix" /* Failed to fetch attachment. Please try again. */,
-              }),
-            ),
-          );
+          toast.error(i18n._(sharedI18n._("Failed to fetch attachment. Please try again.")));
           return;
         }
         const blob = await response.blob();
@@ -40,13 +33,7 @@ export function createFileDownloader({
         objectURL = await getBlobObjectURL(attachment.localBlobID);
       }
       if (!objectURL) {
-        toast.error(
-          i18n._(
-            sharedI18n._({
-              id: "IQJp7q" /* No attachment available for download */,
-            }),
-          ),
-        );
+        toast.error(i18n._(sharedI18n._("No attachment available for download")));
         return;
       }
       clickDownloadLink({ href: objectURL, fileName: name });

@@ -1,25 +1,19 @@
-import type { Dispatch, SetStateAction } from "react";
-import type { I18n } from "@lingui/core";
-import type { Agent, Chat } from "../../../shared/types";
-import { useCallback } from "react";
+import { type Dispatch, type SetStateAction, useCallback } from "react";
+import { type I18n, i18n } from "@lingui/core";
+import type { Agent, Chat, Folder } from "../../../shared/types";
 import { createShortId } from "../../../shared/utils/text.ts";
-import { i18n } from "@lingui/core";
 import { collectLocalBlobAttachments } from "../../../services/storage/chatStorageHelpers.ts";
 import { deleteBlob } from "../../../services/storage/ChatStorage.ts";
 import { saveSharedChatCopy } from "../actions/saveSharedChatCopy.ts";
 import { forkChatAtMessage } from "../actions/forkChatAtMessage.ts";
 import { restoreChatSnapshot } from "../actions/restoreChatSnapshot.ts";
 import { captureException } from "@sentry/browser";
-import type { Folder } from "../../../shared/types";
 
 /** The same chat with "(Copy)" after its title. */
 const withCopyTitle = (chatData: any, i18n: I18n) => ({
   ...chatData,
-  chatTitle: i18n._({
-    id: "Z9ZxYR" /* {duplicatedChatTitle} (Copy) */,
-    values: {
-      duplicatedChatTitle: chatData.chatTitle || i18n._({ id: "q2-WzE" /* New Chat */ }),
-    },
+  chatTitle: i18n._("{duplicatedChatTitle} (Copy)", {
+    duplicatedChatTitle: chatData.chatTitle || i18n._("New Chat"),
   }),
 });
 
@@ -158,9 +152,7 @@ export function useWorkspaceChatActions({
           newID: shortId,
           folderID: folder.id,
           messages: [],
-          preview: i18n._({
-            id: "hIQkLb" /* New chat */,
-          }),
+          preview: i18n._("New chat"),
           createdAt: new Date(),
           updatedAt: new Date(),
           syncedAt: null,

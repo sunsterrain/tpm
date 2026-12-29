@@ -1,5 +1,4 @@
-import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
-import type { ThemedButtonProps } from "../../../shared/ui/ThemedButton.tsx";
+import { ThemedButton, type ThemedButtonProps } from "../../../shared/ui/ThemedButton.tsx";
 
 export function ContinueChatButton(props: Omit<ThemedButtonProps, "size"> & { size?: string }) {
   return (

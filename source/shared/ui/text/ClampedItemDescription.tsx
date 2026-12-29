@@ -1,6 +1,10 @@
-import { Paragraph } from "../Paragraph.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function ClampedItemDescription(props: TextProps) {
-  return <Paragraph scale="xs" tone="body" breakWords lineClamp="2" {...props} />;
+export function ClampedItemDescription({ className, ...props }: ComponentProps<"p">) {
+  return (
+    <p
+      className={`text-xs text-slate-600 dark:text-slate-400 break-words line-clamp-2 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

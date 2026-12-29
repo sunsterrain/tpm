@@ -1,7 +1,8 @@
+import type { ComponentProps, ReactNode } from "react";
 import { SidebarSectionTitle } from "./SidebarSectionTitle.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { Button } from "../../../shared/ui/Button.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { FolderCategorySection } from "./FolderCategorySection.tsx";
 
 import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.tsx";
@@ -14,42 +15,24 @@ import { Trans } from "@lingui/react";
 
 import { SortableFolderList } from "./SortableFolderList.tsx";
 
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
 import type { Chat, Folder } from "../../../shared/types";
-import type { ReactNode } from "react";
 
 function EmptySidebarMessage({
   alwaysDark,
   ...props
-}: Omit<StackProps, "alwaysDark"> & { alwaysDark: boolean }) {
+}: Omit<ComponentProps<"div">, "alwaysDark"> & { alwaysDark: boolean }) {
   return (
-    <Column
-      align="center"
-      justify="center"
-      space="1"
-      padding="4"
-      rounded="lg"
-      textAlign="center"
-      mx="2"
-      my="2"
-      dashed
-      sideLine="thick"
-      className={
+    <div
+      className={`flex flex-col items-center justify-center space-y-1 p-4 rounded-lg text-center mx-2 my-2 border-dashed border-2 ${
         alwaysDark
           ? "border-slate-900/20 text-white/70"
           : "border-slate-900/20 text-slate-900/60 dark:border-white/20 dark:text-white/70"
-      }
+      }`}
       {...props}
     />
   );
-}
-
-function NoResultsSection(props: StackProps) {
-  return <Stack space="1" extraClassName="text-gray-500" textAlign="center" my="2" {...props} />;
 }
 
 interface SidebarMiddlePartProps {
@@ -100,13 +83,9 @@ export function SidebarMiddlePart({
   renderFolderChildren,
 }: SidebarMiddlePartProps) {
   return (
-    <Box
+    <div
       data-element-id="sidebar-middle-part"
-      overflow="yAuto"
-      transition="opacity"
-      growToFill
-      overflowX="hidden"
-      opacity={chatsLoaded ? "full" : "none"}
+      className={`overflow-y-auto transition-opacity grow overflow-x-hidden ${chatsLoaded ? "opacity-100" : "opacity-0"}`}
     >
       <SidebarThemeContainer>
         {!searchKeyword && viewArchivedChats ? (
@@ -114,31 +93,21 @@ export function SidebarMiddlePart({
             <Button
               data-element-id="sidebar-archived-back-button"
               onClick={() => setViewArchivedChats(!viewArchivedChats)}
-              layout="rowCenter"
-              padding="slim"
-              rounded="lg"
-              weight="semibold"
-              gap="1"
-              fullWidth
-              transition="colors"
-              scale="sm"
-              align="center"
-              cursor="default"
-              mb="2"
-              tone={
-                resolvedSidebarTheme === "always-dark" ? "whiteMuted" : "slate-900/70 | white/70"
-              }
-              hoverTone={resolvedSidebarTheme === "always-dark" ? "white" : "strong"}
+              className={`flex items-center justify-center px-2 py-2 rounded-lg font-semibold gap-1 w-full transition-colors text-sm text-center cursor-default mb-2 ${resolvedSidebarTheme === "always-dark" ? "text-white/70" : "text-slate-900/70 dark:text-white/70"} ${resolvedSidebarTheme === "always-dark" ? "hover:text-white" : "hover:text-slate-900 dark:hover:text-white"}`}
             >
-              <ChevronLeftIcon size="3" inlineBlock />
+              <ChevronLeftIcon className="w-3 h-3 inline-block" />
               <span>
-                <Trans id="qn5Xo4" /* Back to active chats */ />
+                <Trans id="Back to active chats" />
               </span>
             </Button>
-            <SidebarSectionTitle as="p" py="2" alwaysDark={resolvedSidebarTheme === "always-dark"}>
+            <SidebarSectionTitle
+              as="p"
+              className="py-2"
+              alwaysDark={resolvedSidebarTheme === "always-dark"}
+            >
               <Trans
-                id="_KP5IY"
-                /* {0} Archived chats */ values={{
+                id="{0, plural, one {# Archived chat} other {# Archived chats}}"
+                values={{
                   0: getChats.length,
                 }}
               />
@@ -159,27 +128,27 @@ export function SidebarMiddlePart({
         )}
         {filteredChats.length === 0 && asArray(folderList).length === 0 ? (
           searchKeyword ? (
-            <NoResultsSection>
-              <Paragraph scale="sm">
-                <Trans id="Ev2r9A" /* No results */ />
-              </Paragraph>
-              <Paragraph scale="xs">
+            <div className="space-y-1 text-gray-500 text-center my-2">
+              <p className="text-sm">
+                <Trans id="No results" />
+              </p>
+              <p className="text-xs">
                 <Trans
-                  id="tSEkZI"
-                  /* No result found for "{searchKeyword}" */ values={{
+                  id={'No result found for "{searchKeyword}"'}
+                  values={{
                     searchKeyword,
                   }}
                 />
-              </Paragraph>
-            </NoResultsSection>
+              </p>
+            </div>
           ) : (
             <EmptySidebarMessage alwaysDark={resolvedSidebarTheme === "always-dark"}>
-              <Paragraph scale="sm">
-                <Trans id="nfEdoc" /* No chats yet */ />
-              </Paragraph>
-              <Paragraph scale="xs">
-                <Trans id="zOYG6Z" /* Click the button above to start a new chat */ />
-              </Paragraph>
+              <p className="text-sm">
+                <Trans id="No chats yet" />
+              </p>
+              <p className="text-xs">
+                <Trans id="Click the button above to start a new chat" />
+              </p>
             </EmptySidebarMessage>
           )
         ) : null}
@@ -213,6 +182,6 @@ export function SidebarMiddlePart({
           </DroppableArea>
         </SortableFolderList>
       </SidebarThemeContainer>
-    </Box>
+    </div>
   );
 }

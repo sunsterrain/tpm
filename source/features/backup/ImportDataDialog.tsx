@@ -1,7 +1,7 @@
 import { FolderIcon } from "../../shared/icons/FolderIcon.tsx";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.tsx";
 import { ImportDataDialogContent } from "./ImportDataDialogContent.tsx";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactElement, type ReactNode, type SetStateAction } from "react";
 import {
   IMPORT_STEP_PREPARING,
   IMPORT_STEP_COMPLETED,
@@ -18,7 +18,6 @@ import { BookmarkBookIcon } from "../../shared/icons/BookmarkBookIcon.tsx";
 import { PaperclipIcon } from "../../shared/icons/PaperclipIcon.tsx";
 import { getAppStorage } from "../../services/storage/Storage.ts";
 import { loadExportArchive } from "../../shared/utils/files.ts";
-import { cloneValue } from "../../shared/utils/data.ts";
 import { useInstalledPlugins } from "../plugins/useInstalledPlugins.ts";
 import { useUserCharacters } from "../agents/useUserCharacters.ts";
 import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.ts";
@@ -30,7 +29,6 @@ import { mergeByID, mergeImportedProfiles } from "./mergeImportedItems.ts";
 import { useImportedSettings } from "./useImportedSettings.ts";
 import { describeImportedData } from "./describeImportedData.ts";
 import type { Chat } from "../../shared/types";
-import type { ReactElement, ReactNode, SetStateAction } from "react";
 
 interface ImportDataDialogProps {
   open: boolean;
@@ -65,7 +63,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }: ImportDa
   const importAllData = async () => {
     try {
       const success = data?.success;
-      const allData = cloneValue(
+      const allData = structuredClone(
         success.data || {
           chats: success.chats,
         },
@@ -130,11 +128,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }: ImportDa
   const validateArchive = async () => {
     const success = data?.success;
     if (!success || !(success.data || success.chats)) {
-      setStatusMessage(
-        CoreI18n._({
-          id: "UFFTVk" /* This is not a valid archive file or it has been corrupted. */,
-        }),
-      );
+      setStatusMessage(CoreI18n._("This is not a valid archive file or it has been corrupted."));
       setImportStep(IMPORT_STEP_ERROR);
       return;
     }
@@ -142,11 +136,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }: ImportDa
       chats: success.chats,
     };
     if (isEmptyImportData(allData)) {
-      setStatusMessage(
-        CoreI18n._({
-          id: "e50-si" /* This archive file is empty. */,
-        }),
-      );
+      setStatusMessage(CoreI18n._("This archive file is empty."));
       setImportStep(IMPORT_STEP_ERROR);
       return;
     }
@@ -170,55 +160,40 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }: ImportDa
           key: "chats",
           icon: ChatSearchIcon,
           count: length,
-          label: CoreI18n._({
-            id: "TW0x6g" /* Chats */,
-            values: {
-              chatCount: length,
-            },
+          label: CoreI18n._("{chatCount, plural, one {Chat} other {Chats}}", {
+            chatCount: length,
           }),
         },
         {
           key: "attachments",
           icon: PaperclipIcon,
           count: attachmentCount,
-          label: CoreI18n._({
-            id: "Oz2n3Y" /* Attachments */,
-            values: {
-              attachmentCount,
-            },
+          label: CoreI18n._("{attachmentCount, plural, one {Attachment} other {Attachments}}", {
+            attachmentCount,
           }),
         },
         {
           key: "prompts",
           icon: BookmarkBookIcon,
           count: promptCount,
-          label: CoreI18n._({
-            id: "3EoXV5" /* Prompts */,
-            values: {
-              promptCount,
-            },
+          label: CoreI18n._("{promptCount, plural, one {Prompt} other {Prompts}}", {
+            promptCount,
           }),
         },
         {
           key: "agents",
           icon: ChatbotIcon,
           count: agentCount,
-          label: CoreI18n._({
-            id: "I6Udlm" /* AI agents */,
-            values: {
-              agentCount,
-            },
+          label: CoreI18n._("{agentCount, plural, one {AI agent} other {AI agents}}", {
+            agentCount,
           }),
         },
         {
           key: "folders",
           icon: FolderIcon,
           count: folderCount,
-          label: CoreI18n._({
-            id: "WIzrtH" /* Folders */,
-            values: {
-              folderCount,
-            },
+          label: CoreI18n._("{folderCount, plural, one {Folder} other {Folders}}", {
+            folderCount,
           }),
         },
       ].filter((item) => item.count > 0);

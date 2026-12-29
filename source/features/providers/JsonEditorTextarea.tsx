@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { TextAreaField } from "../../shared/ui/TextAreaField.tsx";
 import type { FieldProps } from "../../shared/ui/Field.tsx";
@@ -14,20 +13,12 @@ type JsonEditorTextProps = Omit<FieldProps, "hasChanges" | "value"> & {
 function JsonEditorText({ hasChanges, ...props }: JsonEditorTextProps) {
   return (
     <TextAreaField
-      padding="rowTight"
-      rounded="md"
-      layout="none"
-      fullWidth
-      fill="zincDark"
-      lifted
-      bordered
-      scaleSm="sm"
-      disabledTone="gray"
-      className={
+      className={`px-3 py-1.5 rounded-md w-full dark:bg-zinc-700 shadow-sm border sm:text-sm disabled:text-gray-500 ${
         hasChanges
           ? "border-orange-500 dark:border-orange-900/20 focus:ring-orange-500 focus:border-orange-500 "
           : "border-gray-300 dark:border-white/20 focus:ring-blue-500 focus:border-blue-500 "
-      }
+      }`}
+      layout="none"
       {...props}
     />
   );
@@ -60,14 +51,14 @@ export function JsonEditorTextarea({
   return (
     <div>
       {hasChanges ? (
-        <Stack textSize="xs" tone="warning" mb="1">
-          <Trans id="ICsA6P" /* You have unsaved changes */ />
-        </Stack>
+        <div className="text-xs text-orange-500 mb-1">
+          <Trans id="You have unsaved changes" />
+        </div>
       ) : null}
       {jsonObjectOnly && !isInputValid ? (
-        <Stack textSize="xs" tone="error" mb="1">
-          <Trans id="TlBnce" /* Content must be a valid JSON object */ />
-        </Stack>
+        <div className="text-xs text-red-500 mb-1">
+          <Trans id="Content must be a valid JSON object" />
+        </div>
       ) : null}
       <JsonEditorText
         data-element-id="json-editor-textarea"
@@ -79,7 +70,7 @@ export function JsonEditorTextarea({
         onChange={(event) => setInputText(event.target.value)}
       />
       {hasChanges ? (
-        <Row justify="start" gap="2" my="2">
+        <div className="flex items-center justify-start gap-2 my-2">
           <ActionButton
             data-element-id="json-editor-save-button"
             onClick={() => {
@@ -87,11 +78,11 @@ export function JsonEditorTextarea({
             }}
             type="submit"
             variant="success"
-            gap="2"
+            className="gap-2"
             padding="compact"
           >
             <span>
-              <Trans id="tfDRzk" /* Save */ />
+              <Trans id="Save" />
             </span>
           </ActionButton>
           <ActionButton
@@ -101,14 +92,14 @@ export function JsonEditorTextarea({
             }}
             type="submit"
             variant="danger"
-            gap="2"
+            className="gap-2"
             padding="compact"
           >
             <span>
-              <Trans id="bzSI52" /* Discard */ />
+              <Trans id="Discard" />
             </span>
           </ActionButton>
-        </Row>
+        </div>
       ) : null}
     </div>
   );

@@ -6,12 +6,12 @@ export function describeAppliedLimits({
   character,
   limitGroups,
   orgUserGroups,
-  _,
+  translate,
 }: {
   character: Agent;
   limitGroups: any[] | undefined;
   orgUserGroups: any[] | undefined;
-  _: Translate;
+  translate: Translate;
 }) {
   return (character.appliedLimits || [])
     .filter((appliedLimit) =>
@@ -20,21 +20,13 @@ export function describeAppliedLimits({
     .map((appliedLimit) => {
       const limitGroupName =
         limitGroups!.find((limitGroup) => limitGroup.id === appliedLimit.limitGroupID).name ||
-        _({
-          id: "PDJ-fA" /* Custom rules */,
-        });
+        translate("Custom rules");
       const applyForUsers =
         appliedLimit.appliedRule === "include"
-          ? _({
-              id: "CgnWAt" /* Users in specific groups */,
-            })
+          ? translate("Users in specific groups")
           : appliedLimit.appliedRule === "exclude"
-            ? _({
-                id: "dEuLtQ" /* All users except users from specific groups */,
-              })
-            : _({
-                id: "UBpkWM" /* All users */,
-              });
+            ? translate(" All users except users from specific groups")
+            : translate("All users");
       const userGroupNames =
         (orgUserGroups && appliedLimit.userTags
           ? nameUserGroupTags({
@@ -44,10 +36,7 @@ export function describeAppliedLimits({
           : []
         )
           .map((tag) => tag.name)
-          .join(", ") ||
-        _({
-          id: "EdQY6l" /* None */,
-        });
+          .join(", ") || translate("None");
       return {
         ...appliedLimit,
         limitGroup: limitGroupName,

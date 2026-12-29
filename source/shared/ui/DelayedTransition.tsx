@@ -1,7 +1,6 @@
 import { useMountEffect } from "../hooks/useMountEffect.ts";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Transition } from "@headlessui/react";
-import type { ReactNode } from "react";
 
 interface DelayedTransitionProps {
   className?: string;

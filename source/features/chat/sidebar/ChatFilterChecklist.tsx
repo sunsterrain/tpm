@@ -1,9 +1,9 @@
 import type { Model } from "../../../shared/types";
 import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
+
 import { LabeledCheckbox } from "../../../shared/ui/LabeledCheckbox.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { chatFilterRowClasses } from "./chatFilterRowClasses.ts";
 import { chatFilterSectionHeaderClasses } from "./chatFilterSectionHeaderClasses.ts";
 import type { ReactNode } from "react";
@@ -44,7 +44,9 @@ export const ChatFilterChecklist = ({
             {" ("}
             {items.length})
           </span>
-          <ChevronDownIcon size="3.5" transition="transform" turn={open ? "180" : undefined} />
+          <ChevronDownIcon
+            className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`}
+          />
         </DisclosureButton>
         <DisclosurePanel data-element-id={listElementID} role="group">
           {items.map((item) => {
@@ -55,10 +57,10 @@ export const ChatFilterChecklist = ({
                 data-element-key={item.id}
                 checked={isChecked}
                 label={
-                  <InlineRow gap="1.5" minZero>
+                  <span className="flex items-center gap-1.5 min-w-0">
                     {renderItemIcon(item)}
-                    <Text truncate>{getItemLabel(item)}</Text>
-                  </InlineRow>
+                    <span className="truncate">{getItemLabel(item)}</span>
+                  </span>
                 }
                 containerClassName={chatFilterRowClasses}
                 labelClassName="min-w-0 truncate"

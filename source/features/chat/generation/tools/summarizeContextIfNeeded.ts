@@ -1,5 +1,6 @@
 import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Message, Model, Provider } from "../../../../shared/types";
+import { checkAndSummarizeContextIfNeeded } from "./checkAndSummarizeContextIfNeeded.ts";
 /** Summarises the conversation when it no longer fits the context window. Returns the added summary message, or `shouldStop` when the reply cannot go on. */
 export async function summarizeContextIfNeeded(
   generator: ModelResponseGenerator,
@@ -17,7 +18,7 @@ export async function summarizeContextIfNeeded(
 ) {
   const contextSummarySettings = await generator.getContextSummarySettings?.();
   if (contextSummarySettings?.enabled ?? true) {
-    const summarizeResult = await generator._checkAndSummarizeContextIfNeeded({
+    const summarizeResult = await checkAndSummarizeContextIfNeeded(generator, {
       messages,
       modelInfo: effectiveModelInfo,
       providerInfo,

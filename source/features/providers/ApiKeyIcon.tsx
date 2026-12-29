@@ -1,8 +1,7 @@
+import type { ComponentProps } from "react";
 import { StrokePath } from "../../shared/ui/StrokePath.tsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../shared/ui/SvgIcon.tsx";
 
-type ApiKeyIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type ApiKeyIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -15,7 +14,14 @@ export function ApiKeyIcon({
   ...rest
 }: ApiKeyIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <StrokePath d="M5.25 6.75C6.6307 6.75 7.75 5.631 7.75 4.25C7.75 2.869 6.6307 1.75 5.25 1.75C3.8693 1.75 2.75 2.869 2.75 4.25C2.75 5.631 3.8693 6.75 5.25 6.75Z" />
         <StrokePath d="M7.75 4.25H15.25" />
@@ -28,6 +34,6 @@ export function ApiKeyIcon({
         <StrokePath d="M14.5 14.25C13.5335 14.25 12.75 13.466 12.75 12.5C12.75 11.534 13.5335 10.75 14.5 10.75C15.4665 10.75 16.25 11.534 16.25 12.5C16.25 13.466 15.4665 14.25 14.5 14.25Z" />
         <StrokePath d="M13.263 11.263L12.043 10.043C11.855 9.855 11.75 9.601 11.75 9.336V8.75" />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

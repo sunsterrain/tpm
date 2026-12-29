@@ -9,16 +9,17 @@ import { StoreSectionHeader } from "./PluginStoreElements.tsx";
 import { pluginCatalog } from "./pluginsHelpers.ts";
 
 import { useLingui, Trans } from "@lingui/react";
-import { useMemo, useState } from "react";
+import {
+  useMemo,
+  useState,
+  type Dispatch,
+  type MouseEventHandler,
+  type SetStateAction,
+} from "react";
 import { SplitButtonMenuButton } from "./SplitButtonMenuButton.tsx";
-
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
 
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.tsx";
 import type { Plugin } from "../../shared/types";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface PluginCatalogProps {
   onSelected: (pluginUUIDs: string[], value?: { openSettings: boolean }) => void;
@@ -82,7 +83,7 @@ export function PluginCatalog({
     ? [
         {
           id: "import",
-          label: <Trans id="mggkmp" /* Import plugin */ />,
+          label: <Trans id="Import plugin" />,
           Icon: ImportIcon,
           onClick: onImportPlugin,
         },
@@ -103,15 +104,17 @@ export function PluginCatalog({
     >
       <SmallPlusIcon />
       <span>
-        <Trans id="75P1u8" /* Create plugin */ />
+        <Trans id="Create plugin" />
       </span>
     </SplitButtonMenuButton>
   ) : null;
   return (
-    <Column fullHeight={!(embedded && !plugin)} minHeightZero={!(embedded && !plugin)}>
+    <div
+      className={`flex flex-col ${!(embedded && !plugin) ? "h-full" : ""} ${!(embedded && !plugin) ? "min-h-0" : ""}`}
+    >
       <StoreSectionHeader
         hidden={embedded}
-        title={hideTitle || plugin ? null : <Trans id="ohUJJM" /* Plugins */ />}
+        title={hideTitle || plugin ? null : <Trans id="Plugins" />}
         leading={plugin ? null : headerLeading}
       >
         {plugin ? null : (
@@ -136,9 +139,9 @@ export function PluginCatalog({
           setSelectedUUIDs={setSelectedUUIDs}
         />
       ) : (
-        <Column grow overflow="yAuto" minHeightZero scrollbar gap="4">
+        <div className="flex flex-col flex-1 overflow-y-auto min-h-0 custom-scrollbar gap-4">
           {isSelectingMultiple ? (
-            <Row gap="8">
+            <div className="flex items-center gap-8">
               <LabeledCheckbox
                 data-element-id="plugins-store-select-all-checkbox"
                 checked={selectedUUIDs?.length === catalogItems.length}
@@ -149,11 +152,9 @@ export function PluginCatalog({
                     setSelectedUUIDs(catalogItems.map((item) => item.uuid));
                   }
                 }}
-                label={translate({
-                  id: "wgNoIs" /* Select all */,
-                })}
+                label={translate("Select all")}
               />
-              <CenteredRow gap="2" nowrap>
+              <div className="flex items-center justify-center gap-2 whitespace-nowrap">
                 <ThemedButton
                   data-element-id="plugins-store-install-selected-button"
                   onClick={() => {
@@ -166,7 +167,7 @@ export function PluginCatalog({
                   theme="green"
                 >
                   <span>
-                    <Trans id="TKQ7K-" /* Install */ />
+                    <Trans id="Install" />
                     {" ("}
                     {selectedUUIDs.length})
                   </span>
@@ -181,11 +182,11 @@ export function PluginCatalog({
                   theme="white"
                 >
                   <span>
-                    <Trans id="dEgA5A" /* Cancel */ />
+                    <Trans id="Cancel" />
                   </span>
                 </ThemedButton>
-              </CenteredRow>
-            </Row>
+              </div>
+            </div>
           ) : null}
           <PluginCatalogResults
             activeQuery={activeQuery}
@@ -201,8 +202,8 @@ export function PluginCatalog({
             onAddNew={onAddNew!}
             locked={locked}
           />
-        </Column>
+        </div>
       )}
-    </Column>
+    </div>
   );
 }

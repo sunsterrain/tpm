@@ -1,5 +1,5 @@
 import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
-import type { I18n } from "@lingui/core";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import { useState, useRef, useEffect } from "react";
 import {
   useGroqAPIKey,
@@ -12,7 +12,6 @@ import {
 } from "./speechPreferences.ts";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { speechRecognitionProviders } from "../settings/settingsDefaults.ts";
-import { i18n as CoreI18n } from "@lingui/core";
 import { createRecordingTranscriber } from "./createRecordingTranscriber.ts";
 
 /** Records the microphone and sends the recording to the chosen Whisper service. */
@@ -131,24 +130,18 @@ export function useWhisperRecording({
           });
       } else
         setErrorMessage(
-          CoreI18n._({
-            id: "-IoUcJ" /* Sorry, audio input is not yet supported on your device/browser. */,
-          }),
+          CoreI18n._("Sorry, audio input is not yet supported on your device/browser."),
         );
     } else
       setErrorMessage(
-        CoreI18n._({
-          id: "1H-Sc2" /* Audio input with OpenAI Whisper requires an OpenAI API Key. Please enter an OpenAI API Key... */,
-        }),
+        CoreI18n._(
+          "Audio input with OpenAI Whisper requires an OpenAI API Key. Please enter an OpenAI API Key to the app and try again.",
+        ),
       );
   }
   function stopRecording() {
     if (!streamRef.current) {
-      setErrorMessage(
-        CoreI18n._({
-          id: "fWsBTs" /* Something went wrong. Please try again. */,
-        }),
-      );
+      setErrorMessage(CoreI18n._("Something went wrong. Please try again."));
       setIsRecording(false);
       return;
     }

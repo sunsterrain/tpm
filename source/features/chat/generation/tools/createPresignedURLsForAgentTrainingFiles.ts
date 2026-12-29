@@ -1,12 +1,14 @@
 import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { ContentPart } from "../../../../shared/types";
 import { SYNCABLE_BLOCK_TYPES } from "../../../../shared/constants/ApplicationConstants.ts";
+import { createPresignedURLsForAttachments } from "./createPresignedURLsForAttachments.ts";
 
 export async function createPresignedURLsForAgentTrainingFiles(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   presignedURLs: any,
 ) {
-  if (!this.createPresignedBlobURLs || !presignedURLs?.trainingFiles?.length) return presignedURLs;
+  if (!generator.createPresignedBlobURLs || !presignedURLs?.trainingFiles?.length)
+    return presignedURLs;
   let items = [];
   let hostedFiles = [];
   let filteredTrainingFiles = [];
@@ -41,13 +43,13 @@ export async function createPresignedURLsForAgentTrainingFiles(
     );
   } else filteredTrainingFiles = presignedURLs.trainingFiles || [];
   const [presignedAdminFiles, presignedHostedFiles, presignedRemainingFiles] = await Promise.all([
-    this._createPresignedURLsForAttachments(items, {
+    createPresignedURLsForAttachments(generator, items, {
       blobSource: "org-admin-user",
     }),
-    this._createPresignedURLsForAttachments(hostedFiles, {
+    createPresignedURLsForAttachments(generator, hostedFiles, {
       blobSource: "org",
     }),
-    this._createPresignedURLsForAttachments(filteredTrainingFiles, {
+    createPresignedURLsForAttachments(generator, filteredTrainingFiles, {
       blobSource: presignedURLs.blobSource,
     }),
   ]);

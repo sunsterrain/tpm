@@ -1,11 +1,10 @@
 import type { I18n } from "@lingui/core";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type SetStateAction } from "react";
 import { defaultCloudFilesSection } from "./accountHelpers.ts";
 import { DATA_TYPE_LABELS, resourceTypes } from "../backup/dataTypes.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { createCloudFileActions, postCloudStorage } from "./cloudFileActions.ts";
 import type { HostConfig } from "../../shared/types";
-import type { SetStateAction } from "react";
 
 const FILES_PER_PAGE = 50;
 

@@ -6,10 +6,7 @@ import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.
 import { useClampedSpeechVolume, speechRequestQueue } from "./speechPlayerHelpers.ts";
 import { DownloadTrayIcon } from "../../shared/icons/libraryIcons.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useRef, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { LoadingSpinnerRow } from "./LoadingSpinnerRow.tsx";
-import type { MouseEventHandler, ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from "react";
 
 interface FetchedAudioPlayerProps {
   onCancelled?: MouseEventHandler<HTMLButtonElement>;
@@ -62,9 +59,7 @@ export function FetchedAudioPlayer({
     try {
       const responseData = await audio.json();
       return (
-        translate({
-          id: "9OIlwU" /* Unable to play audio: */,
-        }) +
+        translate("Unable to play audio: ") +
         " " +
         (responseData?.userMessage || responseData?.detail?.message || JSON.stringify(responseData))
       );
@@ -159,9 +154,9 @@ export function FetchedAudioPlayer({
           } catch (error: any) {
             if (error instanceof DOMException && error.name === "NotAllowedError") {
               setErrorMessage(
-                translate({
-                  id: "UrPLkb" /* Automatic audio playback was prevented by the browser. Tap the play button to start playin... */,
-                }),
+                translate(
+                  "Automatic audio playback was prevented by the browser. Tap the play button to start playing audio.",
+                ),
               );
               resolve();
               return;
@@ -176,20 +171,19 @@ export function FetchedAudioPlayer({
       }
     });
   return isPlaying ? (
-    <LoadingSpinnerRow>
+    <div className="flex items-center justify-center text-xs font-semibold text-gray-500 gap-2 p-2">
       <LoadingSpinner />
       <div>
-        <Trans id="kWu0yk" /* Waiting for previous audio to finish... */ />
+        <Trans id="Waiting for previous audio to finish..." />
       </div>
       <Button
         data-element-id="audio-player-cancel-button"
         onClick={onCancelled}
-        tone="error"
-        underlineOnHover
+        className="text-red-500 hover:underline"
       >
-        <Trans id="dEgA5A" /* Cancel */ />
+        <Trans id="Cancel" />
       </Button>
-    </LoadingSpinnerRow>
+    </div>
   ) : (
     <>
       <audio data-element-id="audio-player-audio" ref={audioRef} preload="none" controls={true} />
@@ -203,9 +197,7 @@ export function FetchedAudioPlayer({
         )
       ) : null}
       {errorMessage ? (
-        <Stack textSize="xs" weight="semibold" tone="error">
-          {errorMessage}
-        </Stack>
+        <div className="text-xs font-semibold text-red-500">{errorMessage}</div>
       ) : null}
     </>
   );

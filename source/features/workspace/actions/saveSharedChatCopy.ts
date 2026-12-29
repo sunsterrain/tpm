@@ -1,4 +1,3 @@
-import { cloneValue } from "../../../shared/utils/data.ts";
 import { uploadChatFile } from "../../attachments/attachmentUploads.ts";
 import {
   listMessageEntries,
@@ -16,7 +15,7 @@ export async function saveSharedChatCopy(
   sharedChat: any,
 ) {
   let saveError;
-  let clonedValue = cloneValue(sharedChat);
+  let clonedValue = structuredClone(sharedChat);
   const id = sharedChat.id || sharedChat.chatID;
   listMessageEntries(clonedValue).forEach((item: any) => {
     item.uuid = uuidv4();

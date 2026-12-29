@@ -1,3 +1,4 @@
+import { type ComponentProps, type Dispatch, type SetStateAction, useMemo } from "react";
 import { FolderFilledIcon } from "../../shared/icons/FolderFilledIcon.tsx";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.tsx";
 import { GlobeIcon } from "../../shared/icons/GlobeIcon.tsx";
@@ -7,58 +8,21 @@ import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { formatDistanceToNow } from "date-fns";
 import { useUserCharacters } from "./useUserCharacters.ts";
-import { useMemo } from "react";
 import { getMemoryTitleAndDescription } from "./memoryCommandRuntimeHelpers.ts";
 import { localizeExamplesFolderTitle } from "../chat/history/ExamplesFolderLocalization.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { MemoryTagChip } from "./ui/MemoryTagChip.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
+
 import { useFolderList } from "../chat/history/chatListPreferences.ts";
 import type { Folder } from "../../shared/types";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
 
-function MemoryDialogTitle(props: ComponentProps<typeof Heading>) {
+function MemoryDialogBody(props: ComponentProps<"div">) {
   return (
-    <Heading
-      level={3}
-      scale="lg"
-      weight="semibold"
-      className="leading-snug"
-      tone="strong"
+    <div
+      className="rounded-xl mt-4 px-4 py-3 overflow-y-auto custom-scrollbar bg-slate-50 dark:bg-white/5 max-h-[50vh]"
       {...props}
     />
   );
-}
-
-function MemoryUpdatedRow(props: StackProps) {
-  return <WrappingRow mt="2" align="center" gapX="2" gapY="1" {...props} />;
-}
-
-function MemoryDialogBody(props: StackProps) {
-  return (
-    <Stack
-      rounded="xl"
-      mt="4"
-      px="4"
-      py="3"
-      overflow="yAuto"
-      scrollbar
-      fill="mist"
-      className="max-h-[50vh]"
-      {...props}
-    />
-  );
-}
-
-function MemoryDetailText(props: TextProps) {
-  return <Paragraph tone="ink" scale="sm" leading="relaxed" preLine {...props} />;
 }
 
 const SCOPE_DETAILS: Record<string, any> = {
@@ -102,56 +66,51 @@ export function MemoryDetailDialog({ memory, open, setOpen }: MemoryDetailDialog
   const option = SCOPE_DETAILS[memory?.scope] || SCOPE_DETAILS.global;
   const Icon = option.Icon;
   let scopeName = "";
-  if (memory?.scope === "global")
-    scopeName = i18n._({
-      id: "2GT3Hf" /* Global */,
-    });
+  if (memory?.scope === "global") scopeName = i18n._("Global");
   else if (memory?.scope === "agent") {
     const memoryAgent = [...(userCharacters || []), ...systemCharacters].find(
       (item) => item?.id === memory.entityID,
     );
-    scopeName =
-      memoryAgent?.title ||
-      memoryAgent?.id ||
-      i18n._({
-        id: "Ef7StM" /* Unknown */,
-      });
+    scopeName = memoryAgent?.title || memoryAgent?.id || i18n._("Unknown");
   } else if (memory?.scope === "project") {
     const memoryFolder = (folderList || []).find(
       (folder: Folder) => folder?.id === memory.entityID,
     );
-    scopeName =
-      localizeExamplesFolderTitle(memoryFolder!) ||
-      memoryFolder?.id ||
-      i18n._({
-        id: "Ef7StM" /* Unknown */,
-      });
+    scopeName = localizeExamplesFolderTitle(memoryFolder!) || memoryFolder?.id || i18n._("Unknown");
   }
   return (
     <AppDialog data-element-id="memory-detail-dialog" open={open} setOpen={setOpen} size="lg">
-      <Row align="start" gap="3">
-        <CenteredRow noShrink rounded="xl" box="10" className={option.className}>
+      <div className="flex items-start gap-3">
+        <div
+          className={`flex items-center justify-center shrink-0 rounded-xl h-10 w-10 ${option.className ?? ""}`}
+        >
           <Icon className="h-5 w-5" aria-hidden="true" />
-        </CenteredRow>
-        <Stack minZero grow>
-          <MemoryDialogTitle>{memoryTitleAndDescription.title}</MemoryDialogTitle>
-          <MemoryUpdatedRow>
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+            {memoryTitleAndDescription.title}
+          </h3>
+          <div className="flex flex-wrap mt-2 items-center gap-x-2 gap-y-1">
             {scopeName ? <MemoryTagChip>{scopeName}</MemoryTagChip> : null}
             {updatedLabel ? (
-              <Text scale="xs" tone="soft">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 <Trans
-                  id="arb7Bd"
-                  /* Updated {updatedLabel} */ values={{
+                  id="Updated {updatedLabel}"
+                  values={{
                     updatedLabel,
                   }}
                 />
-              </Text>
+              </span>
             ) : null}
-          </MemoryUpdatedRow>
-        </Stack>
-      </Row>
+          </div>
+        </div>
+      </div>
       <MemoryDialogBody>
-        {memory ? <MemoryDetailText>{memory.detail}</MemoryDetailText> : null}
+        {memory ? (
+          <p className="text-slate-800 dark:text-slate-200 text-sm leading-relaxed whitespace-pre-line">
+            {memory.detail}
+          </p>
+        ) : null}
       </MemoryDialogBody>
     </AppDialog>
   );

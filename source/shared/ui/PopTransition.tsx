@@ -1,6 +1,5 @@
-import { Fragment } from "react";
+import { Fragment, type ComponentProps } from "react";
 import { Transition } from "@headlessui/react";
-import type { ComponentProps } from "react";
 
 // Lets a menu or a small panel pop in and out.
 // Every other prop goes to Transition.

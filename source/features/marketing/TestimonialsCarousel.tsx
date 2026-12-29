@@ -1,25 +1,13 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { type ComponentProps, useEffect, useState } from "react";
+
+import { TestimonialAvatar } from "./TestimonialAvatar.tsx";
+
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
 import { testimonials } from "./testimonials.tsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.tsx";
 import { useLingui } from "@lingui/react";
-import { useEffect, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { TestimonialArrowButton } from "./ui/TestimonialArrowButton.tsx";
-import {
-  FeaturedAuthorAvatar,
-  FeaturedAuthorImage,
-  FeaturedAuthorInitial,
-  FeaturedAuthorRow,
-  TestimonialColumns,
-  TestimonialControls,
-  TestimonialsItem,
-  TestimonialsSourceLink,
-} from "./TestimonialsCarouselElements.tsx";
 
 function getTestimonialSourceLogo(testimonial: Record<string, any>) {
   if (testimonial.source === "g2") return "/assets/landing-page/g2-logo.svg";
@@ -39,7 +27,7 @@ function getPageSize(windowWidth: number) {
 }
 
 export function TestimonialsCarousel() {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [pageIndex, setPageIndex] = useState(0);
   const [pageSize, setPageSize] = useState(6);
   const pageCount = Math.ceil(testimonials.length / pageSize);
@@ -52,20 +40,18 @@ export function TestimonialsCarousel() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
   return (
-    <Stack mx="auto" space="4">
-      <TestimonialControls>
+    <div className="mx-auto space-y-4">
+      <div className="flex items-center text-slate-900 ms-auto justify-end gap-2">
         <TestimonialArrowButton
           data-element-id="testimonials-previous-button"
           onClick={() => {
             setPageIndex((previousCount) => (previousCount - 1 + pageCount) % pageCount);
           }}
           atEnd={pageIndex === 0}
-          aria-label={_({
-            id: "pRjlio" /* Previous testimonials */,
-          })}
+          aria-label={translate("Previous testimonials")}
           disabled={pageIndex === 0}
         >
-          <ArrowRightIcon size="6" turn="-180" />
+          <ArrowRightIcon className="w-6 h-6 -rotate-180" />
         </TestimonialArrowButton>
         <TestimonialArrowButton
           data-element-id="testimonials-next-button"
@@ -73,15 +59,13 @@ export function TestimonialsCarousel() {
             setPageIndex((previousCount) => (previousCount + 1) % pageCount);
           }}
           atEnd={pageIndex === pageCount - 1}
-          aria-label={_({
-            id: "AK0FOm" /* Next testimonials */,
-          })}
+          aria-label={translate("Next testimonials")}
           disabled={pageIndex === pageCount - 1}
         >
-          <ArrowRightIcon size="6" />
+          <ArrowRightIcon className="w-6 h-6" />
         </TestimonialArrowButton>
-      </TestimonialControls>
-      <TestimonialColumns>
+      </div>
+      <div className="min-h-[404px] sm:min-h-0 columns-1 sm:columns-2 lg:columns-3 gap-4">
         {testimonials
           .slice(pageIndex * pageSize, (pageIndex + 1) * pageSize)
           .map((testimonial, index) => (
@@ -90,20 +74,21 @@ export function TestimonialsCarousel() {
               data-element-key={testimonial.sourceLink}
               key={index}
             >
-              <SplitRow mb="4">
-                <Row spaceX="3">
-                  <FeaturedAuthorRow>
+              <div className="flex justify-between items-center mb-4">
+                <div className="flex items-center space-x-3">
+                  <div className="flex items-center justify-center relative p-0.5 rounded-full border aspect-square">
                     {testimonial.author.avatar ? (
-                      <FeaturedAuthorAvatar>
-                        <FeaturedAuthorImage
+                      <div className="h-12 w-12 block shrink-0 rounded-full">
+                        <TestimonialAvatar
+                          className="block h-12 w-12 rounded-full bg-gray-50"
                           handle={testimonial.author.avatar}
                           alt={testimonial.author.name}
                         />
-                      </FeaturedAuthorAvatar>
+                      </div>
                     ) : (
-                      <FeaturedAuthorInitial>
+                      <div className="flex items-center justify-center h-12 w-12 bg-black rounded-full text-white font-semibold aspect-square">
                         {testimonial.author.name.slice(0, 2)}
-                      </FeaturedAuthorInitial>
+                      </div>
                     )}
                     <TestimonialsSourceLink
                       data-element-id="testimonials-source-link"
@@ -115,21 +100,35 @@ export function TestimonialsCarousel() {
                         src={getTestimonialSourceLogo(testimonial)}
                       />
                     </TestimonialsSourceLink>
-                  </FeaturedAuthorRow>
-                  <div>
-                    <Heading level={3} weight="medium" scale="base">
-                      {testimonial.author.name}
-                    </Heading>
-                    <Paragraph tone="captionSlate" scale="xs">
-                      {testimonial.author.username}
-                    </Paragraph>
                   </div>
-                </Row>
-              </SplitRow>
-              <Box tone="captionSlate">{testimonial.quote}</Box>
+                  <div>
+                    <h3 className="font-medium text-base">{testimonial.author.name}</h3>
+                    <p className="text-slate-600 text-xs">{testimonial.author.username}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="text-slate-600">{testimonial.quote}</div>
             </TestimonialsItem>
           ))}
-      </TestimonialColumns>
-    </Stack>
+      </div>
+    </div>
+  );
+}
+
+function TestimonialsItem(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="p-6 rounded-3xl text-start mb-4 sm:mb-6 border border-slate-200 bg-white shadow-sm break-inside-avoid"
+      {...props}
+    />
+  );
+}
+
+function TestimonialsSourceLink(props: ComponentProps<"a">) {
+  return (
+    <a
+      className="flex items-center rounded-full p-0.5 absolute bg-white border w-fit justify-center aspect-square -end-1 -bottom-1 border-white"
+      {...props}
+    />
   );
 }

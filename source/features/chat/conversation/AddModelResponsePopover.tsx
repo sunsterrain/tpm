@@ -1,6 +1,8 @@
-import type { Model } from "../../../shared/types";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
+import type { Model, Message } from "../../../shared/types";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { AddModelTile } from "./MultiResponseGroupElements.tsx";
+
 import { Popover } from "@headlessui/react";
 import { AddResponseTrigger } from "../ui/AddResponseTrigger.tsx";
 import { PlusIcon } from "../../../shared/icons/PlusIcon.tsx";
@@ -9,8 +11,6 @@ import { ModelSearchInput } from "../../models/ModelSearchInput.tsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.tsx";
 import { FinalizeResponseSettings } from "../generation/FinalizeResponseSettings.tsx";
 import { useLingui } from "@lingui/react";
-import type { Message } from "../../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface AddModelResponsePopoverProps {
   availableModels: Model[];
@@ -53,21 +53,15 @@ export function AddModelResponsePopover({
             <>
               <AddResponseTrigger
                 data-element-id="multi-response-add-model-button"
-                {...tooltip(
-                  translate({
-                    id: "0eL7n8" /* Add a response from a new model */,
-                  }),
-                )}
-                fill={open ? "grayDeep" : undefined}
-                hoverFill={open ? undefined : "gray"}
+                {...tooltip(translate("Add a response from a new model"))}
+                className={`${open ? "bg-gray-200 dark:bg-gray-600" : ""} ${open ? "" : "hover:bg-gray-100 dark:hover:bg-gray-700"}`}
               >
                 <PlusIcon />
               </AddResponseTrigger>
               <AddResponseCard
                 data-element-id="multi-response-add-model-panel"
                 anchor="bottom"
-                padding="2"
-                w="300px"
+                className="p-2 w-[300px]"
               >
                 <ModelSearchInput
                   onSelected={(event) => {
@@ -99,21 +93,16 @@ export function AddModelResponsePopover({
               <AddResponseTrigger
                 data-element-id="multi-response-add-finalize-button"
                 {...tooltip(
-                  translate({
-                    id: "sXf8fi" /* Add a finalize response that combine all existing responses */,
-                  }),
+                  translate("Add a finalize response that combine all existing responses"),
                 )}
-                fill={open ? "grayDeep" : undefined}
-                hoverFill={open ? undefined : "gray"}
+                className={`${open ? "bg-gray-200 dark:bg-gray-600" : ""} ${open ? "" : "hover:bg-gray-100 dark:hover:bg-gray-700"}`}
               >
                 <ArrowRightFromFrameIcon />
               </AddResponseTrigger>
               <AddResponseCard
                 data-element-id="multi-response-add-finalize-panel"
                 anchor="bottom"
-                padding="4"
-                width="screen"
-                wSm="360px"
+                className="p-4 w-[calc(100vw-2rem)] sm:w-[360px]"
               >
                 <FinalizeResponseSettings
                   availableModels={availableModels}
@@ -135,5 +124,14 @@ export function AddModelResponsePopover({
         </Popover>
       )}
     </AddModelTile>
+  );
+}
+
+function AddModelTile(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="border-gray-300 dark:border-gray-600 flex items-center justify-center gap-4 ps-4 border-s"
+      {...props}
+    />
   );
 }

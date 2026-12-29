@@ -1,7 +1,7 @@
+import { Menu } from "@headlessui/react";
 import type { Model } from "../../shared/types";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { SearchInput } from "../../shared/ui/SearchInput.tsx";
-import { Dropdown } from "../../shared/ui/Dropdown.tsx";
 import { MoreActionsTrigger } from "../../shared/ui/buttons/MoreActionsTrigger.tsx";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
 import { Trans, useLingui } from "@lingui/react";
@@ -9,7 +9,7 @@ import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.tsx";
 import { MoreActionsPanel } from "../../shared/ui/menus/MoreActionsPanel.tsx";
 import { ListMenuItem } from "../../shared/ui/ListMenuItem.tsx";
 import { SortDescendingIcon } from "../../shared/icons/SortDescendingIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -36,13 +36,11 @@ export function ModelListToolbar({
 }: ModelListToolbarProps) {
   const { _: translate } = useLingui();
   return (
-    <CenteredRow gap="1">
+    <div className="flex items-center justify-center gap-1">
       <SearchInput
         data-element-id="models-list-search-input"
         type="search"
-        placeholder={translate({
-          id: "YIix5Y" /* Search... */,
-        })}
+        placeholder={translate("Search...")}
         containerClassName="w-full"
         value={searchText}
         autoComplete="off"
@@ -50,39 +48,38 @@ export function ModelListToolbar({
         disabled={updateModelSettingLoading}
       />
       {searchText || !showMoreActionButtons ? null : (
-        <Dropdown
+        <Menu
+          as="div"
           data-element-id="models-list-more-actions-menu"
-          position="relative"
-          layout="block"
-          joined
+          className="relative block -ms-px"
         >
           {({ open }) => (
             <>
               <MoreActionsTrigger
                 data-element-id="models-list-more-actions-menu-button"
-                fill={open ? "slateGlassStrong" : undefined}
+                className={`${open ? "bg-slate-900/20 dark:bg-white/20" : ""}`}
                 disabled={updateModelSettingLoading}
               >
                 <ScreenReaderText>
-                  <Trans id="aR3Jrq" /* Open options */ />
+                  <Trans id="Open options" />
                 </ScreenReaderText>
                 <MenuDotsIcon />
               </MoreActionsTrigger>
               <MoreActionsPanel data-element-id="models-list-more-actions-menu-items" modal={false}>
                 <ListMenuItem
-                  icon={<SortDescendingIcon size="5" />}
+                  icon={<SortDescendingIcon className="w-5 h-5" />}
                   data-element-id="models-list-reorder-menu-item"
                   onClick={() => {
                     setShowHandle(true);
                     setSearchText("");
                   }}
                 >
-                  <Text nowrap>
-                    <Trans id="toJdZA" /* Reorder */ />
-                  </Text>
+                  <span className="whitespace-nowrap">
+                    <Trans id="Reorder" />
+                  </span>
                 </ListMenuItem>
                 <ListMenuItem
-                  icon={<ListLayoutIcon size="5" />}
+                  icon={<ListLayoutIcon className="w-5 h-5" />}
                   data-element-id="models-list-bulk-select-menu-item"
                   onClick={() => {
                     setIsSelectingMultiple(true);
@@ -90,15 +87,15 @@ export function ModelListToolbar({
                   }}
                   disabled={!matchingModels.length}
                 >
-                  <Text nowrap>
-                    <Trans id="knMzjB" /* Bulk action */ />
-                  </Text>
+                  <span className="whitespace-nowrap">
+                    <Trans id="Bulk action" />
+                  </span>
                 </ListMenuItem>
               </MoreActionsPanel>
             </>
           )}
-        </Dropdown>
+        </Menu>
       )}
-    </CenteredRow>
+    </div>
   );
 }

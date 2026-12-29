@@ -1,4 +1,3 @@
-import { Text } from "../../../shared/ui/Text.tsx";
 import type { ComponentProps, ReactNode } from "react";
 
 export function RequiredLabel({
@@ -7,7 +6,7 @@ export function RequiredLabel({
 }: Omit<ComponentProps<"label">, "children"> & { children: ReactNode }) {
   return (
     <label {...props}>
-      {children} <Text tone="error">*</Text>
+      {children} <span className="text-red-500">*</span>
     </label>
   );
 }

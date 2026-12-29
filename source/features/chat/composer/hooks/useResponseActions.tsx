@@ -1,5 +1,5 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import { useCallback } from "react";
+import { useCallback, type Dispatch, type MouseEventHandler, type SetStateAction } from "react";
 import { MessageAvatar } from "../../conversation/MessageAvatar.tsx";
 import { combineResponses } from "../actions/combineResponses.ts";
 import { addModelResponse } from "../actions/addModelResponse.ts";
@@ -22,7 +22,6 @@ import type {
 import type { MEMORY_PLUGIN } from "../../../agents/MemoryCommandRuntime.ts";
 import type { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.ts";
 import type { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.ts";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface UseResponseActionsOptions {
   allPlugins: Plugin[];

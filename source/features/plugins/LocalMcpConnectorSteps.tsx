@@ -1,15 +1,12 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
 import { Trans } from "@lingui/react";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { CommandSnippetRow } from "./ui/CommandSnippetRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { StatusMessageRow } from "./ui/StatusMessageRow.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { ServerReadyRow, ConnectorUrlBox } from "./McpConnectorSetupElements.tsx";
+
 import { GreenCheckIcon } from "./ui/GreenCheckIcon.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import type { MouseEvent } from "react";
 
@@ -33,71 +30,71 @@ export function LocalMcpConnectorSteps({
   saveAndConnect,
 }: LocalMcpConnectorStepsProps) {
   return (
-    <Stack mt="4">
-      <FieldLabel weight="semibold" scale="sm">
+    <div className="mt-4">
+      <label className="font-semibold text-sm">
         <span>
-          <Trans id="jpbjlQ" /* Run this command on your device: */ />
+          <Trans id="Run this command on your device:" />
         </span>{" "}
-        <TextLink
+        <a
           data-element-id="mcp-setup-local-help-link"
-          variant="link"
+          className="hover:underline text-blue-500"
           href="https://www.typingmind.com/mcp"
           target="_blank"
         >
-          <Trans id="iOB_aF" /* (Need help?) */ />
-        </TextLink>
-      </FieldLabel>
-      <Stack my="1" tone="captionGray" textSize="xs">
-        <Trans id="JrVd8v" /* System requirements: NodeJS 18+ */ />
-      </Stack>
+          <Trans id="(Need help?)" />
+        </a>
+      </label>
+      <div className="my-1 text-gray-500 text-xs">
+        <Trans id="System requirements: NodeJS 18+" />
+      </div>
       <CommandSnippetRow>
-        <Text truncate ps="2">
-          {npxCommand}
-        </Text>
+        <span className="truncate ps-2">{npxCommand}</span>
         <CopyContentButton content={npxCommand} />
       </CommandSnippetRow>
-      <Text as="div" scale="xs" tone="captionGray">
+      <div className="text-xs text-gray-500">
         <Trans
-          id="oBPgv1" /* Make sure to run this on the same device as you are running TypingMind. The connection wil... */
+          id={
+            'Make sure to run this on the same device as you are running TypingMind. The connection will be made via the "localhost" hostname. NodeJS is required to run the server.'
+          }
         />
-      </Text>
+      </div>
       {connectionStatus === "waiting" ? (
         <StatusMessageRow>
           <LoadingSpinner />{" "}
-          <Text tone="warning">
-            <Trans id="dLkENx" /* Waiting for server to start... */ />
-          </Text>
+          <span className="text-orange-500">
+            <Trans id="Waiting for server to start..." />
+          </span>
         </StatusMessageRow>
       ) : null}
       {connectionStatus === "connected" ? (
-        <Stack my="4" space="1">
-          <ServerReadyRow>
+        <div className="my-4 space-y-1">
+          <div className="flex items-center justify-start gap-2 text-base font-medium text-green-500">
             <GreenCheckIcon />{" "}
             <span>
-              <Trans id="fdmJ32" /* Server ready! */ />
+              <Trans id="Server ready!" />
             </span>
-          </ServerReadyRow>
-          <ConnectorUrlBox>{checkedConnectorURL}</ConnectorUrlBox>
-        </Stack>
+          </div>
+          <div className="p-2 rounded-md text-xs bg-gray-100 font-mono dark:bg-slate-700">
+            {checkedConnectorURL}
+          </div>
+        </div>
       ) : null}
       {connectionStatus === "error" ? (
-        <StatusMessageRow tone="error">
+        <StatusMessageRow className="text-red-500">
           <span>
             <Trans
-              id="woJuuO"
-              /* Error connecting to server: {errorMessage} */ values={{
+              id="Error connecting to server: {errorMessage}"
+              values={{
                 errorMessage,
               }}
             />
           </span>
         </StatusMessageRow>
       ) : null}
-      <Stack textSize="sm" weight="semibold" mt="2">
-        <Trans
-          id="XVvkuS" /* Note: You must keep the server running in the background in order to use MCP. */
-        />
-      </Stack>
-      <SplitRow mt="4" gap="2">
+      <div className="text-sm font-semibold mt-2">
+        <Trans id="Note: You must keep the server running in the background in order to use MCP." />
+      </div>
+      <div className="flex justify-between items-center mt-4 gap-2">
         {connectorType !== "" ? (
           <ThemedButton
             data-element-id="mcp-setup-back-button"
@@ -106,22 +103,22 @@ export function LocalMcpConnectorSteps({
             }}
             theme="slate"
           >
-            <Trans id="iH8pgl" /* Back */ />
+            <Trans id="Back" />
           </ThemedButton>
         ) : null}
         {connectionStatus === "connected" ? (
           <ThemedButton
             data-element-id="mcp-setup-get-started-button"
             onClick={saveAndConnect}
-            fullWidth
+            className="w-full"
           >
             <span>→</span>
             <span>
-              <Trans id="ZDIydz" /* Get started */ />
+              <Trans id="Get started" />
             </span>
           </ThemedButton>
         ) : null}
-      </SplitRow>
-    </Stack>
+      </div>
+    </div>
   );
 }

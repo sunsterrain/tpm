@@ -42,12 +42,7 @@ export function useImageViewerGestures({
   const [isDownloading, setIsDownloading] = useState(false);
   const [show, setShow] = useState(true);
   const updateShow = useCallback(() => setShow(false), []);
-  const imageName =
-    name ||
-    alt ||
-    translate({
-      id: "hG89Ed" /* Image */,
-    });
+  const imageName = name || alt || translate("Image");
   const isZoomed = view.scale > 1;
   const getStagePoint = useCallback(({ clientX, clientY }: { clientX: any; clientY: any }) => {
     const rect = divRef.current.getBoundingClientRect();

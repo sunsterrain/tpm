@@ -1,10 +1,9 @@
+import { Button } from "../../../../shared/ui/Button.tsx";
+import { MenuPanel } from "../../../../shared/ui/MenuPanel.tsx";
+
 import { Transition, MenuItem } from "@headlessui/react";
 import { Fragment } from "react";
-import {
-  ResponseMoreMenu,
-  ResponseMenuCard,
-  ResponseMoreMenuItem,
-} from "./ResponseTimestampMenuElements.tsx";
+
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 
 interface ResponseMoreMenuItemsProps {
@@ -32,15 +31,14 @@ export function ResponseMoreMenuItems({
         document.querySelector("html")!.style.overflow = "auto";
       }}
     >
-      <ResponseMoreMenu
+      <MenuPanel
+        className="absolute mt-2 z-50 focus:outline-none pb-4 !overflow-visible"
         data-element-id="response-more-menu"
         anchor={{
           to: "bottom end",
         }}
-        pb="4"
-        className="!overflow-visible"
       >
-        <ResponseMenuCard>
+        <div className="bg-white dark:bg-[--main-dark-popup-color] rounded-xl px-2 py-2 shadow-md ring-1 ring-black/5 dark:ring-white/[15%]">
           {moreMenuItems.map((item: any) => (
             <MenuItem key={item.id}>
               {({ focus }) => (
@@ -57,8 +55,8 @@ export function ResponseMoreMenuItems({
                   data-tooltip-id={item.tooltip ? "global" : undefined}
                   data-tooltip-content={item.tooltip}
                   data-tooltip-place={inlineStartPlace}
-                  minWidth="90px"
                   className={joinClassNames(
+                    "min-w-[90px]",
                     focus
                       ? "bg-slate-900/20 dark:bg-white/20"
                       : "text-slate-900 dark:text-white active:bg-slate-900/25 dark:active:bg-white/25",
@@ -70,8 +68,20 @@ export function ResponseMoreMenuItems({
               )}
             </MenuItem>
           ))}
-        </ResponseMenuCard>
-      </ResponseMoreMenu>
+        </div>
+      </MenuPanel>
     </Transition>
+  );
+}
+
+function ResponseMoreMenuItem(props: any) {
+  return (
+    <Button
+      {...props}
+      className={joinClassNames(
+        "rounded-lg flex items-center w-full text-sm px-2 py-2 whitespace-nowrap shrink-0 antialiased group space-x-2",
+        props.className,
+      )}
+    />
   );
 }

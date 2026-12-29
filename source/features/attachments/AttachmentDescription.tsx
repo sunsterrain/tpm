@@ -1,6 +1,5 @@
-import type { AttachmentMetadata } from "../../shared/types";
-import type { Translate } from "../../shared/types";
-import { CharactersCard } from "./AttachmentItemElements.tsx";
+import type { AttachmentMetadata, Translate } from "../../shared/types";
+
 import { formatBytes } from "../../shared/utils/text.ts";
 import { Trans } from "@lingui/react";
 import type { ReactNode } from "react";
@@ -10,7 +9,7 @@ interface AttachmentDescriptionProps {
   errorContent: string;
   fileTypeLabel: boolean;
   isImageAttachmentResult: boolean;
-  _: Translate;
+  translate: Translate;
   metadata: AttachmentMetadata;
   showEstimatedCost: boolean | undefined;
   estimatedCost: ReactNode;
@@ -21,26 +20,19 @@ export function AttachmentDescription({
   errorContent,
   fileTypeLabel,
   isImageAttachmentResult,
-  _,
+  translate,
   metadata,
   showEstimatedCost,
   estimatedCost,
 }: AttachmentDescriptionProps) {
   return (
-    <CharactersCard>
+    <div className="text-slate-500 dark:text-slate-400 text-xs mt-0.5 truncate leading-5">
       {error ? (
         errorContent
       ) : (
         <>
           <span>
-            {fileTypeLabel ||
-              (isImageAttachmentResult
-                ? _({
-                    id: "hG89Ed" /* Image */,
-                  })
-                : _({
-                    id: "J2eKUI" /* File */,
-                  }))}
+            {fileTypeLabel || (isImageAttachmentResult ? translate("Image") : translate("File"))}
           </span>
           {metadata.size != null ? (
             <>
@@ -52,8 +44,8 @@ export function AttachmentDescription({
               {" "}
               {"·"}{" "}
               <Trans
-                id="IPXOXm"
-                /* {0} characters */ values={{
+                id="{0, plural, one {# character} other {# characters}}"
+                values={{
                   0: metadata.characters,
                 }}
               />
@@ -64,8 +56,8 @@ export function AttachmentDescription({
               {" "}
               {"·"}{" "}
               <Trans
-                id="_9PDMB"
-                /* {0} pages */ values={{
+                id="{0, plural, one {# page} other {# pages}}"
+                values={{
                   0: metadata.numPages,
                 }}
               />
@@ -78,8 +70,8 @@ export function AttachmentDescription({
           {" "}
           {"·"}{" "}
           <Trans
-            id="G1lxoh"
-            /* ~{0} tokens */ values={{
+            id="{0, plural, one {~# token} other {~# tokens}}"
+            values={{
               0: metadata.estimatedTokens,
             }}
           />
@@ -91,6 +83,6 @@ export function AttachmentDescription({
           ) : null}
         </>
       ) : null}
-    </CharactersCard>
+    </div>
   );
 }

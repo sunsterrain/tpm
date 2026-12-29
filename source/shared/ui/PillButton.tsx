@@ -1,5 +1,5 @@
-import { Button } from "./Button.tsx";
-import type { ButtonProps } from "./Button.tsx";
+import { Button, type ButtonProps } from "./Button.tsx";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 
 type PillButtonProps = Omit<ButtonProps, "variant" | "padding"> & {
   variant?: "menu" | "outline" | "card";
@@ -11,12 +11,13 @@ type PillButtonProps = Omit<ButtonProps, "variant" | "padding"> & {
 export function PillButton({ variant = "outline", padding = "tight", ...props }: PillButtonProps) {
   return (
     <Button
-      rounded="full"
-      scale="sm"
-      weight="semibold"
       variant={variant}
-      padding={padding}
       {...props}
+      className={joinClassNames(
+        "rounded-full text-sm font-semibold",
+        padding === "md" ? "px-4 py-2" : "px-2.5 py-1",
+        props.className,
+      )}
     />
   );
 }

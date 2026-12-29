@@ -1,15 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function MemoryExplanationCard(props: StackProps) {
+export function MemoryExplanationCard(props: ComponentProps<"div">) {
   return (
-    <Stack
-      rounded="2xl"
-      fill="slateFaint"
-      padding="4"
-      textSize="base"
-      extraClassName="dark:bg-white/5"
-      paddingAt600="5"
+    <div
+      className="rounded-2xl bg-slate-50 p-4 text-base dark:bg-white/5 @[600px]:p-5"
       {...props}
     />
   );

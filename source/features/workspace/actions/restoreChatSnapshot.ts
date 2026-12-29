@@ -23,18 +23,11 @@ export async function restoreChatSnapshot(
     timeoutID = setTimeout(() => {
       setIsForkingChat(true);
     }, 150);
-    const chatTitle =
-      snapshot.chatTitle ||
-      i18n._({
-        id: "q2-WzE" /* New Chat */,
-      });
+    const chatTitle = snapshot.chatTitle || i18n._("New Chat");
     const savedCopy = await handleSaveSharedChatCopy({
       ...snapshot,
-      chatTitle: i18n._({
-        id: "gxplCC" /* (Restored) {restoredChatTitle} */,
-        values: {
-          restoredChatTitle: chatTitle,
-        },
+      chatTitle: i18n._("(Restored) {restoredChatTitle}", {
+        restoredChatTitle: chatTitle,
       }),
       createdAt: new Date(),
       updatedAt: new Date(),

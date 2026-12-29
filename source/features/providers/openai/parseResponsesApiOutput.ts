@@ -1,6 +1,6 @@
 import type { ContentPart } from "../../../shared/types";
 import { md5Hash } from "../../../shared/utils/encryption.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import {
   formatSearchLabel,
   formatOpenLabel,
@@ -195,7 +195,7 @@ export const parseResponsesApiOutput: any = (buffer: Record<string, any>) => {
         latestOutputItem.type !== "code_interpreter_call",
     ),
     outputOrder: latestOutputItems.map((latestOutputItem, index) =>
-      Lodash.default.pickBy(
+      lodash.pickBy(
         {
           index,
           type: latestOutputItem?.type,

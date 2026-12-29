@@ -1,10 +1,12 @@
+import { Menu } from "@headlessui/react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { type MenuPanelProps, MenuPanel } from "../../../shared/ui/MenuPanel.tsx";
 import { memo, useMemo, useState } from "react";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
+
 import { PopTransition } from "../../../shared/ui/PopTransition.tsx";
 import { useInstalledModels } from "../useInstalledModels.ts";
 import { ModelPickerChoices } from "./ModelPickerChoices.tsx";
-import { ModelPickerMenu } from "./ModelPickerElements.tsx";
+
 import { ModelPickerSettingsItem } from "./ModelPickerSettingsItem.tsx";
 import { ModelPickerTrigger } from "./ModelPickerTrigger.tsx";
 import { useDismissedNewModelIDs } from "../modelPreferences.ts";
@@ -66,7 +68,7 @@ export const ModelPicker = memo(function ModelPicker({
   };
 
   return (
-    <Dropdown position="fromSmall">
+    <Menu as="div" className="sm:relative">
       {({ open }) => (
         <>
           <ModelPickerTrigger
@@ -79,11 +81,9 @@ export const ModelPicker = memo(function ModelPicker({
               data-element-id="model-picker-menu"
               modal={false}
               anchor="top start"
-              width="dialog"
-              height={hasFixedHeight ? "modelList" : undefined}
-              fullHeightAuto={!hasFixedHeight}
+              className={`w-[calc(100vw-2rem)] sm:w-[380px] ${hasFixedHeight ? "h-[calc(100vh-250px)]" : ""} ${!hasFixedHeight ? "h-auto" : ""}`}
             >
-              <Column tone="strong" fullHeight gap="2">
+              <div className="flex flex-col text-slate-900 dark:text-white h-full gap-2">
                 {selectedModels.length > 0 ? (
                   <SelectedModelsSection
                     selectedModels={selectedModels}
@@ -119,11 +119,24 @@ export const ModelPicker = memo(function ModelPicker({
                   isNewChat={isNewChat}
                   onClick={isNewChat ? onGlobalModelSettingsClick : onModelSettingsClick}
                 />
-              </Column>
+              </div>
             </ModelPickerMenu>
           </PopTransition>
         </>
       )}
-    </Dropdown>
+    </Menu>
   );
 });
+
+function ModelPickerMenu(props: MenuPanelProps) {
+  return (
+    <MenuPanel
+      surface="popup"
+      {...props}
+      className={joinClassNames(
+        "absolute top-full start-0 [--anchor-padding:1rem] [--anchor-max-height:450px] sm:[--anchor-max-height:600px] rounded-xl p-2 [--anchor-gap:4px] z-50 mx-0 sm:start-auto",
+        props.className,
+      )}
+    />
+  );
+}

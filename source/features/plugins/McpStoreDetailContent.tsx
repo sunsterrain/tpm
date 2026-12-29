@@ -1,13 +1,11 @@
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { McpStoreServerLinks } from "./McpStoreServerLinks.tsx";
 import { McpServerApprovalNotice } from "./McpServerApprovalNotice.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Trans } from "@lingui/react";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 
-import { TrustedConnectorsWarning } from "./McpStoreDetailElements.tsx";
+import { Trans } from "@lingui/react";
+
 import type { McpStoreServer, Translate } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface McpStoreDetailContentProps {
   selectedServer: McpStoreServer;
@@ -27,12 +25,12 @@ export function McpStoreDetailContent({
   translate,
 }: McpStoreDetailContentProps) {
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       <div>
-        <Heading level={4} weight="semibold" mb="2">
-          <Trans id="Nu4oKW" /* Description */ />
-        </Heading>
-        <Paragraph tone="grayLabel">{selectedServer.description}</Paragraph>
+        <h4 className="font-semibold mb-2">
+          <Trans id="Description" />
+        </h4>
+        <p className="text-gray-700 dark:text-gray-300">{selectedServer.description}</p>
       </div>
       {selectedServer.author ||
       selectedServer.documentation ||
@@ -41,9 +39,7 @@ export function McpStoreDetailContent({
         <McpStoreServerLinks selectedServer={selectedServer} />
       ) : null}
       <TrustedConnectorsWarning>
-        <Trans
-          id="EJnRVT" /* Only use connectors from developers you trust. TypingMind does not control or verify the c... */
-        />
+        <Trans id="Only use connectors from developers you trust. TypingMind does not control or verify the content or behavior of third-party MCP connectors." />
       </TrustedConnectorsWarning>
       {selectedServer.approvedClientsOnly ? (
         <McpServerApprovalNotice
@@ -55,6 +51,15 @@ export function McpStoreDetailContent({
           translate={translate}
         />
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function TrustedConnectorsWarning(props: ComponentProps<"p">) {
+  return (
+    <p
+      className="bg-amber-50 dark:bg-amber-900/20 text-sm font-medium rounded-md px-3 py-2 border border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-300"
+      {...props}
+    />
   );
 }

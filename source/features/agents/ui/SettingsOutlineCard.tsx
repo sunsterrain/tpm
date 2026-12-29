@@ -1,15 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function SettingsOutlineCard(props: StackProps) {
+export function SettingsOutlineCard(props: ComponentProps<"div">) {
   return (
-    <Stack
-      rounded="2xl"
-      bordered
-      line="slateLight"
-      padding="4"
-      extraClassName="dark:border-slate-700"
-      paddingSm="5"
+    <div
+      className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700 sm:p-5"
       {...props}
     />
   );

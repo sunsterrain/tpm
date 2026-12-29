@@ -8,15 +8,12 @@ type LayoutSwitcherOptionProps = Omit<ComponentProps<typeof IconButton>, "select
 export function LayoutSwitcherOption({ selected, ...props }: LayoutSwitcherOptionProps) {
   return (
     <IconButton
-      rounded="md"
-      transition="colors"
-      padding="icon"
-      box="square"
-      className={
+      className={`rounded-md transition-colors aspect-square ${
         selected
           ? "bg-slate-900/25 dark:bg-white/25 text-slate-900 dark:text-white"
           : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-      }
+      }`}
+      padding="icon"
       {...props}
     />
   );

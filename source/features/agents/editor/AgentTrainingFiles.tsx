@@ -1,7 +1,5 @@
-import { Text } from "../../../shared/ui/Text.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
+
 import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUploader.tsx";
 import { toast } from "react-hot-toast";
 import { v4 as uuidv4 } from "uuid";
@@ -10,6 +8,7 @@ import { AttachmentChipRow } from "../../../shared/ui/layout/AttachmentChipRow.t
 import { AttachmentAndImageViewer } from "../../attachments/AttachmentAndImageViewer.tsx";
 import type { ContentPart, Translate } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls";
 
 interface AgentTrainingFilesProps {
   showOrgUserVisibilityLabel: boolean;
@@ -18,9 +17,8 @@ interface AgentTrainingFilesProps {
   shouldSyncTrainingFiles: boolean;
   trainingFiles: ContentPart[];
   amount: number;
-  _: Translate;
+  translate: Translate;
   setTrainingFiles: Dispatch<SetStateAction<ContentPart[]>>;
-  addTrainingFiles: (items: ContentPart[]) => void;
 }
 
 export function AgentTrainingFiles({
@@ -30,30 +28,25 @@ export function AgentTrainingFiles({
   shouldSyncTrainingFiles,
   trainingFiles,
   amount,
-  _,
+  translate,
   setTrainingFiles,
-  addTrainingFiles,
 }: AgentTrainingFilesProps) {
   return (
     <div>
-      <Text as="div" scale="xs" tone="captionGray">
-        <Trans
-          id="-H4f9W" /* Upload documents to help the AI agent understand your domain knowledge better. The documen... */
-        />{" "}
-      </Text>
+      <div className="text-xs text-gray-500">
+        <Trans id="Upload documents to help the AI agent understand your domain knowledge better. The documents will be included directly to the model's system instruction." />{" "}
+      </div>
       {showOrgUserVisibilityLabel ? (
-        <Text as="div" scale="xs" tone="warning">
-          <Trans id="QOj7An" /* Your users will not see the training files you uploaded. */ />
-        </Text>
+        <div className="text-xs text-orange-500">
+          <Trans id="Your users will not see the training files you uploaded." />
+        </div>
       ) : null}
       {defaultModel && isEnforceDefaultModel ? null : (
-        <Stack textSize="xs" tone="error" my="2">
-          <Trans
-            id="9MA8Qv" /* To add training files, you must assign a model for this AI agent first. */
-          />
-        </Stack>
+        <div className="text-xs text-red-500 my-2">
+          <Trans id="To add training files, you must assign a model for this AI agent first." />
+        </div>
       )}
-      <SplitRow textAlign="start" mt="2" align="none">
+      <div className="flex justify-between text-start mt-2">
         <TrainingDataFileUploader
           forceUploadFile={shouldSyncTrainingFiles}
           storeAsMemoryBlob={!shouldSyncTrainingFiles}
@@ -71,9 +64,9 @@ export function AgentTrainingFiles({
               amount
             ) {
               toast.error(
-                _({
-                  id: "vhyRqG" /* The total length of your training files is too big for the selected model. Please remove s... */,
-                }),
+                translate(
+                  "The total length of your training files is too big for the selected model. Please remove some files or select another model.",
+                ),
               );
             } else {
               setTrainingFiles((items) => [
@@ -89,18 +82,16 @@ export function AgentTrainingFiles({
         {trainingFiles.length > 1 && (
           <ConfirmationButton
             data-element-id="agents-editor-training-files-clear-button"
-            weight="semibold"
-            tone="error"
-            underlineOnHover
+            className="font-semibold text-red-500 hover:underline"
             onConfirmed={() => {
               setTrainingFiles([]);
-              addTrainingFiles(trainingFiles);
+              revokeBlobUrls(trainingFiles);
             }}
           >
-            <Trans id="yYxB17" /* Clear all */ />
+            <Trans id="Clear all" />
           </ConfirmationButton>
         )}
-      </SplitRow>
+      </div>
       {trainingFiles.length > 0 ? (
         <AttachmentChipRow>
           {trainingFiles.map((attachmentFile, index) => (
@@ -109,7 +100,7 @@ export function AgentTrainingFiles({
               showDownload={true}
               onRemove={() => {
                 setTrainingFiles((items) => items.filter((file, fileIndex) => fileIndex !== index));
-                addTrainingFiles([attachmentFile]);
+                revokeBlobUrls([attachmentFile]);
               }}
               key={attachmentFile.id}
             />

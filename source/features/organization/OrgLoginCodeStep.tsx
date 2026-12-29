@@ -1,37 +1,23 @@
+import type { ComponentProps, Dispatch, ReactNode, RefObject, SetStateAction } from "react";
 import { Button } from "../../shared/ui/Button.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { Trans } from "@lingui/react";
 import { MailIcon } from "../../shared/icons/MailIcon.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import type { HostConfig } from "../../shared/types";
-import type { Dispatch, ReactNode, RefObject, SetStateAction, ComponentProps } from "react";
 
-function OrgLoginAccountRow(props: StackProps) {
+function OrgLoginAccountRow(props: ComponentProps<"div">) {
   return (
-    <CenteredRow
-      my="3"
-      gap="2"
-      rounded="xl"
-      fill="slateMist"
-      px="4"
-      py="2.5"
-      weight="semibold"
-      extraClassName="text-slate-900 dark:bg-white/10 dark:text-white"
+    <div
+      className="flex items-center justify-center my-3 gap-2 rounded-xl bg-slate-100 px-4 py-2.5 font-semibold text-slate-900 dark:bg-white/10 dark:text-white"
       {...props}
     />
   );
-}
-
-function OrgLoginAccountIcon(props: ComponentProps<typeof MailIcon>) {
-  return <MailIcon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" {...props} />;
 }
 
 interface OrgLoginCodeStepProps {
@@ -63,21 +49,17 @@ export function OrgLoginCodeStep({
 }: OrgLoginCodeStepProps) {
   return (
     <div data-element-id="org-login-code-panel">
-      <Stack my="4">
-        <MutedText>
-          <Trans
-            id="PmlOY8" /* If you have an account with this email, you will receive an email with a code. */
-          />
-        </MutedText>
+      <div className="my-4">
+        <div className="text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="If you have an account with this email, you will receive an email with a code." />
+        </div>
         <OrgLoginAccountRow>
-          <OrgLoginAccountIcon />
-          <Text minZero breakAll>
-            {email}
-          </Text>
+          <MailIcon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
+          <span className="min-w-0 break-all">{email}</span>
         </OrgLoginAccountRow>
-        <Stack mb="2" tone="strong" layout="block" textSize="sm" weight="semibold">
-          <Trans id="qF0AL2" /* Enter the code here */ />
-        </Stack>
+        <div className="mb-2 text-slate-900 dark:text-white block text-sm font-semibold">
+          <Trans id="Enter the code here" />
+        </div>
         <StyledTextInput
           data-element-id="org-login-code-input"
           ref={loginCodeInputRef}
@@ -93,18 +75,16 @@ export function OrgLoginCodeStep({
             }
           }}
         />
-      </Stack>
+      </div>
       {!hostConfig.alternativeLoginSupported || useAltLogin ? null : (
-        <MutedText>
+        <div className="text-sm text-slate-600 dark:text-slate-400">
           <Trans
-            id="4-9ATe"
-            /* Don't see the email? Check your spam folder. If you have problem receiving emails from our... */ components={{
+            id="Don't see the email? Check your spam folder. If you have problem receiving emails from our system, try using our <0>Alternative Login</0>."
+            components={{
               0: (
                 <Button
                   data-element-id="org-login-alternative-method-button"
-                  tone="link"
-                  weight="medium"
-                  underline
+                  className="text-blue-600 dark:text-blue-400 font-medium underline"
                   onClick={() => {
                     setUseAltLogin(true);
                     setIsCodeSent(false);
@@ -113,38 +93,38 @@ export function OrgLoginCodeStep({
               ),
             }}
           />
-        </MutedText>
+        </div>
       )}
       {organizationLoginFailedMessage ? (
-        <Row role="alert" gap="2" my="3" surface="errorNotice">
+        <div
+          role="alert"
+          className="flex items-center gap-2 my-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+        >
           <SmallWarningIcon />
           {organizationLoginFailedMessage}
-        </Row>
+        </div>
       ) : null}
-      <Row mt="4" gap="2">
+      <div className="flex items-center mt-4 gap-2">
         <ThemedButton
           data-element-id="org-login-verify-code-button"
-          text="sm"
-          height="11"
-          grow="fill"
+          className="!text-sm !h-11 grow"
           theme="slate"
           onClick={verifyLoginCode}
           disabled={isBusy || !loginCode}
         >
           {isBusy ? <LoadingSpinner /> : null}
-          <Trans id="hQRttt" /* Submit */ />
+          <Trans id="Submit" />
         </ThemedButton>
         <ThemedButton
           data-element-id="org-login-cancel-code-button"
-          text="sm"
-          height="11"
+          className="!text-sm !h-11"
           theme="transparent"
           onClick={() => setIsCodeSent(false)}
           disabled={isBusy}
         >
-          <Trans id="dEgA5A" /* Cancel */ />
+          <Trans id="Cancel" />
         </ThemedButton>
-      </Row>
+      </div>
     </div>
   );
 }

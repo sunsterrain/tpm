@@ -1,5 +1,3 @@
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../shared/ui/SvgIcon.tsx";
 import type { ComponentProps } from "react";
 
 export function BoldIcon(props: ComponentProps<"svg">) {
@@ -97,7 +95,7 @@ export function NumberedListIcon(props: ComponentProps<"svg">) {
   );
 }
 
-type BulletListIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type BulletListIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -110,7 +108,14 @@ export function BulletListIcon({
   ...rest
 }: BulletListIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g
         fill="none"
         strokeLinecap="round"
@@ -125,7 +130,7 @@ export function BulletListIcon({
         <circle cx="3.75" cy="14.25" r="1.5" />
         <line x1="8.25" y1="14.25" x2="15.75" y2="14.25" />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }
 

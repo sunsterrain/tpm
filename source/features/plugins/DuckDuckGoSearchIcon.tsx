@@ -1,8 +1,7 @@
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-
 export function DuckDuckGoSearchIcon({ className }: { className: string }) {
   return (
-    <SvgIcon
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-label="DuckDuckGo"
       role="img"
@@ -26,6 +25,6 @@ export function DuckDuckGoSearchIcon({ className }: { className: string }) {
         d="M-23-32c-5-6-18-1-15 7 1-4 8-10 15-7m32 0c1-6 11-7 14-1-4-2-10-2-14 1m-33 16a2 2 0 1 1 0 1m-8 3a7 7 0 1 0 0-1m52-6a2 2 0 1 1 0 1m-6 3a6 6 0 1 0 0-1"
         fill="#148"
       />
-    </SvgIcon>
+    </svg>
   );
 }

@@ -3,9 +3,7 @@ import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../../shared/utils/colors.ts";
 import { Trans } from "@lingui/react";
 import { HuePicker } from "react-color";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -24,13 +22,13 @@ export function SidebarColorDialog({
       open={open}
       setOpen={setOpen}
     >
-      <Stack weight="semibold" textAlign="center">
-        <Trans id="nH-Dly" /* Pick a color theme for the sidebar */ />
-        <Paragraph scale="xs" tone="soft" weight="normal">
-          <Trans id="Rve2BH" /* (only available in dark mode) */ />
-        </Paragraph>
-      </Stack>
-      <CenteredRow my="4">
+      <div className="font-semibold text-center">
+        <Trans id="Pick a color theme for the sidebar " />
+        <p className="text-xs text-slate-500 dark:text-slate-400 font-normal">
+          <Trans id="(only available in dark mode)" />
+        </p>
+      </div>
+      <div className="flex items-center justify-center my-4">
         <HuePicker
           color={hueToColor({
             hue: sidebarColorHue,
@@ -41,18 +39,18 @@ export function SidebarColorDialog({
             setSidebarColorHue(event.hsl.h);
           }}
         />
-      </CenteredRow>
-      <Stack weight="semibold" textAlign="center">
+      </div>
+      <div className="font-semibold text-center">
         <LinkButton
           data-element-id="sidebar-color-reset-button"
           onClick={() => {
             setSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
           }}
-          weight="semibold"
+          className="font-semibold"
         >
-          <Trans id="L-rMC9" /* Reset to default */ />
+          <Trans id="Reset to default" />
         </LinkButton>
-      </Stack>
+      </div>
     </AppDialog>
   );
 }

@@ -1,3 +1,5 @@
+import type { ComponentProps } from "react";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChevronLeftIcon } from "../../../shared/icons/ChevronLeftIcon.tsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.tsx";
@@ -6,7 +8,6 @@ import { useLingui } from "@lingui/react";
 
 import { FloatingArrowButton } from "../ui/FloatingArrowButton.tsx";
 
-import { ResponseScrollControls } from "./MultiResponseGroupElements.tsx";
 import type { ModelBranch } from "../../../shared/types";
 
 interface ResponseScrollButtonsProps {
@@ -30,13 +31,9 @@ export function ResponseScrollButtons({
         <FloatingArrowButton
           data-element-id="multi-response-previous-button"
           onClick={() => onShow(previousResponse.id)}
-          {...tooltip(
-            translate({
-              id: "mll8XW" /* Previous response */,
-            }),
-          )}
+          {...tooltip(translate("Previous response"))}
         >
-          <ChevronLeftIcon size="5" tone="gray-600 | gray-300" />
+          <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
         </FloatingArrowButton>
       ) : (
         <div />
@@ -45,17 +42,22 @@ export function ResponseScrollButtons({
         <FloatingArrowButton
           data-element-id="multi-response-next-button"
           onClick={() => onShow(nextResponse.id)}
-          {...tooltip(
-            translate({
-              id: "13MqoW" /* Next response */,
-            }),
-          )}
+          {...tooltip(translate("Next response"))}
         >
-          <ChevronRightIcon size="5" tone="gray-600 | gray-300" />
+          <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
         </FloatingArrowButton>
       ) : (
         <div />
       )}
     </ResponseScrollControls>
+  );
+}
+
+function ResponseScrollControls(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hidden sm:flex items-center justify-between sticky mx-auto pointer-events-none max-w-full -mt-6 top-1/2 z-[5]"
+      {...props}
+    />
   );
 }

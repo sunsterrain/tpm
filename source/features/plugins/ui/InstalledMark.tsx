@@ -1,14 +1,9 @@
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function InstalledMark(props: TextProps) {
+export function InstalledMark(props: ComponentProps<"p">) {
   return (
-    <Paragraph
-      tone="success"
-      className="dark:text-green-400"
-      layout="row"
-      extraClassName="justify-center"
-      gap="2"
+    <p
+      className="text-green-600 dark:text-green-400 flex items-center justify-center gap-2"
       {...props}
     />
   );

@@ -1,35 +1,27 @@
-import { Box } from "../../../shared/ui/Box.tsx";
+import {
+  type ComponentProps,
+  type ElementType,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
-import { useCallback, useEffect, useState } from "react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Button } from "../../../shared/ui/Button.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { ReactNode } from "react";
 
-function PublicChatSessionGateColumn(props: StackProps) {
+import { Button } from "../../../shared/ui/Button.tsx";
+
+function PublicChatSessionGateColumn({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
   return (
-    <Column
-      align="center"
-      justify="center"
-      gap="4"
-      textAlign="center"
-      px="6"
-      fill="white"
-      className="min-h-dvh"
+    <Tag
+      className="flex flex-col items-center justify-center gap-4 text-center px-6 bg-white min-h-dvh"
       {...props}
     />
-  );
-}
-
-function PublicChatSessionMemberLoginButton(props: ButtonProps) {
-  return (
-    <Button scale="sm" tone="captionSlate" underline className="hover:text-slate-900" {...props} />
   );
 }
 
@@ -65,19 +57,11 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }: Public
       }
       setErrorMessage(
         response.status === 403
-          ? i18n._({
-              id: "3i1D2L" /* We couldn't verify your browser. Please try again. */,
-            })
-          : i18n._({
-              id: "Na5tbm" /* We couldn't open the chat. Please try again. */,
-            }),
+          ? i18n._("We couldn't verify your browser. Please try again.")
+          : i18n._("We couldn't open the chat. Please try again."),
       );
     } catch {
-      setErrorMessage(
-        i18n._({
-          id: "Na5tbm" /* We couldn't open the chat. Please try again. */,
-        }),
-      );
+      setErrorMessage(i18n._("We couldn't open the chat. Please try again."));
     }
   }, []);
   useEffect(() => {
@@ -92,22 +76,14 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }: Public
           clearTimeout(timeoutID);
           startPublicSession(parsedURL.data.pass);
         } else if (parsedURL.data?.type === "typingmind-public-chat-pass-error") {
-          setErrorMessage(
-            i18n._({
-              id: "3i1D2L" /* We couldn't verify your browser. Please try again. */,
-            }),
-          );
+          setErrorMessage(i18n._("We couldn't verify your browser. Please try again."));
         }
       }
     };
     window.addEventListener("message", handleMessage);
     const timeoutID = setTimeout(
       () =>
-        setErrorMessage(
-          i18n._({
-            id: "X9iU0j" /* Verification couldn't load. Check your connection and try again. */,
-          }),
-        ),
+        setErrorMessage(i18n._("Verification couldn't load. Check your connection and try again.")),
       60_000,
     );
     return () => {
@@ -121,46 +97,42 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }: Public
     <PublicChatSessionGateColumn as="main" data-element-id="public-chat-session-gate">
       {errorMessage ? (
         <>
-          <Paragraph role="alert" tone="red" scale="sm" maxWidth="sm">
+          <p role="alert" className="text-red-600 text-sm max-w-sm">
             {errorMessage}
-          </Paragraph>
+          </p>
           <ThemedButton
             data-element-id="public-chat-session-retry-button"
             onClick={() => {
               setErrorMessage("");
               setAttempt((previousCount) => previousCount + 1);
             }}
-            text="sm"
+            className="!text-sm"
           >
-            <Trans id="KDw4GX" /* Try again */ />
+            <Trans id="Try again" />
           </ThemedButton>
         </>
       ) : (
-        <Row role="status" gap="2" textSize="sm" tone="captionSlate">
+        <div role="status" className="flex items-center gap-2 text-sm text-slate-600">
           <LoadingSpinner className="h-4 w-4" />
-          <Trans id="N4vnGT" /* Opening chat… */ />
-        </Row>
+          <Trans id="Opening chat…" />
+        </div>
       )}
       {allowMemberLogin ? (
-        <PublicChatSessionMemberLoginButton
+        <Button
+          className="text-sm text-slate-600 underline hover:text-slate-900"
           type="button"
           data-element-id="public-chat-session-member-login-button"
           onClick={() => setIsMemberLogin(true)}
         >
-          <Trans id="oiVyaD" /* Member login */ />
-        </PublicChatSessionMemberLoginButton>
+          <Trans id="Member login" />
+        </Button>
       ) : null}
       {verifyURL && !errorMessage ? (
-        <Box
-          as="iframe"
+        <iframe
           data-element-id="public-chat-verify-frame"
-          title={i18n._({
-            id: "yHrk88" /* Verification */,
-          })}
+          title={i18n._("Verification")}
           src={verifyURL}
-          h="20"
-          w="320px"
-          borderWidth="0"
+          className="h-20 w-[320px] border-0"
           key={attempt}
         />
       ) : null}

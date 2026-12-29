@@ -1,14 +1,9 @@
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import type { ReactNode } from "react";
+import { ScrollAreaScrollbar, ScrollAreaThumb, Root, Viewport } from "@radix-ui/react-scroll-area";
 import type { Agent } from "../../shared/types";
-import { Root, Viewport } from "@radix-ui/react-scroll-area";
 import { Trans } from "@lingui/react";
-import { Column } from "../../shared/ui/Column.tsx";
-
-import {
-  AgentsCategoryNavItem,
-  CategoryNavigation,
-  CategoryScrollThumb,
-  CategoryScrollbar,
-} from "./StaticCategoryNavigationElements.tsx";
 
 interface AgentCategoryNavigationProps {
   agentCategories: Agent[];
@@ -23,34 +18,74 @@ export function AgentCategoryNavigation({
   onSelect,
 }: AgentCategoryNavigationProps) {
   return (
-    <CategoryNavigation>
+    <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
       <Root className="h-full w-full -ms-3 ps-1" type="hover">
         <Viewport className="h-full w-full">
-          <Column gap="0.5" minHeight="600px" pb="6" data-element-id="static-category-navigation">
+          <div
+            className="flex flex-col gap-0.5 min-h-[600px] pb-6"
+            data-element-id="static-category-navigation"
+          >
             {agentCategories.map((category) => (
               <AgentsCategoryNavItem
                 data-element-id="agents-category-nav-item"
                 data-element-key={category.id}
                 onClick={() => onSelect(category.id)}
-                maxWidth="180px"
+                className="max-w-[180px]"
                 selected={selectedCategory === category.id}
                 aria-current={selectedCategory === category.id || undefined}
                 key={category.id}
               >
                 <Trans
-                  id="J_hVSQ"
-                  /* {0} */ values={{
+                  id="{0}"
+                  values={{
                     0: category.title,
                   }}
                 />
               </AgentsCategoryNavItem>
             ))}
-          </Column>
+          </div>
         </Viewport>
         <CategoryScrollbar orientation="vertical">
           <CategoryScrollThumb />
         </CategoryScrollbar>
       </Root>
-    </CategoryNavigation>
+    </nav>
+  );
+}
+
+function AgentsCategoryNavItem({
+  selected,
+  ...props
+}: Omit<ButtonProps, "selected"> & { selected: boolean }) {
+  return (
+    <Button
+      {...props}
+      className={joinClassNames(
+        "px-2 py-2 rounded-md font-medium w-full transition-all text-sm text-start cursor-default truncate focus-visible:outline-blue-500 dark:hover:bg-gray-600/70",
+        selected ? "bg-blue-100 dark:bg-gray-600/70" : "hover:bg-gray-200",
+        props.className,
+      )}
+    />
+  );
+}
+
+function CategoryScrollbar(props: {
+  orientation?: "vertical" | "horizontal";
+  children?: ReactNode;
+}) {
+  return (
+    <ScrollAreaScrollbar
+      className="flex select-none p-0.5 transition-colors ease-out dark:hover:bg-gray-800 hover:bg-gray-50 data-[orientation=vertical]:w-2 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2"
+      {...props}
+    />
+  );
+}
+
+function CategoryScrollThumb(props: {}) {
+  return (
+    <ScrollAreaThumb
+      className="flex-1 bg-gray-300 dark:bg-gray-600 rounded-[10px] relative before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-full before:h-full before:min-w-[44px]"
+      {...props}
+    />
   );
 }

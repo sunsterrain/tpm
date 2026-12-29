@@ -1,19 +1,16 @@
-import type { Memory } from "../../../shared/types";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+import type { Memory, Agent, DynamicContextEndpoint, Model } from "../../../shared/types";
+
 import { Trans } from "@lingui/react";
-import { ProjectInfoHint } from "./ProjectInfoElements.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.tsx";
 import { i18n } from "@lingui/core";
 import { SmallSectionHeading } from "../ui/SmallSectionHeading.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
+
 import { ProjectItemChip } from "../ui/ProjectItemChip.tsx";
 import { OverflowCountChip } from "../ui/OverflowCountChip.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { PopoverItemButton } from "../../../shared/ui/buttons/PopoverItemButton.tsx";
-import type { Agent, DynamicContextEndpoint, Model } from "../../../shared/types";
 import type { getMemoryTitleAndDescription } from "../../agents/memoryCommandRuntimeHelpers.ts";
 import type { ReactNode, Dispatch } from "react";
 
@@ -39,83 +36,72 @@ export function ProjectInfoSummary({
   dynamicContextEndpoints,
 }: ProjectInfoSummaryProps) {
   return (
-    <Column gap="3" padding="2">
+    <div className="flex flex-col gap-3 p-2">
       {systemMessage ? (
-        <Column cursor="default" gap="1.5">
-          <Text scale="xs" weight="semibold" tone="label">
-            <Trans id="XC1WDF" /* Project context & instructions */ />
-          </Text>
-          <ProjectInfoHint>
-            <Text lineClamp="3">{systemMessage}</Text>
-          </ProjectInfoHint>
-        </Column>
+        <div className="flex flex-col cursor-default gap-1.5">
+          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <Trans id={"Project context & instructions"} />
+          </span>
+          <div className="text-slate-700 dark:text-slate-300 p-2 rounded-lg text-xs bg-slate-100 dark:bg-white/15">
+            <span className="line-clamp-3">{systemMessage}</span>
+          </div>
+        </div>
       ) : null}
       {model ? (
-        <Column gap="1.5">
-          <Text scale="xs" weight="semibold" tone="label">
-            <Trans id="473JrP" /* Starting model */ />
-          </Text>
-          <Row gap="2" tone="label" textSize="xs">
+        <div className="flex flex-col gap-1.5">
+          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <Trans id="Starting model" />
+          </span>
+          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
             <ModelAndProviderIcons model={model} size="size4" />
-            <Text truncate>{modelInfo?.title || model}</Text>
-          </Row>
-        </Column>
+            <span className="truncate">{modelInfo?.title || model}</span>
+          </div>
+        </div>
       ) : null}
       {character ? (
-        <Column gap="1.5">
-          <Text scale="xs" weight="semibold" tone="label">
-            <Trans id="c8gY9W" /* Assigned AI agent */ />
-          </Text>
-          <Row gap="2" tone="label" textSize="xs">
+        <div className="flex flex-col gap-1.5">
+          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <Trans id="Assigned AI agent" />
+          </span>
+          <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
             <ResolvedImageAndCharacterAvatar character={character} size="size4" />
-            <Text truncate>
-              {character.title ||
-                character.name ||
-                i18n._({
-                  id: "NXcIL1" /* Unnamed agent */,
-                })}
-            </Text>
-          </Row>
-        </Column>
+            <span className="truncate">
+              {character.title || character.name || i18n._("Unnamed agent")}
+            </span>
+          </div>
+        </div>
       ) : null}
       {files.length > 0 ? (
         <div>
           <SmallSectionHeading>
-            <Text scale="xs" weight="semibold" tone="label">
-              <Trans id="IK1rrU" /* Project documents */ />
-            </Text>
-            <Text tone="faint">({files.length})</Text>
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <Trans id="Project documents" />
+            </span>
+            <span className="text-slate-400 dark:text-slate-500">({files.length})</span>
           </SmallSectionHeading>
-          <WrappingRow gap="1">
+          <div className="flex flex-wrap gap-1">
             {files.slice(0, 3).map((file, index) => (
               <ProjectItemChip key={file.id || index}>
-                {file.metadata?.name ||
-                  file.title ||
-                  i18n._({
-                    id: "9RmWt0" /* Unnamed file */,
-                  })}
+                {file.metadata?.name || file.title || i18n._("Unnamed file")}
               </ProjectItemChip>
             ))}
             {files.length > 3 ? (
-              <OverflowCountChip px="1">+{files.length - 3}</OverflowCountChip>
+              <OverflowCountChip className="px-1">+{files.length - 3}</OverflowCountChip>
             ) : null}
-          </WrappingRow>
+          </div>
         </div>
       ) : null}
       {visibleMemories.length > 0 ? (
         <div>
           <SmallSectionHeading>
             <span>
-              <Trans id="QCEzof" /* Memories */ />
+              <Trans id="Memories" />
             </span>
-            <Text tone="faint">({visibleMemories.length})</Text>
+            <span className="text-slate-400 dark:text-slate-500">({visibleMemories.length})</span>
           </SmallSectionHeading>
-          <Stack
-            as="ul"
+          <ul
             data-element-id="project-info-memory-list"
-            scrollbar
-            maxHeight="7.5rem"
-            overflow="yAuto"
+            className="custom-scrollbar max-h-[7.5rem] overflow-y-auto"
           >
             {visibleMemories.map(({ memory, metadata }) => (
               <li
@@ -133,32 +119,33 @@ export function ProjectInfoSummary({
                 </PopoverItemButton>
               </li>
             ))}
-          </Stack>
+          </ul>
         </div>
       ) : null}
       {dynamicContextEndpoints.length > 0 ? (
         <div>
           <SmallSectionHeading>
-            <Text scale="xs" weight="semibold" tone="label">
-              <Trans id="tonI3H" /* Dynamic context */ />
-            </Text>
-            <Text tone="faint">({dynamicContextEndpoints.length})</Text>
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <Trans id="Dynamic context" />
+            </span>
+            <span className="text-slate-400 dark:text-slate-500">
+              ({dynamicContextEndpoints.length})
+            </span>
           </SmallSectionHeading>
-          <WrappingRow gap="1">
+          <div className="flex flex-wrap gap-1">
             {dynamicContextEndpoints.slice(0, 3).map((dynamicContextEndpoint, index) => (
               <ProjectItemChip key={dynamicContextEndpoint.id || index}>
-                {dynamicContextEndpoint.name ||
-                  i18n._({
-                    id: "mz1DOd" /* Unnamed endpoint */,
-                  })}
+                {dynamicContextEndpoint.name || i18n._("Unnamed endpoint")}
               </ProjectItemChip>
             ))}
             {dynamicContextEndpoints.length > 3 ? (
-              <OverflowCountChip px="2">+{dynamicContextEndpoints.length - 3}</OverflowCountChip>
+              <OverflowCountChip className="px-2">
+                +{dynamicContextEndpoints.length - 3}
+              </OverflowCountChip>
             ) : null}
-          </WrappingRow>
+          </div>
         </div>
       ) : null}
-    </Column>
+    </div>
   );
 }

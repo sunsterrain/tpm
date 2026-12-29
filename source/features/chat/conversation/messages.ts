@@ -1,4 +1,4 @@
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import type { DateValue, Message, ModelBranch } from "../../../shared/types";
 
 /** Reads tool calls in any of the formats the providers use. */
@@ -45,7 +45,7 @@ export const isHtmlOrMarkdownToolMessage = (message: Message) =>
     message.pluginResponse?.type === "render_html");
 
 export const latestDate = (items: (string | number | Date | undefined)[]) =>
-  Lodash.default.maxBy(items.filter(Boolean) as DateValue[], (date) => new Date(date).getTime());
+  lodash.maxBy(items.filter(Boolean) as DateValue[], (date) => new Date(date).getTime());
 
 export const getLastMessageDate = (message: Message) => {
   if (message?.type !== "tm_multi_responses") return message?.createdAt;

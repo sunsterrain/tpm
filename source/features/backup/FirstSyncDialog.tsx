@@ -4,28 +4,8 @@ import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useSession } from "../../services/sync/Session.ts";
 import { Trans } from "@lingui/react";
 import { InitialSync } from "./InitialSync.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
+
 import type { MouseEvent } from "react";
-
-function FirstSyncPopupSection(props: StackProps) {
-  return <Stack px="6" py="8" pxSm="8" pySm="10" {...props} />;
-}
-
-function PutToBackgroundSection(props: StackProps) {
-  return (
-    <Stack
-      mt="8"
-      borderTop
-      line="grayFaint"
-      pt="5"
-      textAlign="center"
-      extraClassName="dark:border-gray-800"
-      {...props}
-    />
-  );
-}
 
 interface FirstSyncDialogProps {
   open: boolean;
@@ -44,7 +24,7 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }: FirstSyncD
       showCloseButton={false}
       padding={false}
     >
-      <FirstSyncPopupSection data-element-id="first-sync-popup">
+      <div className="px-6 py-8 sm:px-8 sm:py-10" data-element-id="first-sync-popup">
         <InitialSync
           active={open}
           footer={
@@ -52,33 +32,30 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }: FirstSyncD
               <ThemedButton
                 data-element-id="first-sync-close-button"
                 theme="light-slate"
-                fullWidth
-                mt="3"
+                className="w-full mt-3"
                 onClick={onClose}
               >
-                <Trans id="yz7wBu" /* Close */ />
+                <Trans id="Close" />
               </ThemedButton>
             ) : (
-              <PutToBackgroundSection>
+              <div className="mt-8 border-t border-gray-100 pt-5 text-center dark:border-gray-800">
                 <ThemedButton
                   icon={<ArrowDownIcon />}
                   data-element-id="first-sync-background-button"
                   theme="light-slate"
-                  fullWidth
+                  className="w-full"
                   onClick={onPutToBackground}
                 >
-                  <Trans id="4bZkAM" /* Put to background */ />
+                  <Trans id="Put to background" />
                 </ThemedButton>
-                <Paragraph mt="2" scale="xs" tone="grayMuted">
-                  <Trans
-                    id="OafbM3" /* Sync will continue but you can start using the app right away. */
-                  />
-                </Paragraph>
-              </PutToBackgroundSection>
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  <Trans id="Sync will continue but you can start using the app right away." />
+                </p>
+              </div>
             )
           }
         />
-      </FirstSyncPopupSection>
+      </div>
     </AppDialog>
   );
 }

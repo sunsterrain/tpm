@@ -1,5 +1,3 @@
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 import { Trans, useLingui } from "@lingui/react";
@@ -23,10 +21,10 @@ export function AgentStoreBulkActions({
   setIsSelectingMultiple,
   selectedAgentCount,
 }: AgentStoreBulkActionsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <SplitRow wrapItems gap="4">
-      <CenteredRow gap="4" shrinkNone>
+    <div className="flex justify-between items-center flex-wrap gap-4">
+      <div className="flex items-center justify-center gap-4 flex-shrink-0">
         <LabeledCheckbox
           data-element-id="agents-store-select-all-checkbox"
           checked={selectedAgentIDs?.length === matchingBuiltInAgents.length}
@@ -37,9 +35,7 @@ export function AgentStoreBulkActions({
               setSelectedAgentIDs(matchingBuiltInAgents.map((item) => item.id));
             }
           }}
-          label={_({
-            id: "mCB6Je" /* Select All */,
-          })}
+          label={translate("Select All")}
         />
         {selectedAgentIDs.length ? (
           <LinkButton
@@ -48,18 +44,18 @@ export function AgentStoreBulkActions({
               setSelectedAgentIDs([]);
             }}
             variant="linkAuto"
-            weight="semibold"
+            className="font-semibold"
           >
             <Trans
-              id="UK3fsk"
-              /* Clear Selections ({0}) */ values={{
+              id="Clear Selections ({0})"
+              values={{
                 0: selectedAgentIDs.length,
               }}
             />
           </LinkButton>
         ) : null}
-      </CenteredRow>
-      <CenteredRow gap="2" nowrap>
+      </div>
+      <div className="flex items-center justify-center gap-2 whitespace-nowrap">
         <ActionButton
           data-element-id="agents-store-install-selected-button"
           onClick={() => {
@@ -69,15 +65,15 @@ export function AgentStoreBulkActions({
           }}
           type="submit"
           variant="success"
-          gap="2"
+          className="gap-2"
           padding="cozy"
           disabled={selectedAgentIDs.length === 0}
         >
           →
           <span>
             <Trans
-              id="FSjswo"
-              /* Install selected ({selectedCount}) */ values={{
+              id="Install selected ({selectedCount})"
+              values={{
                 selectedCount: selectedAgentCount,
               }}
             />
@@ -91,14 +87,14 @@ export function AgentStoreBulkActions({
           }}
           type="submit"
           variant="danger"
-          gap="2"
+          className="gap-2"
           padding="cozy"
         >
           <span>
-            <Trans id="OfhWJH" /* Reset */ />
+            <Trans id="Reset" />
           </span>
         </ActionButton>
-      </CenteredRow>
-    </SplitRow>
+      </div>
+    </div>
   );
 }

@@ -3,10 +3,6 @@ import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { FeedbackIcon } from "../../shared/icons/FeedbackIcon.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 
 export function FeedbackMenu({ link = "mailto:feedback@typingmind.com" }: { link?: string }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,32 +13,30 @@ export function FeedbackMenu({ link = "mailto:feedback@typingmind.com" }: { link
         data-element-id="send-feedback-button"
         onClick={() => setIsOpen(true)}
         type="button"
-        gap="2"
+        className="gap-2"
       >
-        <Trans id="PDCXEl" /* Support & Feedback */ />
+        <Trans id={"Support & Feedback"} />
       </GlassMenuButton>
       <AppDialog data-element-id="feedback-dialog" open={isOpen} setOpen={setIsOpen}>
-        <Stack textAlign="center">
-          <DialogHeading>
-            <Trans id="PDCXEl" /* Support & Feedback */ />
-          </DialogHeading>
-          <Paragraph my="4">
-            <Trans
-              id="OZbbiL" /* All feedback, suggestions, feature requests, and bug reports are welcomed! */
-            />
-          </Paragraph>
-          <Paragraph my="4">
-            <TextLink
+        <div className="text-center">
+          <h2 className="text-center text-xl font-semibold">
+            <Trans id={"Support & Feedback"} />
+          </h2>
+          <p className="my-4">
+            <Trans id="All feedback, suggestions, feature requests, and bug reports are welcomed!" />
+          </p>
+          <p className="my-4">
+            <a
               data-element-id="feedback-link"
               href={link}
-              variant="linkPlain"
+              className="hover:underline text-blue-600"
               target="_blank"
               rel="noreferrer noopener"
             >
               {link.startsWith("mailto:") ? link.slice(7) : link}
-            </TextLink>
-          </Paragraph>
-        </Stack>
+            </a>
+          </p>
+        </div>
       </AppDialog>
     </div>
   );

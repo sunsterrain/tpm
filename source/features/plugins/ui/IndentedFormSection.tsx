@@ -1,6 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function IndentedFormSection(props: StackProps) {
-  return <Stack ps="7" pe="2" pt="2" pb="2" space="4" {...props} />;
+export function IndentedFormSection(props: ComponentProps<"div">) {
+  return <div className="ps-7 pe-2 pt-2 pb-2 space-y-4" {...props} />;
 }

@@ -57,9 +57,9 @@ export function diffValues({
       operations.push(["s", [...path, "length"], next.length]);
     }
   } else {
-    for (const previouKey of Object.keys(previous)) {
-      if (!seenKeys.has(previouKey)) {
-        operations.push(["r", [...path, previouKey]]);
+    for (const previousKey of Object.keys(previous)) {
+      if (!seenKeys.has(previousKey)) {
+        operations.push(["r", [...path, previousKey]]);
       }
     }
   }

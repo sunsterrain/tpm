@@ -1,5 +1,4 @@
-import type { ModelBranch } from "../../shared/types";
-import type { Attachment, ContentPart, Message } from "../../shared/types";
+import type { ModelBranch, Attachment, ContentPart, Message } from "../../shared/types";
 import {
   TM_ATTACHMENT_URL_PREFIX,
   TM_ATTACHMENT_HASH_PREFIX,

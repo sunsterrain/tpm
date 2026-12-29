@@ -4,12 +4,11 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { WarningNotice } from "../../shared/ui/WarningNotice.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { OAuthClientFields } from "./editor/OAuthClientFields.tsx";
 
 interface PluginOAuthConfigurationProps {
@@ -60,22 +59,22 @@ export function PluginOAuthConfiguration({
     }
   }, [sharedConnection, oauthConfig]);
   return (
-    <Stack space="4" padding="4" surface="borderedCard">
+    <div className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10">
       {sharedOAuthConnections?.length > 0 ? (
         <WarningNotice>
           <Trans
-            id="If-9as"
-            /* Using a shared OAuth connection allows multiple plugins to use a centrally managed OAuth c... */ components={{
+            id="Using a shared OAuth connection allows multiple plugins to use a centrally managed OAuth configuration. To configure this plugin independently, select <0>Manual Configuration</0>."
+            components={{
               0: <b />,
             }}
           />
         </WarningNotice>
       ) : null}
       {usesOwnOAuthClient ? (
-        <MutedText>
+        <div className="text-sm text-slate-600 dark:text-slate-400">
           <Trans
-            id="s5AiGM"
-            /* Please provide the configuration for your OAuth connection. The <0>Client ID</0> and <1>Cl... */ components={{
+            id="Please provide the configuration for your OAuth connection. The <0>Client ID</0> and <1>Client Secret</1> will be required when this plugin is installed by the user. <2>Read OAuth for Plugins documents</2>"
+            components={{
               0: <b />,
               1: <b />,
               2: (
@@ -91,12 +90,12 @@ export function PluginOAuthConfiguration({
               ),
             }}
           />
-        </MutedText>
+        </div>
       ) : null}
       {sharedOAuthConnections?.length > 0 ? (
-        <Stack space="2">
+        <div className="space-y-2">
           <FormLabel>
-            <Trans id="8rcG6m" /* OAuth Configuration Source */ />
+            <Trans id="OAuth Configuration Source" />
           </FormLabel>
           <PrefixedSelect
             data-element-id="plugins-oauth-source-select"
@@ -105,9 +104,7 @@ export function PluginOAuthConfiguration({
             options={[
               {
                 value: "",
-                label: translate({
-                  id: "Y3v3wr" /* Manual Configuration */,
-                }),
+                label: translate("Manual Configuration"),
               },
               ...sharedOAuthConnections.map((sharedOAuthConnection) => ({
                 value: sharedOAuthConnection.id,
@@ -115,7 +112,7 @@ export function PluginOAuthConfiguration({
               })),
             ]}
           />
-        </Stack>
+        </div>
       ) : null}
       <OAuthClientFields
         isDisabled={isDisabled}
@@ -142,9 +139,9 @@ export function PluginOAuthConfiguration({
           authorizationURL !== oauthConfig?.authorizationURL ||
           accessType !== oauthConfig?.accessType ||
           prompt !== oauthConfig?.prompt)) ? (
-        <WrappingRow align="center" gap="2">
+        <div className="flex flex-wrap items-center gap-2">
           <ThemedButton
-            icon={<CheckIcon size="4" />}
+            icon={<CheckIcon className="w-4 h-4" />}
             data-element-id="plugins-oauth-save-button"
             onClick={() => {
               onUpdated(
@@ -160,12 +157,12 @@ export function PluginOAuthConfiguration({
               );
             }}
             type="submit"
-            text="sm"
+            className="!text-sm"
           >
-            <Trans id="tfDRzk" /* Save */ />
+            <Trans id="Save" />
           </ThemedButton>
           <ThemedButton
-            icon={<CloseIcon size="4" />}
+            icon={<CloseIcon className="w-4 h-4" />}
             data-element-id="plugins-oauth-discard-button"
             theme="light-slate"
             onClick={() => {
@@ -178,12 +175,12 @@ export function PluginOAuthConfiguration({
               setAccessType(oauthConfig?.accessType || "offline");
             }}
             type="submit"
-            text="sm"
+            className="!text-sm"
           >
-            <Trans id="3EbjfR" /* Discard changes */ />
+            <Trans id="Discard changes" />
           </ThemedButton>
-        </WrappingRow>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { ShareChatPanel } from "./ShareChatPanel.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { Trans } from "@lingui/react";
 import { Button } from "../../../shared/ui/Button.tsx";
 import type { SetStateAction } from "react";
@@ -40,16 +40,16 @@ export function ShareChatDialog({
         }}
         showManageSharedLinks={!!onOpenManageSharedLinks}
       />
-      <Stack my="2" textAlign="center">
+      <div className="my-2 text-center">
         <Button
           data-element-id="share-chat-close-button"
           onClick={() => setOpen(false)}
           variant="link"
-          disabledTone="gray"
+          className="disabled:text-gray-500"
         >
-          <Trans id="yz7wBu" /* Close */ />
+          <Trans id="Close" />
         </Button>
-      </Stack>
+      </div>
     </AppDialog>
   );
 }

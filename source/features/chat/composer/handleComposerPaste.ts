@@ -58,11 +58,7 @@ export async function handleComposerPaste(
     event.preventDefault();
     event.stopPropagation();
     if (!isChatFeatureEnabled("uploadDocument", chatFeatures)) {
-      toast.error(
-        i18n._({
-          id: "Om34YK" /* File upload is not allowed */,
-        }),
-      );
+      toast.error(i18n._("File upload is not allowed"));
       return;
     }
     try {
@@ -82,11 +78,8 @@ export async function handleComposerPaste(
       console.error("error while parsing files from clipboard:", error);
       const message = error.message;
       toast.error(
-        i18n._({
-          id: "Uhcg5w" /* Error: {errorMessage} */,
-          values: {
-            errorMessage: message,
-          },
+        i18n._("Error: {errorMessage}", {
+          errorMessage: message,
         }),
       );
     }

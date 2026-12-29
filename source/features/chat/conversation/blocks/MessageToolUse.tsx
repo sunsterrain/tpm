@@ -1,9 +1,9 @@
-import { Text } from "../../../../shared/ui/Text.tsx";
+import type { ComponentProps, ReactNode } from "react";
+
 import { PluginIcon } from "../../../plugins/PluginIcon.tsx";
 import { Trans } from "@lingui/react";
 import { ToolCallSummary } from "./ToolCallSummary.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import { PluginResultTile, PluginUsageRow, PluginUsageText } from "./ResponseBlockElements.tsx";
+
 import type {
   READ_KB_DOCUMENT_PLUGIN,
   SEARCH_KB_PLUGIN,
@@ -12,7 +12,6 @@ import type { Message, Plugin, ToolCall } from "../../../../shared/types";
 import type { MEMORY_PLUGIN } from "../../../agents/MemoryCommandRuntime.ts";
 import type { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.ts";
 import type { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.ts";
-import type { ReactNode } from "react";
 
 interface MessageToolUseProps {
   message: Message;
@@ -50,27 +49,27 @@ export function MessageToolUse({
   return (
     <>
       {message.function_call ? (
-        <PluginUsageRow>
+        <div className="flex items-start justify-start gap-2 w-full">
           <PluginResultTile>
             <PluginIcon size="regular" plugin={functionInfo} />
           </PluginResultTile>
-          <PluginUsageText>
+          <div className="text-xs text-slate-600 dark:text-slate-400 truncate w-full">
             <div>
               <Trans
-                id="fgipLP"
-                /* Using <0>{0}</0>... */ values={{
+                id="Using <0>{0}</0>..."
+                values={{
                   0: functionInfo?.title,
                 }}
                 components={{
-                  0: <Text as="code" weight="semibold" />,
+                  0: <code className="font-semibold" />,
                 }}
               />
             </div>
-            <Stack fullWidth truncate>
+            <div className="w-full truncate">
               <i>{toolArgumentsText}</i>
-            </Stack>
-          </PluginUsageText>
-        </PluginUsageRow>
+            </div>
+          </div>
+        </div>
       ) : null}
       {message.tool_calls && Array.isArray(message.tool_calls)
         ? message.tool_calls
@@ -95,5 +94,14 @@ export function MessageToolUse({
             })
         : null}
     </>
+  );
+}
+
+function PluginResultTile(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="bg-gray-200 dark:bg-gray-700 h-9 w-9 flex items-center justify-center rounded-md overflow-hidden group text-gray-500 transition-all flex-none active:bg-gray-200"
+      {...props}
+    />
   );
 }

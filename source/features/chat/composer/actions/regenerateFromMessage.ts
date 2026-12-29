@@ -1,5 +1,4 @@
-import type { ModelBranch } from "../../../../shared/types";
-import type { Message, ModelParameters } from "../../../../shared/types";
+import type { ModelBranch, Message, ModelParameters } from "../../../../shared/types";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import { pickOutputSettings } from "../../generation/prompts.ts";
@@ -25,11 +24,7 @@ export function regenerateFromMessage(
   { index, updatedContent }: { index: number; updatedContent: any },
 ) {
   if (loading) {
-    toast.error(
-      i18n._({
-        id: "wNB7kz" /* Please wait for the current message to finish. */,
-      }),
-    );
+    toast.error(i18n._("Please wait for the current message to finish."));
     return;
   }
   const precedingMessages = messages.slice(0, index + 1);
@@ -52,9 +47,9 @@ export function regenerateFromMessage(
   }
   if (precedingMessages.length === 0) {
     toast.error(
-      i18n._({
-        id: "b4ICwD" /* Cannot regenerate because there's no previous user message. Please send a new message inst... */,
-      }),
+      i18n._(
+        "Cannot regenerate because there's no previous user message. Please send a new message instead.",
+      ),
     );
     return;
   }
@@ -76,11 +71,7 @@ export function regenerateFromMessage(
     clonedData!.role !== "tool" &&
     clonedData!.type !== "tm_multi_responses"
   ) {
-    toast.error(
-      i18n._({
-        id: "pYWUg-" /* Cannot regenerate this message. Please send a new message instead. */,
-      }),
-    );
+    toast.error(i18n._("Cannot regenerate this message. Please send a new message instead."));
     return;
   }
   const followingMessages = messages.slice(lastIndex + 1);

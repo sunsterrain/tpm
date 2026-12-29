@@ -1,24 +1,10 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
+import { createIcon } from "./createIcon.tsx";
 import { StrokePath } from "../ui/StrokePath.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
-type ChatBubbleEmptyIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
-  className?: string;
-  width?: string;
-  height?: string;
-};
-
-export function ChatBubbleEmptyIcon({
-  className = "",
-  width = "18px",
-  height = "18px",
-  ...rest
-}: ChatBubbleEmptyIconProps) {
-  return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
-      <g fill="currentColor">
-        <StrokePath d="M9,1.75C4.996,1.75,1.75,4.996,1.75,9c0,1.319,.358,2.552,.973,3.617,.43,.806-.053,2.712-.973,3.633,1.25,.068,2.897-.497,3.633-.973,.489,.282,1.264,.656,2.279,.848,.433,.082,.881,.125,1.338,.125,4.004,0,7.25-3.246,7.25-7.25S13.004,1.75,9,1.75Z" />
-      </g>
-    </SvgIcon>
-  );
-}
+export const ChatBubbleEmptyIcon = createIcon(
+  "0 0 18 18",
+  <g fill="currentColor">
+    <StrokePath d="M9,1.75C4.996,1.75,1.75,4.996,1.75,9c0,1.319,.358,2.552,.973,3.617,.43,.806-.053,2.712-.973,3.633,1.25,.068,2.897-.497,3.633-.973,.489,.282,1.264,.656,2.279,.848,.433,.082,.881,.125,1.338,.125,4.004,0,7.25-3.246,7.25-7.25S13.004,1.75,9,1.75Z" />
+  </g>,
+  { width: "18px", height: "18px" },
+);

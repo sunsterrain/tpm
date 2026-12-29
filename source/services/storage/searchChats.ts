@@ -1,11 +1,12 @@
 import { normalizeChats } from "../../features/chat/history/chatListHelpers.ts";
 import { createSearchRegex, getChatSearchMatch } from "./chatStorageHelpers.ts";
+import type { Chat } from "../../shared/types";
 
 /** Finds chats by title, message text or attachment name. `highlighted` holds the matching text of each, unmarked. */
 export async function searchChats(
-  this: any,
+  allChats: Chat[],
   text: string,
-  { limit = 50, onFilter }: { limit?: number; onFilter?: boolean } = {},
+  { limit = 50, onFilter }: { limit?: number; onFilter?: (chat: Chat) => boolean } = {},
 ) {
   if (!text.trim())
     return {
@@ -13,7 +14,7 @@ export async function searchChats(
       highlighted: {},
     };
   const searchRegex = createSearchRegex(text);
-  const matchingChats = (await this.getAllChatData()).filter(onFilter || (() => true));
+  const matchingChats = allChats.filter(onFilter || (() => true));
   matchingChats.sort((left: any, right: any) => right.updatedAt - left.updatedAt);
   const highlighted: Record<string, any> = {};
   const items = [];
@@ -21,7 +22,7 @@ export async function searchChats(
     if (items.length >= limit) break;
     const chatSearchMatch = getChatSearchMatch(item, searchRegex);
     if (chatSearchMatch) {
-      highlighted[item.id || item.chatID] = chatSearchMatch;
+      highlighted[(item.id || item.chatID) as string] = chatSearchMatch;
       items.push(item);
     }
   }

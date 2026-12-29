@@ -1,6 +1,7 @@
-import { LandingFeatureRow } from "./LandingPageElements.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+import type { ElementType, ComponentProps, Dispatch, MouseEvent, SetStateAction } from "react";
+
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LandingPromotionDialog } from "./LandingPromotionDialog.tsx";
 import { LandingHighlightsPanel } from "./LandingHighlightsPanel.tsx";
@@ -28,33 +29,10 @@ import { ReviewSiteBadgeRow } from "./ReviewSiteBadgeRow.tsx";
 
 import { TestimonialsCarousel } from "./TestimonialsCarousel.tsx";
 import { MarketingFooter } from "./MarketingFooter.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
 
 import { GradientDotBadge } from "./ui/GradientDotBadge.tsx";
 
 import { LandingSection } from "./ui/LandingSection.tsx";
-
-import {
-  FeatureGroupList,
-  LandingLogoImage,
-  LandingLogoMind,
-  LandingLogoRow,
-  LandingLogoSection,
-  LandingLogoTyping,
-  LandingTeamSolutionLink,
-  NeedMoreDetailsGotchaHeading,
-  NeedMoreDetailsGotchaSection,
-  TrustedByColumn,
-  TrustedByHeading,
-  TrustedByLogo,
-  TrustedBySection,
-} from "./LandingPageElements.tsx";
-import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
 interface LandingFeatureListSectionProps {
   ctaText: boolean | undefined;
@@ -65,24 +43,21 @@ function LandingFeatureListSection({ ctaText, onBuyClick }: LandingFeatureListSe
   const { i18n } = useLingui();
   return (
     <NeedMoreDetailsGotchaSection as="section">
-      <NeedMoreDetailsGotchaHeading>
-        <Trans id="hN9FU1" /* Need more details? Gotcha */ />
-      </NeedMoreDetailsGotchaHeading>
-      <Stack
+      <h2 className="text-center text-4xl sm:text-5xl font-semibold">
+        <Trans id="Need more details? Gotcha" />
+      </h2>
+      <div
         style={{
           scrollbarWidth: "thin",
           msOverflowStyle: "thin" as any,
           scrollbarColor: "#4b5563 #1a1c1f",
         }}
-        maxWidth="6xl"
-        mx="auto"
-        overflow="xAuto"
+        className="max-w-6xl mx-auto overflow-x-auto"
       >
-        <FeatureGroupList>
+        <ul className="mx-auto w-[1600px] @[970px]:max-w-[950px] columns-6 @[970px]:columns-3 cursor-default">
           {featureGroups.map((featureGroup, index) => (
             <LandingFeatureRow
-              textSize={featureGroup?.type === "group" ? "base" : "sm"}
-              weight={featureGroup?.type === "group" ? "semibold" : undefined}
+              className={`${featureGroup?.type === "group" ? "text-base" : "text-sm"} ${featureGroup?.type === "group" ? "font-semibold" : ""}`}
               groupHeading={featureGroup?.type === "group"}
               first={index === 0}
               key={index}
@@ -90,8 +65,8 @@ function LandingFeatureListSection({ ctaText, onBuyClick }: LandingFeatureListSe
               {i18n._(featureGroup.name)}
             </LandingFeatureRow>
           ))}
-        </FeatureGroupList>
-      </Stack>
+        </ul>
+      </div>
       <LandingBuyLicenseButton placement="all-features" ctaText={ctaText} onClick={onBuyClick} />
     </NeedMoreDetailsGotchaSection>
   );
@@ -126,7 +101,7 @@ export function LandingPage({
   showFooter = true,
   ctaText,
 }: LandingPageProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const { localizeHref } = useSiteLocale();
   const openBuyDialog = () => {
     trackVercelEvent("landing-get-lifetime-license-clicked");
@@ -138,43 +113,31 @@ export function LandingPage({
       {withBanner ? <LandingSaleBannerButton onClick={openBuyDialog} /> : null}
       {withHero ? (
         <>
-          <Box
-            fullWidth
-            position="absolute"
-            layer="-10"
-            opacity="60"
-            insetTo="top"
-            h="600px"
-            roundedTop={withPopup ? "2xl" : undefined}
-            roundedTopSm={withPopup ? "45px" : undefined}
-            className="bg-gradient-to-b from-blue-100 via-cyan-50 to-white"
+          <div
+            className={`w-full absolute -z-10 opacity-60 top-0 h-[600px] bg-gradient-to-b from-blue-100 via-cyan-50 to-white ${withPopup ? "rounded-t-2xl" : ""} ${withPopup ? "sm:rounded-t-[45px]" : ""}`}
           />
-          <LandingLogoSection>
-            <LandingLogoRow>
+          <div className="px-4 z-[60] mt-12 sm:mt-24">
+            <div className="justify-start items-center gap-x-2 md:gap-x-2 inline-flex">
               <LandingLogoImage decoding="async" src="/logo.png" alt="TypingMind" />
-              <Box textSize="base" textSizeMd="xl">
-                <LandingLogoTyping>Typing</LandingLogoTyping>
-                <LandingLogoMind>Mind</LandingLogoMind>
-              </Box>
+              <div className="text-base md:text-xl">
+                <span className="text-slate-900 font-bold font-inter leading-10">Typing</span>
+                <span className="text-blue-600 font-bold font-inter leading-10">Mind</span>
+              </div>
               {showFloatingTeamAd ? (
                 <>
-                  <Box h="6" w="2px" className="bg-gray-300" />
+                  <div className="h-6 w-[2px] bg-gray-300" />
                   <LandingTeamSolutionLink
                     data-element-id="landing-team-solution-link"
                     target="_blank"
-                    {...tooltip(
-                      _({
-                        id: "VSZEwA" /* Explore our solution for teams */,
-                      }),
-                    )}
+                    {...tooltip(translate("Explore our solution for teams"))}
                     href={localizeHref("https://custom.typingmind.com/?ref=typingmind")}
                   >
-                    <Trans id="2OR4ny" /* For Teams */ />
+                    <Trans id="For Teams" />
                   </LandingTeamSolutionLink>
                 </>
               ) : null}
-            </LandingLogoRow>
-          </LandingLogoSection>
+            </div>
+          </div>
           <LandingPageHero
             ctaText={ctaText}
             openBuyDialog={openBuyDialog}
@@ -184,40 +147,34 @@ export function LandingPage({
           <LandingSectionSpacer />
         </>
       ) : null}
-      <LandingWhyTypingMindSection openBuyDialog={openBuyDialog} ctaText={ctaText} _={_} />
+      <LandingWhyTypingMindSection
+        openBuyDialog={openBuyDialog}
+        ctaText={ctaText}
+        translate={translate}
+      />
       <LandingSectionSpacer />
       <TrustedBySection as="section">
-        <TrustedByColumn>
-          <TrustedByHeading>
-            <Trans id="EWYcuO" /* Trusted by the world's top organizations */ />
-          </TrustedByHeading>
-          <Paragraph scale="sm" className="text-slate-100">
-            <Trans
-              id="qjExl5" /* From universities and colleges, startups to Fortune 500 companies, TypingMind is the go-to... */
-            />
-          </Paragraph>
-        </TrustedByColumn>
-        <ResponsiveGrid
-          columns={{
-            base: 2,
-            "@540": 5,
-          }}
-          align="center"
-          justify="center"
-          mx="auto"
-        >
+        <div className="flex flex-col space-y-3 mx-auto max-w-2xl gap-1">
+          <h3 className="text-2xl sm:text-3xl font-semibold text-center">
+            <Trans id="Trusted by the world's top organizations" />
+          </h3>
+          <p className="text-sm text-slate-100">
+            <Trans id="From universities and colleges, startups to Fortune 500 companies, TypingMind is the go-to AI workspace for their members who use AI every day in their work" />
+          </p>
+        </div>
+        <div className="grid grid-cols-2 @[540px]:grid-cols-5 items-center justify-center mx-auto">
           {landingCustomerLogos.map((landingCustomerLogo, index) => (
-            <CenteredRow margin="-2" marginMd="-4" key={index}>
-              <TrustedByLogo>
+            <div className="flex items-center justify-center -m-2 md:-m-4" key={index}>
+              <div className="aspect-square w-24 grayscale sm:w-28">
                 <SpriteImage
                   src={landingCustomerLogo.src}
                   alt={landingCustomerLogo.name}
                   className="block w-24 sm:w-28 aspect-square"
                 />
-              </TrustedByLogo>
-            </CenteredRow>
+              </div>
+            </div>
           ))}
-        </ResponsiveGrid>
+        </div>
         <LandingBuyLicenseButton
           placement="trusted-organizations"
           ctaText={ctaText}
@@ -227,7 +184,11 @@ export function LandingPage({
       </TrustedBySection>
       <LandingPowerfulFeatures ctaText={ctaText} onBuyClick={openBuyDialog} />
       <LandingSectionSpacer />
-      <LandingReviewsSection _={_} openBuyDialog={openBuyDialog} ctaText={ctaText} />
+      <LandingReviewsSection
+        translate={translate}
+        openBuyDialog={openBuyDialog}
+        ctaText={ctaText}
+      />
       <LandingSectionSpacer />
       <LandingHighlightsPanel ctaText={ctaText} openBuyDialog={openBuyDialog} />
       <LandingSectionSpacer />
@@ -235,42 +196,29 @@ export function LandingPage({
       <LandingSectionSpacer />
       <LandingPrivacySection ctaText={ctaText} onBuyClick={openBuyDialog} />
       <LandingSectionSpacer />
-      <LandingSection id="home-customers-reviews" maxWidth="6xl">
-        <Column textAlign="start" gap="4">
+      <LandingSection id="home-customers-reviews" className="max-w-6xl">
+        <div className="flex flex-col text-start gap-4">
           <GradientDotBadge>
-            <Trans id="VUZDlr" /* Testimonials */ />
+            <Trans id="Testimonials" />
           </GradientDotBadge>
-          <ResponsiveGrid
-            columns={{
-              base: 1,
-              md: 2,
-            }}
-            gap={{
-              base: 5,
-              md: 10,
-            }}
-            align="center"
-            justify="between"
-          >
-            <Stack space="2">
-              <Text as="h2" scale="5xl" weight="semibold" textSizeSm="6xl">
-                <Trans id="43OfE5" /* What our customers say */ />
-              </Text>
-              <Paragraph tone="slateBody" scale="base">
-                <Trans
-                  id="xigP7E" /* With hundreds of thousands of productive users using TypingMind daily, here's what they ha... */
-                />
-              </Paragraph>
-            </Stack>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-10 items-center justify-between">
+            <div className="space-y-2">
+              <h2 className="text-5xl font-semibold sm:text-6xl">
+                <Trans id="What our customers say" />
+              </h2>
+              <p className="text-slate-700 text-base">
+                <Trans id="With hundreds of thousands of productive users using TypingMind daily, here's what they have to say." />
+              </p>
+            </div>
             <ReviewSiteBadgeRow size="small" />
-          </ResponsiveGrid>
-        </Column>
+          </div>
+        </div>
         <TestimonialsCarousel />
         <LandingBuyLicenseButton
           placement="testimonials"
           ctaText={ctaText}
           onClick={openBuyDialog}
-          mx="auto"
+          className="mx-auto"
         />
       </LandingSection>
       <LandingSectionSpacer />
@@ -294,5 +242,61 @@ export function LandingPage({
     </>
   ) : (
     renderBanner()
+  );
+}
+
+function NeedMoreDetailsGotchaSection({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="relative bg-neutral-900 px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10 sm:space-y-16 text-white overflow-hidden"
+      {...props}
+    />
+  );
+}
+
+function LandingLogoImage(props: ComponentProps<"img">) {
+  return (
+    <img
+      className="flex-col rounded-lg md:rounded-lg w-8 h-8 md:w-8 md:h-8 justify-start items-start inline-flex object-cover"
+      {...props}
+    />
+  );
+}
+
+function LandingTeamSolutionLink(props: ComponentProps<"a">) {
+  return (
+    <a
+      className="text-gray-400 text-sm font-semibold block border-transparent transition group border-b md:text-lg hover:text-gray-600 hover:border-b-blue-500 border-gray-400 hover:border-solid -mb-[2px]"
+      {...props}
+    />
+  );
+}
+
+function TrustedBySection({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="bg-neutral-900 px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 sm:space-y-16 text-white"
+      {...props}
+    />
+  );
+}
+
+type LandingFeatureRowProps = Omit<ComponentProps<"li">, "groupHeading" | "first"> & {
+  groupHeading: boolean;
+  first: boolean;
+};
+
+function LandingFeatureRow({ groupHeading, first, className, ...props }: LandingFeatureRowProps) {
+  return (
+    <li
+      className={`flex items-start mb-1 transition-all ${joinClassNames("text-slate-100", groupHeading ? (first ? "" : "mt-5") : "")} ${className ?? ""}`}
+      {...props}
+    />
   );
 }

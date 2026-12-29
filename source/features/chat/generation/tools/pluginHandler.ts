@@ -9,7 +9,7 @@ import { runPluginFunction } from "./runPluginFunction.ts";
 import { describePluginOutput, hasImagesToSave, savePluginCardImages } from "./pluginOutput.ts";
 
 export async function pluginHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   {
     callID,
     plugin,
@@ -31,18 +31,18 @@ export async function pluginHandler(
   },
 ) {
   try {
-    const pluginSettingValues = await this.getPluginSettingValuesByUUID!(plugin.uuid);
+    const pluginSettingValues = await generator.getPluginSettingValuesByUUID!(plugin.uuid);
     const pluginVariables = {
       ...resolveVariableDefaults(pluginSettingValues, plugin.userSettings || []),
       OAUTH_PLUGIN_ACCESS_TOKEN: "",
       USER_ID: contextVariables?.USER_ID,
       CHAT_ID: contextVariables?.CHAT_ID,
     };
-    const oauthToken = await this._getPluginOAuthToken(plugin);
+    const oauthToken = await generator._getPluginOAuthToken(plugin);
     if (oauthToken) {
       pluginVariables.OAUTH_PLUGIN_ACCESS_TOKEN = oauthToken;
     }
-    const pluginResult = await runPluginFunction(this, {
+    const pluginResult = await runPluginFunction(generator, {
       callID,
       plugin,
       targetPluginFunction,
@@ -65,7 +65,7 @@ export async function pluginHandler(
       throw Error(
         "Plugin output type can't be determined. Please check the plugin configuration or contact the plugin's developer.",
       );
-    const { text, responseText } = await describePluginOutput(this, {
+    const { text, responseText } = await describePluginOutput(generator, {
       response,
       outputType,
       resolvedOutputType,
@@ -75,9 +75,9 @@ export async function pluginHandler(
     });
     const savedFilesText =
       resolvedOutputType === "cards" && hasImagesToSave(response.cards)
-        ? await savePluginCardImages(this, { response, plugin, callID })
+        ? await savePluginCardImages(generator, { response, plugin, callID })
         : "";
-    return this._toolMessage({
+    return generator._toolMessage({
       name,
       callID,
       content: savedFilesText ? text + savedFilesText : text,
@@ -95,13 +95,13 @@ export async function pluginHandler(
     });
   } catch (error: any) {
     if (error instanceof PluginAuthRequiredError) {
-      this._sendEvent("pluginAuthRequired", toPluginAuthRequiredDescriptor(error.plugin));
+      generator._sendEvent("pluginAuthRequired", toPluginAuthRequiredDescriptor(error.plugin));
       return {
         type: "wait_user_input",
       };
     }
     console.error("plugin run error:", error);
-    return this._toolErrorMessage({
+    return generator._toolErrorMessage({
       name: plugin.id,
       callID,
       message: `Error: ${error.message}`,

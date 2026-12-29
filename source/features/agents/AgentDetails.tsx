@@ -1,10 +1,10 @@
-import type { Model } from "../../shared/types";
+import type { Model, Agent } from "../../shared/types";
 import { NoneText } from "./ui/NoneText.tsx";
 import { SpacedDisclosure } from "../../shared/ui/common/SpacedDisclosure.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { CollapsibleSectionSummary } from "./ui/CollapsibleSectionSummary.tsx";
 import { ChevronRightFlatIcon } from "../../shared/icons/libraryIcons.ts";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
+
 import type { ReactNode } from "react";
 import { SpeechSourceName } from "./SpeechSourceName.tsx";
 import { AssignedPluginList } from "./AssignedPluginList.tsx";
@@ -17,20 +17,11 @@ import { DynamicContextEndpointEditor } from "./DynamicContextEndpointEditor.tsx
 import { AttachmentAndImageViewer } from "../attachments/AttachmentAndImageViewer.tsx";
 import { MODEL_CATALOG } from "../providers/providerCatalogConstants.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { BorderedCard } from "./ui/BorderedCard.tsx";
 import { LabeledText } from "./ui/LabeledText.tsx";
 import { AgentProfileDetails } from "./AgentProfileDetails.tsx";
 import { AgentModelDetails } from "./AgentModelDetails.tsx";
-import type { Agent } from "../../shared/types";
-
-function ExampleDivider(props: StackProps) {
-  return <Box fill="gray" my="4" className="h-px first:hidden" {...props} />;
-}
 
 function ExamplesChevron(props: {}) {
   return (
@@ -45,15 +36,13 @@ function ExamplesChevron(props: {}) {
 function AgentDetailSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <>
-      <ExampleDivider />
+      <div className="bg-gray-200 dark:bg-gray-700 my-4 h-px first:hidden" />
       <SpacedDisclosure open={true}>
-        <CollapsibleSectionSummary scale="lg">
+        <CollapsibleSectionSummary className="text-lg">
           <ExamplesChevron />
           <span>{title}</span>
         </CollapsibleSectionSummary>
-        <Box ps="7" pe="2">
-          {children}
-        </Box>
+        <div className="ps-7 pe-2">{children}</div>
       </SpacedDisclosure>
     </>
   );
@@ -76,49 +65,45 @@ export function AgentDetails({
   orgUserGroups,
   allModels = MODEL_CATALOG,
 }: AgentDetailsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   if (!character) return null;
   return (
     <div>
-      <AgentDetailSection title={_({ id: "Mc4C-Q" /* General Information */ })}>
+      <AgentDetailSection title={translate("General Information")}>
         <AgentProfileDetails character={character} />
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "WUMeSt" /* System instruction */ })}>
-        <Column pb="5" gap="5">
-          <LabeledText label={<Trans id="7RHUPf" /* Content: */ />}>
+      <AgentDetailSection title={translate("System instruction")}>
+        <div className="flex flex-col pb-5 gap-5">
+          <LabeledText label={<Trans id="Content:" />}>
             {character?.instruction || <NoneText />}
           </LabeledText>
-          <LabeledText label={<Trans id="6lc3sN" /* Override system instructions: */ />}>
-            {character?.overrideSystemInstruction ? (
-              <Trans id="l75CjT" /* Yes */ />
-            ) : (
-              <Trans id="1UzENP" /* No */ />
-            )}
+          <LabeledText label={<Trans id="Override system instructions:" />}>
+            {character?.overrideSystemInstruction ? <Trans id="Yes" /> : <Trans id="No" />}
           </LabeledText>
-        </Column>
+        </div>
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "2_J7Pw" /* Model & parameters */ })}>
-        <AgentModelDetails character={character} allModels={allModels} _={_} />
+      <AgentDetailSection title={translate("Model & parameters")}>
+        <AgentModelDetails character={character} allModels={allModels} translate={translate} />
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "ohUJJM" /* Plugins */ })}>
+      <AgentDetailSection title={translate("Plugins")}>
         <AssignedPluginList character={character} />
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "TTBVi5" /* Text-to-speech */ })}>
-        <Column pb="5" gap="5">
+      <AgentDetailSection title={translate("Text-to-speech")}>
+        <div className="flex flex-col pb-5 gap-5">
           <div>
-            <FieldLabel scale="base" weight="semibold">
-              <Trans id="GPIMoy" /* Speech API: */ />
-            </FieldLabel>
+            <label className="text-base font-semibold">
+              <Trans id="Speech API:" />
+            </label>
             {character?.isEnforceSpeechSettings ? (
               <SpeechSourceName character={character} />
             ) : (
               <NoneText as="div" />
             )}
           </div>
-        </Column>
+        </div>
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "cy9hKy" /* Training files */ })}>
-        <WrappingRow pb="5" gap="2">
+      <AgentDetailSection title={translate("Training files")}>
+        <div className="flex flex-wrap pb-5 gap-2">
           {character?.trainingFiles?.length ? (
             character?.trainingFiles.map((attachmentFile) => (
               <AttachmentAndImageViewer attachmentFile={attachmentFile} key={attachmentFile.id} />
@@ -126,15 +111,15 @@ export function AgentDetails({
           ) : (
             <NoneText as="div" />
           )}
-        </WrappingRow>
+        </div>
       </AgentDetailSection>
       {showKnowledgeBaseSection ? (
-        <AgentDetailSection title={_({ id: "P0InwF" /* Knowledge base access */ })}>
+        <AgentDetailSection title={translate("Knowledge base access")}>
           <AgentKnowledgeScope character={character} />
         </AgentDetailSection>
       ) : null}
-      <AgentDetailSection title={_({ id: "tonI3H" /* Dynamic context */ })}>
-        <Column pb="5" gap="5">
+      <AgentDetailSection title={translate("Dynamic context")}>
+        <div className="flex flex-col pb-5 gap-5">
           {character?.dynamicContextEndpoints?.length ? (
             <div>
               <DynamicContextEndpointEditor
@@ -145,31 +130,31 @@ export function AgentDetails({
           ) : (
             <NoneText as="div" />
           )}
-        </Column>
+        </div>
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "ZFQJCK" /* Few-shot prompting */ })}>
+      <AgentDetailSection title={translate("Few-shot prompting")}>
         <TrainingExampleDetails character={character} />
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "_IAPcI" /* Welcome message */ })}>
-        <Column pb="5" gap="5">
+      <AgentDetailSection title={translate("Welcome message")}>
+        <div className="flex flex-col pb-5 gap-5">
           {character.welcomeMessage ? (
-            <Stack space="4">
+            <div className="space-y-4">
               <BorderedCard>
-                <Paragraph mt="1">{character.welcomeMessage}</Paragraph>
+                <p className="mt-1">{character.welcomeMessage}</p>
               </BorderedCard>
-            </Stack>
+            </div>
           ) : (
             <NoneText as="div" />
           )}
-        </Column>
+        </div>
       </AgentDetailSection>
-      <AgentDetailSection title={_({ id: "sogJwa" /* Conversation starters */ })}>
+      <AgentDetailSection title={translate("Conversation starters")}>
         <ConversationStarterList character={character} />
       </AgentDetailSection>
       {showUsageLimitsSection ? (
-        <AgentDetailSection title={_({ id: "uFPO5Q" /* Usage limits */ })}>
+        <AgentDetailSection title={translate("Usage limits")}>
           <AppliedLimitList
-            limitRows={describeAppliedLimits({ character, limitGroups, orgUserGroups, _ })}
+            limitRows={describeAppliedLimits({ character, limitGroups, orgUserGroups, translate })}
           />
         </AgentDetailSection>
       ) : null}

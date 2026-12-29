@@ -2,28 +2,10 @@ import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 import { useLastRemindedUnsyncedChats } from "./syncPreferences.ts";
 import { useSession } from "../../services/sync/Session.ts";
 import { Trans } from "@lingui/react";
-import { useEffect, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import { useEffect, useState, type MouseEventHandler } from "react";
+
 import { MiniActionButton } from "../../shared/ui/buttons/MiniActionButton.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { MouseEventHandler } from "react";
-
-function RemindUnsyncedChatsDismissButton(props: ButtonProps) {
-  return (
-    <Button
-      cursor="default"
-      tone="whiteFaint"
-      className="hover:text-red-500"
-      transition="all"
-      layout="rowCenter"
-      noShrink
-      {...props}
-    />
-  );
-}
 
 interface UnsyncedChatsReminderProps {
   cloudTokenPayload: any;
@@ -43,37 +25,37 @@ export function UnsyncedChatsReminder({ cloudTokenPayload, onReview }: UnsyncedC
   }, [lastRemindedUnsyncedChats]);
   if (cloudTokenPayload?.user && syncDetails?.unsyncedChats?.length && isReminderDue) {
     return (
-      <Stack padding="2" textSize="xs">
-        <WrappingRow align="center" gap="2">
+      <div className="p-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
           <span>⚠️</span>
-          <Paragraph tone="warning" minZero grow>
+          <p className="text-orange-500 min-w-0 flex-1">
             <Trans
-              id="vu7M43"
-              /* {0} chats could not be synced. Your local copies are still available. */ values={{
+              id="{0, plural, one {# chat could not be synced. Your local copy is still available.} other {# chats could not be synced. Your local copies are still available.}}"
+              values={{
                 0: syncDetails.unsyncedChats.length,
               }}
             />{" "}
-          </Paragraph>
+          </p>
           <MiniActionButton
             data-element-id="remind-unsynced-chats-review-button"
             onClick={onReview}
-            ms="auto"
-            shrinkNone
+            className="ms-auto flex-shrink-0"
           >
             <span>
-              <Trans id="qIFm9t" /* Review Chats */ />
+              <Trans id="Review Chats" />
             </span>
           </MiniActionButton>
-          <RemindUnsyncedChatsDismissButton
+          <Button
+            className="cursor-default text-white/50 hover:text-red-500 transition-all flex items-center justify-center shrink-0"
             data-element-id="remind-unsynced-chats-dismiss-button"
             onClick={() => {
               setLastRemindedUnsyncedChats(Date.now());
             }}
           >
-            <CloseIcon size="4" />
-          </RemindUnsyncedChatsDismissButton>
-        </WrappingRow>
-      </Stack>
+            <CloseIcon className="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
     );
   }
   return null;

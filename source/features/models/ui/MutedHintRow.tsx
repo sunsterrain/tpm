@@ -1,6 +1,10 @@
-import { Row } from "../../../shared/ui/Row.tsx";
 import type { ComponentProps } from "react";
 
-export function MutedHintRow(props: ComponentProps<typeof Row>) {
-  return <Row mt="2" align="start" gap="1.5" textSize="xs" tone="grayMuted" {...props} />;
+export function MutedHintRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-start mt-2 gap-1.5 text-xs text-gray-500 dark:text-gray-400"
+      {...props}
+    />
+  );
 }

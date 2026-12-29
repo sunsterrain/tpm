@@ -33,15 +33,9 @@ export function SearchShortcutButton({ children, setOpen }: SearchShortcutButton
   return (
     <ComposerIconButton
       data-element-id="search-shortcut-button"
-      aria-label={i18n._({
-        id: "BLJI-6" /* Open chat shortcuts */,
-      })}
+      aria-label={i18n._("Open chat shortcuts")}
       onClick={() => setOpen(true)}
-      {...tooltip(
-        i18n._({
-          id: "AMCFfq" /* Type "/" for shortcuts... */,
-        }),
-      )}
+      {...tooltip(i18n._('Type "/" for shortcuts...'))}
     >
       {children}
     </ComposerIconButton>

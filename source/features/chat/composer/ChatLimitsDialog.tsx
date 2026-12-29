@@ -1,24 +1,38 @@
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
-import { useCallback, useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import { LIMIT_RULE_TYPE, LIMIT_BY } from "../../account/UsageLimitUtilities.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { DialogHeading } from "../../../shared/ui/DialogHeading.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { PluginSection } from "./PluginSection.tsx";
+
 import type { ToolCall } from "../../../shared/types";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 /** "every 3 hours", "every 2 days" or "every 1 months". */
 function LimitPeriod({ limit }: { limit: any }) {
   if (limit.timeUnit === "hour")
-    return <Trans id="6UqxzA" /* every {0} hours */ values={{ 0: limit.timeValue }} />;
+    return (
+      <Trans
+        id="{0, plural, one {per hour} other {every # hours}}"
+        values={{ 0: limit.timeValue }}
+      />
+    );
   if (limit.timeUnit === "day")
-    return <Trans id="Betvyb" /* every {0} days */ values={{ 0: limit.timeValue }} />;
-  return <Trans id="BRJBtW" /* every {0} months */ values={{ 0: limit.timeValue }} />;
+    return (
+      <Trans id="{0, plural, one {per day} other {every # days}}" values={{ 0: limit.timeValue }} />
+    );
+  return (
+    <Trans
+      id="{0, plural, one {per month} other {every # months}}"
+      values={{ 0: limit.timeValue }}
+    />
+  );
 }
 
 /** A limit that resets after a period, with how much of it is used. */
@@ -28,10 +42,7 @@ function TimedLimitItem({ limit, amount }: { limit: any; amount: ReactNode }) {
       {amount} <LimitPeriod limit={limit} />
       {", "}
       <b>
-        <Trans
-          id="2OP12J"
-          /* {0}/{1} used. */ values={{ 0: limit.usage || 0, 1: limit.quantity }}
-        />
+        <Trans id="{0}/{1} used." values={{ 0: limit.usage || 0, 1: limit.quantity }} />
       </b>
     </li>
   );
@@ -50,25 +61,20 @@ function ApplicableLimitsContent({
 }: ApplicableLimitsContentProps) {
   if (isLoading)
     return (
-      <Row justify="center" align="none">
+      <div className="flex justify-center">
         <LoadingSpinner />
-      </Row>
+      </div>
     );
-  if (errorText)
-    return (
-      <Paragraph layout="center" tone="error">
-        {errorText}
-      </Paragraph>
-    );
+  if (errorText) return <p className="text-center text-red-500">{errorText}</p>;
   if (applicableLimits.length === 0)
     return (
-      <Paragraph layout="center">
-        <Trans id="_8bJTq" /* There are no limits for this chat! */ />
-      </Paragraph>
+      <p className="text-center">
+        <Trans id="There are no limits for this chat!" />
+      </p>
     );
   return (
     <div>
-      <PluginSection as="ul">
+      <ul className="list-disc space-y-2 px-4 mt-4">
         {applicableLimits.map((applicableLimit, index) => {
           if (applicableLimit.limitBy === LIMIT_RULE_TYPE.MESSAGES_BY_TIME)
             return (
@@ -76,20 +82,20 @@ function ApplicableLimitsContent({
                 {applicableLimit.entity === LIMIT_BY.PLUGIN ? (
                   <>
                     <b>
-                      {applicableLimit.name} <Trans id="eUZysV" /* plugin */ />
+                      {applicableLimit.name} <Trans id="plugin" />
                     </b>
                     {":"}{" "}
                     <Trans
-                      id="Tr56w4"
-                      /* {0} calls */ values={{
+                      id="{0, plural, one {# call} other {# calls}}"
+                      values={{
                         0: applicableLimit.quantity,
                       }}
                     />
                   </>
                 ) : (
                   <Trans
-                    id="Cwe7mf"
-                    /* {0} requests */ values={{
+                    id="{0, plural, one {# request} other {# requests}}"
+                    values={{
                       0: applicableLimit.quantity,
                     }}
                   />
@@ -98,8 +104,8 @@ function ApplicableLimitsContent({
                 {","}{" "}
                 <b>
                   <Trans
-                    id="2OP12J"
-                    /* {0}/{1} used. */ values={{
+                    id="{0}/{1} used."
+                    values={{
                       0: applicableLimit.usage,
                       1: applicableLimit.quantity,
                     }}
@@ -114,8 +120,8 @@ function ApplicableLimitsContent({
                 limit={applicableLimit}
                 amount={
                   <Trans
-                    id="IPXOXm"
-                    /* {0} characters */ values={{
+                    id="{0, plural, one {# character} other {# characters}}"
+                    values={{
                       0: applicableLimit.quantity,
                     }}
                   />
@@ -126,8 +132,8 @@ function ApplicableLimitsContent({
             return (
               <li key={index}>
                 <Trans
-                  id="myhHcE"
-                  /* {0} characters per message. */ values={{
+                  id="{0, plural, one {# character} other {# characters}} per message."
+                  values={{
                     0: applicableLimit.quantity,
                   }}
                 />
@@ -140,8 +146,8 @@ function ApplicableLimitsContent({
                 limit={applicableLimit}
                 amount={
                   <Trans
-                    id="5xe2p4"
-                    /* {0} tokens */ values={{
+                    id="{0, plural, one {# token} other {# tokens}}"
+                    values={{
                       0: applicableLimit.quantity,
                     }}
                   />
@@ -150,7 +156,7 @@ function ApplicableLimitsContent({
             );
           return null;
         })}
-      </PluginSection>
+      </ul>
     </div>
   );
 }
@@ -192,11 +198,7 @@ export function ChatLimitsDialog({
       ).then((response) => response.json());
       setApplicableLimits(response?.applicableLimits || []);
     } catch (error) {
-      setErrorText(
-        i18n._({
-          id: "fWsBTs" /* Something went wrong. Please try again. */,
-        }) as any,
-      );
+      setErrorText(i18n._("Something went wrong. Please try again.") as any);
     } finally {
       setIsLoading(false);
     }
@@ -213,16 +215,16 @@ export function ChatLimitsDialog({
       setOpen={setOpen}
       showCloseButton={true}
     >
-      <DialogHeading weight="bold">
-        <Trans id="6BDqha" /* Limits */ />
-      </DialogHeading>
-      <Stack space="8" mt="4">
+      <h2 className="text-center text-xl font-bold">
+        <Trans id="Limits" />
+      </h2>
+      <div className="space-y-8 mt-4">
         <ApplicableLimitsContent
           isLoading={isLoading}
           errorText={errorText}
           applicableLimits={applicableLimits}
         />
-      </Stack>
+      </div>
     </AppDialog>
   );
 }

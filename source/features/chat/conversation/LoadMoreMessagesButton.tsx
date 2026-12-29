@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { DoubleChevronUpIcon, DoubleChevronDownIcon } from "../../../shared/icons/libraryIcons.ts";
 import type { MouseEventHandler } from "react";
 
@@ -19,8 +19,8 @@ export function LoadMoreMessagesButton({
 }: LoadMoreMessagesButtonProps) {
   const Icon = direction === "previous" ? DoubleChevronUpIcon : DoubleChevronDownIcon;
   return (
-    <CenteredRow
-      mx="auto"
+    <div
+      className="flex items-center justify-center mx-auto"
       style={{
         maxWidth: contentWidth,
       }}
@@ -33,13 +33,13 @@ export function LoadMoreMessagesButton({
         <Icon size={18} />
         <span>
           <Trans
-            id="71j7aG"
-            /* Load more ({count}) */ values={{
+            id="Load more ({count})"
+            values={{
               count,
             }}
           />
         </span>
       </button>
-    </CenteredRow>
+    </div>
   );
 }

@@ -1,58 +1,41 @@
 import type { Translate } from "../../../shared/types";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { Trans } from "@lingui/react";
 import { ExternalLinkIcon } from "../../../shared/icons/ExternalLinkIcon.tsx";
 import { resetCustomModelForm } from "./resetCustomModelForm.tsx";
 import { GuideIconLink } from "../../../shared/ui/text/GuideIconLink.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
 import type { ComponentProps } from "react";
 import type { useCustomModelForm } from "./useCustomModelForm.ts";
 
-function EditCustomModelSection(props: StackProps) {
+function EditCustomModelSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="column"
-      line="slateGlassStrong"
-      gap="3"
-      mb="3"
-      pb="3"
-      borderBottom
-      className="md:flex-row md:items-center md:justify-between"
+    <div
+      className="flex flex-col border-slate-200 dark:border-white/20 gap-3 mb-3 pb-3 border-b md:flex-row md:items-center md:justify-between"
       {...props}
     />
   );
 }
 
-function ModelDocsRow(props: ComponentProps<typeof Row>) {
+function ModelDocsRow(props: ComponentProps<"div">) {
   return (
-    <Row
-      gap="1"
-      antialiased
-      shrinkNone
-      justify="start"
-      maxWidth="full"
-      overflow="xAuto"
-      align="none"
+    <div
+      className="flex gap-1 antialiased flex-shrink-0 justify-start max-w-full overflow-x-auto"
       {...props}
     />
   );
-}
-
-function ModelDocsTabs(props: StackProps) {
-  return <Stack layout="inline" padding="1" fill="grayLight" rounded="lg" {...props} />;
 }
 
 interface CustomModelHeaderProps {
   form: ReturnType<typeof useCustomModelForm>;
-  _: Translate;
+  translate: Translate;
   items: { id: string; title: string }[];
   locked: boolean;
 }
 
-export function CustomModelHeader({ form, _, items, locked }: CustomModelHeaderProps) {
+export function CustomModelHeader({ form, translate, items, locked }: CustomModelHeaderProps) {
   const {
     setModelTitle,
     getParameterGroup,
@@ -90,34 +73,24 @@ export function CustomModelHeader({ form, _, items, locked }: CustomModelHeaderP
 
   return (
     <EditCustomModelSection>
-      <Row gap="2">
-        <Text as="h1" scale="xl" weight="bold" tracking="tight">
-          {isExistingModel ? (
-            <Trans id="9GiKKG" /* Edit Custom Model */ />
-          ) : (
-            <Trans id="d2W4ef" /* Add Custom Model */ />
-          )}
-        </Text>
+      <div className="flex items-center gap-2">
+        <h1 className="text-xl font-bold tracking-tight">
+          {isExistingModel ? <Trans id="Edit Custom Model" /> : <Trans id="Add Custom Model" />}
+        </h1>
         <GuideIconLink
           data-element-id="custom-model-docs-link"
           href="https://docs.typingmind.com/manage-and-connect-ai-models#custom-models"
           target="_blank"
           rel="noopener"
-          {...tooltip(
-            _({
-              id: "gxcccc" /* Learn how to add a custom model */,
-            }),
-          )}
-          aria-label={_({
-            id: "gxcccc" /* Learn how to add a custom model */,
-          })}
+          {...tooltip(translate("Learn how to add a custom model"))}
+          aria-label={translate("Learn how to add a custom model")}
         >
           <ExternalLinkIcon width={18} height={18} />
         </GuideIconLink>
-      </Row>
+      </div>
       {isExistingModel ? null : (
         <ModelDocsRow>
-          <ModelDocsTabs>
+          <div className="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
             {items.map((item) =>
               resetCustomModelForm(
                 {
@@ -157,7 +130,7 @@ export function CustomModelHeader({ form, _, items, locked }: CustomModelHeaderP
                 item,
               ),
             )}
-          </ModelDocsTabs>
+          </div>
         </ModelDocsRow>
       )}
     </EditCustomModelSection>

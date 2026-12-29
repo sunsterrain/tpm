@@ -1,13 +1,7 @@
+import type { ComponentProps, ElementType, ReactNode } from "react";
+
 import type { Prompt } from "../../shared/types";
-import { Box } from "../../shared/ui/Box.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import {
-  VariableRow,
-  PromptCardTitle,
-  VariableSection,
-  PromptLibraryPromptRowActionsPanel,
-} from "./PromptLibraryElements.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { Trans } from "@lingui/react";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.tsx";
 
@@ -17,7 +11,6 @@ import { FavoritePromptButton, OwnPromptActions } from "./PromptCardActions.tsx"
 import { UsePromptButton } from "./UsePromptButton.tsx";
 import { countPromptParts } from "./promptList.ts";
 import type { I18n } from "@lingui/core";
-import type { ElementType, ReactNode } from "react";
 
 interface PromptCardSummaryProps {
   promptListLayout: string;
@@ -44,20 +37,20 @@ export function PromptCardSummary({
 }: PromptCardSummaryProps) {
   const { numVars, numAgents, numQueue } = countPromptParts(prompt.prompt);
   return (
-    <SplitRow gap="4">
-      <VariableRow
-        justifySm={promptListLayout === "list" ? "start" : undefined}
-        wSm={promptListLayout === "list" ? "auto" : undefined}
+    <div className="flex justify-between items-center gap-4">
+      <div
+        className={`flex gap-4 min-w-0 justify-between w-full ${promptListLayout === "list" ? "sm:justify-start" : ""} ${promptListLayout === "list" ? "sm:w-auto" : ""}`}
       >
-        <PromptCardTitle>
+        <h3 className="truncate leading-5 text-lg font-semibold">
           {prompt.titleMsg ? i18n._(prompt.titleMsg) : prompt.title}
-        </PromptCardTitle>
+        </h3>
         {numVars > 0 || numAgents > 0 || numQueue > 0 ? (
           <PromptPartCounts numVars={numVars} numAgents={numAgents} numQueue={numQueue} />
         ) : null}
-      </VariableRow>
+      </div>
       {promptListLayout === "list" ? (
-        <PromptLibraryPromptRowActionsPanel
+        <div
+          className="hidden sm:flex items-center sm:w-auto w-0"
           data-element-id="prompt-library-prompt-row-actions-panel"
           data-element-key={prompt.id}
           onClick={(event) => {
@@ -66,12 +59,12 @@ export function PromptCardSummary({
         >
           <FavoritePromptButton prompt={prompt} toggleFavorite={toggleFavorite} />
           {prompt.isOrgPrompt ? null : <OwnPromptActions {...ownActions} />}
-          <Box ms="2">
+          <div className="ms-2">
             <UsePromptButton prompt={prompt} applyPrompt={applyPrompt} />
-          </Box>
-        </PromptLibraryPromptRowActionsPanel>
+          </div>
+        </div>
       ) : null}
-    </SplitRow>
+    </div>
   );
 }
 
@@ -86,21 +79,17 @@ function PromptPartCounts({ numVars, numAgents, numQueue }: PromptPartCountsProp
     <VariableSection>
       {numVars! > 0 ? (
         <PromptPartCount icon={HexagonCircleIcon} count={numVars}>
-          {numVars === 1 ? (
-            <Trans id="48CuDM" /* variable */ />
-          ) : (
-            <Trans id="_AB7hm" /* variables */ />
-          )}
+          {numVars === 1 ? <Trans id="variable" /> : <Trans id="variables" />}
         </PromptPartCount>
       ) : null}
       {numAgents! > 0 ? (
         <PromptPartCount icon={ChatbotIcon} count={numAgents}>
-          {numAgents === 1 ? <Trans id="fcYF58" /* agent */ /> : <Trans id="ftfADk" /* agents */ />}
+          {numAgents === 1 ? <Trans id="agent" /> : <Trans id="agents" />}
         </PromptPartCount>
       ) : null}
       {numQueue! > 0 ? (
         <PromptPartCount icon={PromptLibraryIcon} count={numQueue}>
-          <Trans id="E3ezcL" /* queue */ />
+          <Trans id="queue" />
         </PromptPartCount>
       ) : null}
     </VariableSection>
@@ -115,9 +104,18 @@ interface PromptPartCountProps {
 
 function PromptPartCount({ icon: Icon, count, children }: PromptPartCountProps) {
   return (
-    <Row textSize="xs" gapX="1">
+    <div className="flex items-center text-xs gap-x-1">
       <Icon className="w-3 h-3" />
       {count} {children}
-    </Row>
+    </div>
+  );
+}
+
+function VariableSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-gray-500 dark:text-gray-400 flex items-center justify-end gap-x-2 whitespace-nowrap sm:opacity-0 sm:w-0 group-hover:opacity-100 group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto"
+      {...props}
+    />
   );
 }

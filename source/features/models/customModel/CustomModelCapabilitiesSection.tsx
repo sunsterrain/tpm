@@ -3,10 +3,6 @@ import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx"
 
 import { providerToolDefinitions } from "../../providers/providerTools.ts";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
 
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.tsx";
 import type { ProviderTool, Translate } from "../../../shared/types";
@@ -35,7 +31,7 @@ interface CustomModelCapabilitiesSectionProps {
   capabilitiesAutoCheck: boolean;
   setCapabilitiesAutoCheck: (enabled: SetStateAction<boolean>) => void;
   locked: boolean;
-  _: Translate;
+  translate: Translate;
   renderCapabilityCheckbox: (args: Record<string, any> | any[]) => any;
   systemMessageSupported: boolean;
   setSystemMessageSupported: Dispatch<SetStateAction<boolean>>;
@@ -67,7 +63,7 @@ export function CustomModelCapabilitiesSection({
   capabilitiesAutoCheck,
   setCapabilitiesAutoCheck,
   locked,
-  _,
+  translate,
   renderCapabilityCheckbox,
   systemMessageSupported,
   setSystemMessageSupported,
@@ -95,133 +91,105 @@ export function CustomModelCapabilitiesSection({
   setSupportedParameters,
 }: CustomModelCapabilitiesSectionProps) {
   return (
-    <Stack space="6">
+    <div className="space-y-6">
       <LabeledToggleSwitch
         data-element-id="custom-model-capabilities-auto-check-checkbox"
         enabled={capabilitiesAutoCheck}
         setEnabled={(enabled) => setCapabilitiesAutoCheck(enabled)}
         locked={locked}
-        label={_({
-          id: "h4bebP" /* Auto check capabilities on save */,
-        })}
-        description={_({
-          id: "QNEYi_" /* A few test requests will be sent when saving to detect supported features. This may use a... */,
-        })}
+        label={translate("Auto check capabilities on save")}
+        description={translate(
+          "A few test requests will be sent when saving to detect supported features. This may use a small amount of API credit.",
+        )}
       />
-      <Stack space="6">
+      <div className="space-y-6">
         <div>
           <ModelSectionHeading>
-            <Trans id="PpZkda" /* Features */ />
+            <Trans id="Features" />
           </ModelSectionHeading>
-          <Stack mt="3" space="3">
+          <div className="mt-3 space-y-3">
             {renderCapabilityCheckbox({
               key: "systemMessageSupported",
               enabled: systemMessageSupported,
               setEnabled: setSystemMessageSupported,
-              label: _({
-                id: "0PIl7J" /* Support System Role */,
-              }),
-              description: _({
-                id: "gLOEtC" /* Enable if the model supports the "system" role. */,
-              }),
+              label: translate("Support System Role"),
+              description: translate('Enable if the model supports the "system" role.'),
               checkValue: testResponse.result?.features?.systemMessageSupported,
             })}
             {renderCapabilityCheckbox({
               key: "streamOutputSupported",
               enabled: streamOutputSupported,
               setEnabled: setStreamOutputSupported,
-              label: _({
-                id: "BxntUw" /* Support Streaming Output */,
-              }),
-              description: _({
-                id: "jdrKSV" /* Enable if the model supports streaming output ("stream": true). */,
-              }),
+              label: translate("Support Streaming Output"),
+              description: translate(
+                'Enable if the model supports streaming output ("stream": true).',
+              ),
               checkValue: testResponse.result?.features?.streamOutputSupported,
             })}
             {renderCapabilityCheckbox({
               key: "pluginSupported",
               enabled: pluginSupported,
               setEnabled: setPluginSupported,
-              label: _({
-                id: "tPXGEg" /* Support Plugins */,
-              }),
-              description: _({
-                id: "JU7IcQ" /* Enable if the model supports the functions or tools call. */,
-              }),
+              label: translate("Support Plugins"),
+              description: translate("Enable if the model supports the functions or tools call."),
               checkValue: testResponse.result?.features?.pluginSupported,
             })}
             {renderCapabilityCheckbox({
               key: "visionSupported",
               enabled: visionSupported,
               setEnabled: setVisionSupported,
-              label: _({
-                id: "UfnV0Z" /* Support Image Input */,
-              }),
-              description: _({
-                id: "oOoBur" /* Enable if the model supports image input. */,
-              }),
+              label: translate("Support Image Input"),
+              description: translate("Enable if the model supports image input."),
               checkValue: testResponse.result?.features?.visionSupported,
             })}
             {renderCapabilityCheckbox({
               key: "pdfSupported",
               enabled: pdfSupported,
               setEnabled: setPdfSupported,
-              label: _({
-                id: "dFwe1M" /* Support PDF Input */,
-              }),
-              description: _({
-                id: "n3Q6KL" /* Enable if the model accepts PDF files as native input. */,
-              }),
+              label: translate("Support PDF Input"),
+              description: translate("Enable if the model accepts PDF files as native input."),
               checkValue: testResponse.result?.features?.pdfSupported,
             })}
             {renderCapabilityCheckbox({
               key: "externalImageURLSupported",
               enabled: externalImageURLSupported,
               setEnabled: setExternalImageURLSupported,
-              label: _({
-                id: "-CTlT4" /* Support External Image URLs */,
-              }),
-              description: _({
-                id: "uNbXuf" /* Enable if the model accepts images provided as URLs. */,
-              }),
+              label: translate("Support External Image URLs"),
+              description: translate("Enable if the model accepts images provided as URLs."),
               checkValue: testResponse.result?.features?.externalImageURLSupported,
             })}
             {renderCapabilityCheckbox({
               key: "thinkingSupported",
               enabled: thinkingSupported,
               setEnabled: setThinkingSupported,
-              label: _({
-                id: "UNtDNS" /* Support Thinking */,
-              }),
-              description: _({
-                id: "RmQpTX" /* Enable if the model supports extended thinking/reasoning mode. */,
-              }),
+              label: translate("Support Thinking"),
+              description: translate(
+                "Enable if the model supports extended thinking/reasoning mode.",
+              ),
               checkValue: testResponse.result?.features?.thinkingSupported,
             })}
             {renderCapabilityCheckbox({
               key: "promptCachingSupported",
               enabled: promptCachingSupported,
               setEnabled: setPromptCachingSupported,
-              label: _({
-                id: "VRXmOS" /* Support Prompt Caching */,
-              }),
-              description: _({
-                id: "7r867J" /* Enable if the model supports prompt caching to reduce latency and cost. */,
-              }),
+              label: translate("Support Prompt Caching"),
+              description: translate(
+                "Enable if the model supports prompt caching to reduce latency and cost.",
+              ),
               checkValue: testResponse.result?.features?.promptCachingSupported,
             })}
-          </Stack>
+          </div>
         </div>
-        <Stack pt="2">
-          <SplitRow>
+        <div className="pt-2">
+          <div className="flex justify-between items-center">
             <ModelSectionHeading>
-              <Trans id="auvYlS" /* Provider Tools */ />
+              <Trans id="Provider Tools" />
             </ModelSectionHeading>
-          </SplitRow>
-          <Paragraph mt="1" scale="xs" tone="gray">
-            <Trans id="Gb8AS4" /* Select provider-native tools that this model supports. */ />
-          </Paragraph>
-          <Stack mt="3" space="3">
+          </div>
+          <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+            <Trans id="Select provider-native tools that this model supports." />
+          </p>
+          <div className="mt-3 space-y-3">
             {providerToolDefinitions.map((providerToolDefinition) =>
               renderCapabilityCheckbox({
                 key: providerToolDefinition.id,
@@ -238,8 +206,8 @@ export function CustomModelCapabilitiesSection({
                 checkValue: testResponse.result?.providerTools?.[providerToolDefinition.id],
               }),
             )}
-          </Stack>
-        </Stack>
+          </div>
+        </div>
         <SupportedParametersSection
           parameterDefinitions={parameterDefinitions}
           getParameterGroup={getParameterGroup}
@@ -249,7 +217,7 @@ export function CustomModelCapabilitiesSection({
           setSupportedParameters={setSupportedParameters}
           testResponse={testResponse}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 }

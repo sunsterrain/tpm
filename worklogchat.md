@@ -2882,3 +2882,15 @@ User: it said all tests have passed, what is left to be done?
 User: keep going
 
 Typed the most-used values, which brought out three mistakes of the rebuild: "Use prompt" on the Prompts page would crash, the browser tab never showed the chat's name, and the licence key dialog could not check a key. All three match the original again. Merged 243 small files into the file that used them (2,930 to 2,688 files). Uses of `any` went from 5,389 to 5,115. Posted as `tpm-rebuild-26.zip`; the build and browser tests are for the owner's machine.
+
+User: All tests passed. Do another complete analysis: minified code, components that can be simplified, code that is part of libraries, anything that makes the code easier to change. Don't make changes.
+
+Delivered the analysis with a plan of seven steps (table in `HANDOFF.md`, section 24).
+
+User: go
+
+Did steps 1, 3 and 4: own helpers replaced by libraries, 945 single-use wrappers written out in place, the props that stood for classes replaced by plain Tailwind classes, all 5,056 texts readable in the code. About 31,000 lines added and 61,000 removed. Drew all components before and after; fixed the class names that the clean-up had lost inside option objects.
+
+User: what happened? keep going
+
+A command had been cut off; nothing was lost. Finished the fixes, ran the quick checks and packaged `tpm-rebuild-27.zip`. Not built and not compared in a browser here. Next: the owner's `npm run test-all`, then the Tailwind build (step 2).

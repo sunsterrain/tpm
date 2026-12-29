@@ -1,15 +1,14 @@
-import { Field } from "../Field.tsx";
-import type { FieldProps } from "../Field.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { Field, type FieldProps } from "../Field.tsx";
 
 export function GrayableTextField(props: FieldProps) {
   return (
     <Field
       variant="raisedLight"
       scale="field"
-      rounded="md"
       layout="none"
-      disabledTone="gray"
       {...props}
+      className={joinClassNames("rounded-md disabled:text-gray-500", props.className)}
     />
   );
 }

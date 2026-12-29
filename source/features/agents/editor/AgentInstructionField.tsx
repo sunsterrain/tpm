@@ -1,13 +1,9 @@
+import type { FieldProps } from "../../../shared/ui/Field.tsx";
+import { TextAreaField } from "../../../shared/ui/TextAreaField.tsx";
 import type { Translate } from "../../../shared/types";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
-import {
-  AiCharactersSystemInstructionTextArea,
-  CharactersSection,
-} from "./AgentIdentityElements.tsx";
+
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import type { Dispatch, KeyboardEvent, ReactNode, RefObject, SetStateAction } from "react";
 
@@ -17,7 +13,7 @@ interface AgentInstructionFieldProps {
   textareaRef: RefObject<any>;
   isGeneratingFields: boolean;
   isUpdating: boolean;
-  _: Translate;
+  translate: Translate;
   instruction: string;
   setInstruction: Dispatch<SetStateAction<string>>;
   handleKeyDown: (event: KeyboardEvent<any>) => void;
@@ -32,7 +28,7 @@ export function AgentInstructionField({
   textareaRef,
   isGeneratingFields,
   isUpdating,
-  _,
+  translate,
   instruction,
   setInstruction,
   handleKeyDown,
@@ -41,64 +37,71 @@ export function AgentInstructionField({
   setOverrideSystemInstruction,
 }: AgentInstructionFieldProps) {
   return (
-    <Stack space="3">
-      <Stack space="2">
-        <SplitRow gap="5" fullWidth>
-          <WrappingRow gap="1">
-            <Text as="div" scale="xs" tone="captionGray">
-              <Trans
-                id="BHoBQr" /* This will be used as the system instruction for the AI agent. */
-              />
-            </Text>
+    <div className="space-y-3">
+      <div className="space-y-2">
+        <div className="flex justify-between items-center gap-5 w-full">
+          <div className="flex flex-wrap gap-1">
+            <div className="text-xs text-gray-500">
+              <Trans id="This will be used as the system instruction for the AI agent." />
+            </div>
             {showOrgUserVisibilityLabel ? (
-              <Text as="div" scale="xs" tone="warning">
-                <Trans id="t03RMp" /* Your users will not see this instruction. */ />
-              </Text>
+              <div className="text-xs text-orange-500">
+                <Trans id="Your users will not see this instruction." />
+              </div>
             ) : null}
-          </WrappingRow>
+          </div>
           {renderFieldset("system-instruction")}
-        </SplitRow>
+        </div>
         <AiCharactersSystemInstructionTextArea
           ref={textareaRef}
           data-element-id="ai-characters-system-instruction-input"
           disabled={isGeneratingFields || isUpdating}
           rows={10}
-          placeholder={_({
-            id: "mLbNlk" /* E.g., You are a life coach, you help the user identify and achieve their goals, motivate t... */,
-          })}
+          placeholder={translate(
+            "E.g., You are a life coach, you help the user identify and achieve their goals, motivate them, and provide support and encouragement.",
+          )}
           value={instruction}
           onChange={(event) => setInstruction(event.target.value)}
           onKeyDown={handleKeyDown}
         />
         {instruction ? (
-          <CharactersSection>
+          <div className="text-xs text-gray-500 mt-1 text-end">
             <Trans
-              id="bVQ97w"
-              /* {0} characters */ values={{
+              id="{0} characters"
+              values={{
                 0: instruction.length?.toLocaleString(),
               }}
             />
-          </CharactersSection>
+          </div>
         ) : null}
-      </Stack>
+      </div>
       <LabeledToggleSwitch
         data-element-id="agents-editor-override-instructions-checkbox"
         className="text-gray-200"
-        label={_({
-          id: "kzRPrD" /* Override system instructions */,
-        })}
+        label={translate("Override system instructions")}
         description={
           isOrgAdmin
-            ? _({
-                id: "DkI3Vf" /* By default, the AI agent's instruction will be appended to the global default system instr... */,
-              })
-            : _({
-                id: "nn8KcR" /* By default, the AI agent's instruction will be appended to the app's default system instru... */,
-              })
+            ? translate(
+                "By default, the AI agent's instruction will be appended to the global default system instruction (set in Training Data → Global System Instruction). Check this box if you want to skip the Global System Instruction for this AI agent.",
+              )
+            : translate(
+                "By default, the AI agent's instruction will be appended to the app's default system instruction (set in the model settings popup). Check this box if you want to skip the previous system instruction for this AI agent.",
+              )
         }
         enabled={overrideSystemInstruction}
         setEnabled={setOverrideSystemInstruction}
       />
-    </Stack>
+    </div>
+  );
+}
+
+function AiCharactersSystemInstructionTextArea(props: FieldProps) {
+  return (
+    <TextAreaField
+      scale="roomy"
+      layout="animated"
+      className="rounded-md border border-gray-300 dark:border-gray-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700 block dark:focus:border-blue-500"
+      {...props}
+    />
   );
 }

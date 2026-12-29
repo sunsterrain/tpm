@@ -1,6 +1,6 @@
+import { type ComponentProps, type SetStateAction, useEffect, useState } from "react";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
-import { useEffect, useState } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 import { RefreshIcon } from "../../../shared/icons/RefreshIcon.tsx";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
@@ -11,37 +11,22 @@ import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { CharacterSummary } from "../../agents/CharacterSummary.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { ErrorMessage } from "../../../shared/ui/ErrorMessage.tsx";
-import { Heading } from "../../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { MobileOnlyText } from "../../../shared/ui/common/MobileOnlyText.tsx";
-import { CenteredEmptyState } from "../ui/CenteredEmptyState.tsx";
-import { SnapshotLoadingSpinner } from "../ui/SnapshotLoadingSpinner.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { Chat, ToolCall } from "../../../shared/types";
-import type { SetStateAction } from "react";
 
-function ChatSnapshotColumn(props: StackProps) {
+import { ErrorMessage } from "../../../shared/ui/ErrorMessage.tsx";
+
+import { MobileOnlyText } from "../../../shared/ui/common/MobileOnlyText.tsx";
+
+import { SnapshotLoadingSpinner } from "../ui/SnapshotLoadingSpinner.tsx";
+
+import type { Chat, ToolCall } from "../../../shared/types";
+
+function ChatSnapshotColumn(props: ComponentProps<"div">) {
   return (
-    <Column
-      responsiveRow
-      alignSm="center"
-      justify="between"
-      gap="3"
-      pb="4"
-      borderBottom
-      extraClassName="border-slate-200 dark:border-white/10"
+    <div
+      className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10"
       {...props}
     />
   );
-}
-
-function SnapshotLoadingRow(props: StackProps) {
-  return <Stack layout="row" align="center" justify="center" py="16" {...props} />;
 }
 
 interface SnapshotContentProps {
@@ -53,15 +38,15 @@ interface SnapshotContentProps {
 function SnapshotContent({ isLoading, errorMessage, chat }: SnapshotContentProps) {
   if (isLoading)
     return (
-      <SnapshotLoadingRow>
+      <div className="flex items-center justify-center py-16">
         <SnapshotLoadingSpinner />
-      </SnapshotLoadingRow>
+      </div>
     );
   if (errorMessage)
     return (
-      <CenteredEmptyState py="16">
+      <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
         <ErrorMessage>{errorMessage}</ErrorMessage>
-      </CenteredEmptyState>
+      </div>
     );
   if (chat) return <CharacterSummary chat={chat} showThinkingBlock={true} />;
   return null;
@@ -139,19 +124,17 @@ export function ChatSnapshotViewerDialog({
       position="top"
       showCloseButton={false}
     >
-      <Column h="80vh">
+      <div className="flex flex-col h-[80vh]">
         <ChatSnapshotColumn>
-          <Stack minZero>
-            <Heading scale="lg" weight="semibold">
-              <Trans id="VQlqd2" /* Chat Snapshot */ />
-            </Heading>
+          <div className="min-w-0">
+            <h2 className="text-lg font-semibold">
+              <Trans id="Chat Snapshot" />
+            </h2>
             {localeString ? (
-              <Paragraph scale="sm" tone="soft">
-                {localeString}
-              </Paragraph>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{localeString}</p>
             ) : null}
-          </Stack>
-          <Row gap="2" noShrink>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
             <ThemedButton
               data-element-id="chat-snapshot-viewer-clone-button"
               theme="slate"
@@ -163,12 +146,12 @@ export function ChatSnapshotViewerDialog({
               }}
               disabled={!chat}
             >
-              <RefreshIcon size="4" />
-              <Text hidden from="smallInline">
-                <Trans id="EHhaDa" /* Restore as new chat */ />
-              </Text>
+              <RefreshIcon className="w-4 h-4" />
+              <span className="hidden sm:inline">
+                <Trans id="Restore as new chat" />
+              </span>
               <MobileOnlyText>
-                <Trans id="9UQ730" /* Clone */ />
+                <Trans id="Clone" />
               </MobileOnlyText>
             </ThemedButton>
             <ThemedButton
@@ -176,15 +159,15 @@ export function ChatSnapshotViewerDialog({
               theme="transparent"
               onClick={() => setOpen(false)}
             >
-              <CloseIcon size="4" />
-              <Trans id="yz7wBu" /* Close */ />
+              <CloseIcon className="w-4 h-4" />
+              <Trans id="Close" />
             </ThemedButton>
-          </Row>
+          </div>
         </ChatSnapshotColumn>
-        <Stack grow overflow="yAuto" mt="4">
+        <div className="flex-1 overflow-y-auto mt-4">
           <SnapshotContent isLoading={isLoading} errorMessage={errorMessage} chat={chat} />
-        </Stack>
-      </Column>
+        </div>
+      </div>
     </AppDialog>
   );
 }

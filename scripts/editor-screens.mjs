@@ -13,7 +13,7 @@ import { tryForFree, welcomeReady } from "./welcome.mjs";
 
 const sweep = process.argv.includes("--sweep");
 const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length) || "";
-const jobs = jobsOption(Math.min(6, availableParallelism()));
+const jobs = jobsOption(Math.min(8, availableParallelism()));
 const [original = "../src", rebuilt = "source/out"] = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 
 const models = [

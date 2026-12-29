@@ -1,8 +1,7 @@
 import { Button } from "../../../shared/ui/Button.tsx";
-import { NewChatCard } from "./SidebarBeginningPartElements.tsx";
+
 import { ChatBubbleIcon } from "../../../shared/icons/ChatBubbleIcon.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+
 import { i18n } from "@lingui/core";
 import { getHueBackgroundColor } from "../../../shared/utils/colors.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
@@ -16,28 +15,14 @@ import type { MouseEventHandler, ComponentProps } from "react";
 
 function ButtonHoverLayer() {
   return (
-    <Text
-      position="absolute"
-      fullWidth
-      edges="all"
-      transition="opacity"
-      behind
-      className="opacity-0 sm:hover:opacity-100 sm:hover:bg-white/20 active:bg-white/25"
-    />
+    <span className="absolute w-full inset-0 transition-opacity -z-0 opacity-0 sm:hover:opacity-100 sm:hover:bg-white/20 active:bg-white/25" />
   );
 }
 
-function NewChatButtonLabel(props: TextProps) {
+function NewChatButtonLabel(props: ComponentProps<"span">) {
   return (
-    <Text
-      tone="white"
-      weight="semibold"
-      layout="center"
-      leading="tight"
-      leadingSm="normal"
-      scale="sm"
-      textSizeSm="base"
-      className="ms-2 hidden @[250px]:inline"
+    <span
+      className="text-white font-semibold text-center leading-tight sm:leading-normal text-sm sm:text-base ms-2 hidden @[250px]:inline"
       {...props}
     />
   );
@@ -80,13 +65,11 @@ export function SidebarNewChatRow({
   setSidebarOpen,
 }: SidebarNewChatRowProps) {
   return (
-    <NewChatCard>
+    <div className="@container flex items-center justify-center gap-x-2">
       <NewChatButton
         onClick={startNewChat}
         data-element-id="new-chat-button-in-side-bar"
-        text={i18n._({
-          id: "hIQkLb" /* New chat */,
-        })}
+        text={i18n._("New chat")}
         style={{
           backgroundColor: getHueBackgroundColor({
             hue,
@@ -97,27 +80,11 @@ export function SidebarNewChatRow({
         <Button
           data-element-id="sidebar-chat-profiles-button"
           onClick={onProfileClick}
-          layout="rowCenter"
-          rounded="15px"
-          weight="medium"
-          transition="colors"
-          padding="icon"
-          cursor="default"
-          focusOutline="none"
-          group
-          noOutline
-          pull="-1"
-          shrinkNone
-          column
-          focusRingBy="0"
-          hoverFill={resolvedSidebarTheme === "always-dark" ? "white" : "slate-900/15 | white/20"}
-          focusFill={
-            resolvedSidebarTheme === "always-dark" ? "white/20" : "slate-900/15 | white/20"
-          }
+          className={`flex items-center justify-center rounded-[15px] font-medium transition-colors p-1 cursor-default focus:outline-none group focus:outline-0 -m-1 flex-shrink-0 flex-col focus:ring-0 ${resolvedSidebarTheme === "always-dark" ? "hover:bg-white/20" : "hover:bg-slate-900/15 dark:hover:bg-white/20"} ${resolvedSidebarTheme === "always-dark" ? "focus:bg-white/20" : "focus:bg-slate-900/15 dark:focus:bg-white/20"}`}
         >
           <UserProfileImage className="w-11 h-11 rounded-xl" />
           <ScreenReaderText>
-            <Trans id="lO1Uso" /* Chat Profiles */ />
+            <Trans id="Chat Profiles" />
           </ScreenReaderText>
         </Button>
       ) : null}
@@ -125,13 +92,11 @@ export function SidebarNewChatRow({
         <SidebarThemedIconButton
           data-element-id="sidebar-close-button"
           onClick={() => setSidebarOpen(false)}
-          aria-label={i18n._({
-            id: "62Ciis" /* Close sidebar */,
-          })}
+          aria-label={i18n._("Close sidebar")}
           icon={IndentListIcon}
           size="extra-medium"
         />
       )}
-    </NewChatCard>
+    </div>
   );
 }

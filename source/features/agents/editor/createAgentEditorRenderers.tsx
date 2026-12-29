@@ -1,32 +1,13 @@
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import { PluginIcon } from "../../plugins/PluginIcon.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { SpacedDisclosure } from "../../../shared/ui/common/SpacedDisclosure.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { CollapsibleSectionSummary } from "../ui/CollapsibleSectionSummary.tsx";
 import { ChevronRightThinIcon } from "../../../shared/icons/libraryIcons.ts";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+
 import type { Plugin } from "../../../shared/types";
 import type { ReactNode } from "react";
-
-function EditorSectionCount(props: StackProps) {
-  return <Box tone="grayMuted" caps textSize="xs" weight="semibold" {...props} />;
-}
-
-function InstalledPluginCount(props: TextProps) {
-  return (
-    <Text
-      ms="1"
-      weight="medium"
-      extraClassName="normal-case tracking-normal"
-      tone="faintGray"
-      {...props}
-    />
-  );
-}
 
 function SectionToggleIcon(props: {}) {
   return (
@@ -98,13 +79,15 @@ export function createAgentEditorRenderers({
   };
   const renderPluginChoice = ({ title, plugins }: { title?: ReactNode; plugins?: Plugin[] }) =>
     plugins?.length ? (
-      <Stack space="2">
-        <EditorSectionCount>
+      <div className="space-y-2">
+        <div className="text-gray-500 dark:text-gray-400 uppercase tracking-wide text-xs font-semibold">
           {title}
-          <InstalledPluginCount>({plugins.length})</InstalledPluginCount>
-        </EditorSectionCount>
-        <Stack space="2">{plugins.map(renderAssignedPlugin)}</Stack>
-      </Stack>
+          <span className="ms-1 font-medium normal-case tracking-normal text-gray-400 dark:text-gray-500">
+            ({plugins.length})
+          </span>
+        </div>
+        <div className="space-y-2">{plugins.map(renderAssignedPlugin)}</div>
+      </div>
     ) : null;
   const renderSpacedDisclosure = ({
     sectionCode,
@@ -123,22 +106,16 @@ export function createAgentEditorRenderers({
       <CollapsibleSectionSummary
         data-element-id="agents-editor-section-button"
         onClick={() => setTimeout(() => autoFocusedRef?.current?.focus(), 10)}
-        scale="base"
+        className="text-base"
       >
         <SectionToggleIcon />
         {title}
-        {isRequiredSection ? (
-          <Text tone="error" scale="sm">
-            *
-          </Text>
-        ) : null}
+        {isRequiredSection ? <span className="text-red-500 text-sm">*</span> : null}
         {indicator ? indicator() : null}
       </CollapsibleSectionSummary>
-      <Box ps="7" pe="2">
-        <Column pb="5" gap="5">
-          {children}
-        </Column>
-      </Box>
+      <div className="ps-7 pe-2">
+        <div className="flex flex-col pb-5 gap-5">{children}</div>
+      </div>
     </SpacedDisclosure>
   );
   return {

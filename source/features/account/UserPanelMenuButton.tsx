@@ -1,5 +1,6 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import type { ComponentProps, ReactNode } from "react";
 
 type UserPanelMenuButtonProps = Omit<
@@ -19,11 +20,15 @@ export function UserPanelMenuButton({
   ...props
 }: UserPanelMenuButtonProps) {
   return (
-    <GlassMenuButton layout="rowBetween" gap="2" {...props}>
-      <Text layout="rowStart" gap="2">
+    <GlassMenuButton
+      layout="rowBetween"
+      {...props}
+      className={joinClassNames("gap-2", props.className)}
+    >
+      <span className="flex items-center justify-start gap-2">
         {icon}
         <span>{children}</span>
-      </Text>
+      </span>
       {trailing}
     </GlassMenuButton>
   );

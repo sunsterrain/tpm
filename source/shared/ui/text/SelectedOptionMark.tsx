@@ -1,16 +1,9 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function SelectedOptionMark(props: TextProps) {
+export function SelectedOptionMark(props: ComponentProps<"span">) {
   return (
-    <Text
-      layout="row"
-      tone="accent"
-      position="absolute"
-      edges="row"
-      pe="2"
-      insetTo="end"
-      className="dark:text-blue-500"
+    <span
+      className="flex items-center text-blue-600 absolute inset-y-0 pe-2 end-0 dark:text-blue-500"
       {...props}
     />
   );

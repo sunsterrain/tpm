@@ -10,19 +10,14 @@ import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 
 import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import { useEffect, useMemo, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { Column } from "../../shared/ui/Column.tsx";
+import { useMemo, useState } from "react";
 
 import { Dragging } from "../../shared/ui/Dragging.tsx";
 
-import { CenteredErrorNote } from "../../shared/ui/layout/CenteredErrorNote.tsx";
-
-import { ModelListItemDetails, ShowingText, SortAZColumn } from "./ModelListElements.tsx";
 import { ModelListRow } from "./ModelListRow.tsx";
 import { useListedModels } from "./useListedModels.ts";
 import type { Model } from "../../shared/types";
+import { useResetAfterDelay } from "../../shared/hooks/useResetAfterDelay.ts";
 
 interface ModelListProps {
   allModels: Model[];
@@ -74,17 +69,7 @@ export function ModelList({
     openedModelOrder,
     allModelIDs,
   });
-  useEffect(() => {
-    let timeoutID: any;
-    if (isConfirmingDelete) {
-      timeoutID = setTimeout(() => {
-        setIsConfirmingDelete(false);
-      }, 2000);
-      return () => {
-        clearTimeout(timeoutID);
-      };
-    }
-  }, [isConfirmingDelete]);
+  useResetAfterDelay(isConfirmingDelete, () => setIsConfirmingDelete(false), 2000);
   const selectedModelCount = selectedModelIDs.size;
   const handleDeleteModels = async () => {
     setIsDeleting(true);
@@ -106,7 +91,7 @@ export function ModelList({
     [defaultModel],
   );
   return (
-    <SortAZColumn>
+    <div className="flex flex-col w-full h-full max-h-full gap-4">
       {showHandle ? (
         <ModelSortButtons
           setOpenedModelOrder={setOpenedModelOrder}
@@ -116,7 +101,7 @@ export function ModelList({
           onUpdateInstalledModelsOrder={onUpdateInstalledModelsOrder}
         />
       ) : (
-        <Stack layout="column" gap="4">
+        <div className="flex flex-col gap-4">
           <ModelListToolbar
             searchText={searchText}
             setSearchText={setSearchText}
@@ -139,20 +124,20 @@ export function ModelList({
               setIsSelectingMultiple={setIsSelectingMultiple}
             />
           ) : null}
-        </Stack>
+        </div>
       )}
       {searchText && listedModels.length === 0 ? (
-        <CenteredErrorNote antialiased tone="body">
-          <Trans id="N89cp7" /* No models found for */ />
+        <div className="text-sm text-center text-slate-600 dark:text-slate-400 my-4 antialiased">
+          <Trans id="No models found for " />
           {' "'}
           {searchText}"
-        </CenteredErrorNote>
+        </div>
       ) : null}
       {listedModels.length > 0 ? (
-        <ShowingText>
-          <Trans id="g7jwTg" /* Showing */ /> {listedModels.length} <Trans id="BwJKBw" /* of */ />{" "}
-          {allModels.length} <Trans id="1SZ1vp" /* models */ />
-        </ShowingText>
+        <p className="text-slate-600 dark:text-slate-400 text-xs antialiased -mb-1">
+          <Trans id="Showing" /> {listedModels.length} <Trans id="of" /> {allModels.length}{" "}
+          <Trans id="models" />
+        </p>
       ) : null}
       <Dragging
         onDragEnd={({ active, over }) => {
@@ -163,8 +148,13 @@ export function ModelList({
         }}
       >
         <SortableContext items={listedModels} strategy={verticalListSortingStrategy}>
-          <ModelListItemDetails space={showHandle ? "2" : undefined}>
-            <Column data-element-id="models-list-list" fullWidth gap={showHandle ? "2" : "1"}>
+          <div
+            className={`overflow-y-auto min-h-0 custom-scrollbar flex-grow ${showHandle ? "space-y-2" : ""}`}
+          >
+            <div
+              data-element-id="models-list-list"
+              className={`flex flex-col w-full ${showHandle ? "gap-2" : "gap-1"}`}
+            >
               {listedModels.map((modelInfo) => {
                 const showCustomParamsIndicator = modelsWithCustomParams.includes(modelInfo.id);
                 const showLimitsIndicator = modelsWithLimits.includes(modelInfo.id);
@@ -198,10 +188,10 @@ export function ModelList({
                   </SortableItem>
                 );
               })}
-            </Column>
-          </ModelListItemDetails>
+            </div>
+          </div>
         </SortableContext>
       </Dragging>
-    </SortAZColumn>
+    </div>
   );
 }

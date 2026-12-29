@@ -1,11 +1,9 @@
+import { type ComponentProps, type MouseEvent, type ReactNode, useState } from "react";
+
 import { Field } from "../../shared/ui/Field.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { addSelectedModels } from "./customModel/addSelectedModels.ts";
 import { renderModelCapabilityCheckbox } from "./customModel/renderModelCapabilityCheckbox.tsx";
 import { CustomModelHeader } from "./customModel/CustomModelHeader.tsx";
@@ -14,9 +12,8 @@ import { getModelEditorOptions } from "./customModel/getModelEditorOptions.ts";
 import { useCustomModelForm as useCustomModelForm } from "./customModel/useCustomModelForm.ts";
 import { ModelFieldLabel } from "./ui/ModelFieldLabel.tsx";
 import { FieldAffix } from "./ui/FieldAffix.tsx";
-import { CustomModelActions, CustomModelRequestNote } from "./CustomModelEditorElements.tsx";
+
 import type { Model, CustomModel } from "../../shared/types";
-import type { MouseEvent, ReactNode } from "react";
 
 interface CustomModelEditorProps {
   onClose: (args: any[] | MouseEvent<any>) => void;
@@ -52,21 +49,18 @@ export function CustomModelEditor({
   showProxyOptions = true,
   uploadIconAsPublic,
 }: CustomModelEditorProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const formatExample = (example: string) =>
-    _({
-      id: "xTs9ek" /* e.g., {example} */,
-      values: {
-        example,
-      },
+    translate("e.g., {example}", {
+      example,
     });
   const { items, parameterDefinitions } = getModelEditorOptions({
-    _,
+    translate,
   });
   const [locked, setLocked] = useState(false);
   const [isIconLoading, setIsIconLoading] = useState(false);
   const form = useCustomModelForm({
-    _,
+    translate,
     customModel: customModel as CustomModel | undefined,
     error,
     i18n,
@@ -107,9 +101,9 @@ export function CustomModelEditor({
   const renderCostField = ({ id, label }: { id?: string; label?: ReactNode }) => (
     <div>
       <ModelFieldLabel>{label}</ModelFieldLabel>
-      <Stack position="relative">
-        <FieldAffix ps="3" insetTo="start">
-          <Text tone="captionGray">$</Text>
+      <div className="relative">
+        <FieldAffix className="ps-3 start-0">
+          <span className="text-gray-500">$</span>
         </FieldAffix>
         <Field
           data-element-id="custom-model-pricing-input"
@@ -117,17 +111,7 @@ export function CustomModelEditor({
           type="text"
           placeholder="0.00"
           variant="inset"
-          rounded="xl"
-          padding="x4"
-          fullWidth
-          text="sm"
-          borderless
-          h="11"
-          focusRing="2"
-          disabledCursor="default"
-          placeholderOpacity="50"
-          minWidth="80px"
-          className="!ps-7 !pe-[112px]"
+          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50 min-w-[80px] !ps-7 !pe-[112px]"
           autoComplete="off"
           value={modelPricingEntry[id as keyof typeof modelPricingEntry]}
           onChange={(event) =>
@@ -138,18 +122,18 @@ export function CustomModelEditor({
           }
           disabled={locked}
         />
-        <FieldAffix pe="3" insetTo="end">
-          <Text tone="captionGray" scale="xs">
-            <Trans id="Ks7fJG" /* / 1M tokens */ />
-          </Text>
+        <FieldAffix className="pe-3 end-0">
+          <span className="text-gray-500 text-xs">
+            <Trans id="/ 1M tokens" />
+          </span>
         </FieldAffix>
-      </Stack>
+      </div>
     </div>
   );
   const renderCapabilityCheckbox = (...args: any) =>
     (renderModelCapabilityCheckbox as any)(
       {
-        _,
+        translate,
         capabilitiesAutoCheck,
         locked,
         testResponse,
@@ -157,11 +141,11 @@ export function CustomModelEditor({
       ...args,
     );
   return (
-    <Stack position="relative">
-      <CustomModelHeader _={_} form={form} items={items} locked={locked} />
+    <div className="relative">
+      <CustomModelHeader translate={translate} form={form} items={items} locked={locked} />
       <CustomModelManualForm
         renderCapabilityCheckbox={renderCapabilityCheckbox}
-        _={_}
+        translate={translate}
         formatExample={formatExample}
         form={form}
         renderCostField={renderCostField}
@@ -176,26 +160,22 @@ export function CustomModelEditor({
         uploadIconAsPublic={uploadIconAsPublic}
       />
       {showBrowserRequestMessage ? (
-        <CustomModelRequestNote>
-          <Trans
-            id="lY4_S_" /* Requests to the endpoint are sent directly from the browser. Make sure your endpoint is co... */
-          />
-        </CustomModelRequestNote>
+        <p className="mt-3 text-sm text-blue-700 dark:text-blue-300">
+          <Trans id="Requests to the endpoint are sent directly from the browser. Make sure your endpoint is configurated correctly to avoid CORS related issues." />
+        </p>
       ) : null}
       <CustomModelActions ref={divRef}>
         {errorMessage ? (
-          <Paragraph scale="sm" tone="danger">
-            {errorMessage}
-          </Paragraph>
+          <p className="text-sm text-red-600 dark:text-red-400">{errorMessage}</p>
         ) : null}
-        <Row alignSelf="end" gap="2">
+        <div className="flex items-center self-end gap-2">
           <ThemedButton
             data-element-id="custom-model-cancel-button"
             theme="transparent"
             onClick={onClose}
             disabled={locked || loading}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </ThemedButton>
           {entryMethodID === "import-openrouter" ? (
             <ThemedButton
@@ -205,8 +185,8 @@ export function CustomModelEditor({
               disabled={isAddingModels || loading || selectedOrModels.length === 0}
             >
               <Trans
-                id="zB_DkZ"
-                /* Import {0} models */ values={{
+                id="{0, plural, one {Import # model} other {Import # models}}"
+                values={{
                   0: selectedOrModels.length,
                 }}
               />
@@ -222,14 +202,23 @@ export function CustomModelEditor({
               {entryMethodID === "input-manually" &&
               capabilitiesAutoCheck &&
               testResponse.status === "completed" ? (
-                <Trans id="NH0rQn" /* Confirm & Proceed */ />
+                <Trans id={"Confirm & Proceed"} />
               ) : (
-                <Trans id="S7g7Xb" /* Test & Save */ />
+                <Trans id={"Test & Save"} />
               )}
             </ThemedButton>
           )}
-        </Row>
+        </div>
       </CustomModelActions>
-    </Stack>
+    </div>
+  );
+}
+
+function CustomModelActions(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col border-gray-200 dark:border-gray-700 bg-white dark:bg-zinc-900 gap-3 sticky mt-4 pb-1 pt-4 px-1 border-t flex-wrap z-10 bottom-0 -mx-1"
+      {...props}
+    />
   );
 }

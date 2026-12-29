@@ -1,11 +1,9 @@
-import { Text } from "./Text.tsx";
-import type { TextProps } from "./Text.tsx";
+import type { ComponentProps } from "react";
 
-// The bold name of a form field.
-// Every other prop goes to Text, so spacing and size are props here too.
-export function FormLabel({
-  as = "label",
-  ...props
-}: Omit<TextProps, "as"> & { as?: "div" | "span" | "label" }) {
-  return <Text as={as} look="fieldLabel" {...props} />;
+type FormLabelProps = ComponentProps<"label"> & { as?: "div" | "span" | "label" };
+
+/** The bold name of a form field. */
+export function FormLabel({ as = "label", ...props }: FormLabelProps) {
+  const Tag = as as "label";
+  return <Tag className="block text-sm font-semibold text-slate-900 dark:text-white" {...props} />;
 }

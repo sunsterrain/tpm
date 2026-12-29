@@ -1,11 +1,11 @@
 import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
 import { isPluginAllowed } from "./pluginDefinitions.ts";
 import { PluginTitleHeading } from "./ui/PluginTitleHeading.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+
 import { PluginIcon } from "./PluginIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { GrayCountBadge } from "./ui/GrayCountBadge.tsx";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
@@ -39,7 +39,7 @@ export function InstalledPluginHeader({
   handleConfirmed,
 }: InstalledPluginHeaderProps) {
   return (
-    <SplitRow gap="4" wrapItems noShrink>
+    <div className="flex justify-between items-center gap-4 flex-wrap shrink-0">
       <ConfigurableToggleSwitch
         data-element-id="plugins-manager-enable-toggle"
         allowShrink={true}
@@ -62,14 +62,14 @@ export function InstalledPluginHeader({
         }}
         label={
           <PluginTitleHeading>
-            <InlineRow box="8" extraClassName="justify-center" noShrink>
+            <span className="flex items-center h-8 w-8 justify-center shrink-0">
               <PluginIcon size="medium" plugin={plugin} />
-            </InlineRow>
-            <Text truncate>{plugin.title}</Text>
+            </span>
+            <span className="truncate">{plugin.title}</span>
             {getPluginFunctions(plugin).find(
               (pluginFunction) => pluginFunction.implementationType === "mcp",
             ) ? (
-              <GrayCountBadge noShrink>MCP</GrayCountBadge>
+              <GrayCountBadge className="shrink-0">MCP</GrayCountBadge>
             ) : null}
           </PluginTitleHeading>
         }
@@ -88,6 +88,6 @@ export function InstalledPluginHeader({
           handleConfirmed={handleConfirmed}
         />
       )}
-    </SplitRow>
+    </div>
   );
 }

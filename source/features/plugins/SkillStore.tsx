@@ -1,4 +1,5 @@
-import type { Plugin } from "../../shared/types"; import { SkillStoreResults } from "./SkillStoreResults.tsx";
+import type { Plugin } from "../../shared/types";
+import { SkillStoreResults } from "./SkillStoreResults.tsx";
 import { SkillStoreBulkActions } from "./SkillStoreBulkActions.tsx";
 import { StoreSearchInput, SelectMultipleButton } from "./StoreToolbar.tsx";
 
@@ -8,21 +9,23 @@ import { skillCatalog } from "./pluginsHelpers.ts";
 import { SkillResourcesTree } from "../agents/SkillResourcesTree.tsx";
 import { PluginIcon } from "./PluginIcon.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type Dispatch,
+  type MouseEventHandler,
+  type SetStateAction,
+} from "react";
 
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
 
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
 import { EmptyStateText } from "./ui/EmptyStateText.tsx";
 
 import { SmallLoadingSpinner } from "./ui/SmallLoadingSpinner.tsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.tsx";
 import { StoreHeaderRow } from "./ui/StoreHeaderRow.tsx";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface SkillStoreProps {
   onSelected: (
@@ -124,18 +127,18 @@ export function SkillStore({
       icon={<SmallPlusIcon />}
       data-element-id="skills-store-add-button"
       onClick={() => onAddSkill()}
-      fullWidth
-      nowrap
-      className="sm:w-fit max-w-sm"
+      className="w-full whitespace-nowrap sm:w-fit max-w-sm"
     >
-      <Trans id="GBQjiV" /* Add skill */ />
+      <Trans id="Add skill" />
     </ThemedButton>
   ) : null;
   return (
-    <Column fullHeight={!(embedded && !openedSkill)} minHeightZero={!(embedded && !openedSkill)}>
+    <div
+      className={`flex flex-col ${!(embedded && !openedSkill) ? "h-full" : ""} ${!(embedded && !openedSkill) ? "min-h-0" : ""}`}
+    >
       <StoreSectionHeader
         hidden={embedded}
-        title={hideTitle || openedSkill ? null : <Trans id="PCSkw2" /* Skills */ />}
+        title={hideTitle || openedSkill ? null : <Trans id="Skills" />}
         leading={openedSkill ? null : headerLeading}
       >
         {openedSkill ? null : (
@@ -152,9 +155,9 @@ export function SkillStore({
         )}
       </StoreSectionHeader>
       {openedSkill ? (
-        <Column grow minHeightZero>
-          <StoreHeaderRow pt={headerLeading ? "4" : undefined}>
-            <Row gap="2" textSize="base">
+        <div className="flex flex-col flex-1 min-h-0">
+          <StoreHeaderRow className={headerLeading ? "pt-4" : ""}>
+            <div className="flex items-center gap-2 text-base">
               <LinkButton
                 data-element-id="skills-store-detail-breadcrumb-button"
                 onClick={() => {
@@ -163,16 +166,14 @@ export function SkillStore({
                 }}
                 variant="linkMuted"
               >
-                <Trans id="PCSkw2" /* Skills */ />
+                <Trans id="Skills" />
               </LinkButton>
-              <Text tone="body">/</Text>
-              <Row justify="start" gap="2">
+              <span className="text-slate-600 dark:text-slate-400">/</span>
+              <div className="flex items-center justify-start gap-2">
                 <PluginIcon plugin={openedSkill} size="small" />
-                <Paragraph tone="strong" weight="semibold">
-                  {openedSkill.title}
-                </Paragraph>
-              </Row>
-            </Row>
+                <p className="text-slate-900 dark:text-white font-semibold">{openedSkill.title}</p>
+              </div>
+            </div>
             <ThemedButton
               data-element-id="skills-store-detail-install-button"
               onClick={async () => {
@@ -185,13 +186,13 @@ export function SkillStore({
               disabled={installingIDs.has(openedSkill.uuid)}
             >
               {installingIDs.has(openedSkill.uuid) ? <SmallLoadingSpinner /> : <SmallPlusIcon />}
-              <Trans id="TKQ7K-" /* Install */ />
+              <Trans id="Install" />
             </ThemedButton>
           </StoreHeaderRow>
           <SkillResourcesTree openedSkill={openedSkill} />
-        </Column>
+        </div>
       ) : (
-        <Column grow overflow="yAuto" minHeightZero scrollbar gap="4">
+        <div className="flex flex-col flex-1 overflow-y-auto min-h-0 custom-scrollbar gap-4">
           {multiSelectMode ? (
             <SkillStoreBulkActions
               selectedUUIDs={selectedUUIDs}
@@ -203,10 +204,10 @@ export function SkillStore({
               setMultiSelectMode={setMultiSelectMode}
             />
           ) : null}
-          <ContainerBox overflow="auto">
+          <div className="@container overflow-auto">
             {activeQuery && visibleSkills.length === 0 ? (
               <EmptyStateText>
-                <Trans id="RLsYrv" /* No skills found for */ />"{activeQuery}"
+                <Trans id="No skills found for " />"{activeQuery}"
               </EmptyStateText>
             ) : null}
             <SkillStoreResults
@@ -225,9 +226,9 @@ export function SkillStore({
               locked={locked}
               isDisabled={isDisabled}
             />
-          </ContainerBox>
-        </Column>
+          </div>
+        </div>
       )}
-    </Column>
+    </div>
   );
 }

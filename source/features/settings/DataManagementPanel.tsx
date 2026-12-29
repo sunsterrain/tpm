@@ -1,3 +1,6 @@
+import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+
+import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import { DataActionButtons } from "./DataActionButtons.tsx";
 import { ExportSelectionFields } from "./ExportSelectionFields.tsx";
@@ -5,25 +8,12 @@ import { ExportSelectionFields } from "./ExportSelectionFields.tsx";
 import { ArchivedChatsButton } from "./ArchivedChatsButton.tsx";
 import { DELETE_ALL_CONFIRM_TEXT } from "./settingsPanelHelpers.ts";
 
-import { i18n as CoreI18n } from "@lingui/core";
+import { i18n as CoreI18n, type I18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import { TextLink } from "../../shared/ui/TextLink.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
 
 import { ButtonServerIcon } from "./ui/ButtonServerIcon.tsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.tsx";
 
-import {
-  DataSettingsHeading,
-  ExportLogoRow,
-  DataManagementPanelFrame,
-  SettingsDataDeleteConfirmButton,
-} from "./DataManagementPanelElements.tsx";
-import type { I18n } from "@lingui/core";
 import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface DataManagementPanelProps {
@@ -107,21 +97,17 @@ export function DataManagementPanel({
 }: DataManagementPanelProps) {
   return (
     <div>
-      {title ? <DataSettingsHeading>{title}</DataSettingsHeading> : null}
+      {title ? <h3 className="text-xl font-bold mb-4">{title}</h3> : null}
       {isDataCalculated ? (
-        <Stack
-          mb="4"
+        <div
+          className="mb-4"
           dangerouslySetInnerHTML={{
-            __html:
-              CoreI18n._({
-                id: "tdX-tp" /* You have */,
-              }) +
-              " " +
-              storedDataSummary.join(", "),
+            __html: CoreI18n._("You have") + " " + storedDataSummary.join(", "),
           }}
         />
       ) : (
-        <DataManagementPanelFrame
+        <LinkButton
+          className="font-semibold inline-flex items-center gap-2 justify-start disabled:text-gray-500 disabled:hover:no-underline"
           loading={isCalculating}
           icon={<span>→</span>}
           data-element-id="settings-data-calculate-button"
@@ -133,8 +119,8 @@ export function DataManagementPanel({
           }}
           disabled={isCalculating}
         >
-          <Trans id="k4hw1m" /* Click to calculate your data usage */ />
-        </DataManagementPanelFrame>
+          <Trans id="Click to calculate your data usage" />
+        </LinkButton>
       )}
       <DataActionButtons
         setShowExportSelections={setShowExportSelections}
@@ -148,21 +134,19 @@ export function DataManagementPanel({
         setShowOpenAIExportHelp={setShowOpenAIExportHelp}
       />
       {showOpenAIExportHelp && (
-        <Stack my="4">
-          <Heading level={3} weight="bold">
-            <Trans id="7ONgDR" /* Export Data From OpenAI */ />
-          </Heading>
-          <ExportLogoRow>
+        <div className="my-4">
+          <h3 className="font-bold">
+            <Trans id="Export Data From OpenAI" />
+          </h3>
+          <div className="flex flex-wrap mt-2 items-center gap-x-6 gap-y-2">
             <img src="/assets/openai-guide/1.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/2.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/3.png" width={3136} height={1764} />
-          </ExportLogoRow>
-        </Stack>
+          </div>
+        </div>
       )}
       {isProcessing && progressText ? (
-        <Stack my="2" textSize="sm" tone="accentLight">
-          {progressText}
-        </Stack>
+        <div className="my-2 text-sm text-blue-500">{progressText}</div>
       ) : null}
       {showExportSelections && (
         <ExportSelectionFields
@@ -184,59 +168,58 @@ export function DataManagementPanel({
       )}
       {downloadLinks.length ? (
         <div>
-          <Heading level={3} weight="bold" tone="warning">
-            <Trans
-              id="MggrI5" /* The data is too large to export in one file. It will be split into multiple files. */
-            />
-          </Heading>
-          <Stack as="ul" mt="2" space="2">
+          <h3 className="font-bold text-orange-500">
+            <Trans id="The data is too large to export in one file. It will be split into multiple files." />
+          </h3>
+          <ul className="mt-2 space-y-2">
             {downloadLinks.map(({ url, fileName }, index) => (
               <li key={url}>
-                <TextLink
+                <a
                   data-element-id="settings-data-export-part-link"
                   data-element-key={fileName}
                   href={url}
                   download={fileName}
-                  variant="link"
-                  className="hover:text-blue-700"
+                  className="hover:underline text-blue-500 hover:text-blue-700"
                 >
                   <Trans
-                    id="Dr0LZI"
-                    /* Part {0} */ values={{
+                    id="Part {0}"
+                    values={{
                       0: index + 1,
                     }}
                   />
-                </TextLink>
+                </a>
               </li>
             ))}
-          </Stack>
+          </ul>
         </div>
       ) : null}
       {showDeleteConfirmation ? (
-        <Stack my="4">
-          <Stack textSize="sm" tone="error" my="4">
+        <div className="my-4">
+          <div className="text-sm text-red-500 my-4">
             <Trans
-              id="GQvvxI"
-              /* This will delete all of your local data from this device, including your chat messages, pr... */ values={{
+              id={
+                'This will delete all of your local data from this device, including your chat messages, prompts, agents, custom models, API keys, license key, and reset everything app setting to default. This action is irreversible. Type "{DELETE_ALL_CONFIRM_TEXT}" to the textbox below to confirm.'
+              }
+              values={{
                 DELETE_ALL_CONFIRM_TEXT,
               }}
             />
-          </Stack>
-          <Stack my="2">
+          </div>
+          <div className="my-2">
             <RaisedTextField
               data-element-id="settings-data-delete-confirm-input"
               type="text"
-              placeholder={CoreI18n._({
-                id: "lK8-TC" /* Type "{DELETE_ALL_CONFIRM_TEXT}" to confirm */,
-                values: {
-                  DELETE_ALL_CONFIRM_TEXT,
-                },
+              placeholder={CoreI18n._('Type "{DELETE_ALL_CONFIRM_TEXT}" to confirm', {
+                DELETE_ALL_CONFIRM_TEXT,
               })}
               value={confirmationText}
               onChange={(event) => setConfirmationText(event.target.value)}
             />
-          </Stack>
-          <SettingsDataDeleteConfirmButton
+          </div>
+          <ActionButton
+            variant="danger"
+            className="transition-colors disabled:cursor-default"
+            padding="mini"
             icon={<ButtonServerIcon />}
             data-element-id="settings-data-delete-confirm-button"
             type="button"
@@ -246,15 +229,11 @@ export function DataManagementPanel({
             }}
             disabled={confirmationText !== DELETE_ALL_CONFIRM_TEXT}
           >
-            <Trans id="lcqFCW" /* Delete everything */ />
-          </SettingsDataDeleteConfirmButton>
-        </Stack>
+            <Trans id="Delete everything" />
+          </ActionButton>
+        </div>
       ) : null}
-      {errorMessage && (
-        <Box my="4" tone="error">
-          {errorMessage}
-        </Box>
-      )}
+      {errorMessage && <div className="my-4 text-red-500">{errorMessage}</div>}
       {onViewArchivedChats ? (
         <ArchivedChatsButton onViewArchivedChats={onViewArchivedChats} />
       ) : null}

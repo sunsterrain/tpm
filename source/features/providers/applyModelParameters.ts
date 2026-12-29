@@ -1,5 +1,5 @@
 import { mergeByName } from "./openai/OpenAIChatCompletionsAdapter.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 
 export const applyModelParameters = ({
   body,
@@ -58,10 +58,10 @@ export const applyModelParameters = ({
     if (transformedParameter) {
       if (Array.isArray(transformedParameter)) {
         transformedParameter.forEach((item) => {
-          Lodash.default.set(body, item.keyName, item.value);
+          lodash.set(body, item.keyName, item.value);
         });
       } else {
-        Lodash.default.set(body, transformedParameter.keyName, transformedParameter.value);
+        lodash.set(body, transformedParameter.keyName, transformedParameter.value);
       }
     }
   });

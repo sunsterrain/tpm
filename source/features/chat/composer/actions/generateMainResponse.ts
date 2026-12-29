@@ -1,12 +1,17 @@
 import type { ChatController } from "../../generation/ChatController.ts";
 import type { Dispatch } from "react";
-import type { MemorySettings } from "../../../../shared/types";
-import type { I18n } from "@lingui/core";
-import type { Agent, Message, Model, ModelParameters, Plugin } from "../../../../shared/types";
+import type {
+  MemorySettings,
+  Agent,
+  Message,
+  Model,
+  ModelParameters,
+  Plugin,
+  Folder,
+} from "../../../../shared/types";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import { networkTroubleMessage } from "../../../../shared/constants/errorMessages.ts";
-import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
-import type { Folder } from "../../../../shared/types";
 
 export async function generateMainResponse(
   {
@@ -98,11 +103,7 @@ export async function generateMainResponse(
       if (window.navigator.onLine) {
         console.error(error);
         setAgentErrorText(
-          i18n._(networkTroubleMessage) +
-            CoreI18n._({
-              id: "bTghXz" /* Technical detail: */,
-            }) +
-            error.message,
+          i18n._(networkTroubleMessage) + CoreI18n._(" Technical detail: ") + error.message,
         );
         captureException(error, {
           extra: {
@@ -111,9 +112,9 @@ export async function generateMainResponse(
         });
       } else
         setAgentErrorText(
-          CoreI18n._({
-            id: "-Obvhr" /* You appear to be offline. Please check your internet connection and try again. */,
-          }),
+          CoreI18n._(
+            "You appear to be offline. Please check your internet connection and try again.",
+          ),
         );
       setTimeout(() => {
         scrollChatTo(undefined, true, "last_message_failed");

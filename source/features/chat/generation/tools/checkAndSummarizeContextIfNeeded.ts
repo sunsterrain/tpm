@@ -8,7 +8,7 @@ import { requestModelCompletion } from "../../../providers/requestModelCompletio
 import { v4 as uuidv4 } from "uuid";
 
 export async function checkAndSummarizeContextIfNeeded(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   {
     messages,
     modelInfo,
@@ -63,7 +63,7 @@ export async function checkAndSummarizeContextIfNeeded(
     },
   ];
   try {
-    await this._checkTokenUsageLimit({
+    await generator._checkTokenUsageLimit({
       modelID: modelInfo.id,
       characterID,
     });
@@ -72,14 +72,14 @@ export async function checkAndSummarizeContextIfNeeded(
       modelInfo,
       providerInfo,
       messages: messagesWithSummaryRequest,
-      customLLMDependencies: this.customLLMDependencies,
+      customLLMDependencies: generator.customLLMDependencies,
       options: {
         stream: false,
         contextLengthOverride: modelInfo.contextLength,
-        signal: this.abortController.signal,
-        cacheController: this.cacheController,
+        signal: generator.abortController.signal,
+        cacheController: generator.cacheController,
         runInBackground: false,
-        blobStorageController: this.blobStorageController,
+        blobStorageController: generator.blobStorageController,
       },
     });
   } catch (error: any) {

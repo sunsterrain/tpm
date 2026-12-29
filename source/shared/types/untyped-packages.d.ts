@@ -53,6 +53,7 @@ declare module "crypto-js/sha256" {
 
 declare module "lodash" {
   const lodash: {
+    sortBy<Item>(items: Item[], ...getValues: Array<(item: Item) => unknown>): Item[];
     maxBy<Item>(items: Item[], getValue: (item: Item) => number): Item | undefined;
     [name: string]: any;
   };
@@ -74,6 +75,7 @@ declare module "react-syntax-highlighter";
 declare module "react-syntax-highlighter/dist/esm/styles/prism";
 declare module "react-dom/client";
 declare module "lodash/capitalize";
+declare module "lodash/debounce";
 declare module "lodash/pick";
 declare module "lodash/range";
 declare module "lodash/snakeCase";

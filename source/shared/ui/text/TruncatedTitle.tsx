@@ -1,6 +1,7 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function TruncatedTitle(props: TextProps) {
-  return <Text scale="sm" weight="semibold" tone="strong" truncate {...props} />;
+export function TruncatedTitle(props: ComponentProps<"span">) {
+  return (
+    <span className="text-sm font-semibold text-slate-900 dark:text-white truncate" {...props} />
+  );
 }

@@ -43,12 +43,7 @@ export function describeAssignedPlugins({
         assignedPlugin,
         unsupportedModelNames,
         available,
-        label:
-          matchingInstalledPlugin?.title ||
-          assignedPlugin.title ||
-          i18n._({
-            id: "5mmL3y" /* Unknown plugin */,
-          }),
+        label: matchingInstalledPlugin?.title || assignedPlugin.title || i18n._("Unknown plugin"),
         key: assignedPlugin.uuid || assignedPlugin.id,
       };
     });

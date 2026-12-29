@@ -8,10 +8,6 @@ import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeForm
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 import { TrailingMutedText } from "./ui/TrailingMutedText.tsx";
 
 import { ChipIconButton } from "./ui/ChipIconButton.tsx";
@@ -20,7 +16,7 @@ import { CompactCloseIcon } from "./ui/CompactCloseIcon.tsx";
 import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.tsx";
 import { MistPanel } from "./ui/MistPanel.tsx";
 import { SmallTrashIcon } from "./ui/SmallTrashIcon.tsx";
-import { SelectionCount, SelectionToolbar } from "./CloudFilesToolbarElements.tsx";
+
 import type { SyncStats } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -68,43 +64,34 @@ export function CloudFilesToolbar({
   setIsDeleteDialogOpen,
 }: CloudFilesToolbarProps) {
   return (
-    <MistPanel justify="between" className="@[600px]:flex-row @[600px]:items-center">
+    <MistPanel className="justify-between @[600px]:flex-row @[600px]:items-center">
       {showsDeletedFiles && selectedFileCount > 0 ? null : showsDeletedFiles ? (
-        <Text as="p" scale="sm" tone="bodyLight">
-          <Trans
-            id="QQv0M7" /* ⚠ Deleted items will be stored for 30 days before being permanently erased */
-          />
-        </Text>
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          <Trans id="⚠ Deleted items will be stored for 30 days before being permanently erased" />
+        </p>
       ) : (
-        <Column gap="2">
-          <Paragraph leading="none" scale="base" weight="medium">
-            <Trans id="7FaY4u" /* Usage */ />
-          </Paragraph>
-          <Row gap="1" tone="bodyLight">
+        <div className="flex flex-col gap-2">
+          <p className="leading-none text-base font-medium">
+            <Trans id="Usage" />
+          </p>
+          <div className="flex items-center gap-1 text-slate-600 dark:text-slate-300">
             <span>{LocalizedFileSizeFormatter(totalSize)}</span>•
             {syncStats?.totalUsageBytes ? (
               <span>
                 {numberFormat.format((totalSize / syncStats.totalUsageBytes) * 100)}
-                %<Trans id="wWDq1N" /* of total usage */ />
+                %<Trans id=" of total usage" />
               </span>
             ) : null}
             •
             <span>
-              {totalCount}{" "}
-              {totalCount === 1
-                ? i18n._({
-                    id: "_uUlFU" /* item */,
-                  })
-                : i18n._({
-                    id: "hgr8eo" /* items */,
-                  })}
+              {totalCount} {totalCount === 1 ? i18n._("item") : i18n._("items")}
             </span>
-          </Row>
-        </Column>
+          </div>
+        </div>
       )}
       {selectedFileCount > 0 ? (
-        <SelectionToolbar>
-          <SelectionCount>
+        <div className="flex items-center gap-3 me-auto @[600px]:flex-row flex-row-reverse @[600px]:me-0">
+          <div className="text-slate-600 dark:text-slate-300 flex items-center gap-2 whitespace-nowrap">
             <ChipIconButton
               data-element-id="cloud-files-clear-selection-button"
               onClick={() => updateSelectedFiles(false)}
@@ -112,9 +99,9 @@ export function CloudFilesToolbar({
               <CompactCloseIcon />
             </ChipIconButton>
             <span>
-              {selectedFileCount} <Trans id="-6YAwo" /* selected */ />
+              {selectedFileCount} <Trans id="selected" />
             </span>
-          </SelectionCount>
+          </div>
           {showsDeletedFiles ? (
             <>
               <ConfirmationButton
@@ -133,35 +120,17 @@ export function CloudFilesToolbar({
                 }}
                 disabled={selectedFileCount === 0 || isBusy || deletingItemID}
                 variant="red"
-                greyWhenDisabled="light"
-                layout="inlineCenter"
-                padding="cozy"
-                rounded="lg"
-                weight="medium"
-                gap="1.5"
-                transition="colors"
-                scale="sm"
-                align="center"
-                wrap="nowrap"
-                position="relative"
-                overflowHidden
-                outlineOffset
+                className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 inline-flex items-center justify-center px-3 py-2 rounded-lg font-medium gap-1.5 transition-colors text-sm text-center whitespace-nowrap relative overflow-hidden focus-visible:outline-offset-2"
                 confirmText={() => (
-                  <Text
-                    {...tooltip(
-                      i18n._({
-                        id: "HiwCVF" /* This action is not undoable. Click again to confirm. */,
-                      }),
-                    )}
-                    tone="white"
-                    weight="medium"
-                    px="2.5"
+                  <span
+                    {...tooltip(i18n._("This action is not undoable. Click again to confirm."))}
+                    className="text-white font-medium px-2.5"
                   >
-                    <Trans id="Aqw8Kb" /* Sure? */ />
-                  </Text>
+                    <Trans id="Sure?" />
+                  </span>
                 )}
               >
-                <Trans id="AHveU-" /* Delete permanently */ />
+                <Trans id="Delete permanently" />
               </ConfirmationButton>
               <DestructiveConfirmButton
                 icon={
@@ -170,7 +139,7 @@ export function CloudFilesToolbar({
                       <LoadingSpinner />
                     </TrailingMutedText>
                   ) : (
-                    <UndoArrowIcon size="4" noShrink />
+                    <UndoArrowIcon className="w-4 h-4 shrink-0" />
                   )
                 }
                 data-element-id="cloud-files-bulk-restore-button"
@@ -181,10 +150,10 @@ export function CloudFilesToolbar({
                 disabled={
                   selectedFileCount === 0 || isBusy || (pendingFileID as unknown as boolean)
                 }
-                gap="1.5"
+                className="gap-1.5"
                 variant="green"
               >
-                <Trans id="yKu_3Y" /* Restore */ />
+                <Trans id="Restore" />
               </DestructiveConfirmButton>
             </>
           ) : (
@@ -201,7 +170,7 @@ export function CloudFilesToolbar({
               totalCount={totalCount}
             />
           )}
-        </SelectionToolbar>
+        </div>
       ) : null}
     </MistPanel>
   );

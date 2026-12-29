@@ -1,7 +1,5 @@
-import type { ConversationStarter } from "../../../shared/types";
-import type { Translate } from "../../../shared/types";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
+import type { ConversationStarter, Translate } from "../../../shared/types";
+
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
@@ -10,7 +8,7 @@ import { PlusSolidIcon } from "../../../shared/icons/libraryIcons.ts";
 import { RoomyTextField } from "../ui/RoomyTextField.tsx";
 
 interface ConversationStarterFieldsProps {
-  _: Translate;
+  translate: Translate;
   isGeneratingFields: boolean;
   isUpdating: boolean;
   setConversationStarters: (value: (previousState: any) => any[]) => void;
@@ -18,24 +16,22 @@ interface ConversationStarterFieldsProps {
 }
 
 export function ConversationStarterFields({
-  _,
+  translate,
   isGeneratingFields,
   isUpdating,
   setConversationStarters,
   conversationStarters,
 }: ConversationStarterFieldsProps) {
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       {conversationStarters.map((conversationStarter, index) => (
-        <SplitRow gap="2" key={conversationStarter.id}>
+        <div className="flex justify-between items-center gap-2" key={conversationStarter.id}>
           <RoomyTextField
             data-element-id="agents-editor-conversation-starter-input"
             data-element-key={conversationStarter.id}
             type="text"
-            placeholder={_({
-              id: "Xuxz6A" /* E.g., Hello assistant, what can you help me with? */,
-            })}
-            lineColor="dark gray-500"
+            placeholder={translate("E.g., Hello assistant, what can you help me with?")}
+            className="dark:border-gray-500"
             value={conversationStarter.text}
             onChange={(event) => {
               setConversationStarters((previousState) => {
@@ -56,13 +52,11 @@ export function ConversationStarterFields({
                 return previousStateCopy;
               });
             }}
-            weight="semibold"
-            tone="error"
-            underlineOnHover
+            className="font-semibold text-red-500 hover:underline"
           >
-            <Trans id="t_YqKh" /* Remove */ />
+            <Trans id="Remove" />
           </ConfirmationButton>
-        </SplitRow>
+        </div>
       ))}
       <LinkButton
         icon={<PlusSolidIcon className="w-4 h-4" />}
@@ -76,12 +70,10 @@ export function ConversationStarterFields({
             },
           ]);
         }}
-        weight="semibold"
-        layout="rowCenter"
-        gap="1"
+        className="font-semibold flex items-center justify-center gap-1"
       >
-        <Trans id="-7MTQz" /* Add Conversation Starters */ />
+        <Trans id="Add Conversation Starters" />
       </LinkButton>
-    </Stack>
+    </div>
   );
 }

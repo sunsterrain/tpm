@@ -1,5 +1,5 @@
-import { Button } from "../Button.tsx";
-import type { ButtonProps } from "../Button.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { Button, type ButtonProps } from "../Button.tsx";
 
 const TAB_THEMES: Record<string, any> = {
   blue: {
@@ -28,14 +28,12 @@ export function UnderlinedTabButton({
   const colors = TAB_THEMES[theme] || TAB_THEMES.blue;
   return (
     <Button
-      layout="rowStart"
-      gap="1"
-      padding="wide"
-      cursor="pointer"
-      disabledCursor
-      mutedText="light"
-      className={selected ? colors.selected : colors.idle}
       {...props}
+      className={joinClassNames(
+        "flex items-center justify-start gap-1 px-4 cursor-pointer disabled:cursor-default disabled:text-neutral-400",
+        selected ? colors.selected : colors.idle,
+        props.className,
+      )}
     />
   );
 }

@@ -1,13 +1,11 @@
 import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import type { Dispatch, SetStateAction } from "react";
-import type { I18n } from "@lingui/core";
-import type { Message } from "../../shared/types";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
+import type { Message, HostConfig } from "../../shared/types";
 import { speechRecognitionProviders } from "../settings/settingsDefaults.ts";
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
 import { uploadChatFile } from "../attachments/attachmentUploads.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
-import { i18n as CoreI18n } from "@lingui/core";
-import type { HostConfig } from "../../shared/types";
 
 const { AZURE_WHISPER, GROQ_WHISPER, OPENAI_WHISPER } = speechRecognitionProviders;
 
@@ -105,9 +103,9 @@ export function createRecordingTranscriber({
 
   function requestFromAzure(formData: FormData) {
     if (!azureWhisperEndpoint || !azureWhisperAPIKey)
-      throw Error(CoreI18n._({ id: "9jE74n" /* Missing API endpoint or API key. */ }));
+      throw Error(CoreI18n._("Missing API endpoint or API key."));
     if (!azureWhisperEndpoint.startsWith("https://"))
-      throw Error(CoreI18n._({ id: "cTxEen" /* Invalid API endpoint. */ }));
+      throw Error(CoreI18n._("Invalid API endpoint."));
     return fetch(azureWhisperEndpoint, {
       method: "POST",
       headers: {

@@ -1,5 +1,6 @@
 import type { Chat } from "../../../shared/types";
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo } from "react";
+import { useResetAfterDelay } from "../../../shared/hooks/useResetAfterDelay.ts";
 
 /** Selecting several chats at once, with shift-click for a range. */
 export function useChatSelection(visibleChatIDs: string[]) {
@@ -7,17 +8,7 @@ export function useChatSelection(visibleChatIDs: string[]) {
   const [isSelecting, setIsSelecting] = useState(false);
   const [selectedChatIDs, setSelectedChatIDs] = useState<string[]>([]);
   const [isConfirmingBulkDelete, setIsConfirmingBulkDelete] = useState(false);
-  useEffect(() => {
-    let timeoutID: any;
-    if (isConfirmingBulkDelete) {
-      timeoutID = setTimeout(() => {
-        setIsConfirmingBulkDelete(false);
-      }, 2000);
-      return () => {
-        clearTimeout(timeoutID);
-      };
-    }
-  }, [isConfirmingBulkDelete]);
+  useResetAfterDelay(isConfirmingBulkDelete, () => setIsConfirmingBulkDelete(false), 2000);
   const stopSelecting = () => {
     setIsSelecting(false);
     setSelectedChatIDs([]);

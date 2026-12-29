@@ -1,3 +1,7 @@
+import { type ComponentProps, useState } from "react";
+import { IconButton } from "../../shared/ui/IconButton.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
+import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { DocumentIcon } from "../../shared/icons/DocumentIcon.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { dynamicContextSourceLabels } from "./dynamicContextSourceLabels.ts";
@@ -5,18 +9,8 @@ import { SearchResultDetails } from "../chat/search/SearchResultDetails.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { FailedMarkIcon } from "./ui/FailedMarkIcon.tsx";
-import {
-  ContextSourceTag,
-  ContextSuccessIcon,
-  DynamicContextResultDetailsButton,
-  DynamicContextResultsFrame,
-  UnnamedContextSection,
-} from "./DynamicContextResultsElements.tsx";
 
 /** What came back from one of an agent's dynamic context sources. */
 interface DynamicContextResult {
@@ -28,7 +22,8 @@ interface DynamicContextResult {
 
 function ContextResultStatusIcon({ contextResult }: { contextResult: DynamicContextResult }) {
   if (contextResult.status === "pending") return <LoadingSpinner />;
-  if (contextResult.status === "done") return <ContextSuccessIcon />;
+  if (contextResult.status === "done")
+    return <CheckIcon className="text-green-600 dark:text-green-500 h-5 w-5 shrink-0" />;
   if (contextResult.status === "error") return <FailedMarkIcon />;
   return null;
 }
@@ -41,19 +36,17 @@ export function DynamicContextResults({ results }: { results: DynamicContextResu
   const hasFailedResponse = results.some((response) => response.status === "error");
   return (
     <div>
-      <Stack pxAt750="2">
-        <DynamicContextResultsFrame
+      <div className="@[750px]:px-2">
+        <Button
+          className={`flex items-center justify-start gap-2 text-sm text-gray-500 hover:underline ${isExpanded ? "w-full" : ""} ${isExpanded ? "flex" : ""} ${isExpanded ? "" : "inline-flex"}`}
           data-element-id="dynamic-context-results-expand-button"
           onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
-          fullWidth={isExpanded}
-          flex={isExpanded}
-          display={isExpanded ? undefined : "inline-flex"}
         >
           {hasFailedResponse ? (
             <>
               <FailedMarkIcon />
               <span>
-                <Trans id="aUncCu" /* Some dynamic context failed */ />
+                <Trans id="Some dynamic context failed" />
               </span>
             </>
           ) : hasMatchingResult ? (
@@ -61,8 +54,8 @@ export function DynamicContextResults({ results }: { results: DynamicContextResu
               <LoadingSpinner />
               <span>
                 <Trans
-                  id="KK6EVF"
-                  /* Fetching dynamic context... ({0}) */ values={{
+                  id="Fetching dynamic context... ({0})"
+                  values={{
                     0: results.length,
                   }}
                 />
@@ -70,24 +63,27 @@ export function DynamicContextResults({ results }: { results: DynamicContextResu
             </>
           ) : (
             <>
-              <DocumentIcon size="5" noShrink />
+              <DocumentIcon className="w-5 h-5 shrink-0" />
               <span>
                 <Trans
-                  id="pEwOrQ"
-                  /* Dynamic context applied ({0}) */ values={{
+                  id="Dynamic context applied ({0})"
+                  values={{
                     0: results.length,
                   }}
                 />
               </span>
             </>
           )}
-        </DynamicContextResultsFrame>
+        </Button>
         {isExpanded ? (
-          <UnnamedContextSection>
+          <div className="ms-1 p-2 text-xs space-y-1">
             {results.map((contextResult) => {
               const localeString = (contextResult.details?.result?.length || 0).toLocaleString();
               return (
-                <Row justify="start" gap="2" key={contextResult.source.id}>
+                <div
+                  className="flex items-center justify-start gap-2"
+                  key={contextResult.source.id}
+                >
                   <ContextResultStatusIcon contextResult={contextResult} />
                   <ContextSourceTag>
                     {dynamicContextSourceLabels[contextResult.source.type]
@@ -99,29 +95,26 @@ export function DynamicContextResults({ results }: { results: DynamicContextResu
                     data-element-key={contextResult.source.id}
                     onClick={() => setContextResult(contextResult)}
                   >
-                    <Text weight="medium">
-                      {contextResult.source.name ||
-                        CoreI18n._({
-                          id: "pBfwxq" /* (Unnamed context) */,
-                        })}
-                    </Text>
+                    <span className="font-medium">
+                      {contextResult.source.name || CoreI18n._("(Unnamed context)")}
+                    </span>
                     {contextResult.details?.result?.length ? (
-                      <Text tone="slateMuted" scale="xs" className="dark:text-white/70">
+                      <span className="text-slate-500 text-xs dark:text-white/70">
                         <Trans
-                          id="8P3dUL"
-                          /* ({charCount} chars) */ values={{
+                          id="({charCount} chars)"
+                          values={{
                             charCount: localeString,
                           }}
                         />
-                      </Text>
+                      </span>
                     ) : null}
                   </DynamicContextResultDetailsButton>
-                </Row>
+                </div>
               );
             })}
-          </UnnamedContextSection>
+          </div>
         ) : null}
-      </Stack>
+      </div>
       <AppDialog
         data-element-id="dynamic-context-result-dialog"
         open={!!contextResult}
@@ -131,5 +124,24 @@ export function DynamicContextResults({ results }: { results: DynamicContextResu
         {contextResult ? <SearchResultDetails result={contextResult} /> : null}
       </AppDialog>
     </div>
+  );
+}
+
+function ContextSourceTag(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="bg-slate-900/10 dark:bg-white/10 text-slate-600 text-xs font-semibold rounded-md px-1.5 py-0.5 cursor-default dark:text-white/70 capitalize"
+      {...props}
+    />
+  );
+}
+
+function DynamicContextResultDetailsButton(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      className="rounded-lg flex items-center justify-center gap-2 focus-visible:outline-slate-600 hover:underline dark:focus-visible:outline-slate-400 -ms-1"
+      padding="icon"
+      {...props}
+    />
   );
 }

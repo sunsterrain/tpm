@@ -1,11 +1,11 @@
 export const dynamicContextSourceLabels: Record<string, any> = {
   project: {
-    id: "e0NrBM" /* Project */,
+    id: "Project",
   },
   agent: {
-    id: "iEQQyu" /* Agent */,
+    id: "Agent",
   },
   plugin: {
-    id: "fOuPPd" /* Plugin */,
+    id: "Plugin",
   },
 };

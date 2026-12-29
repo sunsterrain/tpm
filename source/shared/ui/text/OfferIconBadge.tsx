@@ -1,14 +1,9 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function OfferIconBadge(props: TextProps) {
+export function OfferIconBadge({ className, ...props }: ComponentProps<"span">) {
   return (
-    <Text
-      layout="row"
-      box="8"
-      noShrink
-      justify="center"
-      className="bg-white/15 ring-1 ring-white/25"
+    <span
+      className={`flex items-center h-8 w-8 shrink-0 justify-center bg-white/15 ring-1 ring-white/25 ${className ?? ""}`}
       {...props}
     />
   );

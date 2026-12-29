@@ -1,5 +1,3 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
@@ -24,8 +22,8 @@ export function PromptStoreBulkActions({
   setIsSelectingMultiple,
 }: PromptStoreBulkActionsProps) {
   return (
-    <Stack layout="row" align="center" justify="between" wrapItems gap="4">
-      <CenteredRow gap="4" shrinkNone>
+    <div className="flex items-center justify-between flex-wrap gap-4">
+      <div className="flex items-center justify-center gap-4 flex-shrink-0">
         <LabeledCheckbox
           data-element-id="prompt-store-select-all-checkbox"
           checked={selectedPromptIDs?.length === visiblePrompts?.length}
@@ -36,9 +34,7 @@ export function PromptStoreBulkActions({
                 : visiblePrompts.map((item) => item.id),
             )
           }
-          label={CoreI18n._({
-            id: "mCB6Je" /* Select All */,
-          })}
+          label={CoreI18n._("Select All")}
         />
         {selectedPromptIDs.length ? (
           <LinkButton
@@ -47,18 +43,18 @@ export function PromptStoreBulkActions({
               setSelectedPromptIDs([]);
             }}
             variant="linkAuto"
-            weight="semibold"
+            className="font-semibold"
           >
             <Trans
-              id="UK3fsk"
-              /* Clear Selections ({0}) */ values={{
+              id="Clear Selections ({0})"
+              values={{
                 0: selectedPromptIDs.length,
               }}
             />
           </LinkButton>
         ) : null}
-      </CenteredRow>
-      <CenteredRow gap="2" nowrap>
+      </div>
+      <div className="flex items-center justify-center gap-2 whitespace-nowrap">
         <ActionButton
           data-element-id="prompt-store-add-selected-button"
           onClick={() => {
@@ -68,13 +64,13 @@ export function PromptStoreBulkActions({
           }}
           type="button"
           variant="success"
-          gap="2"
+          className="gap-2"
           padding="cozy"
           disabled={selectedPromptIDs.length === 0}
         >
           →
           <span>
-            <Trans id="UCDdDm" /* Install selected */ />
+            <Trans id="Install selected " />
             {" ("}
             {selectedPromptIDs.length})
           </span>
@@ -87,14 +83,14 @@ export function PromptStoreBulkActions({
           }}
           type="button"
           variant="danger"
-          gap="2"
+          className="gap-2"
           padding="cozy"
         >
           <span>
-            <Trans id="OfhWJH" /* Reset */ />
+            <Trans id="Reset" />
           </span>
         </ActionButton>
-      </CenteredRow>
-    </Stack>
+      </div>
+    </div>
   );
 }

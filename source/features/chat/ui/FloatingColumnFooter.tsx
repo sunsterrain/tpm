@@ -1,6 +1,5 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function FloatingColumnFooter(props: StackProps) {
-  return <Box px="4" layer="30" transition="all" duration="300" {...props} />;
+export function FloatingColumnFooter({ className, ...props }: ComponentProps<"div">) {
+  return <div className={`px-4 z-30 transition-all duration-300 ${className ?? ""}`} {...props} />;
 }

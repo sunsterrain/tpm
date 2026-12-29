@@ -12,10 +12,9 @@ import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import Cookies from "js-cookie";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { useRouter } from "next/router";
 import type { Agent } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface ImportAgentsDialogProps {
   open: boolean;
@@ -58,12 +57,12 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }: ImportAge
       const uploadedAttachment = await uploadAttachment(item);
       if (!uploadedAttachment)
         throw {
-          userMessage: CoreI18n._({
-            id: "Q_XZU2" /* Failed to import, some of the training files are not available: {0} */,
-            values: {
+          userMessage: CoreI18n._(
+            "Failed to import, some of the training files are not available: {0}",
+            {
               0: (item as any).metadata?.name,
             },
-          }),
+          ),
         };
       uploadedFiles.push(uploadedAttachment);
     }
@@ -72,11 +71,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }: ImportAge
   const importAgents = async ({ saveForLater }: { saveForLater?: boolean }) => {
     if (isImporting || !responseData?.data) return;
     setIsImporting(true);
-    const toastID = toast.loading(
-      CoreI18n._({
-        id: "hdsaJo" /* Importing... */,
-      }),
-    );
+    const toastID = toast.loading(CoreI18n._("Importing..."));
     try {
       const importedData = responseData.data;
       const uploadedTrainingFiles = await uploadTrainingFiles(importedData.trainingFiles || []);
@@ -87,11 +82,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }: ImportAge
           importedData,
           ...(previousUserCharacters || []),
         ]);
-        toast.success(
-          CoreI18n._({
-            id: "bzDRB4" /* Character saved to your AI Agents library */,
-          }),
-        );
+        toast.success(CoreI18n._("Character saved to your AI Agents library"));
       } else selectCharacter(importedData);
       setOpen(false);
       clearImportQuery();

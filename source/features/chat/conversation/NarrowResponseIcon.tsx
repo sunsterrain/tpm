@@ -1,13 +1,18 @@
-import { SvgIcon } from "../../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../../shared/ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
-export const NarrowResponseIcon = function (props: SvgIconProps) {
+export const NarrowResponseIcon = function (props: ComponentProps<"svg">) {
   const fill = props.fill || "currentColor";
   const secondaryfill = (props as any).secondaryfill || fill;
   const width = props.width || "1em";
   const height = props.height || "1em";
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...props}
+    >
       <g fill={fill}>
         <rect
           height="4.5"
@@ -40,6 +45,6 @@ export const NarrowResponseIcon = function (props: SvgIconProps) {
           strokeWidth="1.5"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

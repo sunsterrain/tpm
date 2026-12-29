@@ -2,7 +2,7 @@ export const reviewRatings = [
   {
     name: "Capterra",
     title: {
-      id: "SAExBL" /* Best value */,
+      id: "Best value",
     },
     stars: 5,
     logo: "/assets/landing-page/capterra-small-logo.png",
@@ -11,7 +11,7 @@ export const reviewRatings = [
   {
     name: "Product Hunt",
     title: {
-      id: "1mLPRn" /* Product of the Day */,
+      id: "Product of the Day",
     },
     stars: 4.9,
     logo: "/assets/product-hunt-logo.webp",
@@ -20,7 +20,7 @@ export const reviewRatings = [
   {
     name: "Trustpilot",
     title: {
-      id: "0p2lf_" /* Excellent */,
+      id: "Excellent",
     },
     stars: 4.6,
     logo: "/assets/trustpilot.svg",
@@ -29,7 +29,7 @@ export const reviewRatings = [
   {
     name: "G2",
     title: {
-      id: "ZQsl0l" /* Top AI software */,
+      id: "Top AI software",
     },
     stars: 4.5,
     logo: "/assets/g2-logo.svg",

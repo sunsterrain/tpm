@@ -1,4 +1,6 @@
-import { PinnedCharactersHeading } from "./PinnedCharactersElements.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+import { type ComponentProps, type MouseEventHandler, useEffect, useMemo, useState } from "react";
+
 import { PinnedCharacterGrid } from "./PinnedCharacterGrid.tsx";
 
 import { LayoutSwitcherOptionButton } from "../chat/conversation/LayoutSwitcherOptionButton.tsx";
@@ -13,24 +15,11 @@ import { isAgentPinned } from "./agents.ts";
 import { useUserCharacters } from "./useUserCharacters.ts";
 import { Trans } from "@lingui/react";
 
-import { useEffect, useMemo, useState } from "react";
 import sortBy from "lodash/sortBy";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
-import { Row } from "../../shared/ui/Row.tsx";
-
-import { Box } from "../../shared/ui/Box.tsx";
 import { PinnedAgentsLink } from "./ui/PinnedAgentsLink.tsx";
 
-import {
-  AgentsPinnedCancelButton,
-  AgentsPinnedSaveButton,
-  YourAiAgentsColumn,
-  YourAiAgentsSection,
-} from "./PinnedCharactersElements.tsx";
 import type { Agent } from "../../shared/types";
-import type { MouseEventHandler } from "react";
 
 interface PinnedCharactersProps {
   systemCharacters?: Agent[];
@@ -92,31 +81,26 @@ export function PinnedCharacters({
   };
   if (allCharacters.length) {
     return (
-      <ContainerBox
+      <div
         data-element-id="pinned-characters-container"
-        mx="auto"
-        antialiased
-        mb="4"
+        className="@container mx-auto antialiased mb-4"
         style={{
           maxWidth: DEFAULT_CONTENT_WIDTH,
         }}
       >
-        <YourAiAgentsColumn>
-          <Stack
+        <div className="flex flex-col items-center justify-center gap-y-4 pt-8">
+          <div
             data-element-id="pinned-characters-header"
-            layout="inline"
-            justify="between"
-            fullWidth
-            align={isEditing ? undefined : "center"}
+            className={`inline-flex justify-between w-full ${isEditing ? "" : "items-center"}`}
           >
             <PinnedCharactersHeading isEditing={isEditing}>
-              <YourAiAgentsSection>
-                <Trans id="NTiTcj" /* Your AI agents */ />
-              </YourAiAgentsSection>
+              <div className="flex items-center text-base font-semibold whitespace-nowrap md:text-lg leading-7 font-inter">
+                <Trans id="Your AI agents" />
+              </div>
               {isEditing ? (
-                <Box tone="body" textSize="xs" leading="4">
-                  <Trans id="CjQccY" /* Tips: Drag to reorder your current AI agents */ />
-                </Box>
+                <div className="text-slate-600 dark:text-slate-400 text-xs leading-4">
+                  <Trans id="Tips: Drag to reorder your current AI agents" />
+                </div>
               ) : null}
               {allowOpen && !isEditing ? (
                 <LayoutSwitcherOptionButton
@@ -128,7 +112,7 @@ export function PinnedCharacters({
             </PinnedCharactersHeading>
             {allowOpen ? (
               isEditing ? (
-                <Row gapX="2" align="none">
+                <div className="flex gap-x-2">
                   <AgentsPinnedCancelButton
                     data-element-id="agents-pinned-cancel-button"
                     onClick={() => {
@@ -137,7 +121,7 @@ export function PinnedCharacters({
                       setIsEditing(false);
                     }}
                   >
-                    <Trans id="dEgA5A" /* Cancel */ />
+                    <Trans id="Cancel" />
                   </AgentsPinnedCancelButton>
                   <AgentsPinnedSaveButton
                     data-element-id="agents-pinned-save-button"
@@ -174,11 +158,11 @@ export function PinnedCharacters({
                       }, 100);
                     }}
                   >
-                    <Trans id="tfDRzk" /* Save */ />
+                    <Trans id="Save" />
                   </AgentsPinnedSaveButton>
-                </Row>
+                </div>
               ) : (
-                <Row h="6" justify="start" gap="4">
+                <div className="flex items-center h-6 justify-start gap-4">
                   <PinnedAgentsLink
                     data-element-id="agents-pinned-edit-button"
                     onClick={() => {
@@ -187,24 +171,24 @@ export function PinnedCharacters({
                       setIsEditing(true);
                     }}
                   >
-                    <Trans id="ePK91l" /* Edit */ />
+                    <Trans id="Edit" />
                   </PinnedAgentsLink>
-                  <Box fill="slatePlain" h="6" w="1px" className="dark:bg-slate-700" />
+                  <div className="bg-slate-200 h-6 w-[1px] dark:bg-slate-700" />
                   <PinnedAgentsLink
                     data-element-id="agents-pinned-view-all-button"
                     onClick={onOpen}
                   >
                     <Trans
-                      id="nDMP_Q"
-                      /* View all ({count}) */ values={{
+                      id="View all ({count})"
+                      values={{
                         count: characterCount,
                       }}
                     />
                   </PinnedAgentsLink>
-                </Row>
+                </div>
               )
             ) : null}
-          </Stack>
+          </div>
           <PinnedCharacterGrid
             sortedCharacters={sortedCharacters}
             setDraftOrder={setDraftOrder}
@@ -214,9 +198,42 @@ export function PinnedCharacters({
             allowOpen={allowOpen}
             setRemovedIDs={setRemovedIDs}
           />
-        </YourAiAgentsColumn>
-      </ContainerBox>
+        </div>
+      </div>
     );
   }
   return null;
+}
+
+function AgentsPinnedCancelButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="menu"
+      className="rounded-lg font-semibold flex items-center text-sm focus-visible:outline-offset-2 h-9 focus-visible:outline-slate-600 leading-5 px-3.5 dark:outline-slate-400"
+      {...props}
+    />
+  );
+}
+
+function AgentsPinnedSaveButton(props: ButtonProps) {
+  return (
+    <Button
+      variant="blue"
+      className="flex items-center rounded-lg font-semibold text-sm focus-visible:outline-offset-2 h-9 leading-5 px-3.5"
+      {...props}
+    />
+  );
+}
+
+type PinnedCharactersHeadingProps = Omit<ComponentProps<"div">, "isEditing"> & {
+  isEditing: boolean;
+};
+
+function PinnedCharactersHeading({ isEditing, ...props }: PinnedCharactersHeadingProps) {
+  return (
+    <div
+      className={`flex group ${isEditing ? "flex-col space-y-0.5 items-start" : "items-center gap-2 sm:gap-4"}`}
+      {...props}
+    />
+  );
 }

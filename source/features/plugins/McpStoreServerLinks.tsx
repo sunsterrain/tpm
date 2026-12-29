@@ -1,29 +1,26 @@
 import type { McpStoreServer } from "../../shared/types";
-import { Heading } from "../../shared/ui/Heading.tsx";
+
 import { Trans } from "@lingui/react";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
 
 export function McpStoreServerLinks({ selectedServer }: { selectedServer: McpStoreServer }) {
   return (
     <div>
-      <Heading level={4} weight="semibold" mb="1">
-        <Trans id="NCIYDF" /* Created by */ />
-      </Heading>
-      <WrappingRow tone="grayLabel" align="center" gap="2">
+      <h4 className="font-semibold mb-1">
+        <Trans id="Created by" />
+      </h4>
+      <div className="flex flex-wrap text-gray-700 dark:text-gray-300 items-center gap-2">
         {selectedServer.author ? (
           <>
             {selectedServer.author.url ? (
-              <TextLink
+              <a
                 data-element-id="mcps-store-detail-author-link"
                 href={selectedServer.author.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="link"
+                className="hover:underline text-blue-500"
               >
                 {selectedServer.author.name}
-              </TextLink>
+              </a>
             ) : (
               <span>{selectedServer.author.name}</span>
             )}
@@ -31,50 +28,52 @@ export function McpStoreServerLinks({ selectedServer }: { selectedServer: McpSto
         ) : null}
         {(selectedServer.documentation || selectedServer.support || selectedServer.privacyPolicy) &&
         selectedServer.author ? (
-          <Text tone="faintGray">•</Text>
+          <span className="text-gray-400 dark:text-gray-500">•</span>
         ) : null}
         {selectedServer.documentation ? (
           <>
-            <TextLink
+            <a
               data-element-id="mcps-store-detail-docs-link"
               href={selectedServer.documentation}
               target="_blank"
               rel="noopener noreferrer"
-              variant="link"
+              className="hover:underline text-blue-500"
             >
-              <Trans id="TvY_XA" /* Documentation */ />
-            </TextLink>
+              <Trans id="Documentation" />
+            </a>
             {(selectedServer.support || selectedServer.privacyPolicy) && (
-              <Text tone="faintGray">•</Text>
+              <span className="text-gray-400 dark:text-gray-500">•</span>
             )}
           </>
         ) : null}
         {selectedServer.support ? (
           <>
-            <TextLink
+            <a
               data-element-id="mcps-store-detail-support-link"
               href={selectedServer.support}
               target="_blank"
               rel="noopener noreferrer"
-              variant="link"
+              className="hover:underline text-blue-500"
             >
-              <Trans id="XYLcNv" /* Support */ />
-            </TextLink>
-            {selectedServer.privacyPolicy && <Text tone="faintGray">•</Text>}
+              <Trans id="Support" />
+            </a>
+            {selectedServer.privacyPolicy && (
+              <span className="text-gray-400 dark:text-gray-500">•</span>
+            )}
           </>
         ) : null}
         {selectedServer.privacyPolicy ? (
-          <TextLink
+          <a
             data-element-id="mcps-store-detail-privacy-link"
             href={selectedServer.privacyPolicy}
             target="_blank"
             rel="noopener noreferrer"
-            variant="link"
+            className="hover:underline text-blue-500"
           >
-            <Trans id="LcET2C" /* Privacy Policy */ />
-          </TextLink>
+            <Trans id="Privacy Policy" />
+          </a>
         ) : null}
-      </WrappingRow>
+      </div>
     </div>
   );
 }

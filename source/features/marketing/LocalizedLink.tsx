@@ -1,8 +1,7 @@
-import { forwardRef } from "react";
+import { forwardRef, type ComponentProps, type MouseEvent, type ReactNode, type Ref } from "react";
 import PublicSiteRouting from "../../i18n/PublicSiteRouting.ts";
 import { useSiteLocale } from "../../i18n/SiteLocaleHook.tsx";
 import { useLocalizedPath } from "../../application/SiteLocationContext.tsx";
-import type { ComponentProps, MouseEvent, ReactNode, RefObject, Ref } from "react";
 
 function isFirstPartyHomeURL(url: string) {
   if (!(url.startsWith("/") || /^https?:\/\//.test(url))) return false;

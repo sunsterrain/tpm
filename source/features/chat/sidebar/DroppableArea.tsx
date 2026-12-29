@@ -1,4 +1,3 @@
-import { Box } from "../../../shared/ui/Box.tsx";
 import { useDroppable } from "@dnd-kit/core";
 import type { ReactNode } from "react";
 
@@ -15,8 +14,8 @@ export function DroppableArea({ id, data, children, className }: DroppableAreaPr
     data,
   });
   return (
-    <Box ref={setNodeRef} fill={isOver ? "blue-500/30" : undefined} className={className}>
+    <div ref={setNodeRef} className={`${isOver ? "bg-blue-500/30" : ""} ${className ?? ""}`}>
       {children}
-    </Box>
+    </div>
   );
 }

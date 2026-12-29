@@ -1,12 +1,11 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import type { ComponentProps, MouseEventHandler } from "react";
+
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+import { MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
-import {
-  RichEditorSection,
-  RichEditorButton,
-  CopyMarkdownMenu,
-  EditorOptionButton,
-  DoneButton,
-} from "./EditorToolbarElements.tsx";
+
 import { Trans } from "@lingui/react";
 import { VerticalRule } from "./ui/VerticalRule.tsx";
 import { EditorDropdown } from "./ui/EditorDropdown.tsx";
@@ -15,13 +14,11 @@ import { i18n } from "@lingui/core";
 import { MoreVerticalIcon } from "../../shared/icons/MoreVerticalIcon.tsx";
 import { PopTransition } from "../../shared/ui/PopTransition.tsx";
 import { toast } from "react-hot-toast";
-import { $getRoot } from "lexical";
+import { $getRoot, type LexicalEditor } from "lexical";
 import { $generateHtmlFromNodes } from "@lexical/html";
 import { MenuItem } from "@headlessui/react";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import type { LexicalEditor } from "lexical";
-import type { MouseEventHandler } from "react";
 
 interface EditorOptionsMenuProps {
   onToggleEditor: MouseEventHandler<HTMLButtonElement>;
@@ -42,60 +39,50 @@ export function EditorOptionsMenu({
 }: EditorOptionsMenuProps) {
   return (
     <RichEditorSection>
-      <RichEditorButton type="button" onClick={onToggleEditor} disabled={loading}>
-        {isRaw ? <Trans id="31U9gv" /* Rich Editor */ /> : <Trans id="-VGsS5" /* Raw Editor */ />}
-      </RichEditorButton>
+      <Button
+        className="px-2 text-xs whitespace-nowrap enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 font-semibold disabled:opacity-50"
+        type="button"
+        onClick={onToggleEditor}
+        disabled={loading}
+      >
+        {isRaw ? <Trans id="Rich Editor" /> : <Trans id="Raw Editor" />}
+      </Button>
       <VerticalRule />
       <EditorDropdown>
         <MenuTrigger
           disabled={loading}
-          aria-label={i18n._({
-            id: "xAKWtG" /* Editor options */,
-          })}
-          hoverFill="toolbar"
-          padding="chip"
-          fadedWhenDisabled
+          aria-label={i18n._("Editor options")}
+          className="enabled:hover:bg-gray-100 dark:enabled:hover:bg-zinc-700 px-2 disabled:opacity-50"
         >
-          <MoreVerticalIcon size="4" />
+          <MoreVerticalIcon className="w-4 h-4" />
         </MenuTrigger>
         <PopTransition>
-          <CopyMarkdownMenu
+          <MenuPanel
+            surface="divided"
+            className="rounded-md mt-2 z-[70] origin-top-right overflow-hidden dark:divide-gray-700"
             modal={false}
             portal={true}
-            anchor="bottom center"
-            className="dark:divide-gray-700"
+            anchor="bottom"
           >
-            <Box layout="inline" column>
+            <div className="inline-flex flex-col">
               {[
                 {
-                  label: i18n._({
-                    id: "p3ndmE" /* Copy Markdown */,
-                  }),
+                  label: i18n._("Copy Markdown"),
                   onClick: () => {
                     const rawContent = getRawContent();
                     navigator.clipboard
                       .writeText(rawContent)
                       .then(() => {
-                        toast.success(
-                          i18n._({
-                            id: "s4b7mG" /* Markdown copied to clipboard */,
-                          }),
-                        );
+                        toast.success(i18n._("Markdown copied to clipboard"));
                       })
                       .catch((error) => {
                         console.error(error);
-                        toast.error(
-                          i18n._({
-                            id: "Lgnubj" /* Failed to copy markdown */,
-                          }),
-                        );
+                        toast.error(i18n._("Failed to copy markdown"));
                       });
                   },
                 },
                 {
-                  label: i18n._({
-                    id: "XH5xdq" /* Copy Formatted Text */,
-                  }),
+                  label: i18n._("Copy Formatted Text"),
                   onClick: () => {
                     lexicalComposerContext.read(() => {
                       const rootNode = $getRoot();
@@ -112,28 +99,18 @@ export function EditorOptionsMenu({
                       navigator.clipboard
                         .write([clipboardItem])
                         .then(() => {
-                          toast.success(
-                            i18n._({
-                              id: "1KhOvx" /* Formatted text copied to clipboard */,
-                            }),
-                          );
+                          toast.success(i18n._("Formatted text copied to clipboard"));
                         })
                         .catch((error) => {
                           console.error(error);
-                          toast.error(
-                            i18n._({
-                              id: "bUwdFY" /* Failed to copy formatted text */,
-                            }),
-                          );
+                          toast.error(i18n._("Failed to copy formatted text"));
                         });
                     });
                   },
                   disabled: isRaw,
                 },
                 {
-                  label: i18n._({
-                    id: "Lp1xU1" /* Download Markdown */,
-                  }),
+                  label: i18n._("Download Markdown"),
                   onClick: () => {
                     const blob = new Blob([getRawContent()], {
                       type: "text/markdown",
@@ -153,20 +130,46 @@ export function EditorOptionsMenu({
                   </EditorOptionButton>
                 </MenuItem>
               ))}
-            </Box>
-          </CopyMarkdownMenu>
+            </div>
+          </MenuPanel>
         </PopTransition>
       </EditorDropdown>
       <VerticalRule />
       {loading ? (
-        <Row px="2">
+        <div className="flex items-center px-2">
           <LoadingSpinner />
-        </Row>
+        </div>
       ) : (
-        <DoneButton type="button" onClick={onClose}>
-          <Trans id="DPfwMq" /* Done */ />
-        </DoneButton>
+        <Button
+          variant="primaryFlat"
+          className="font-semibold text-xs px-3"
+          type="button"
+          onClick={onClose}
+        >
+          <Trans id="Done" />
+        </Button>
       )}
     </RichEditorSection>
+  );
+}
+
+function RichEditorSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex shrink-0 rounded-md overflow-hidden border border-gray-300 ms-auto h-9 dark:border-gray-500"
+      {...props}
+    />
+  );
+}
+
+function EditorOptionButton(props: ButtonProps) {
+  return (
+    <Button
+      {...props}
+      className={joinClassNames(
+        "font-normal gap-2 w-full text-sm px-3 py-2 text-start cursor-pointer whitespace-nowrap disabled:cursor-default data-[focus]:bg-gray-100 dark:data-[focus]:bg-gray-700 disabled:opacity-50",
+        props.className,
+      )}
+    />
   );
 }

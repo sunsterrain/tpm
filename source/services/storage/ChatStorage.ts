@@ -1,7 +1,7 @@
 import { getAppStorage, getLocalStorage } from "./Storage.ts";
 import { normalizeChats } from "../../features/chat/history/chatListHelpers.ts";
 import { tryParseJson } from "../../shared/utils/data.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { v4 as uuidv4 } from "uuid";
 import { fetchUrl } from "../../shared/utils/PublicNetworkAddressValidation.ts";
 
@@ -421,7 +421,8 @@ export const chatStorage = new (class {
     (await getAppStorage().keys())
       .filter((item) => item.startsWith("CHAT_"))
       .map((item) => item.replace("CHAT_", ""));
-  searchChats = (...args: Parameters<typeof searchChats>) => searchChats.call(this, ...args);
+  searchChats = async (text: string, options?: Parameters<typeof searchChats>[2]) =>
+    searchChats(await this.getAllChatData(), text, options);
   getAllChatData = async () => {
     const allChatIDs = await this.getAllChatIDs();
     return (await getAppStorage().getMany(allChatIDs.map((item) => "CHAT_" + item))).filter(
@@ -433,10 +434,7 @@ export const chatStorage = new (class {
     const visibleChats = normalizeChats(allChatData).filter(
       (chat: any) => !!withArchived || !chat.archivedAt,
     );
-    return Lodash.default.sortBy(
-      visibleChats as any[],
-      (chat: Chat) => -(chat.createdAt as number),
-    );
+    return lodash.sortBy(visibleChats as any[], (chat: Chat) => -(chat.createdAt as number));
   };
   addChats = async (items: any[]) =>
     await Promise.all(
@@ -584,7 +582,7 @@ export const chatStorage = new (class {
     for (const installedPlugin of await this.getAllInstalledPlugins()) await visit(installedPlugin);
   };
   scanAllLocalBlobs = (visitBlob: ({ localBlobID }: { localBlobID: string }) => Promise<void>) =>
-    scanAllLocalBlobs.call(this, visitBlob);
+    scanAllLocalBlobs(this, visitBlob);
   cleanupZombieBlobs = async () => {
     const allBlobIDs = await getAllBlobIDs();
     const usedBlobIDs = new Set();

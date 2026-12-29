@@ -12,7 +12,7 @@ import { prepareChatUploads } from "./prepareChatUploads.ts";
 import { decodeJwtOrNull } from "../../features/plugins/toolboxHelpers.ts";
 import { fetchSyncEndpoint } from "../../features/plugins/Toolbox.ts";
 import { thereErrorSyncingDataMessage } from "./thereErrorSyncingDataMessage.ts";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 import { getLocalStorage } from "../storage/Storage.ts";
 import { saveSyncBases } from "./saveSyncBases.ts";
 import { settleChatUploads } from "./settleChatUploads.ts";
@@ -29,8 +29,7 @@ import {
   markChatsUnsynced,
   markUploadedChatsSynced,
 } from "./checkChatUploads.ts";
-import type { DateValue, UserSettings } from "../../shared/types";
-import type { HostConfig, SyncStats } from "../../shared/types";
+import type { DateValue, UserSettings, HostConfig, SyncStats } from "../../shared/types";
 
 /** Items the server has deleted no longer have to be reported as deleted. */
 function clearAcknowledgedDeletions(allData: any, setters: any) {
@@ -45,10 +44,7 @@ function clearAcknowledgedDeletions(allData: any, setters: any) {
     const changedItems = allData[dataKey];
     if (changedItems?.length) {
       setDeletedIDs(() =>
-        Lodash.default.difference(
-          tryParseJson(getLocalStorage().getItem(storageKey)) || [],
-          changedItems,
-        ),
+        lodash.difference(tryParseJson(getLocalStorage().getItem(storageKey)) || [], changedItems),
       );
     }
   }
@@ -211,9 +207,9 @@ export async function sync(
         },
       });
       setSyncError(
-        CoreI18n._({
-          id: "rl6b8I" /* Sorry, there has been a problem with the sync data. Open the Console might clarify the iss... */,
-        }),
+        CoreI18n._(
+          "Sorry, there has been a problem with the sync data. Open the Console might clarify the issue.",
+        ),
       );
       setSyncStatus("error");
       return;
@@ -348,7 +344,7 @@ export async function sync(
       await markChatsUnsynced(chatIDsToSync);
     }
     setSyncDetails((previousRecord: any) => ({
-      unsyncedChats: Lodash.default.isEqual(previousRecord.unsyncedChats, unsyncedChats)
+      unsyncedChats: lodash.isEqual(previousRecord.unsyncedChats, unsyncedChats)
         ? previousRecord.unsyncedChats
         : unsyncedChats,
       blobUploadStatus,
@@ -396,9 +392,9 @@ export async function sync(
       },
     });
     setSyncError(
-      CoreI18n._({
-        id: "cNnfG2" /* Sorry, there has been a problem with the sync process. Open the Console might clarify the... */,
-      }),
+      CoreI18n._(
+        "Sorry, there has been a problem with the sync process. Open the Console might clarify the issue.",
+      ),
     );
     setSyncStatus("error");
   }

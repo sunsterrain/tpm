@@ -11,8 +11,6 @@ import {
 
 import { MessageHistory } from "../conversation/MessageHistory.tsx";
 
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { ChatSpaceMiddlePartSection } from "./ConversationBodyElements.tsx";
 import { AgentWelcomeMessage } from "./AgentWelcomeMessage.tsx";
 import { ConversationIntro } from "./ConversationIntro.tsx";
 import { ConversationNotices } from "./ConversationNotices.tsx";
@@ -86,11 +84,12 @@ export function ConversationBody() {
   const { artifactVersions, selectArtifact, pinArtifacts, setPinArtifacts } = useChatPanels();
 
   return (
-    <ChatSpaceMiddlePartSection
+    <div
+      className="flex-grow overflow-y-auto overflow-x-hidden w-full min-h-0 custom-scrollbar"
       ref={chatMessagesScrollerRef}
       data-element-id="chat-space-middle-part"
     >
-      <Stack padding="4" position="relative" className="dynamic-chat-content-container">
+      <div className="p-4 relative dynamic-chat-content-container">
         <ConversationIntro />
         {messages.length === 0 && getWelcomeMessages().length
           ? getWelcomeMessages().map((welcomeMessage, index: number) => (
@@ -163,24 +162,22 @@ export function ConversationBody() {
           setArtifactsPinned={setPinArtifacts}
           onShareArtifact={isAnonymousUser ? undefined : shareArtifact}
         />
-      </Stack>
-      <Stack
+      </div>
+      <div
         ref={composerContainerRef}
-        className="post-message-content"
-        position="relative"
-        mx="auto"
+        className="post-message-content relative mx-auto"
         style={{
           maxWidth: contentWidth,
         }}
       >
         <ConversationNotices />
-      </Stack>
+      </div>
       <div
         data-element-id="scroll-padding"
         style={{
           paddingBottom: lastMessageMinHeight || "100vh",
         }}
       />
-    </ChatSpaceMiddlePartSection>
+    </div>
   );
 }

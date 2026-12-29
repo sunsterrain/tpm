@@ -1,5 +1,3 @@
-import { Text } from "../../shared/ui/Text.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
 import { ErrorNotice } from "../../shared/ui/ErrorNotice.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -28,40 +26,31 @@ export function PluginEditorActions({
   readOnly,
   isAdmin,
 }: PluginEditorActionsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <WrappingRow align="center" gap="2">
+    <div className="flex flex-wrap items-center gap-2">
       {error ? <ErrorNotice>{error}</ErrorNotice> : null}
-      <WrappingRow align="center" gap="2">
+      <div className="flex flex-wrap items-center gap-2">
         {plugin.system ? (
-          <Text
-            tone="amber-700 | amber-400"
-            scale="sm"
-            rounded="lg"
-            px="3"
-            py="2"
-            className="bg-amber-50 dark:bg-amber-500/10"
-          >
-            <Trans
-              id="XmhWD2" /* This is a built-in system plugin, you can view the details but cannot edit or delete it. */
-            />
-          </Text>
+          <span className="text-amber-700 dark:text-amber-400 text-sm rounded-lg px-3 py-2 bg-amber-50 dark:bg-amber-500/10">
+            <Trans id="This is a built-in system plugin, you can view the details but cannot edit or delete it." />
+          </span>
         ) : (
           <>
             <ThemedButton
-              icon={<CloseIcon size="4" />}
+              icon={<CloseIcon className="w-4 h-4" />}
               data-element-id="plugins-editor-header-cancel-button"
               theme="light-slate"
               onClick={onCanceled}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ThemedButton>
             <ThemedButton
               icon={
                 loading ? (
                   <LoadingSpinner className="w-4 h-4" />
                 ) : plugin.id ? null : (
-                  <PlusIcon size="4" />
+                  <PlusIcon className="w-4 h-4" />
                 )
               }
               data-element-id="plugins-editor-header-save-button"
@@ -69,17 +58,11 @@ export function PluginEditorActions({
               type="submit"
               disabled={loading || readOnly}
             >
-              {isAdmin === "create"
-                ? _({
-                    id: "tZF1VG" /* Add plugin */,
-                  })
-                : _({
-                    id: "cGD2Qu" /* Update plugin */,
-                  })}
+              {isAdmin === "create" ? translate("Add plugin") : translate("Update plugin")}
             </ThemedButton>
           </>
         )}
-      </WrappingRow>
-    </WrappingRow>
+      </div>
+    </div>
   );
 }

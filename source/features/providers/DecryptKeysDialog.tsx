@@ -9,8 +9,15 @@ import { decryptPayload } from "../../shared/utils/encryption.ts";
 import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { Dispatch, SetStateAction } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 
 interface DecryptKeysDialogProps {
   open: boolean;
@@ -106,19 +113,10 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }: Decrypt
       if (isPasswordValid) {
         setDecryptPassword(password);
         setOpen(false);
-      } else
-        setErrorMessage(
-          i18n._({
-            id: "jZxGf9" /* Incorrect password. */,
-          }),
-        );
+      } else setErrorMessage(i18n._("Incorrect password."));
     } catch (error) {
       console.error(error);
-      setErrorMessage(
-        i18n._({
-          id: "jZxGf9" /* Incorrect password. */,
-        }),
-      );
+      setErrorMessage(i18n._("Incorrect password."));
     }
   };
   return (

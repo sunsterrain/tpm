@@ -7,23 +7,17 @@ import { SparkleHexagonIcon } from "../../shared/icons/SparkleHexagonIcon.tsx";
 export const getPluginStoreTabs = () => [
   {
     id: "STORE",
-    title: i18n._({
-      id: "ohUJJM" /* Plugins */,
-    }),
-    icon: <AppsIcon size="4" />,
+    title: i18n._("Plugins"),
+    icon: <AppsIcon className="w-4 h-4" />,
   },
   {
     id: "MCP_STORE",
-    title: i18n._({
-      id: "-45XiS" /* MCPs */,
-    }),
-    icon: <ModelContextProtocolIcon size="4" />,
+    title: i18n._("MCPs"),
+    icon: <ModelContextProtocolIcon className="w-4 h-4" />,
   },
   {
     id: "SKILL_STORE",
-    title: i18n._({
-      id: "PCSkw2" /* Skills */,
-    }),
-    icon: <SparkleHexagonIcon size="4" />,
+    title: i18n._("Skills"),
+    icon: <SparkleHexagonIcon className="w-4 h-4" />,
   },
 ];

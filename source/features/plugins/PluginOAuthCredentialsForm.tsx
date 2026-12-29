@@ -1,23 +1,18 @@
-import type { ReactNode } from "react"; import { Field } from "../../shared/ui/Field.tsx";
+import { type ComponentProps, type ReactNode, useMemo, useState } from "react";
+
+import { Field } from "../../shared/ui/Field.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SecretInput } from "../../shared/ui/SecretInput.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useMemo, useState } from "react";
 import { MathRenderer } from "../../shared/ui/MathRenderer.tsx";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
 import { PluginOAuthCredentialsFormView } from "./PluginOAuthCredentialsFormView.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ProseBlock } from "../../shared/ui/common/ProseBlock.tsx";
 import { FieldTitle } from "./ui/FieldTitle.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  PluginOverviewText,
-  SharedCredentialsNote,
-} from "./PluginOAuthCredentialsFormElements.tsx";
+
 import type { Plugin } from "../../shared/types";
 
 const inputClassName =
@@ -38,7 +33,7 @@ export function PluginOAuthCredentialsForm({
   onUpdated,
   sharedOAuthConnection,
 }: PluginOAuthCredentialsFormProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const clientID = oauthCredentials?.clientID || "";
   const clientSecret = oauthCredentials?.clientSecret || "";
   const [draftClientID, setDraftClientID] = useState(clientID);
@@ -46,70 +41,64 @@ export function PluginOAuthCredentialsForm({
   const hasUnsavedChanges =
     !sharedOAuthConnection && (draftClientID !== clientID || draftClientSecret !== clientSecret);
   return (
-    <Column gap="4">
+    <div className="flex flex-col gap-4">
       {sharedOAuthConnection ? (
-        <SharedCredentialsNote>
-          <Trans
-            id="Uq12gN" /* This plugin is using a shared OAuth connection. You can edit the connection settings in th... */
-          />
-        </SharedCredentialsNote>
+        <p className="text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 text-sm rounded-xl p-4">
+          <Trans id="This plugin is using a shared OAuth connection. You can edit the connection settings in the shared OAuth connections section." />
+        </p>
       ) : null}
-      <Stack space="2">
+      <div className="space-y-2">
         {getCallbackURL ? (
-          <Column gap="2">
-            <FieldTitle label={<Trans id="cPsPnt" /* OAuth Callback URL for this plugin */ />}>
-              <Trans id="0WKTdg" /* This URL is only valid for the current plugin. */ />
+          <div className="flex flex-col gap-2">
+            <FieldTitle label={<Trans id="OAuth Callback URL for this plugin" />}>
+              <Trans id="This URL is only valid for the current plugin." />
             </FieldTitle>
             <Field
               data-element-id="plugins-oauth-credentials-redirect-url-input"
               variant="inset"
               scale="tall"
               layout="plain"
-              rounded="lg"
+              className="rounded-lg"
               type="text"
               value={getCallbackURL()}
               readOnly={true}
             />
-          </Column>
+          </div>
         ) : null}
-        <Column gap="2">
-          <FieldTitle label={<Trans id="FHJMtd" /* OAuth Client ID */ />}>
-            <Trans id="adLo0Q" /* Get the client ID from your OAuth provider. */ />
+        <div className="flex flex-col gap-2">
+          <FieldTitle label={<Trans id="OAuth Client ID" />}>
+            <Trans id="Get the client ID from your OAuth provider." />
           </FieldTitle>
           <Field
             data-element-id="plugins-oauth-credentials-client-id-input"
             variant="inset"
             scale="tall"
             layout="plain"
-            rounded="lg"
+            className="rounded-lg"
             type="text"
             autoCorrect="off"
             autoComplete="off"
-            placeholder={_({
-              id: "FHJMtd" /* OAuth Client ID */,
-            })}
+            placeholder={translate("OAuth Client ID")}
             disabled={disabled}
             value={draftClientID}
             onChange={(event) => setDraftClientID(event.target.value)}
           />
-        </Column>
-        <Column gap="2">
-          <FieldTitle label={<Trans id="EAEmSC" /* OAuth Client Secret */ />}>
-            <Trans id="oKCuHn" /* Get the client secret from your OAuth provider. */ />
+        </div>
+        <div className="flex flex-col gap-2">
+          <FieldTitle label={<Trans id="OAuth Client Secret" />}>
+            <Trans id="Get the client secret from your OAuth provider." />
           </FieldTitle>
           <SecretInput
             data-element-id="plugins-oauth-credentials-client-secret-input"
             className={inputClassName}
-            placeholder={_({
-              id: "uDlpb7" /* OAuth Client secret */,
-            })}
+            placeholder={translate("OAuth Client secret")}
             disabled={disabled}
             value={draftClientSecret}
             onChange={setDraftClientSecret}
           />
-        </Column>
-      </Stack>
-      <Row gap="2">
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
         <ThemedButton
           data-element-id="plugins-oauth-credentials-save-button"
           onClick={() => {
@@ -119,10 +108,10 @@ export function PluginOAuthCredentialsForm({
             });
           }}
           theme="blue"
-          fitWidth
+          className="w-fit"
           disabled={disabled || !hasUnsavedChanges}
         >
-          <Trans id="YqNpok" /* Save credentials */ />
+          <Trans id="Save credentials" />
         </ThemedButton>
         {hasUnsavedChanges ? (
           <ThemedButton
@@ -134,11 +123,11 @@ export function PluginOAuthCredentialsForm({
             theme="transparent"
             disabled={disabled}
           >
-            <Trans id="3EbjfR" /* Discard changes */ />
+            <Trans id="Discard changes" />
           </ThemedButton>
         ) : null}
-      </Row>
-    </Column>
+      </div>
+    </div>
   );
 }
 
@@ -162,11 +151,11 @@ export function PluginOverview({ plugin }: { plugin: Plugin }) {
   const components = useMemo(
     () => ({
       table: ({ node, inline, className, children, ...rest }: LocalInput) => (
-        <Stack overflow="auto">
+        <div className="overflow-auto">
           <table className={className} {...rest}>
             {children}
           </table>
-        </Stack>
+        </div>
       ),
       a: ({ node, inline, className, children, ...rest }: LocalInput2) => (
         <a className={className} {...rest} target="_blank" rel="noopener noreferrer">
@@ -177,10 +166,8 @@ export function PluginOverview({ plugin }: { plugin: Plugin }) {
     [],
   );
   return (
-    <Box
-      fill={isToolboxPlugin ? undefined : "mist"}
-      padding={isToolboxPlugin ? undefined : "4"}
-      rounded={isToolboxPlugin ? undefined : "xl"}
+    <div
+      className={`${isToolboxPlugin ? "" : "bg-slate-50 dark:bg-white/5"} ${isToolboxPlugin ? "" : "p-4"} ${isToolboxPlugin ? "" : "rounded-xl"}`}
     >
       {plugin.deprecatedMessage ? (
         <PluginOverviewText>
@@ -198,6 +185,15 @@ export function PluginOverview({ plugin }: { plugin: Plugin }) {
           </MathRenderer>
         </ProseBlock>
       )}
-    </Box>
+    </div>
+  );
+}
+
+function PluginOverviewText(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="prose prose-sm max-w-full bg-yellow-50 border border-yellow-200 text-yellow-900 p-4 rounded-lg mb-6 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-200 [&_ul]:list-disc [&_ul]:ms-5 [&_ul]:mb-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:underline [&_a]:text-yellow-700 dark:[&_a]:text-yellow-400 [&_a:hover]:text-yellow-800 dark:[&_a:hover]:text-yellow-300"
+      {...props}
+    />
   );
 }

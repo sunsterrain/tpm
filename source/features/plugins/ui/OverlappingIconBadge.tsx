@@ -1,17 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function OverlappingIconBadge(props: StackProps) {
+export function OverlappingIconBadge({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack
-      ringLine="white"
-      layout="row"
-      align="center"
-      justify="center"
-      rounded="full"
-      fill="slatePlain"
-      layer="10"
-      className="p-[3px] dark:bg-slate-800"
+    <div
+      className={`ring-1 ring-white dark:ring-white/10 flex items-center justify-center rounded-full bg-slate-200 z-10 p-[3px] dark:bg-slate-800 ${className ?? ""}`}
       {...props}
     />
   );

@@ -1,12 +1,12 @@
 export const planFeatures = [
   {
     title: {
-      id: "SGsgDO" /* Core */,
+      id: "Core",
     },
     features: [
       {
         name: {
-          id: "xpoKGG" /* Remove ads/popups */,
+          id: "Remove ads/popups",
         },
         standard: true,
         extended: true,
@@ -14,7 +14,7 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "fOApHh" /* Basic chat features */,
+          id: "Basic chat features",
         },
         standard: true,
         extended: true,
@@ -22,10 +22,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "jkutLw" /* Unlock AI agents */,
+          id: "Unlock AI agents",
         },
         tooltip: {
-          id: "7Yr0Od" /* Unlock all 50+ built-in AI agents, plus create and customize your own. */,
+          id: "Unlock all 50+ built-in AI agents, plus create and customize your own.",
         },
         standard: true,
         extended: true,
@@ -33,10 +33,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "m_AtJp" /* Share chats, agents & plugins */,
+          id: "Share chats, agents & plugins",
         },
         tooltip: {
-          id: "Y0XYbn" /* Create public share links for your chats, agents, and plugins. */,
+          id: "Create public share links for your chats, agents, and plugins.",
         },
         standard: true,
         extended: true,
@@ -44,10 +44,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "gPuz_0" /* Voice input */,
+          id: "Voice input",
         },
         tooltip: {
-          id: "JCdj88" /* Dictate your messages instead of typing them, using your browser or Whisper. */,
+          id: "Dictate your messages instead of typing them, using your browser or Whisper.",
         },
         standard: true,
         extended: true,
@@ -57,15 +57,15 @@ export const planFeatures = [
   },
   {
     title: {
-      id: "8Ez5bC" /* Power features */,
+      id: "Power features",
     },
     features: [
       {
         name: {
-          id: "AD2cb3" /* Web search */,
+          id: "Web search",
         },
         tooltip: {
-          id: "VuFDmS" /* Access the Web Search plugin that allows AI assistant to access the internet and look up i... */,
+          id: "Access the Web Search plugin that allows AI assistant to access the internet and look up information.",
         },
         standard: false,
         extended: true,
@@ -73,10 +73,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "pFfOU8" /* Vision / images */,
+          id: "Vision / images",
         },
         tooltip: {
-          id: "sDyIIU" /* Attach images and ask questions. Vision models allow the AI assistant to see and understan... */,
+          id: "Attach images and ask questions. Vision models allow the AI assistant to see and understand images.",
         },
         standard: false,
         extended: true,
@@ -84,10 +84,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "qrGXFr" /* Image generation & editing */,
+          id: "Image generation & editing",
         },
         tooltip: {
-          id: "E4fUJm" /* Generate or edit images using the GPT Image Editor plugin. Describe a new image or attach... */,
+          id: "Generate or edit images using the GPT Image Editor plugin. Describe a new image or attach one to edit.",
         },
         standard: false,
         extended: true,
@@ -95,10 +95,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "TTBVi5" /* Text-to-speech */,
+          id: "Text-to-speech",
         },
         tooltip: {
-          id: "stJ7GC" /* An extension that allows AI assistant to speak out loud using ElevenLabs or Browser Text-t... */,
+          id: "An extension that allows AI assistant to speak out loud using ElevenLabs or Browser Text-to-Speech API.",
         },
         standard: false,
         extended: true,
@@ -106,10 +106,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "4-jlrW" /* Upload documents */,
+          id: "Upload documents",
         },
         tooltip: {
-          id: "j_w_y_" /* Upload pdf, docx, xls, txt, markdown, etc. and ask questions about the content. */,
+          id: "Upload pdf, docx, xls, txt, markdown, etc. and ask questions about the content.",
         },
         standard: false,
         extended: true,
@@ -119,15 +119,15 @@ export const planFeatures = [
   },
   {
     title: {
-      id: "K07oSX" /* Premium-only */,
+      id: "Premium-only",
     },
     features: [
       {
         name: {
-          id: "tYRwZN" /* Multi-model chats */,
+          id: "Multi-model chats",
         },
         tooltip: {
-          id: "iSmpHJ" /* Chat with multiple models in parallel and compare results */,
+          id: "Chat with multiple models in parallel and compare results",
         },
         standard: false,
         extended: false,
@@ -135,10 +135,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "kgOS87" /* Projects & folders */,
+          id: "Projects & folders",
         },
         tooltip: {
-          id: "cM4qMT" /* Set up projects with relevant context, documents, and specialized agents. Organize your ch... */,
+          id: "Set up projects with relevant context, documents, and specialized agents. Organize your chats into folders.",
         },
         standard: false,
         extended: false,
@@ -146,10 +146,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "JXABrV" /* Artifacts & Canvas */,
+          id: "Artifacts & Canvas",
         },
         tooltip: {
-          id: "sjq32Z" /* Display interactive content like charts, animations, and simple apps with HTML/JS/CSS, plu... */,
+          id: "Display interactive content like charts, animations, and simple apps with HTML/JS/CSS, plus write and edit long-form documents and code side by side with the AI assistant.",
         },
         standard: false,
         extended: false,
@@ -157,10 +157,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "zRLdsP" /* Add unlimited plugins, MCPs, Skills */,
+          id: "Add unlimited plugins, MCPs, Skills",
         },
         tooltip: {
-          id: "azSvm-" /* Use as many plugins as you want at the same time, install external plugins or create your... */,
+          id: "Use as many plugins as you want at the same time, install external plugins or create your own with JavaScript, connect MCP servers to give the AI assistant access to your own tools and data, and install skills to extend what it can do.",
         },
         standard: false,
         extended: false,
@@ -168,10 +168,10 @@ export const planFeatures = [
       },
       {
         name: {
-          id: "bwps6N" /* Free updates */,
+          id: "Free updates",
         },
         tooltip: {
-          id: "FrVDaq" /* Buy once, get all future updates for free. We are committed to continuously improving Typi... */,
+          id: "Buy once, get all future updates for free. We are committed to continuously improving TypingMind.",
         },
         standard: false,
         extended: false,

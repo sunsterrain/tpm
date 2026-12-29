@@ -1,5 +1,5 @@
 import type { Plugin } from "../../shared/types";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.tsx";
 import { HammerIcon } from "../../shared/icons/HammerIcon.tsx";
 import { OpenPackageIcon } from "../../shared/icons/OpenPackageIcon.tsx";
@@ -14,24 +14,19 @@ import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
 function PluginIconImage({ plugin }: { plugin: Plugin }) {
   if (plugin?.iconURL)
     return (
-      <Box
-        as="img"
+      <img
         src={plugin.iconURL}
-        fullWidth
-        rounded="base"
-        fullHeight
-        fit="contain"
-        invert={plugin.iconURL?.endsWith(".svg") ? "dark base" : undefined}
+        className={`w-full rounded h-full object-contain ${plugin.iconURL?.endsWith(".svg") ? "dark:invert" : ""}`}
       />
     );
   if (plugin?.emoji) return <span>{plugin?.emoji}</span>;
   if (isSkillPlugin(plugin) || plugin?.id === SKILL_RUNTIME_ID)
-    return <SparkleHexagonIcon size="full" />;
-  if (plugin?.id === MEMORY_RUNTIME_ID) return <BookIcon size="full" />;
-  if (plugin?.id === ATTACHMENT_CMD_TYPE) return <PaperclipIcon size="full" />;
+    return <SparkleHexagonIcon className="w-full h-full" />;
+  if (plugin?.id === MEMORY_RUNTIME_ID) return <BookIcon className="w-full h-full" />;
+  if (plugin?.id === ATTACHMENT_CMD_TYPE) return <PaperclipIcon className="w-full h-full" />;
   if (plugin?.id === TOOLBOX_PLUGIN.id) return <OpenPackageIcon className="w-full h-full" />;
-  if (plugin?.mcpDetails?.generated) return <HammerIcon size="7" />;
-  return <ModularGridIcon size="4" />;
+  if (plugin?.mcpDetails?.generated) return <HammerIcon className="w-7 h-7" />;
+  return <ModularGridIcon className="w-4 h-4" />;
 }
 
 interface PluginIconProps {

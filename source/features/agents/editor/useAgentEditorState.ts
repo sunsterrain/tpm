@@ -1,5 +1,4 @@
-import type { Model } from "../../../shared/types";
-import type { Agent, Plugin } from "../../../shared/types";
+import type { Model, Agent, Plugin } from "../../../shared/types";
 import { useLingui } from "@lingui/react";
 import { useGenerator } from "../../chat/generation/useGenerator.ts";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
@@ -36,7 +35,7 @@ export function useAgentEditorState({
   showUserTags: boolean;
   userCategories: any[];
 }) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const { getSimpleCompletion } = useGenerator();
   const isExistingCharacter = !!character;
   const [agentTitle, setAgentTitle] = useState(character?.title || emptyAgentDefaults.title);
@@ -195,7 +194,6 @@ export function useAgentEditorState({
   });
   const {
     amount,
-    releaseBlobURLs: addTrainingFiles,
     handleSaveAgent,
     handleUpdate,
     closeIfConfirmed,
@@ -203,7 +201,7 @@ export function useAgentEditorState({
     handleKeyDown,
     tagSuggestions,
   } = useAgentEditorActions({
-    _,
+    translate,
     allowSelectModelAutoFill,
     availableModels,
     getAgentData,
@@ -242,9 +240,8 @@ export function useAgentEditorState({
     canFillWithAI,
   });
   return {
-    _,
+    translate,
     amount,
-    addTrainingFiles,
     handleSaveAgent,
     handleUpdate,
     closeIfConfirmed,

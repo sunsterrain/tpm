@@ -1,6 +1,6 @@
-import type { Model, Translate } from "../../../shared/types"; import { Field } from "../../../shared/ui/Field.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
+import type { Model, Translate } from "../../../shared/types";
+import { Field } from "../../../shared/ui/Field.tsx";
+
 import { formLabelClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
@@ -11,7 +11,7 @@ import { MutedHintRow } from "../ui/MutedHintRow.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 interface OpenRouterApiKeyStepProps {
-  _: Translate;
+  translate: Translate;
   importOpenRouterModels: () => void;
   isDisabled: boolean;
   models: Model[];
@@ -22,7 +22,7 @@ interface OpenRouterApiKeyStepProps {
 }
 
 export function OpenRouterApiKeyStep({
-  _,
+  translate,
   importOpenRouterModels,
   isDisabled,
   models,
@@ -32,12 +32,12 @@ export function OpenRouterApiKeyStep({
   openRouterAPIKey,
 }: OpenRouterApiKeyStepProps) {
   return (
-    <Stack space="5">
+    <div className="space-y-5">
       <div>
         <RequiredLabel className={formLabelClasses}>
-          <Trans id="gIGMO1" /* Open Router API Key */ />
+          <Trans id="Open Router API Key" />
         </RequiredLabel>
-        <Column responsiveRow gap="2">
+        <div className="flex flex-col sm:flex-row gap-2">
           <Field
             dir="ltr"
             data-element-id="custom-model-openrouter-api-key-input"
@@ -45,19 +45,9 @@ export function OpenRouterApiKeyStep({
             disabled={isDisabled}
             value={openRouterAPIKey}
             onChange={(event) => setOpenRouterAPIKey(event.target.value)}
-            placeholder={_({
-              id: "hITuUq" /* Enter Open Router API Key */,
-            })}
+            placeholder={translate("Enter Open Router API Key")}
             variant="inset"
-            rounded="xl"
-            padding="x4"
-            fullWidth
-            text="sm"
-            borderless
-            h="11"
-            focusRing="2"
-            disabledCursor="default"
-            placeholderOpacity="50"
+            className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
             onKeyDown={(event) => {
               if (event.key === "Enter" && openRouterAPIKey) {
                 event.preventDefault();
@@ -70,18 +60,15 @@ export function OpenRouterApiKeyStep({
             data-element-id="custom-model-openrouter-load-button"
             onClick={importOpenRouterModels}
             disabled={isDisabled || !openRouterAPIKey}
-            height="11"
-            className="flex-shrink-0"
+            className="!h-11 flex-shrink-0"
           >
-            <Trans id="q9j23-" /* Check API Key */ />
+            <Trans id="Check API Key" />
           </ThemedButton>
-        </Column>
+        </div>
         <MutedHintRow>
           <InlineHelpIcon />
           <p>
-            <Trans
-              id="FfhpVw" /* Your API key is used to authenticate model requests and stays in your browser. */
-            />
+            <Trans id="Your API key is used to authenticate model requests and stays in your browser." />
           </p>
         </MutedHintRow>
       </div>
@@ -92,6 +79,6 @@ export function OpenRouterApiKeyStep({
           setSelectedOrModels={setSelectedOrModels}
         />
       ) : null}
-    </Stack>
+    </div>
   );
 }

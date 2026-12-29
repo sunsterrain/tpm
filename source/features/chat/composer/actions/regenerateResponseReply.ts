@@ -1,6 +1,5 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { ModelBranch } from "../../../../shared/types";
-import type { Message } from "../../../../shared/types";
+import type { ModelBranch, Message } from "../../../../shared/types";
 import { buildFinalizeMessages } from "../../generation/buildFinalizeMessages.ts";
 
 export function regenerateResponseReply(

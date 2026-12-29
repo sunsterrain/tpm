@@ -1,16 +1,9 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function GrayCountBadge(props: TextProps) {
+export function GrayCountBadge({ className, ...props }: ComponentProps<"span">) {
   return (
-    <Text
-      tone="grayInk"
-      fill="gray"
-      scale="xs"
-      weight="medium"
-      px="1.5"
-      py="0.5"
-      rounded="full"
+    <span
+      className={`text-gray-800 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 text-xs font-medium px-1.5 py-0.5 rounded-full ${className ?? ""}`}
       {...props}
     />
   );

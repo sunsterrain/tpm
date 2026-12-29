@@ -1,26 +1,11 @@
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { Trans } from "@lingui/react";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
 function SetappContinueWithoutModelsButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="inlineRow"
-      gap="2"
-      focusRing
-      scale="base"
-      padding="md"
-      border
-      line="transparent"
-      fill="grayFaint"
-      shadow="sm"
-      focusRingColor="blue"
-      disabledTone="gray"
-      className="text-gray-800 hover:bg-gray-100 disabled:bg-gray-300"
+      className="rounded-md font-medium inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 text-base px-4 py-2 border border-transparent bg-gray-50 shadow-sm focus:ring-blue-500 disabled:text-gray-500 text-gray-800 hover:bg-gray-100 disabled:bg-gray-300"
       {...props}
     />
   );
@@ -28,7 +13,7 @@ function SetappContinueWithoutModelsButton(props: ButtonProps) {
 
 export function SetappRecoveryActions() {
   return (
-    <CenteredRow gap="2" wrapItems>
+    <div className="flex items-center justify-center gap-2 flex-wrap">
       <ActionButton
         data-element-id="setapp-reload-button"
         onClick={(event) => {
@@ -43,11 +28,11 @@ export function SetappRecoveryActions() {
           }, 100);
         }}
         type="submit"
-        gap="2"
+        className="gap-2"
         scale="base"
       >
         <span>
-          <Trans id="SkV4Zk" /* Try Reload App */ />
+          <Trans id="Try Reload App" />
         </span>
       </ActionButton>
       <SetappContinueWithoutModelsButton
@@ -63,9 +48,9 @@ export function SetappRecoveryActions() {
         type="submit"
       >
         <span>
-          <Trans id="2DF-3B" /* → Use TypingMind without free Setapp models */ />
+          <Trans id="→ Use TypingMind without free Setapp models" />
         </span>
       </SetappContinueWithoutModelsButton>
-    </CenteredRow>
+    </div>
   );
 }

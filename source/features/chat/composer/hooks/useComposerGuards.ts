@@ -1,7 +1,7 @@
 import type { ChatRuntime } from "../../ChatRuntimeContext.tsx";
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Dispatch, SetStateAction } from "react";
-import type { I18n } from "@lingui/core";
+import { type Dispatch, type SetStateAction, useCallback, useMemo } from "react";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import type {
   Agent,
   Attachment,
@@ -10,13 +10,12 @@ import type {
   Model,
   ModelParameters,
   Plugin,
+  Folder,
+  MemorySettings,
 } from "../../../../shared/types";
-import { useCallback, useMemo } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { setPrimaryResponse } from "../../conversation/messages.ts";
 import { generateMainResponse } from "../actions/generateMainResponse.ts";
-import { i18n as CoreI18n } from "@lingui/core";
-import type { Folder, MemorySettings } from "../../../../shared/types";
 
 /** An empty message that will hold the reply of every chosen model. */
 const createMultiResponseMessage = (modelIDs: string[]) => ({
@@ -228,11 +227,7 @@ export function useComposerGuards({
         onUnauthorized!();
       } else {
         window.document.getElementById("enter-api-key-btn")?.click();
-        setAgentErrorText(
-          CoreI18n._({
-            id: "rvyFY9" /* Please enter your API key to get started. */,
-          }),
-        );
+        setAgentErrorText(CoreI18n._("Please enter your API key to get started."));
         scrollChatTo(undefined, true, "after_enter_apikey");
       }
       return;
@@ -256,9 +251,7 @@ export function useComposerGuards({
     setIsLicenseRequired(false);
     if (fallbackCharacter?.premium && !chatRuntimeContext.userCanUse("premiumCharacters")) {
       return askForLicense(
-        CoreI18n._({
-          id: "QJz_m1" /* Please buy a license to start chatting with this character. */,
-        }),
+        CoreI18n._("Please buy a license to start chatting with this character."),
         "after_premium_character_error",
       );
     }
@@ -267,17 +260,17 @@ export function useComposerGuards({
     );
     if (hasImage && !chatRuntimeContext.userCanUse("vision")) {
       return askForLicense(
-        CoreI18n._({
-          id: "tb6hYw" /* Uploading images requires a license with the Premium plan. Please buy or upgrade your lice... */,
-        }),
+        CoreI18n._(
+          "Uploading images requires a license with the Premium plan. Please buy or upgrade your license to continue using this feature.",
+        ),
         "after_vision_error",
       );
     }
     if (draftAttachments.length > 0 && !chatRuntimeContext.userCanUse("uploadDocuments")) {
       return askForLicense(
-        CoreI18n._({
-          id: "k39Ghd" /* Uploading documents requires a license. Please buy a license to continue using this featur... */,
-        }),
+        CoreI18n._(
+          "Uploading documents requires a license. Please buy a license to continue using this feature.",
+        ),
         "after_upload_documents_error",
       );
     }

@@ -1,11 +1,8 @@
 import { tooltip } from "./tooltip.ts";
-import { Button } from "./Button.tsx";
+import { Button, type ButtonProps } from "./Button.tsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useRef, useState } from "react";
-import { Text } from "./Text.tsx";
-import type { ButtonProps } from "./Button.tsx";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type ConfirmationButtonProps = Omit<
   ButtonProps,
@@ -44,21 +41,16 @@ export function ConfirmationButton({
   loading,
   ...rest
 }: ConfirmationButtonProps = {}) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const confirmContent =
     confirmText ||
     (() => (
-      <Text
-        {...tooltip(
-          _({
-            id: "GdhD7H" /* Click again to confirm */,
-          }),
-        )}
-        underlineOnHover
-        weight="semibold"
+      <span
+        {...tooltip(translate("Click again to confirm"))}
+        className="hover:underline font-semibold"
       >
-        <Trans id="Aqw8Kb" /* Sure? */ />
-      </Text>
+        <Trans id="Sure?" />
+      </span>
     ));
   const [isConfirming, setIsConfirming] = useState(false);
   const resetTimerRef = useRef<number | null>(null);
@@ -102,13 +94,7 @@ export function ConfirmationButton({
           ) : (
             children
           )) ||
-          (
-            defaultText ||
-            (() =>
-              _({
-                id: "cnGeoo" /* Delete */,
-              }))
-          )({
+          (defaultText || (() => translate("Delete")))({
             disabled,
             loading,
           })}

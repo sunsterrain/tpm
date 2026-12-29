@@ -1,27 +1,20 @@
+import { Menu } from "@headlessui/react";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import type { ComponentProps, ReactNode } from "react";
+import { type MenuTriggerProps, MenuTrigger } from "../../shared/ui/MenuTrigger.tsx";
+import { type MenuPanelProps, MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+
+import { TagIcon } from "../../shared/icons/TagIcon.tsx";
+import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
+import { LayoutSwitchButton } from "../../shared/ui/buttons/LayoutSwitchButton.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
 import { LibrarySortSelect } from "../../shared/ui/fields/LibrarySortSelect.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  PromptFilterRow,
-  PromptTagFilter,
-  PromptTagDropdown,
-  PromptLibraryTagFilterButton,
-  TagFilterIcon,
-  TagFilterChevron,
-  PromptLibraryTagFilterMenu,
-  PromptLibraryTagFilterMenuItem,
-  PromptViewSwitch,
-  PromptLibraryLayoutButton,
-  ActivePromptTag,
-  PromptLibraryTagFilterRemoveButton,
-} from "./PromptLibraryElements.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { Trans } from "@lingui/react";
 import { BlueCheckbox } from "./ui/BlueCheckbox.tsx";
 import { TagsEmptyNote } from "./ui/TagsEmptyNote.tsx";
 import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.tsx";
 import { GridIcon } from "../../shared/icons/GridIcon.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import type { ReactNode } from "react";
 
 interface PromptLibraryToolbarProps {
   searchInput: ReactNode;
@@ -47,31 +40,35 @@ export function PromptLibraryToolbar({
   promptListLayout,
 }: PromptLibraryToolbarProps) {
   return (
-    <Stack space="4" spaceSm="6">
-      <PromptFilterRow>
-        <Stack displaySm="block" hidden fullWidth>
-          {searchInput}
-        </Stack>
-        <PromptTagFilter
-          from={searchText ? "smallFlex" : undefined}
-          layout={searchText ? undefined : "row"}
+    <div className="space-y-4 sm:space-y-6">
+      <div className="flex items-center sm:justify-normal justify-end gap-2 sm:gap-4 w-full">
+        <div className="sm:block hidden w-full">{searchInput}</div>
+        <div
+          className={`items-center justify-end gap-2 sm:gap-4 sm:justify-normal ${searchText ? "hidden sm:flex" : ""} ${searchText ? "" : "flex"}`}
         >
-          <PromptTagDropdown>
+          <Menu as="div" className="relative inline-block text-start self-stretch">
             <PromptLibraryTagFilterButton data-element-id="prompt-library-tag-filter-button">
-              <TagFilterIcon />
-              <Text from="onlyPhone" block>
-                <Trans id="OYHzN1" /* Tags */ />
-              </Text>
-              <Text hidden from="small">
-                <Trans id="ym_yoX" /* Filter by Tags */ />
-              </Text>
-              <TagFilterChevron aria-hidden="true" />
+              <TagIcon className="dark:text-gray-400 text-gray-600 h-4 w-4 shrink-0" />
+              <span className="sm:hidden block">
+                <Trans id="Tags" />
+              </span>
+              <span className="hidden sm:block">
+                <Trans id="Filter by Tags" />
+              </span>
+              <ChevronDownIcon
+                className="ms-2 -me-1 h-3 w-3 sm:h-4 sm:w-4 shrink-0 dark:text-gray-400 text-gray-700"
+                aria-hidden="true"
+              />
             </PromptLibraryTagFilterButton>
-            <PromptLibraryTagFilterMenu data-element-id="prompt-library-tag-filter-menu" width="56">
-              <Stack padding="1">
+            <PromptLibraryTagFilterMenu
+              data-element-id="prompt-library-tag-filter-menu"
+              className="w-56"
+            >
+              <div className="p-1">
                 {tagSuggestions?.length > 0 ? (
                   tagSuggestions.map((tagSuggestion) => (
-                    <PromptLibraryTagFilterMenuItem
+                    <div
+                      className="flex items-center px-3 py-2 text-sm dark:hover:bg-white/20 hover:bg-gray-100 rounded-md transition-all"
                       data-element-id="prompt-library-tag-filter-menu-item"
                       data-element-key={tagSuggestion.id}
                       onClick={() => {
@@ -90,16 +87,16 @@ export function PromptLibraryToolbar({
                         checked={selectedTags.some((tag) => tag.id === tagSuggestion.id)}
                       />
                       <span>{tagSuggestion.name}</span>
-                    </PromptLibraryTagFilterMenuItem>
+                    </div>
                   ))
                 ) : (
                   <TagsEmptyNote>
-                    <Trans id="JD9x0S" /* No tags */ />
+                    <Trans id="No tags" />
                   </TagsEmptyNote>
                 )}
-              </Stack>
+              </div>
             </PromptLibraryTagFilterMenu>
-          </PromptTagDropdown>
+          </Menu>
           <LibrarySortSelect
             appearance="toolbar"
             value={promptLibrarySortBy}
@@ -116,7 +113,8 @@ export function PromptLibraryToolbar({
                 icon: GridIcon,
               },
             ].map((item) => (
-              <PromptLibraryLayoutButton
+              <LayoutSwitchButton
+                className="rounded-md px-2 py-2 border border-transparent"
                 data-element-id="prompt-library-layout-button"
                 data-element-key={item.id}
                 onClick={() => setPromptListLayout(item.id)}
@@ -124,17 +122,18 @@ export function PromptLibraryToolbar({
                 key={item.id}
               >
                 <item.icon className="h-4 w-4 shrink-0" />
-              </PromptLibraryLayoutButton>
+              </LayoutSwitchButton>
             ))}
           </PromptViewSwitch>
-        </PromptTagFilter>
-      </PromptFilterRow>
+        </div>
+      </div>
       {selectedTags?.length > 0 ? (
-        <Row gap="2">
+        <div className="flex items-center gap-2">
           {selectedTags.map((selectedTag) => (
             <ActivePromptTag key={selectedTag.id}>
               <span>{selectedTag.name}</span>
-              <PromptLibraryTagFilterRemoveButton
+              <Button
+                className="hover:text-black dark:hover:text-white transition-colors relative z-10"
                 data-element-id="prompt-library-tag-filter-remove-button"
                 data-element-key={selectedTag.id}
                 onClick={() => {
@@ -144,11 +143,50 @@ export function PromptLibraryToolbar({
                 }}
               >
                 ✕
-              </PromptLibraryTagFilterRemoveButton>
+              </Button>
             </ActivePromptTag>
           ))}
-        </Row>
+        </div>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function PromptLibraryTagFilterButton(props: MenuTriggerProps) {
+  return (
+    <MenuTrigger
+      className="flex items-center px-3 py-2 rounded-lg gap-1.5 text-sm truncate border border-gray-300 h-full dark:border-gray-700 dark:bg-zinc-800"
+      {...props}
+    />
+  );
+}
+
+function PromptLibraryTagFilterMenu(props: MenuPanelProps) {
+  return (
+    <MenuPanel
+      {...props}
+      className={joinClassNames(
+        "absolute start-0 rounded-md mt-2 z-20 origin-top-left overflow-auto focus:outline-none shadow-lg max-h-[300px] bg-white dark:bg-zinc-800 dark:ring-gray-700 ring-1 ring-gray-200",
+        props.className,
+      )}
+    />
+  );
+}
+
+function PromptViewSwitch(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hover:bg-gray-100 dark:hover:bg-zinc-700 hidden sm:flex rounded-md w-fit group text-gray-500 transition-colors sm:justify-center"
+      {...props}
+    />
+  );
+}
+
+function ActivePromptTag(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-gray-700 dark:text-gray-300 inline-flex items-center rounded-md text-xs font-medium gap-x-1.5 px-2 py-1 cursor-default transition-all ring-1 ring-inset ring-gray-200 focus-visible:outline-gray-600 dark:ring-gray-600"
+      {...props}
+    />
   );
 }

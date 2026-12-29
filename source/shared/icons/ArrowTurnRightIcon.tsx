@@ -1,7 +1,9 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 
-type ArrowTurnRightIconProps = Omit<SvgIconProps, "fill" | "secondaryfill" | "width" | "height"> & {
+type ArrowTurnRightIconProps = Omit<
+  ComponentProps<"svg">,
+  "fill" | "secondaryfill" | "width" | "height"
+> & {
   fill?: string;
   secondaryfill?: any;
   width?: string;
@@ -17,7 +19,13 @@ export const ArrowTurnRightIcon = function ({
 }: ArrowTurnRightIconProps) {
   secondaryfill = secondaryfill || fill;
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill={fill}>
         <path
           d="m2.75,15.25v-6.5c0-3.3137,2.6863-6,6-6h6.5"
@@ -28,6 +36,6 @@ export const ArrowTurnRightIcon = function ({
           strokeWidth="3"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

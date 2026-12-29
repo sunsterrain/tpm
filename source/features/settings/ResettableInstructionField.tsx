@@ -1,50 +1,58 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+import { TextAreaField } from "../../shared/ui/TextAreaField.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import { InsetTextArea } from "./ui/InsetTextArea.tsx";
+
 import type { FieldProps } from "../../shared/ui/Field.tsx";
 
 type ResettableInstructionFieldProps = Omit<
   FieldProps,
-  "mt" | "value" | "defaultValue" | "onValueChange" | "resetElementId"
+  "className" | "value" | "defaultValue" | "onValueChange" | "resetElementId"
 > & {
-  mt?: "2" | "4";
+  className?: string;
   value: string | number | string[];
   defaultValue: string;
   onValueChange: (newPrompt: string) => void;
   resetElementId: string;
+  /** Lets the text area fill the height of its container. */
+  fullHeight?: boolean;
 };
 
 /** Prompt text area with a "Reset to default" link while it differs from the default. */
 export function ResettableInstructionField({
-  mt,
+  className,
   value,
   defaultValue,
   onValueChange,
   resetElementId,
+  fullHeight = false,
   ...textAreaProps
 }: ResettableInstructionFieldProps) {
   return (
-    <Stack mt={mt} fullWidth space="1">
-      <Stack textSize="sm" spaceX="1">
+    <div className={joinClassNames("w-full space-y-1", className)}>
+      <div className="text-sm space-x-1">
         <span>
-          <Trans id="p7xApR" /* Instruction */ />
+          <Trans id="Instruction" />
         </span>
         {value !== defaultValue ? (
           <LinkButton
             data-element-id={resetElementId}
             onClick={() => onValueChange(defaultValue)}
-            scale="xs"
+            className="text-xs"
           >
-            (<Trans id="L-rMC9" /* Reset to default */ />)
+            (<Trans id="Reset to default" />)
           </LinkButton>
         ) : null}
-      </Stack>
-      <InsetTextArea
+      </div>
+      <TextAreaField
+        variant="insetSelect"
+        className={joinClassNames("rounded-xl w-full text-base p-3", fullHeight && "h-full")}
+        layout="plain"
         {...textAreaProps}
         value={value}
         onChange={(event) => onValueChange(event.target.value)}
       />
-    </Stack>
+    </div>
   );
 }

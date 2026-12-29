@@ -1,6 +1,5 @@
-import { Box } from "../Box.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ToggleDescription(props: StackProps) {
-  return <Box fullWidth textSize="xs" tone="captionGray" ms="2" {...props} />;
+export function ToggleDescription(props: ComponentProps<"div">) {
+  return <div className="w-full text-xs text-gray-500 ms-2" {...props} />;
 }

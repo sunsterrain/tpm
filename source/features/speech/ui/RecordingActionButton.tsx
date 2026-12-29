@@ -1,24 +1,9 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function RecordingActionButton(props: ButtonProps) {
   return (
     <Button
-      rounded="md"
-      weight="medium"
-      layout="inlineRow"
-      gap="2"
-      focusRing
-      scale="base"
-      padding="md"
-      border
-      tone="white"
-      line="transparent"
-      shadow="sm"
-      hoverFill="grayDeep"
-      focusRingColor="gray"
-      disabledFill="gray"
-      className="bg-gray-600"
+      className="rounded-md font-medium inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 text-base px-4 py-2 border text-white border-transparent shadow-sm hover:bg-gray-700 focus:ring-gray-500 disabled:bg-gray-400 bg-gray-600"
       {...props}
     />
   );

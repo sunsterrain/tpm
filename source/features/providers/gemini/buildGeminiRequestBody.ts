@@ -1,7 +1,8 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
-import type { ProviderTool } from "../../../shared/types";
-import type { ContentPart, Message } from "../../../shared/types";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
+import type { ProviderTool, ContentPart, Message } from "../../../shared/types";
 import { buildGeminiContents } from "./buildGeminiContents.ts";
 import { normalizeToolParametersSchema } from "./normalizeToolParametersSchema.ts";
 import { resolveProviderTools } from "../openai/OpenAIChatCompletionsAdapter.ts";

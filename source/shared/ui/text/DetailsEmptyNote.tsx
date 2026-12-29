@@ -1,6 +1,7 @@
-import { Paragraph } from "../Paragraph.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function DetailsEmptyNote(props: TextProps) {
-  return <Paragraph scale="sm" italic tone="soft" padding="4" layout="center" {...props} />;
+export function DetailsEmptyNote(props: ComponentProps<"p">) {
+  return (
+    <p className="text-sm italic text-slate-500 dark:text-slate-400 p-4 text-center" {...props} />
+  );
 }

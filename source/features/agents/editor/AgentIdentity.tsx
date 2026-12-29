@@ -1,3 +1,4 @@
+import { type FieldProps, Field } from "../../../shared/ui/Field.tsx";
 import type { Translate } from "../../../shared/types";
 import { AgentAvatarField } from "./AgentAvatarField.tsx";
 import { AgentInstructionField } from "./AgentInstructionField.tsx";
@@ -5,20 +6,15 @@ import { AgentInstructionField } from "./AgentInstructionField.tsx";
 import { PromptTagsInput } from "../PromptTagsInput.tsx";
 import { Trans } from "@lingui/react";
 
-import { Stack } from "../../../shared/ui/Stack.tsx";
-
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-
-import { Text } from "../../../shared/ui/Text.tsx";
 import { CaptionedHeading } from "../../../shared/ui/common/CaptionedHeading.tsx";
 import { AgentTextArea } from "../ui/AgentTextArea.tsx";
-import { AiCharactersTitle } from "./AgentIdentityElements.tsx";
+
 import type { Dispatch, KeyboardEvent, ReactNode, RefObject, SetStateAction } from "react";
 
 interface AgentIdentityProps {
   agentEditorRenderers: any;
   inputRef: RefObject<HTMLInputElement | null>;
-  _: Translate;
+  translate: Translate;
   handleKeyDown: (event: KeyboardEvent<any>) => void;
   agentTitle: string;
   setAgentTitle: Dispatch<SetStateAction<string>>;
@@ -50,7 +46,7 @@ interface AgentIdentityProps {
 export function AgentIdentity({
   agentEditorRenderers,
   inputRef,
-  _,
+  translate,
   handleKeyDown,
   agentTitle,
   setAgentTitle,
@@ -79,66 +75,58 @@ export function AgentIdentity({
   setOverrideSystemInstruction,
 }: AgentIdentityProps) {
   return (
-    <Stack as="section" fullHeight py="3">
-      <Stack mx="3">
+    <section className="h-full py-3">
+      <div className="mx-3">
         {agentEditorRenderers({
           sectionCode: "general-information",
           autoFocusedRef: inputRef,
-          title: _({
-            id: "a-arkZ" /* General information */,
-          }),
+          title: translate("General information"),
           isOpenByDefault: true,
           children: (
             <>
-              <Stack space="2">
-                <Stack data-element-id="ai-characters-title" weight="medium">
-                  <Trans id="6YtxFj" /* Name */ /> <Text tone="error">*</Text>
-                </Stack>
+              <div className="space-y-2">
+                <div data-element-id="ai-characters-title" className="font-medium">
+                  <Trans id="Name" /> <span className="text-red-500">*</span>
+                </div>
                 <AiCharactersTitle
                   data-element-id="ai-characters-title-input"
                   onKeyDown={handleKeyDown}
                   ref={inputRef}
                   type="text"
-                  placeholder={_({
-                    id: "TzYT6y" /* E.g., Life Coach */,
-                  })}
+                  placeholder={translate("E.g., Life Coach")}
                   value={agentTitle}
                   onChange={(event) => setAgentTitle(event.target.value)}
                   disabled={isGeneratingFields || isUpdating}
                 />
-              </Stack>
-              <Stack space="2">
-                <SplitRow gap="4">
+              </div>
+              <div className="space-y-2">
+                <div className="flex justify-between items-center gap-4">
                   <CaptionedHeading
                     data-element-id="ai-characters-description"
-                    title={<Trans id="Nu4oKW" /* Description */ />}
+                    title={<Trans id="Description" />}
                     caption={
-                      <Trans
-                        id="w3qvqD" /* Describe what the AI agent does for the user. This is for the user's information only and... */
-                      />
+                      <Trans id="Describe what the AI agent does for the user. This is for the user's information only and will NOT be included in the agent's system instruction." />
                     }
                   />
                   <div>{renderFieldset("description")}</div>
-                </SplitRow>
+                </div>
                 <AgentTextArea
                   data-element-id="ai-characters-description-input"
                   disabled={isGeneratingFields || isUpdating}
                   rows={2}
-                  placeholder={_({
-                    id: "XBquZG" /* E.g., A life coach who can help you set and achieve personal and professional goals. */,
-                  })}
+                  placeholder={translate(
+                    "E.g., A life coach who can help you set and achieve personal and professional goals.",
+                  )}
                   value={characterDescription}
                   onChange={(event) => setCharacterDescription(event.target.value)}
                 />
-              </Stack>
-              <Stack space="2">
+              </div>
+              <div className="space-y-2">
                 <CaptionedHeading
                   data-element-id="ai-characters-description"
-                  title={<Trans id="vweTgW" /* Categories (Optional) */ />}
+                  title={<Trans id="Categories (Optional)" />}
                   caption={
-                    <Trans
-                      id="Hb1otQ" /* Help you organize your AI agents. You can assign an AI agent to multiple categories. */
-                    />
+                    <Trans id="Help you organize your AI agents. You can assign an AI agent to multiple categories." />
                   }
                 />
                 <div>
@@ -147,16 +135,12 @@ export function AgentIdentity({
                     tags={tags}
                     setTags={setTags}
                     allowNew={true}
-                    newTagText={_({
-                      id: "Z3mBOA" /* Create new category */,
-                    })}
+                    newTagText={translate("Create new category")}
                     suggestions={suggestions}
-                    placeholder={_({
-                      id: "17SKb6" /* Enter categories or create new one */,
-                    })}
+                    placeholder={translate("Enter categories or create new one")}
                   />
                 </div>
-              </Stack>
+              </div>
               <AgentAvatarField
                 avatarURL={avatarURL}
                 isAvatarUploading={isAvatarUploading}
@@ -165,7 +149,7 @@ export function AgentIdentity({
                 isUpdating={isUpdating}
                 setIsAvatarShuffling={setIsAvatarShuffling}
                 setAvatarURL={setAvatarURL}
-                _={_}
+                translate={translate}
                 setIsAvatarUploading={setIsAvatarUploading}
                 uploadAvatarAsPublic={uploadAvatarAsPublic}
               />
@@ -175,19 +159,14 @@ export function AgentIdentity({
         {agentEditorRenderers({
           sectionCode: "system-instruction",
           autoFocusedRef: textareaRef,
-          title: _({
-            id: "WUMeSt" /* System instruction */,
-          }),
+          title: translate("System instruction"),
           isRequiredSection: true,
           isOpenByDefault: true,
           indicator: () => {
             if (instruction?.length > 0)
               return renderBadgeLabel(
-                _({
-                  id: "G16TnL" /* {instructionLength} characters */,
-                  values: {
-                    instructionLength: instruction.length,
-                  },
+                translate("{instructionLength, plural, one {# character} other {# characters}}", {
+                  instructionLength: instruction.length,
                 }),
               );
           },
@@ -198,7 +177,7 @@ export function AgentIdentity({
               textareaRef={textareaRef}
               isGeneratingFields={isGeneratingFields}
               isUpdating={isUpdating}
-              _={_}
+              translate={translate}
               instruction={instruction}
               setInstruction={setInstruction}
               handleKeyDown={handleKeyDown}
@@ -208,7 +187,18 @@ export function AgentIdentity({
             />
           ),
         })}
-      </Stack>
-    </Stack>
+      </div>
+    </section>
+  );
+}
+
+function AiCharactersTitle(props: FieldProps) {
+  return (
+    <Field
+      scale="roomy"
+      layout="animated"
+      className="rounded-md border border-gray-300 dark:border-gray-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700 dark:focus:border-blue-500"
+      {...props}
+    />
   );
 }

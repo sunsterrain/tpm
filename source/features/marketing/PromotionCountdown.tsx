@@ -2,7 +2,6 @@ import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { getPromotionEnd, getNextWeeklyPromotionDate } from "./PromotionPricingRules.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
-import { Text } from "../../shared/ui/Text.tsx";
 
 const padTwoDigits = (amount: number) => String(amount).padStart(2, "0");
 
@@ -13,7 +12,7 @@ export function PromotionCountdown({
   className: string | undefined;
   promotion?: any;
 }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [remainingMs, setRemainingMs] = useState<number | null>(null);
   const endsAt = promotion?.endsAt;
   const advertisedEndDate = promotion?.advertisedEndDate;
@@ -44,18 +43,15 @@ export function PromotionCountdown({
     <div
       className={joinClassNames(className, "whitespace-nowrap text-pink-600 dark:text-pink-400")}
     >
-      <Trans id="NuXUDA" /* Ends in */ />{" "}
-      <Text weight="semibold" tabular>
-        {_({
-          id: "88vBQO" /* {days}d {hours}h {minutes}m {seconds}s */,
-          values: {
-            days,
-            hours,
-            minutes,
-            seconds,
-          },
+      <Trans id="Ends in" />{" "}
+      <span className="font-semibold tabular-nums">
+        {translate("{days}d {hours}h {minutes}m {seconds}s", {
+          days,
+          hours,
+          minutes,
+          seconds,
         })}
-      </Text>
+      </span>
     </div>
   );
 }

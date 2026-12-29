@@ -1,6 +1,5 @@
-import { TableCell } from "../TableCell.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function GrayTableCell(props: TextProps) {
-  return <TableCell tone="captionGray" scale="sm" px="3" py="4" {...props} />;
+export function GrayTableCell({ className, ...props }: ComponentProps<"td">) {
+  return <td className={`text-gray-500 text-sm px-3 py-4 ${className ?? ""}`} {...props} />;
 }

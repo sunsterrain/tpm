@@ -5,16 +5,13 @@ import { useLingui, Trans } from "@lingui/react";
 import { EnvelopeArrowRightIcon } from "../../shared/icons/EnvelopeArrowRightIcon.tsx";
 import { KeyVerticalIcon } from "../../shared/icons/KeyVerticalIcon.tsx";
 import { CloudLoginCaptcha } from "./CloudLoginCaptcha.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 
 import { SpacedRule } from "../../shared/ui/common/SpacedRule.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { BoldErrorMessage } from "../../shared/ui/layout/BoldErrorMessage.tsx";
 import { CompactPrimaryButton } from "./ui/CompactPrimaryButton.tsx";
 import { RaisedTextField } from "../../shared/ui/fields/RaisedTextField.tsx";
-import { FasterLoginWithPasskeysSection } from "./CloudLoginFormElements.tsx";
+
 import { useCloudLogin } from "./useCloudLogin.ts";
 
 interface CloudLoginFormProps {
@@ -65,25 +62,23 @@ export function CloudLoginForm({
     <div>
       {isPasskeySuggested ? (
         <div>
-          <FasterLoginWithPasskeysSection>
-            <Trans id="zCP5Au" /* Faster Login with Passkeys */ />
-          </FasterLoginWithPasskeysSection>
-          <Stack my="4">
-            <KeyVerticalIcon size="16" mx="auto" className="text-green-600" />
-          </Stack>
-          <Box tone="grayLight" textAlign="center" my="4">
-            <Trans
-              id="xSdr2m" /* Add a passkey to your account for faster and more secure login. No more waiting for email... */
-            />
-          </Box>
-          <CenteredActions gap="2">
+          <div className="text-xl font-semibold text-center my-4">
+            <Trans id="Faster Login with Passkeys" />
+          </div>
+          <div className="my-4">
+            <KeyVerticalIcon className="w-16 h-16 mx-auto text-green-600" />
+          </div>
+          <div className="text-gray-600 dark:text-gray-300 text-center my-4">
+            <Trans id="Add a passkey to your account for faster and more secure login. No more waiting for email codes!" />
+          </div>
+          <div className="text-center flex items-center justify-center gap-2">
             <ThemedButton
               icon={<KeyVerticalIcon />}
               data-element-id="login-add-passkey-button"
               onClick={createPasskey}
               disabled={isSubmitting}
             >
-              <Trans id="Dhgw41" /* Add a Passkey */ />
+              <Trans id="Add a Passkey" />
             </ThemedButton>
             <ThemedButton
               data-element-id="login-skip-passkey-button"
@@ -91,9 +86,9 @@ export function CloudLoginForm({
               theme="transparent"
               disabled={isSubmitting}
             >
-              <Trans id="Dd7YLj" /* Maybe later */ />
+              <Trans id="Maybe later" />
             </ThemedButton>
-          </CenteredActions>
+          </div>
         </div>
       ) : isCodeSent ? (
         <LoginCodeStep
@@ -110,34 +105,28 @@ export function CloudLoginForm({
         />
       ) : (
         <div>
-          <Box
-            my="4"
-            transition="opacity"
-            clickThrough={isSubmitting && loginMethod === "passkey"}
-            opacity={isSubmitting && loginMethod === "passkey" ? "none" : undefined}
+          <div
+            className={`my-4 transition-opacity ${isSubmitting ? (loginMethod === "passkey" ? "pointer-events-none" : "") : ""} ${isSubmitting && loginMethod === "passkey" ? "opacity-0" : ""}`}
           >
             {useAltLogin ? (
-              <BoldErrorMessage tone="warning">
-                <Trans
-                  id="UQfGo_" /* Using alternative email server. Please enter your email and click send login code again. */
-                />
-              </BoldErrorMessage>
+              <div className="text-sm font-semibold my-2 text-orange-500">
+                <Trans id="Using alternative email server. Please enter your email and click send login code again." />
+              </div>
             ) : null}
-            <Stack my="1" weight="semibold">
+            <div className="my-1 font-semibold">
               {customLabel || (
                 <span>
-                  <Trans id="vUqMKV" /* Enter your email: */ />
+                  <Trans id="Enter your email:" />
                 </span>
               )}
-            </Stack>
+            </div>
             <RaisedTextField
               data-element-id="login-email-input"
               ref={inputRef}
               type="email"
               disabled={isSubmitting || !allowChangeEmail}
               placeholder="example@gmail.com"
-              disabledTone="gray"
-              lineColor="dark zinc-500"
+              className="disabled:text-gray-500 dark:border-zinc-500"
               value={email}
               onChange={(event) => {
                 setEmail(event.target.value);
@@ -151,45 +140,41 @@ export function CloudLoginForm({
               }}
             />
             {allowChangeEmail ? (
-              <Stack textSize="xs" tone="captionGray" mt="1">
-                <Trans id="sJ6OIn" /* If you already have an account, this will log you in. */ />
-              </Stack>
+              <div className="text-xs text-gray-500 mt-1">
+                <Trans id="If you already have an account, this will log you in." />
+              </div>
             ) : null}
-            <Stack mt="2">
+            <div className="mt-2">
               <CloudLoginCaptcha
                 onVerify={handleVerify}
                 onOff={handleOff}
                 onError={handleError}
                 refreshKey={refreshKey}
               />
-            </Stack>
-            {errorMessage && <BoldErrorMessage textAlign="center">{errorMessage}</BoldErrorMessage>}
+            </div>
+            {errorMessage && (
+              <BoldErrorMessage className="text-center">{errorMessage}</BoldErrorMessage>
+            )}
             {isSubmitting && loginMethod === "passkey" ? null : (
-              <CenteredRow my="4" gap="2">
+              <div className="flex items-center justify-center my-4 gap-2">
                 <CompactPrimaryButton
                   data-element-id="login-send-email-button"
                   onClick={requestLoginSend}
                   disabled={isSubmitting || isQueued || isWaitingForCaptcha || !email}
-                  fullWidth
+                  className="w-full"
                 >
                   {isSubmitting || isQueued ? <LoadingSpinner /> : <EnvelopeArrowRightIcon />}
-                  {isQueued ? (
-                    <Trans id="QOq-NN" /* Verifying… */ />
-                  ) : (
-                    <Trans id="7xHXyX" /* Send Code */ />
-                  )}
+                  {isQueued ? <Trans id="Verifying…" /> : <Trans id="Send Code" />}
                 </CompactPrimaryButton>
-              </CenteredRow>
+              </div>
             )}
-          </Box>
+          </div>
           {showPasskeyOption ? (
-            <Box
-              transition="opacity"
-              clickThrough={isSubmitting && loginMethod === "email"}
-              opacity={isSubmitting && loginMethod === "email" ? "none" : undefined}
+            <div
+              className={`transition-opacity ${isSubmitting ? (loginMethod === "email" ? "pointer-events-none" : "") : ""} ${isSubmitting && loginMethod === "email" ? "opacity-0" : ""}`}
             >
               <SpacedRule />
-              <CenteredRow my="4" gap="2">
+              <div className="flex items-center justify-center my-4 gap-2">
                 <CompactPrimaryButton
                   data-element-id="login-passkey-button"
                   onClick={() => {
@@ -197,13 +182,13 @@ export function CloudLoginForm({
                     signInWithPasskey();
                   }}
                   disabled={isSubmitting}
-                  fullWidth
+                  className="w-full"
                 >
                   {isSubmitting ? <LoadingSpinner /> : <KeyVerticalIcon />}
-                  <Trans id="91gK4_" /* Login with Passkey */ />
+                  <Trans id="Login with Passkey" />
                 </CompactPrimaryButton>
-              </CenteredRow>
-            </Box>
+              </div>
+            </div>
           ) : null}
         </div>
       )}

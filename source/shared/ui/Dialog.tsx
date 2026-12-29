@@ -1,26 +1,29 @@
-import { Text } from "./Text.tsx";
-import { ThemedButton } from "./ThemedButton.tsx";
-import { useLingui } from "@lingui/react";
-import { Fragment, useEffect, useId, useRef, useState } from "react";
 import {
+  type ComponentProps,
+  type ReactNode,
+  Fragment,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
+
+import {
+  DialogTitle,
   DialogPanel,
   Dialog,
   DialogBackdrop,
   TransitionChild,
   Transition,
 } from "@headlessui/react";
-import * as ReactDraggable from "react-draggable";
+
+import { ThemedButton } from "./ThemedButton.tsx";
+import { useLingui } from "@lingui/react";
+import Draggable from "react-draggable";
 import { usePopupStack } from "./PopupStackContext.tsx";
 import { DragHandleIcon } from "../icons/DragHandleIcon.tsx";
-import { Stack } from "./Stack.tsx";
+
 import { joinClassNames } from "../utils/joinClassNames.ts";
-import {
-  DialogBodyText,
-  DialogCenteringFrame,
-  PopUpModalTitleDialog,
-  TransitionChildSection,
-} from "./DialogElements.tsx";
-import type { ReactNode } from "react";
 
 const FreezeView = ({ children, freeze }: { children: ReactNode; freeze: boolean }) => {
   const childrenRef = useRef(children);
@@ -129,14 +132,18 @@ export function AppDialog({
         ) : null}
         <div>
           {title ? (
-            <PopUpModalTitleDialog data-element-id="pop-up-modal-title" as="h3">
+            <DialogTitle
+              className="text-gray-900 dark:text-white text-lg font-medium text-center leading-6"
+              data-element-id="pop-up-modal-title"
+              as="h3"
+            >
               {title}
-            </PopUpModalTitleDialog>
+            </DialogTitle>
           ) : null}
-          <DialogBodyText>{children}</DialogBodyText>
+          <div className="text-sm text-start text-gray-800 dark:text-white">{children}</div>
         </div>
         {showCloseButton ? (
-          <Stack mt="5" mtSm="6" textAlign="end">
+          <div className="mt-5 sm:mt-6 text-end">
             <ThemedButton
               data-element-id="close-modal-button"
               type="button"
@@ -144,12 +151,9 @@ export function AppDialog({
               className={joinClassNames(closeButtonClassName || "")}
               onClick={() => setOpen(false)}
             >
-              {closeButtonText ||
-                translate({
-                  id: "yz7wBu" /* Close */,
-                })}
+              {closeButtonText || translate("Close")}
             </ThemedButton>
-          </Stack>
+          </div>
         ) : null}
       </DialogPanel>
     </TransitionChild>
@@ -163,9 +167,7 @@ export function AppDialog({
         onClose={openingPopupIDs[openingPopupIDs.length - 1] === id ? setOpen : () => {}}
       >
         <TransitionChildSection
-          displaySm="block"
-          align={position === "top" ? "start" : "center"}
-          pt={position === "top" ? "12" : "4"}
+          className={`sm:block ${position === "top" ? "items-start" : "items-center"} ${position === "top" ? "pt-12" : "pt-4"}`}
         >
           <TransitionChild
             as={Fragment}
@@ -187,12 +189,12 @@ export function AppDialog({
               )}
             />
           </TransitionChild>
-          <Text hidden from="inline-block" verticalSm="middle" hSm="screen" aria-hidden="true">
+          <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">
             ​
-          </Text>
+          </span>
           <FreezeView freeze={!open}>
             {draggable ? (
-              <ReactDraggable.default
+              <Draggable
                 nodeRef={dialogPanelRef}
                 handle=".modal-handle"
                 onStart={() => {
@@ -203,7 +205,7 @@ export function AppDialog({
                 }}
               >
                 {dialogPanel}
-              </ReactDraggable.default>
+              </Draggable>
             ) : (
               dialogPanel
             )}
@@ -211,5 +213,23 @@ export function AppDialog({
         </TransitionChildSection>
       </Dialog>
     </Transition>
+  );
+}
+
+function DialogCenteringFrame(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="top-0 start-0 flex items-center justify-center w-full absolute text-center bg-gray-100 modal-handle h-6 cursor-move dark:bg-zinc-700"
+      {...props}
+    />
+  );
+}
+
+function TransitionChildSection({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex justify-center text-center pb-20 px-4 sm:p-0 min-h-screen ${className ?? ""}`}
+      {...props}
+    />
   );
 }

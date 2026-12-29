@@ -40,11 +40,7 @@ export function FolderTitleInput({
         }
       }}
       onChange={(event) => setInputText(event.target.value)}
-      py="px"
-      px="0.5"
-      focusRing="2"
-      ring="2"
-      ringLine="blue-600"
+      className="py-px px-0.5 focus:ring-2 ring-2 ring-blue-600"
       alwaysDark={resolvedSidebarTheme === "always-dark"}
     />
   );

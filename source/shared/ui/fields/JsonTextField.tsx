@@ -1,4 +1,3 @@
-import { Stack } from "../Stack.tsx";
 import { FormLabel } from "../FormLabel.tsx";
 import { StyledTextarea } from "../StyledTextarea.tsx";
 import type { ReactNode } from "react";
@@ -24,7 +23,7 @@ export function JsonTextField({
   disabled,
 }: JsonTextFieldProps) {
   return (
-    <Stack space="2">
+    <div className="space-y-2">
       <FormLabel as="div">{label}</FormLabel>
       {hint}
       <StyledTextarea
@@ -37,6 +36,6 @@ export function JsonTextField({
         }}
         disabled={disabled}
       />
-    </Stack>
+    </div>
   );
 }

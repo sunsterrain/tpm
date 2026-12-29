@@ -1,7 +1,6 @@
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { useLingui } from "@lingui/react";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { SlidersIcon } from "../../shared/icons/SlidersIcon.tsx";
 import { SunIcon } from "../../shared/icons/SunIcon.tsx";
 
@@ -16,39 +15,27 @@ export function ModelIndicators({
   showLimitsIndicator,
   className,
 }: ModelIndicatorsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   if (showCustomParamsIndicator || showLimitsIndicator) {
     return (
-      <Row gap="2" className={className}>
+      <div className={`flex items-center gap-2 ${className ?? ""}`}>
         {showCustomParamsIndicator ? (
-          <Text
-            layout="inlineFlex"
-            noShrink
-            className="text-orange-600"
-            {...tooltip(
-              _({
-                id: "x8gUnR" /* Custom parameters applied */,
-              }),
-            )}
+          <span
+            className="inline-flex shrink-0 text-orange-600"
+            {...tooltip(translate("Custom parameters applied"))}
           >
-            <SlidersIcon size="3" />
-          </Text>
+            <SlidersIcon className="w-3 h-3" />
+          </span>
         ) : null}
         {showLimitsIndicator ? (
-          <Text
-            layout="inlineFlex"
-            noShrink
-            className="text-slate-400"
-            {...tooltip(
-              _({
-                id: "FWdNXB" /* Access and limits applied */,
-              }),
-            )}
+          <span
+            className="inline-flex shrink-0 text-slate-400"
+            {...tooltip(translate("Access and limits applied"))}
           >
-            <SunIcon size="3" />
-          </Text>
+            <SunIcon className="w-3 h-3" />
+          </span>
         ) : null}
-      </Row>
+      </div>
     );
   }
   return null;

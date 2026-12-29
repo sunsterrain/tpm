@@ -1,18 +1,6 @@
-import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
-import { getMcpConnectOrigin, isDevelopment } from "../../services/browser/RuntimeEnvironment.ts";
+import { isDevelopment } from "../../services/browser/RuntimeEnvironment.ts";
 import { APP_VERSION } from "../../services/storage/ChatStorage.ts";
 import { getOrganizationURL } from "../../services/api/appUrls.ts";
-
-export const mcpConnectFetch = async (url: string, requestOptions: Record<string, any> = {}) => {
-  const mcpConnectOrigin = getMcpConnectOrigin();
-  return await fetchAsCloudUser(mcpConnectOrigin + "/api/mcp-connect/fetch", {
-    method: "POST",
-    body: {
-      url,
-      options: requestOptions,
-    },
-  });
-};
 
 export const getOAuthCallbackURL = () => `${window.location.origin}`;
 export const computeTokenExpiryDate = (tokenCreatedAt: string, tokenData: any) => {

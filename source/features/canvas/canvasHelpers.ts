@@ -14,33 +14,25 @@ export function getBlockTypeOptions() {
   return [
     {
       type: "paragraph",
-      label: i18n._({
-        id: "IFw5tv" /* Normal Text */,
-      }),
+      label: i18n._("Normal Text"),
       symbol: "Aa",
       preview: "text-sm",
     },
     {
       type: "h1",
-      label: i18n._({
-        id: "lXKZGw" /* Heading 1 */,
-      }),
+      label: i18n._("Heading 1"),
       symbol: "H1",
       preview: "text-lg font-semibold",
     },
     {
       type: "h2",
-      label: i18n._({
-        id: "El7NbA" /* Heading 2 */,
-      }),
+      label: i18n._("Heading 2"),
       symbol: "H2",
       preview: "text-base font-semibold",
     },
     {
       type: "h3",
-      label: i18n._({
-        id: "SFN6dN" /* Heading 3 */,
-      }),
+      label: i18n._("Heading 3"),
       symbol: "H3",
       preview: "text-sm font-semibold",
     },

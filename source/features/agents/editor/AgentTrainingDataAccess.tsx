@@ -1,6 +1,7 @@
+import type { FieldProps } from "../../../shared/ui/Field.tsx";
+import { SelectField } from "../../../shared/ui/SelectField.tsx";
 import type { Translate } from "../../../shared/types";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { AgentsEditorTrainingDataAccessSelect } from "./AgentMemoryElements.tsx";
+
 import { TRAINING_DATA_ACCESSIBILITY } from "../../knowledge/knowledgeSources.ts";
 import { Trans } from "@lingui/react";
 import { PromptTagsInput } from "../PromptTagsInput.tsx";
@@ -18,7 +19,7 @@ interface AgentTrainingDataAccessProps {
   ) => void;
   tags: { id: string; name: string }[];
   knowledgeBaseTags: any;
-  _: Translate;
+  translate: Translate;
 }
 
 export function AgentTrainingDataAccess({
@@ -27,10 +28,10 @@ export function AgentTrainingDataAccess({
   setTags,
   tags,
   knowledgeBaseTags,
-  _,
+  translate,
 }: AgentTrainingDataAccessProps) {
   return (
-    <Stack space="5">
+    <div className="space-y-5">
       <AgentsEditorTrainingDataAccessSelect
         data-element-id="agents-editor-training-data-access-select"
         value={trainingDataAcessibility === undefined ? "ALL" : trainingDataAcessibility}
@@ -42,20 +43,20 @@ export function AgentTrainingDataAccess({
         }}
       >
         <option value={TRAINING_DATA_ACCESSIBILITY.NONE}>
-          <Trans id="F4BUzD" /* NOT allow to access to any data in knowledge base */ />
+          <Trans id="NOT allow to access to any data in knowledge base" />
         </option>
         <option value={TRAINING_DATA_ACCESSIBILITY.ALL}>
-          <Trans id="u6njmO" /* Allow access to all data in knowledge base */ />
+          <Trans id="Allow access to all data in knowledge base" />
         </option>
         <option value={TRAINING_DATA_ACCESSIBILITY.WITH_TAGS}>
-          <Trans id="TnJB0v" /* Only allow access to some knowledge base data based on tags */ />
+          <Trans id="Only allow access to some knowledge base data based on tags" />
         </option>
       </AgentsEditorTrainingDataAccessSelect>
       {trainingDataAcessibility === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
-        <Stack space="3">
-          <Stack weight="semibold">
-            <Trans id="eS4XLX" /* Training Data Tags */ />
-          </Stack>
+        <div className="space-y-3">
+          <div className="font-semibold">
+            <Trans id="Training Data Tags" />
+          </div>
           <div>
             <PromptTagsInput
               data-element-id="agents-editor-training-data-tags-input"
@@ -70,30 +71,33 @@ export function AgentTrainingDataAccess({
               }))}
               placeholder={
                 knowledgeBaseTags?.loading
-                  ? _({
-                      id: "Z3FXyt" /* Loading... */,
-                    })
-                  : _({
-                      id: "eCy9ZM" /* Please select tags */,
-                    })
+                  ? translate("Loading...")
+                  : translate("Please select tags")
               }
             />
             {knowledgeBaseTags?.error ? (
-              <ErrorMessage mt="1">
-                <Trans
-                  id="zDlgr8" /* Error while getting tags. Please try to reload the app or contact support */
-                />
+              <ErrorMessage className="mt-1">
+                <Trans id="Error while getting tags. Please try to reload the app or contact support" />
               </ErrorMessage>
             ) : knowledgeBaseTags?.data?.length ? null : (
-              <ErrorMessage mt="1">
-                <Trans
-                  id="Qb8eR8" /* No tags found. Please go to Knowledge Base page to set up tags. */
-                />
+              <ErrorMessage className="mt-1">
+                <Trans id="No tags found. Please go to Knowledge Base page to set up tags." />
               </ErrorMessage>
             )}
           </div>
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function AgentsEditorTrainingDataAccessSelect(props: FieldProps) {
+  return (
+    <SelectField
+      scale="selectLoose"
+      layout="animated"
+      className="rounded-md focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700 border-gray-300 border"
+      {...props}
+    />
   );
 }

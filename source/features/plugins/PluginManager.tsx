@@ -15,7 +15,8 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useInstalledPlugins } from "./useInstalledPlugins.ts";
 import { useUserMcpConnections } from "./useUserMcpConnections.ts";
 import { useEffect, useState } from "react";
-import { PluginManagerColumns } from "./PluginManagerElements.tsx";
+
+import { toggleInSet } from "../../shared/utils/toggleSelection.ts";
 
 interface PluginManagerProps {
   onShare: (event: any) => void;
@@ -111,15 +112,7 @@ export function PluginManager({
   const getMCPConnectionByPluginID = (id: string) =>
     userMcpConnections.find((userMcpConnection) => userMcpConnection.id === id);
   const handleToggleSelection = (pluginUUID: string) => {
-    setSelectedPluginIDs((previousState) => {
-      const previousStateSet = new Set(previousState);
-      if (previousStateSet.has(pluginUUID)) {
-        previousStateSet.delete(pluginUUID);
-      } else {
-        previousStateSet.add(pluginUUID);
-      }
-      return previousStateSet;
-    });
+    setSelectedPluginIDs((previousItems) => toggleInSet(previousItems, pluginUUID));
   };
   const selectablePlugins = filteredPlugins.filter(
     (plugin) => plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
@@ -145,7 +138,7 @@ export function PluginManager({
     setSelectedPluginIDs(new Set());
   };
   return (
-    <PluginManagerColumns>
+    <div className="flex flex-col items-start justify-start gap-6 sm:flex-row sm:flex-1 sm:min-h-0">
       <PluginsManagerStoreTab
         selectedUUID={selectedUUID}
         preSelectedPlugin={preSelectedPlugin}
@@ -210,6 +203,6 @@ export function PluginManager({
         setOpen={setIsSkillArchiveUploaderOpen}
         onInstalled={(event) => setSelectedUUID(event.uuid)}
       />
-    </PluginManagerColumns>
+    </div>
   );
 }

@@ -19,7 +19,7 @@ export function useEmbeddedChatSession({
   implicitHistoryMessages: Message[];
   initialAttachmentRegistry: Record<string, any> | (() => Record<string, any>);
 }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [model, setModel] = useState(defaultModel);
   const [isResponding, setIsResponding] = useState(false);
   const [addedMessages, setAddedMessages] = useState<any[]>([]);
@@ -80,15 +80,10 @@ export function useEmbeddedChatSession({
     });
     subscribe("error", (error: any) => {
       console.error("Error in generator:", error);
-      setErrorMessage(
-        error?.message ||
-          _({
-            id: "Vw8l6h" /* An error occurred */,
-          }),
-      );
+      setErrorMessage(error?.message || translate("An error occurred"));
     });
     return generator;
-  }, [chatID, plugins, pluginsUserSettings, scrollToBottom, createGenerator, _]);
+  }, [chatID, plugins, pluginsUserSettings, scrollToBottom, createGenerator, translate]);
   useEffect(
     () => () => {
       generatorRef.current?.stop();
@@ -107,11 +102,7 @@ export function useEmbeddedChatSession({
   const sendMessage = (content: any) => {
     if (isResponding || !content) return;
     if (typeof content != "string" && !Array.isArray(content)) {
-      setErrorMessage(
-        _({
-          id: "vxdlS2" /* Invalid message format */,
-        }),
-      );
+      setErrorMessage(translate("Invalid message format"));
       return;
     }
     const userMessage = { role: "user", content };

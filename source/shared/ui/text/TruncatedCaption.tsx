@@ -1,6 +1,10 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function TruncatedCaption(props: TextProps) {
-  return <Text block truncate scale="xs" tone="soft" {...props} />;
+export function TruncatedCaption({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      className={`block truncate text-xs text-slate-500 dark:text-slate-400 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

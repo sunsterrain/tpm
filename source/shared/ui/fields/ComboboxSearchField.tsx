@@ -1,5 +1,4 @@
-import { ComboboxField } from "../ComboboxField.tsx";
-import type { ComboboxFieldProps } from "../ComboboxField.tsx";
+import { ComboboxField, type ComboboxFieldProps } from "../ComboboxField.tsx";
 
 type ComboboxSearchFieldProps = Omit<ComboboxFieldProps, "type" | "placeholder"> & {
   type?: string;
@@ -10,18 +9,7 @@ export function ComboboxSearchField(props: ComboboxSearchFieldProps) {
   return (
     <ComboboxField
       layout="filled"
-      tone="strong"
-      hint="slate"
-      rounded="xl"
-      fullWidth
-      text="base"
-      font="normal"
-      ps="9"
-      fill="slatePlain"
-      leading="normal"
-      fullHeight
-      p="2"
-      className="dark:bg-slate-950"
+      className="text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 rounded-xl w-full text-base font-normal ps-9 bg-slate-100 leading-normal h-full p-2 dark:bg-slate-950"
       {...props}
     />
   );

@@ -1,8 +1,10 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
+import type { ComponentProps } from "react";
 import { StrokePath } from "../ui/StrokePath.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
-type NetworkNodesIconProps = Omit<SvgIconProps, "fill" | "secondaryfill" | "width" | "height"> & {
+type NetworkNodesIconProps = Omit<
+  ComponentProps<"svg">,
+  "fill" | "secondaryfill" | "width" | "height"
+> & {
   fill?: string;
   secondaryfill?: string;
   width?: string;
@@ -18,7 +20,13 @@ export const NetworkNodesIcon = function ({
 }: NetworkNodesIconProps) {
   secondaryfill = secondaryfill || fill;
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill={fill}>
         <StrokePath
           d="M10.998 3.82599C12.8602 4.45429 14.3295 5.93581 14.9409 7.80551"
@@ -45,6 +53,6 @@ export const NetworkNodesIcon = function ({
           stroke={fill}
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 };

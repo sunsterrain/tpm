@@ -1,15 +1,5 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Children, useEffect, useMemo, useState } from "react";
+import { Children, useEffect, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import type { ComponentProps, ReactNode } from "react";
-
-function FadeScaleContainer({ children }: { children: ReactNode }) {
-  return (
-    <Stack mx="auto" fullWidth className="fade-scale">
-      {children}
-    </Stack>
-  );
-}
 
 type AnimatedListProps = Omit<ComponentProps<"div">, "children" | "className" | "delay"> & {
   children: ReactNode;
@@ -39,9 +29,12 @@ export function AnimatedList({ children, className, delay = 1000, ...rest }: Ani
   return (
     <div className={joinClassNames("flex flex-col items-center", className)} {...rest}>
       {visibleItems.map((item: any, index: number) => (
-        <FadeScaleContainer key={String(item.key || index) + "-" + loopCount}>
+        <div
+          className="mx-auto w-full fade-scale"
+          key={String(item.key || index) + "-" + loopCount}
+        >
           {item}
-        </FadeScaleContainer>
+        </div>
       ))}
     </div>
   );

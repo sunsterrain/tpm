@@ -1,4 +1,4 @@
-import type { Chat } from "../../shared/types";
+import type { Chat, HostConfig, LicensePayload } from "../../shared/types";
 import {
   getAccountSections,
   getAdvancedSections,
@@ -6,8 +6,7 @@ import {
 } from "./settingsSections.tsx";
 import { useHostedUser } from "../account/HostedUserProvider.tsx";
 import { SettingsNavigation } from "./SettingsNavigation.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import type { HostConfig, LicensePayload } from "../../shared/types";
+
 import type { MouseEventHandler } from "react";
 
 interface SettingsPanelContentProps {
@@ -48,7 +47,7 @@ export function SettingsPanelContent({
 }: SettingsPanelContentProps) {
   const { user } = useHostedUser();
   return (
-    <Box textSize="sm" maxWidth="4xl">
+    <div className="text-sm max-w-4xl">
       <SettingsNavigation
         sections={[
           ...getAccountSections({
@@ -74,6 +73,6 @@ export function SettingsPanelContent({
           ...getAdvancedSections({ hostConfig, onPluginShortcutClick }),
         ]}
       />
-    </Box>
+    </div>
   );
 }

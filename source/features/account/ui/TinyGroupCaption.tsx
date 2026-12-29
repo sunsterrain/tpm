@@ -1,6 +1,10 @@
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function TinyGroupCaption(props: TextProps) {
-  return <Paragraph tone="soft" weight="medium" scale="tiny" tracking="tight" {...props} />;
+export function TinyGroupCaption(props: ComponentProps<"p">) {
+  return (
+    <p
+      className="text-slate-500 dark:text-slate-400 font-medium text-[10px] tracking-tight"
+      {...props}
+    />
+  );
 }

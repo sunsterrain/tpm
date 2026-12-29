@@ -18,7 +18,7 @@ export function UsePromptButton({
         boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
       }}
     >
-      <Trans id="v5uSXR" /* Use now */ />
+      <Trans id="Use now" />
     </GrayPillButton>
   );
 }

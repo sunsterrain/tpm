@@ -1,12 +1,10 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
+import { TextAreaField } from "../../../shared/ui/TextAreaField.tsx";
+
 import { OneTrainingExampleBlock } from "../ui/OneTrainingExampleBlock.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
+
 import { Trans } from "@lingui/react";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
-import {
-  AgentsEditorTrainingExampleUserText,
-  AgentsEditorTrainingExampleAssistantText,
-} from "./AgentMemoryElements.tsx";
+
 import type { Message, Translate } from "../../../shared/types";
 import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 
@@ -15,7 +13,7 @@ interface AgentTrainingExamplesProps {
   setTrainingExamples: Dispatch<SetStateAction<Partial<Message>[]>>;
   isGeneratingFields: boolean;
   isUpdating: boolean;
-  _: Translate;
+  translate: Translate;
   handleTextAreaFieldKeyDown: (event: KeyboardEvent<any>) => void;
 }
 
@@ -24,19 +22,19 @@ export function AgentTrainingExamples({
   setTrainingExamples,
   isGeneratingFields,
   isUpdating,
-  _,
+  translate,
   handleTextAreaFieldKeyDown,
 }: AgentTrainingExamplesProps) {
   return (
     <div>
-      <Stack space="4">
+      <div className="space-y-4">
         {trainingExamples.map((trainingExample, index) => (
           <OneTrainingExampleBlock data-element-key={trainingExample.id} key={trainingExample.id}>
             <div>
-              <SplitRow gap="2" mb="2">
-                <Stack weight="semibold" mb="1">
-                  <Trans id="y9LVx0" /* User Message */ />:
-                </Stack>
+              <div className="flex justify-between items-center gap-2 mb-2">
+                <div className="font-semibold mb-1">
+                  <Trans id="User Message" />:
+                </div>
                 <ConfirmationButton
                   data-element-id="agents-editor-training-example-delete-button"
                   data-element-key={trainingExample.id}
@@ -47,21 +45,21 @@ export function AgentTrainingExamples({
                       ),
                     );
                   }}
-                  weight="semibold"
-                  tone="error"
-                  underlineOnHover
+                  className="font-semibold text-red-500 hover:underline"
                 >
-                  <Trans id="t_YqKh" /* Remove */ />
+                  <Trans id="Remove" />
                 </ConfirmationButton>
-              </SplitRow>
-              <AgentsEditorTrainingExampleUserText
+              </div>
+              <TextAreaField
+                variant="raisedLight"
+                scale="roomy"
+                className="rounded-md dark:focus:border-blue-500 dark:border-gray-500"
+                layout="animated"
                 data-element-id="agents-editor-training-example-user-textarea"
                 data-element-key={trainingExample.id}
                 disabled={isGeneratingFields || isUpdating}
                 rows={3}
-                placeholder={_({
-                  id: "QOqjv5" /* User message */,
-                })}
+                placeholder={translate("User message")}
                 onKeyDown={handleTextAreaFieldKeyDown}
                 value={trainingExample.userText}
                 onChange={(event) => {
@@ -74,17 +72,19 @@ export function AgentTrainingExamples({
               />
             </div>
             <div>
-              <Stack weight="semibold" my="2">
-                <Trans id="fyOcj3" /* Assistant Response: */ />
-              </Stack>
-              <AgentsEditorTrainingExampleAssistantText
+              <div className="font-semibold my-2">
+                <Trans id="Assistant Response:" />
+              </div>
+              <TextAreaField
+                variant="raisedLight"
+                scale="roomy"
+                className="rounded-md dark:border-gray-600"
+                layout="animated"
                 data-element-id="agents-editor-training-example-assistant-textarea"
                 data-element-key={trainingExample.id}
                 disabled={isGeneratingFields || isUpdating}
                 rows={3}
-                placeholder={_({
-                  id: "4rpXj6" /* Assistant response */,
-                })}
+                placeholder={translate("Assistant response")}
                 onKeyDown={handleTextAreaFieldKeyDown}
                 value={trainingExample.assistantText}
                 onChange={(event) => {
@@ -98,7 +98,7 @@ export function AgentTrainingExamples({
             </div>
           </OneTrainingExampleBlock>
         ))}
-      </Stack>
+      </div>
     </div>
   );
 }

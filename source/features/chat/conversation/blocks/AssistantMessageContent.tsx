@@ -1,12 +1,11 @@
-import { Box } from "../../../../shared/ui/Box.tsx";
 import { ThinkingBlockView } from "./ThinkingBlockView.tsx";
 import { WebsearchCallsBlockView } from "./WebsearchCallsBlockView.tsx";
 import { ResponseCitations } from "./ResponseCitations.tsx";
 import { WebSearchSources } from "./WebSearchSources.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
+
 import { GrayItalicNote } from "../../ui/GrayItalicNote.tsx";
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
-import { ResponseActionsColumn } from "./ResponseBlockElements.tsx";
+
 import type { Attachment, Message } from "../../../../shared/types";
 import type { ReactNode, RefObject } from "react";
 
@@ -54,15 +53,12 @@ export function AssistantMessageContent({
   onWebSearchSourcesClick,
 }: AssistantMessageContentProps) {
   return (
-    <Box
+    <div
       ref={containerRef}
       data-element-id="ai-response"
       data-message-uuid={message.uuid}
       dir="auto"
-      prose="full"
-      breakWords
-      maxWidth="full"
-      className={joinClassNames(
+      className={`prose dark:prose-invert break-words max-w-full ${joinClassNames(
         "unicode-plaintext",
         (
           {
@@ -73,7 +69,7 @@ export function AssistantMessageContent({
             "2extra": "prose-2xl",
           } as Record<string, any>
         )[fontSize] || "",
-      )}
+      )}`}
     >
       {rendersThinking && message.reasoning_content && showThinkingBlock ? (
         <ThinkingBlockView
@@ -100,16 +96,19 @@ export function AssistantMessageContent({
           ) : message.function_call || message.tool_calls ? null : (
             <GrayItalicNote> </GrayItalicNote>
           )}
-          <ResponseActionsColumn data-element-id="additional-actions-of-response-container">
+          <div
+            className="flex flex-col items-start justify-center gap-4 empty:min-h-0 min-h-8"
+            data-element-id="additional-actions-of-response-container"
+          >
             {toolUse}
             {speechPlayer}
-          </ResponseActionsColumn>
+          </div>
         </>
       )}
       {rendersContent && message.citations?.length ? (
-        <Stack data-element-id="citations-block" mt="2">
+        <div data-element-id="citations-block" className="mt-2">
           <ResponseCitations citations={message.citations} />
-        </Stack>
+        </div>
       ) : null}
       {rendersContent && webSearchSources.length && showActions ? (
         <WebSearchSources
@@ -123,6 +122,6 @@ export function AssistantMessageContent({
           }
         />
       ) : null}
-    </Box>
+    </div>
   );
 }

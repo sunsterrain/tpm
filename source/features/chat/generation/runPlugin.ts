@@ -22,7 +22,7 @@ export async function runPlugin({
   userSettings: Partial<UserSettings>;
   authorizedResources: any;
   networkAccess?: boolean;
-  session: { runtime: any; id: string };
+  session?: { runtime: any; id: string };
   timeout: number;
 }) {
   const runID = id || name;

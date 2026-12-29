@@ -1,5 +1,5 @@
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
-import { Heading } from "../../../shared/ui/Heading.tsx";
+
 import { Trans } from "@lingui/react";
 import { LinkedDeviceManagement } from "../../account/LinkedDeviceManagement.tsx";
 import type { LicensePayload } from "../../../shared/types";
@@ -33,9 +33,9 @@ export function LicenseKeyDialog({
       showCloseButton={false}
       customZ="z-[110]"
     >
-      <Heading scale="xl" weight="semibold" tone="strong">
-        <Trans id="x2eJEV" /* License key */ />
-      </Heading>
+      <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
+        <Trans id="License key" />
+      </h2>
       {isLicenseKeyDialogOpen ? (
         <LinkedDeviceManagement
           licenseError={licenseError}

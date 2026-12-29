@@ -1,22 +1,17 @@
+import { Field, Label, Switch } from "@headlessui/react";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { Switch } from "@headlessui/react";
 import type { ComponentProps } from "react";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import {
-  SearchToggleActionItem,
-  DisableField,
-  SearchActionLabel,
-} from "./ChatSearchDialogContentElements.tsx";
+
 import { HoverInfoIcon } from "../ui/HoverInfoIcon.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.tsx";
-import { i18n as CoreI18n } from "@lingui/core";
+import { i18n as CoreI18n, type I18n } from "@lingui/core";
 import { ToggleKnob } from "../../../shared/ui/text/ToggleKnob.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { PinActionButton } from "../ui/PinActionButton.tsx";
 import { UnpinnedIcon } from "../ui/UnpinnedIcon.tsx";
 import { PinnedIcon } from "../ui/PinnedIcon.tsx";
-import type { I18n } from "@lingui/core";
 
 function SearchOptionSwitch({
   on,
@@ -71,9 +66,9 @@ export function SearchToggleActions({
                 />
               ) : null}
               {renderShortcut && toggleItem.shortcutID ? (
-                <Text weight="normal" tone="soft" scale="xs">
+                <span className="font-normal text-slate-500 dark:text-slate-400 text-xs">
                   {renderShortcut(toggleItem.shortcutID)}
-                </Text>
+                </span>
               ) : null}
             </SearchActionLabel>
             <SearchOptionSwitch
@@ -88,12 +83,8 @@ export function SearchToggleActions({
             >
               <ScreenReaderText>
                 {toggleActions[toggleItem.id].enabled
-                  ? CoreI18n._({
-                      id: "cO9-2L" /* Disable */,
-                    })
-                  : CoreI18n._({
-                      id: "PaQ3df" /* Enable */,
-                    })}{" "}
+                  ? CoreI18n._("Disable")
+                  : CoreI18n._("Enable")}{" "}
                 {i18n._(toggleItem.titleMsg)}
               </ScreenReaderText>
               <ToggleKnob
@@ -103,26 +94,17 @@ export function SearchToggleActions({
                     ? "translateX(19px)"
                     : "translateX(3px)",
                 }}
-                box="4"
-                ring="0"
-                duration="200"
-                ease="in-out"
-                fill={toggleActions[toggleItem.id].enabled ? "white" : "slate-600 | slate-400"}
-                className="transform"
+                className={`h-4 w-4 ring-0 duration-200 ease-in-out transform ${toggleActions[toggleItem.id].enabled ? "bg-white" : "bg-slate-600 dark:bg-slate-400"}`}
               />
             </SearchOptionSwitch>
           </DisableField>
-          <Stack px="1" py="1" fitWidth>
+          <div className="px-1 py-1 w-fit">
             <PinActionButton
               data-element-id="search-toggle-action-pin-button"
               aria-label={
                 hiddenInputActions.includes(toggleItem.id)
-                  ? CoreI18n._({
-                      id: "aujoz6" /* Pin this action */,
-                    })
-                  : CoreI18n._({
-                      id: "paxBjh" /* Unpin this action */,
-                    })
+                  ? CoreI18n._("Pin this action")
+                  : CoreI18n._("Unpin this action")
               }
               onPointerDown={(event) => {
                 event.stopPropagation();
@@ -138,13 +120,35 @@ export function SearchToggleActions({
               onClick={(event) => {
                 event.stopPropagation();
               }}
-              w="fit"
+              className="w-fit"
             >
               {hiddenInputActions.includes(toggleItem.id) ? <UnpinnedIcon /> : <PinnedIcon />}
             </PinActionButton>
-          </Stack>
+          </div>
         </SearchToggleActionItem>
       ))}
     </div>
+  );
+}
+
+function SearchToggleActionItem(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 text-base sm:text-sm text-slate-900 dark:text-white flex items-center justify-between gap-1 rounded-[10px] font-normal cursor-default transition-colors"
+      {...props}
+    />
+  );
+}
+
+function DisableField(props: ComponentProps<typeof Field>) {
+  return <Field className="flex-1 flex items-center flex-shrink-0 gap-x-2" {...props} />;
+}
+
+function SearchActionLabel(props: ComponentProps<typeof Label>) {
+  return (
+    <Label
+      className="px-2 py-2.5 gap-2 flex items-center text-start flex-1 text-sm font-normal antialiased"
+      {...props}
+    />
   );
 }

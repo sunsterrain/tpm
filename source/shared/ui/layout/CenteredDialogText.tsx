@@ -1,6 +1,5 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function CenteredDialogText(props: StackProps) {
-  return <Stack maxWidth="xl" mx="auto" textAlign="center" textSize="sm" {...props} />;
+export function CenteredDialogText(props: ComponentProps<"div">) {
+  return <div className="max-w-xl mx-auto text-center text-sm" {...props} />;
 }

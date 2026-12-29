@@ -1,24 +1,15 @@
-import { useState } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 import { RefreshIcon } from "../../shared/icons/RefreshIcon.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { Trans } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { RoundedIconSlot } from "../../shared/ui/text/RoundedIconSlot.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { ReactNode } from "react";
 
-function NewVersionAlertSection(props: StackProps) {
+function NewVersionAlertSection(props: ComponentProps<"div">) {
   return (
-    <Stack
-      fill="blue"
-      layout="row"
-      align="center"
-      gap="3"
-      padding="2.5"
-      rounded="xl"
-      className="ring-1 ring-inset ring-blue-100 dark:ring-blue-400/20"
+    <div
+      className="bg-blue-50 dark:bg-blue-500/10 flex items-center gap-3 p-2.5 rounded-xl ring-1 ring-inset ring-blue-100 dark:ring-blue-400/20"
       {...props}
     />
   );
@@ -28,15 +19,15 @@ export function NewVersionAlert({ children }: { children?: ReactNode }) {
   const [isReloading, setIsReloading] = useState(false);
   return (
     <NewVersionAlertSection data-element-id="new-version-alert">
-      <RoundedIconSlot tone="white" fill="accent">
-        <RefreshIcon size="4" aria-hidden="true" />
+      <RoundedIconSlot className="text-white bg-blue-600">
+        <RefreshIcon className="w-4 h-4" aria-hidden="true" />
       </RoundedIconSlot>
-      <Stack minZero grow>
-        <Paragraph scale="sm" weight="semibold" tone="strong">
-          <Trans id="XXMPw3" /* New update available! */ />
-        </Paragraph>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-slate-900 dark:text-white">
+          <Trans id="New update available!" />
+        </p>
         {children}
-      </Stack>
+      </div>
       <ThemedButton
         data-element-id="new-version-reload-button"
         disabled={isReloading}
@@ -46,14 +37,10 @@ export function NewVersionAlert({ children }: { children?: ReactNode }) {
             window.location.reload();
           }, 100);
         }}
-        text="xs"
-        height="8"
-        corners="lg"
-        px="3"
-        noShrink
+        className="!text-xs !h-8 !rounded-lg !px-3 shrink-0"
       >
         {isReloading ? <LoadingSpinner className="h-3.5 w-3.5" /> : null}
-        <Trans id="9OQ7v2" /* Update Now */ />
+        <Trans id="Update Now" />
       </ThemedButton>
     </NewVersionAlertSection>
   );

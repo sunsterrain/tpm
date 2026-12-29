@@ -1,25 +1,9 @@
-import { MenuTrigger } from "../MenuTrigger.tsx";
-import type { MenuTriggerProps } from "../MenuTrigger.tsx";
+import { MenuTrigger, type MenuTriggerProps } from "../MenuTrigger.tsx";
 
 export function BulkActionsTrigger(props: MenuTriggerProps) {
   return (
     <MenuTrigger
-      greyWhenDisabled="dark"
-      layout="inlineRow"
-      tone="strong"
-      rounded="xl"
-      gap="2"
-      fullWidth
-      padding="iconMd"
-      wrap="nowrap"
-      truncate
-      disabledCursor
-      fill="slateMist"
-      group
-      outlineColor="blue"
-      py="2.5"
-      justify="between"
-      className="dark:bg-white/20"
+      className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 inline-flex items-center text-slate-900 dark:text-white rounded-xl gap-2 w-full p-2 whitespace-nowrap truncate disabled:cursor-default bg-slate-100 group focus-visible:outline-blue-600 py-2.5 justify-between dark:bg-white/20"
       {...props}
     />
   );

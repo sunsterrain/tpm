@@ -5,9 +5,7 @@ export function PrimaryDialogButton(props: ComponentProps<typeof ActionButton>) 
   return (
     <ActionButton
       variant="primaryFlat"
-      gap="space1"
-      border
-      className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
+      className="space-x-1 border border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
       {...props}
     />
   );

@@ -1,5 +1,5 @@
 import type { Model } from "../../shared/types";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { ModelList } from "./ModelList.tsx";
 
 interface ModelProviderColumnProps {
@@ -26,13 +26,8 @@ export function ModelProviderColumn({
   modelsWithCustomParams,
 }: ModelProviderColumnProps) {
   return (
-    <Column
-      fullWidth
-      fullHeight
-      shrinkNone
-      hidden={selectedModelID}
-      displayAt780={selectedModelID ? "flex" : undefined}
-      className="@[780px]:w-[320px]"
+    <div
+      className={`flex flex-col w-full h-full flex-shrink-0 @[780px]:w-[320px] ${selectedModelID ? "hidden" : ""} ${selectedModelID ? "@[780px]:flex" : ""}`}
     >
       <ModelList
         selectedModelID={selectedModelID}
@@ -69,6 +64,6 @@ export function ModelProviderColumn({
         modelsWithCustomParams={modelsWithCustomParams}
         key={selectedProviderID}
       />
-    </Column>
+    </div>
   );
 }

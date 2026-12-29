@@ -11,7 +11,7 @@ import { i18n } from "@lingui/core";
 import { BUTTON_BASE_CLASS, TAB_BUTTON_HOVER_CLASS } from "../../../shared/ui/TabButtonStyles.ts";
 
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { Anchor } from "../../../shared/ui/Anchor.tsx";
+
 import { Button } from "../../../shared/ui/Button.tsx";
 import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
@@ -27,13 +27,7 @@ export function AttachmentSourceToggle({
   isSourceShown,
   setIsSourceShown,
 }: AttachmentSourceToggleProps) {
-  const label = isSourceShown
-    ? i18n._({
-        id: "fsyAH8" /* Show preview */,
-      })
-    : i18n._({
-        id: "Y6SK9K" /* Show source */,
-      });
+  const label = isSourceShown ? i18n._("Show preview") : i18n._("Show source");
   return (
     <button
       data-element-id="attachment-viewer-source-toggle-button"
@@ -44,32 +38,24 @@ export function AttachmentSourceToggle({
       {...tooltip(label)}
       className={joinClassNames(TOOLBAR_BUTTON_CLASS, "w-9 shrink-0")}
     >
-      {isSourceShown ? <EyeIcon size="4" /> : <CodeFileIcon size="4" />}
+      {isSourceShown ? <EyeIcon className="w-4 h-4" /> : <CodeFileIcon className="w-4 h-4" />}
     </button>
   );
 }
 
 export function OpenAttachmentInNewTabLink({ href }: { href: string }) {
   return (
-    <Anchor
+    <a
       data-element-id="attachment-viewer-open-new-tab-link"
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={i18n._({
-        id: "Alx2_L" /* Open in new tab */,
-      })}
-      {...tooltip(
-        i18n._({
-          id: "Alx2_L" /* Open in new tab */,
-        }),
-      )}
-      noShrink
-      w="9"
-      className={TOOLBAR_BUTTON_CLASS}
+      aria-label={i18n._("Open in new tab")}
+      {...tooltip(i18n._("Open in new tab"))}
+      className={`shrink-0 w-9 ${TOOLBAR_BUTTON_CLASS ?? ""}`}
     >
-      <ArrowUpRightIcon size="4" />
-    </Anchor>
+      <ArrowUpRightIcon className="w-4 h-4" />
+    </a>
   );
 }
 
@@ -88,20 +74,15 @@ export function DownloadAttachmentButton({
       type="button"
       onClick={downloadAttachment}
       disabled={isDownloading}
-      aria-label={i18n._({
-        id: "ueLv9s" /* Download attachment */,
-      })}
-      {...tooltip(
-        i18n._({
-          id: "mzI_c-" /* Download */,
-        }),
-      )}
-      noShrink
-      fadedWhenDisabled
-      w="9"
-      className={TOOLBAR_BUTTON_CLASS}
+      aria-label={i18n._("Download attachment")}
+      {...tooltip(i18n._("Download"))}
+      className={joinClassNames("shrink-0 disabled:opacity-50 w-9", TOOLBAR_BUTTON_CLASS)}
     >
-      {isDownloading ? <LoadingSpinner className="h-4 w-4" /> : <DownloadIcon size="4" />}
+      {isDownloading ? (
+        <LoadingSpinner className="h-4 w-4" />
+      ) : (
+        <DownloadIcon className="w-4 h-4" />
+      )}
     </Button>
   );
 }

@@ -1,4 +1,5 @@
-import { Box } from "../../../shared/ui/Box.tsx";
+import type { Translate } from "../../../shared/types/i18n.d.ts";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import { MagicWandIcon } from "../../../shared/icons/MagicWandIcon.tsx";
@@ -6,20 +7,15 @@ import { RadialSpinnerIcon } from "../../../shared/icons/RadialSpinnerIcon.tsx";
 import { SidebarIconButton } from "../../settings/ui/SidebarIconButton.tsx";
 import { ProhibitedIcon } from "../../../shared/icons/ProhibitedIcon.tsx";
 import { WarningTriangleIcon } from "../../../shared/icons/WarningTriangleIcon.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { ToggleDescription } from "../../../shared/ui/layout/ToggleDescription.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+
 import type { Dispatch, Key, ReactNode, SetStateAction } from "react";
 
-function ModelEditorTitleGroup(props: StackProps) {
-  return <Stack layout="inline" align="center" justify="start" shrinkNone fullWidth {...props} />;
-}
-
 interface RenderModelCapabilityCheckboxInput {
-  _?: (value: { id: string }) => any;
+  translate?: Translate;
   capabilitiesAutoCheck?: boolean;
   locked?: boolean;
   testResponse?: any;
@@ -35,7 +31,7 @@ interface RenderModelCapabilityCheckboxInput2 {
 }
 
 export function renderModelCapabilityCheckbox(
-  { _, capabilitiesAutoCheck, locked, testResponse }: RenderModelCapabilityCheckboxInput,
+  { translate, capabilitiesAutoCheck, locked, testResponse }: RenderModelCapabilityCheckboxInput,
   { key, enabled, setEnabled, label, description, checkValue }: RenderModelCapabilityCheckboxInput2,
 ) {
   if (!capabilitiesAutoCheck)
@@ -51,70 +47,55 @@ export function renderModelCapabilityCheckbox(
         key={key}
       />
     );
-  const status =
-    testResponse.status === "completed"
-      ? checkValue === undefined
-        ? "failed"
-        : checkValue
-          ? "supported"
-          : "unsupported"
-      : testResponse.status;
+  const getStatus = () => {
+    if (testResponse.status !== "completed") return testResponse.status;
+    if (checkValue === undefined) return "failed";
+    return checkValue ? "supported" : "unsupported";
+  };
+  const status = getStatus();
   const statusDetails = (
     {
       idle: {
         className: "text-slate-400 dark:text-slate-500",
-        tooltip: _!({
-          id: "-1sr39" /* Auto-checks on save */,
-        }),
+        tooltip: translate!("Auto-checks on save"),
         icon: <MagicWandIcon width={18} height={18} />,
       },
       testing: {
         className: "text-blue-600 dark:text-blue-400",
-        tooltip: _!({
-          id: "iKvAeG" /* Checking */,
-        }),
+        tooltip: translate!("Checking"),
         icon: <RadialSpinnerIcon width={18} height={18} />,
       },
       supported: {
         className: "text-green-600 dark:text-green-400",
-        tooltip: _!({
-          id: "AYbtd_" /* Supported */,
-        }),
+        tooltip: translate!("Supported"),
         icon: <SidebarIconButton width={18} height={18} />,
       },
       unsupported: {
         className: "text-red-600 dark:text-red-400",
-        tooltip: _!({
-          id: "7aaD1O" /* Not supported */,
-        }),
+        tooltip: translate!("Not supported"),
         icon: <ProhibitedIcon width={18} height={18} />,
       },
       failed: {
         className: "text-orange-600 dark:text-orange-400",
-        tooltip: _!({
-          id: "-Bjgte" /* Check failed */,
-        }),
+        tooltip: translate!("Check failed"),
         icon: <WarningTriangleIcon width={18} height={18} />,
       },
     } as Record<string, any>
   )[status];
   return (
-    <Row justify="start" key={key}>
-      <ModelEditorTitleGroup>
-        <Text
-          layout="inlineCenter"
-          noShrink
-          w="11"
-          className={joinClassNames("h-6", statusDetails.className)}
+    <div className="flex items-center justify-start" key={key}>
+      <div className="inline-flex items-center justify-start flex-shrink-0 w-full">
+        <span
+          className={`inline-flex items-center justify-center shrink-0 w-11 ${joinClassNames("h-6", statusDetails.className) ?? ""}`}
           {...tooltip(statusDetails.tooltip, { place: "top" })}
         >
           {statusDetails.icon}
-        </Text>
-        <Stack fullWidth>
-          <Box ms="2">{label}</Box>
+        </span>
+        <div className="w-full">
+          <div className="ms-2">{label}</div>
           {description ? <ToggleDescription>{description}</ToggleDescription> : null}
-        </Stack>
-      </ModelEditorTitleGroup>
-    </Row>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -1,63 +1,24 @@
+import type { ComponentProps } from "react";
 import { useWorkspaceOptions } from "./context/composerContexts.ts";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { Trans } from "@lingui/react";
 import { ComposerTextArea } from "./ComposerTextArea.tsx";
 import { ComposerActions } from "./ComposerActions.tsx";
 import { SendControls } from "./SendControls.tsx";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import type { ComponentProps } from "react";
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
 
-function EnterMessageTip(props: StackProps) {
-  return (
-    <Box
-      position="absolute"
-      layer="100"
-      className="up-down-animation -top-14 start-1/3"
-      {...props}
-    />
-  );
-}
-
-function EnterMessageTipBubble(props: StackProps) {
-  return (
-    <Box
-      position="relative"
-      rounded="xl"
-      px="5"
-      py="3"
-      tone="white"
-      fill="accent"
-      layer="50"
-      {...props}
-    />
-  );
-}
-
-function EnterMessageTipArrow(props: StackProps) {
-  return (
-    <Box
-      box="3"
-      position="absolute"
-      fill="accent"
-      className="-bottom-1 left-1/2 -translate-x-1/2 transform rotate-45"
-      {...props}
-    />
-  );
-}
-
-function ChatInputActionsRow(props: ComponentProps<typeof SplitRow>) {
-  return <SplitRow gap="2" fullWidth px="1" py="1" {...props} />;
+function EnterMessageTipBubble(props: ComponentProps<"div">) {
+  return <div className="relative rounded-xl px-5 py-3 text-white bg-blue-600 z-50" {...props} />;
 }
 
 function ChatInputActions() {
   return (
-    <ChatInputActionsRow data-element-id="chat-input-actions">
+    <div
+      className="flex justify-between items-center gap-2 w-full px-1 py-1"
+      data-element-id="chat-input-actions"
+    >
       <ComposerActions />
       <SendControls />
-    </ChatInputActionsRow>
+    </div>
   );
 }
 
@@ -65,19 +26,19 @@ export function InputRow() {
   const { showFirstMsgTooltip } = useWorkspaceOptions();
 
   return (
-    <Stack data-element-id="input-row" fullWidth position="relative">
+    <div data-element-id="input-row" className="w-full relative">
       {showFirstMsgTooltip ? (
-        <EnterMessageTip>
+        <div className="absolute z-[100] up-down-animation -top-14 start-1/3">
           <EnterMessageTipBubble>
-            <Paragraph scale="sm" weight="medium">
-              <Trans id="irQm94" /* Enter your message here */ />
-            </Paragraph>
-            <EnterMessageTipArrow />
+            <p className="text-sm font-medium">
+              <Trans id="Enter your message here" />
+            </p>
+            <div className="h-3 w-3 absolute bg-blue-600 -bottom-1 left-1/2 -translate-x-1/2 transform rotate-45" />
           </EnterMessageTipBubble>
-        </EnterMessageTip>
+        </div>
       ) : null}
       <ComposerTextArea />
       <ChatInputActions />
-    </Stack>
+    </div>
   );
 }

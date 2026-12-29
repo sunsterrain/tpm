@@ -6,7 +6,7 @@ import { createMessageBlock } from "../../../../services/storage/ChatStorage.ts"
 import { toAttachmentReference } from "../../../attachments/AttachmentReferenceResolver.ts";
 
 export async function saveOutputAttachments(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { blocks, source }: { blocks: any; source: { kind: string; [key: string]: any } },
 ) {
   if (!Array.isArray(blocks))
@@ -42,8 +42,8 @@ export async function saveOutputAttachments(
       blocks: remainingBlocks,
       records: pendingRecords,
     };
-  const records = (await this.saveChatAttachments?.(pendingRecords)) || pendingRecords;
-  for (const item of records) this._savedAttachments[item.id] = item;
+  const records = (await generator.saveChatAttachments?.(pendingRecords)) || pendingRecords;
+  for (const item of records) generator._savedAttachments[item.id] = item;
   return {
     blocks: remainingBlocks,
     records,

@@ -1,6 +1,10 @@
-import { Column } from "../../../shared/ui/Column.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function SubscriptionCard(props: StackProps) {
-  return <Column rounded="lg" bordered line="slateGlass" fill="glass" padding="4" {...props} />;
+export function SubscriptionCard({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex flex-col rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

@@ -5,32 +5,13 @@ import {
   useMessageSelection,
   useChatPanels,
 } from "./context/composerContexts.ts";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { ChatHeader } from "./ChatHeader.tsx";
 import { ConversationBody } from "./ConversationBody.tsx";
 import { Trans } from "@lingui/react";
 import { BulkChatActions } from "../sidebar/BulkChatActions.tsx";
 import { ChatComposerSection } from "./ChatComposerSection.tsx";
 import { FloatingColumnFooter } from "../ui/FloatingColumnFooter.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-
-function ChooseCharacterPrompt(props: StackProps) {
-  return <Box fullWidth layer="30" transition="all" duration="300" {...props} />;
-}
-
-function ChooseCharacterText(props: StackProps) {
-  return (
-    <Box
-      padding="4"
-      textAlign="center"
-      tone="captionGray"
-      fill="white"
-      className="dark:bg-gray-950"
-      {...props}
-    />
-  );
-}
 
 export function ChatConversationColumn() {
   const { requireSelectCharacterBeforeChat, contentWidth } = useWorkspaceOptions();
@@ -50,15 +31,15 @@ export function ChatConversationColumn() {
   const { isDraftEditorOpen } = useChatPanels();
 
   return (
-    <Column fullHeight grow minZero>
+    <div className="flex flex-col h-full flex-1 min-w-0">
       <ChatHeader />
       <ConversationBody />
       {requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat ? (
-        <ChooseCharacterPrompt>
-          <ChooseCharacterText>
-            <Trans id="rSHV7E" /* To get started, select an AI agent */ />
-          </ChooseCharacterText>
-        </ChooseCharacterPrompt>
+        <div className="w-full z-30 transition-all duration-300">
+          <div className="p-4 text-center text-gray-500 bg-white dark:bg-gray-950">
+            <Trans id="To get started, select an AI agent" />
+          </div>
+        </div>
       ) : null}
       {selectMode ? (
         <BulkChatActions
@@ -75,14 +56,15 @@ export function ChatConversationColumn() {
       ) : null}
       <FloatingColumnFooter
         ref={composerAreaRef}
-        hidden={
+        className={`${
           checkIsExampleChat() ||
           (requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat)
-        }
-        display={selectMode || isDraftEditorOpen ? "hidden" : undefined}
+            ? "hidden"
+            : ""
+        } ${selectMode || isDraftEditorOpen ? "hidden" : ""}`}
       >
         <ChatComposerSection />
       </FloatingColumnFooter>
-    </Column>
+    </div>
   );
 }

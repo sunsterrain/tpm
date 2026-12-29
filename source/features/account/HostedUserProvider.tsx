@@ -1,11 +1,19 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import Cookies from "js-cookie";
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import { decodeJwtOrNull } from "../plugins/toolboxHelpers.ts";
 import { clearAllStorageEntries } from "../../services/storage/legacyStorage.ts";
 import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { tryAgainLaterMessage } from "../../shared/constants/errorMessages.ts";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 interface HostedUserContextValue {
   user: Record<string, any> | null | undefined;

@@ -1,4 +1,3 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.tsx";
 import { useEffect, useState } from "react";
 import { useUserProfiles } from "./accountPreferences.ts";
@@ -34,18 +33,13 @@ export function UserProfileImage({ className }: { className?: string }) {
   const picURL = matchingUserProfile?.picURL || currentUser?.profile?.profilePictureURL;
   if (picURL) {
     return (
-      <Box
-        as="img"
+      <img
         src={picURL}
         data-element-id="user-profile-image"
-        rounded="lg"
-        overflow="hidden"
-        transition="all"
-        fit="cover"
-        className={joinClassNames(
+        className={`rounded-lg overflow-hidden transition-all object-cover ${joinClassNames(
           "error-fallback-gray",
           className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
-        )}
+        )}`}
       />
     );
   }
@@ -55,27 +49,22 @@ export function UserProfileImage({ className }: { className?: string }) {
         style={{
           backgroundColor: avatarColor,
         }}
-        tone="white"
-        className={className || "shrink-0 h-9 w-9 md:w-10 md:h-10"}
+        className={`text-white ${className || "shrink-0 h-9 w-9 md:w-10 md:h-10" || ""}`}
       >
-        <Box textSize="xl" weight="extrabold">
-          {displayName.toUpperCase()}
-        </Box>
+        <div className="text-xl font-extrabold">{displayName.toUpperCase()}</div>
       </AvatarFrame>
     );
   }
   return (
-    <AvatarFrame
-      layout="inline"
-      column
-      className={joinClassNames(
+    <div
+      className={`inline-flex items-center justify-center rounded-lg flex-col ${joinClassNames(
         resolvedSidebarTheme === "always-dark"
           ? "bg-[#e5e7eb] text-[#9ca3af]"
           : "bg-gray-300 text-slate-900 dark:bg-[#e5e7eb] dark:text-[#9ca3af]",
         className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
-      )}
+      )}`}
     >
-      <UserOutlineIcon data-element-id="user-profile-symbol" size="5" shrinkNone />
-    </AvatarFrame>
+      <UserOutlineIcon data-element-id="user-profile-symbol" className="w-5 h-5 flex-shrink-0" />
+    </div>
   );
 }

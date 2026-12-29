@@ -1,27 +1,5 @@
-import type { ViewerGesture } from "./useImageViewerGestures.ts";
-import type { Translate } from "../../shared/types";
-import { Box } from "../../shared/ui/Box.tsx";
-import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
-import { DownloadIcon } from "../../shared/icons/DownloadIcon.tsx";
-import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { MinusIcon } from "../../shared/icons/MinusIcon.tsx";
-import { Transition, Dialog } from "@headlessui/react";
-import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
-import { Trans } from "@lingui/react";
-import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
-import { FullScreenViewerPanel } from "../../shared/ui/layout/FullScreenViewerPanel.tsx";
-import { ViewerDialogHeader } from "../../shared/ui/layout/ViewerDialogHeader.tsx";
-import { ViewerDialogTitle } from "../../shared/ui/text/ViewerDialogTitle.tsx";
-import { ImageLoadError, ImageStage, ZoomControls } from "./ImageViewerDialogElements.tsx";
 import type {
-  INITIAL_VIEW,
-  getMidpoint as getMidpointValue,
-  zoomAtPoint as zoomAtPointValue,
-} from "./imageViewerMath.ts";
-import type {
+  ComponentProps,
   Dispatch,
   ElementType,
   MouseEvent,
@@ -31,6 +9,29 @@ import type {
   RefObject,
   SetStateAction,
 } from "react";
+
+import type { ViewerGesture } from "./useImageViewerGestures.ts";
+import type { Translate } from "../../shared/types";
+
+import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
+import { DownloadIcon } from "../../shared/icons/DownloadIcon.tsx";
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
+import { MinusIcon } from "../../shared/icons/MinusIcon.tsx";
+import { Transition, Dialog } from "@headlessui/react";
+import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
+import { Trans } from "@lingui/react";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
+import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
+import { FullScreenViewerPanel } from "../../shared/ui/layout/FullScreenViewerPanel.tsx";
+import { ViewerDialogHeader } from "../../shared/ui/layout/ViewerDialogHeader.tsx";
+import { ViewerDialogTitle } from "../../shared/ui/text/ViewerDialogTitle.tsx";
+
+import type {
+  INITIAL_VIEW,
+  getMidpoint as getMidpointValue,
+  zoomAtPoint as zoomAtPointValue,
+} from "./imageViewerMath.ts";
 
 interface ImageViewerDialogViewProps {
   show: boolean;
@@ -119,20 +120,17 @@ export function ImageViewerDialogView({
         <FullScreenViewerPanel data-element-id="image-viewer-dialog" transition={true}>
           <ViewerDialogHeader>
             <ViewerDialogTitle title={imageName}>{imageName}</ViewerDialogTitle>
-            <ZoomControls
+            <div
+              className="flex items-center shrink-0 rounded-full bg-white/10 p-0.5"
               role="group"
-              aria-label={translate({
-                id: "ACjxWW" /* Zoom */,
-              })}
+              aria-label={translate("Zoom")}
             >
               <button
                 data-element-id="image-viewer-zoom-out-button"
                 type="button"
                 onClick={() => zoomBy(1 / 1.5)}
                 disabled={imageStatus !== "loaded" || !isZoomed}
-                aria-label={translate({
-                  id: "FjkaiT" /* Zoom out */,
-                })}
+                aria-label={translate("Zoom out")}
                 className={buttonClassName}
               >
                 <MinusIcon className={loadingSpinnerClassName} />
@@ -142,9 +140,7 @@ export function ImageViewerDialogView({
                 type="button"
                 onClick={() => zoomBy(1.5)}
                 disabled={imageStatus !== "loaded" || view.scale >= 8}
-                aria-label={translate({
-                  id: "AWOSPo" /* Zoom in */,
-                })}
+                aria-label={translate("Zoom in")}
                 className={buttonClassName}
               >
                 <PlusIcon className={loadingSpinnerClassName} />
@@ -154,15 +150,13 @@ export function ImageViewerDialogView({
                 type="button"
                 onClick={resetView}
                 disabled={imageStatus !== "loaded" || !isZoomed}
-                aria-label={translate({
-                  id: "1xdJD7" /* Fit to screen */,
-                })}
+                aria-label={translate("Fit to screen")}
                 className={buttonClassName}
               >
                 <CollapseIcon className={loadingSpinnerClassName} />
               </button>
-            </ZoomControls>
-            <Row noShrink gap="1">
+            </div>
+            <div className="flex items-center shrink-0 gap-1">
               <button
                 data-element-id="image-viewer-download-button"
                 type="button"
@@ -175,9 +169,7 @@ export function ImageViewerDialogView({
                   setIsDownloading(false);
                 }}
                 disabled={isDownloading}
-                aria-label={translate({
-                  id: "dhu12h" /* Download image */,
-                })}
+                aria-label={translate("Download image")}
                 className={buttonClassName}
               >
                 {isDownloading ? (
@@ -190,15 +182,13 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-close-button"
                 type="button"
                 onClick={updateShow}
-                aria-label={translate({
-                  id: "l49ujN" /* Close image viewer */,
-                })}
+                aria-label={translate("Close image viewer")}
                 data-autofocus={true}
                 className={buttonClassName}
               >
                 <CloseIcon className={loadingSpinnerClassName} />
               </button>
-            </Row>
+            </div>
           </ViewerDialogHeader>
           <ImageStage
             ref={divRef}
@@ -268,12 +258,11 @@ export function ImageViewerDialogView({
             onPointerCancel={handlePointerEnd}
           >
             {imageStatus === "error" || isImageUnavailable ? (
-              <ImageLoadError role="alert">
-                <Trans id="0QFf90" /* Unable to load this image. */ />
-              </ImageLoadError>
+              <div className="px-6 text-center text-sm text-white/80" role="alert">
+                <Trans id="Unable to load this image." />
+              </div>
             ) : (
-              <Box
-                as="img"
+              <img
                 ref={imgRef}
                 src={src}
                 alt={alt || name || ""}
@@ -284,27 +273,32 @@ export function ImageViewerDialogView({
                   transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
                   transition: isAnimating ? "transform 150ms ease-out" : "none",
                 }}
-                maxWidth="full"
-                fit="contain"
-                maxHeight="full"
-                opacity={imageStatus === "loaded" ? undefined : "none"}
-                className={joinClassNames(
+                className={`max-w-full object-contain max-h-full ${imageStatus === "loaded" ? "" : "opacity-0"} ${joinClassNames(
                   imageClassName,
                   isZoomed ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in",
-                )}
+                )}`}
               />
             )}
             {imageStatus !== "loading" || isImageUnavailable ? null : (
-              <CenteredRow role="status" position="absolute" edges="all">
+              <div role="status" className="flex items-center justify-center absolute inset-0">
                 <LoadingSpinner className="h-6 w-6" />
                 <ScreenReaderText>
-                  <Trans id="YXowJ8" /* Loading image… */ />
+                  <Trans id="Loading image…" />
                 </ScreenReaderText>
-              </CenteredRow>
+              </div>
             )}
           </ImageStage>
         </FullScreenViewerPanel>
       </Dialog>
     </Transition>
+  );
+}
+
+function ImageStage(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center flex-1 relative p-2 sm:p-6 overflow-hidden min-h-0 duration-200 select-none touch-none pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
+      {...props}
+    />
   );
 }

@@ -1,6 +1,5 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function ChipIconButton(props: ButtonProps) {
-  return <Button variant="chip" rounded="full" transition="all" padding="icon" {...props} />;
+  return <Button variant="chip" className="rounded-full transition-all p-1" {...props} />;
 }

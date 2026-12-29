@@ -1,4 +1,3 @@
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
 import { trackVercelEvent } from "./accountHelpers.ts";
 import { MailIcon } from "../../shared/icons/MailIcon.tsx";
 import { Trans } from "@lingui/react";
@@ -11,7 +10,7 @@ interface ReferralShareButtonsProps {
 
 export function ReferralShareButtons({ buttonClassName, shareLinks }: ReferralShareButtonsProps) {
   return (
-    <ResponsiveGrid columns={3} gap={2} mt="3">
+    <div className="grid grid-cols-3 gap-2 mt-3">
       <button
         data-element-id="referral-popup-share-email-button"
         type="button"
@@ -23,9 +22,9 @@ export function ReferralShareButtons({ buttonClassName, shareLinks }: ReferralSh
           window.open(shareLinks.email, "_blank", "noopener,noreferrer");
         }}
       >
-        <MailIcon size="3.5" />
+        <MailIcon className="w-3.5 h-3.5" />
         <span>
-          <Trans id="O3oNi5" /* Email */ />
+          <Trans id="Email" />
         </span>
       </button>
       <button
@@ -41,7 +40,7 @@ export function ReferralShareButtons({ buttonClassName, shareLinks }: ReferralSh
       >
         <XLogoIcon className="w-3.5 h-3.5" />
         <span>
-          <Trans id="0gv-T2" /* X */ />
+          <Trans id="X" />
         </span>
       </button>
       <button
@@ -57,9 +56,9 @@ export function ReferralShareButtons({ buttonClassName, shareLinks }: ReferralSh
       >
         <LinkedInShareIcon className="w-3.5 h-3.5" />
         <span>
-          <Trans id="gggTBm" /* LinkedIn */ />
+          <Trans id="LinkedIn" />
         </span>
       </button>
-    </ResponsiveGrid>
+    </div>
   );
 }

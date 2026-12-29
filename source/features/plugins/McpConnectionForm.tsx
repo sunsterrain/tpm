@@ -1,3 +1,7 @@
+import type { ComponentProps, MouseEvent, Dispatch, ReactNode, SetStateAction } from "react";
+
+import { Button } from "../../shared/ui/Button.tsx";
+
 import { useMcpConnectionForm } from "./useMcpConnectionForm.ts";
 import { McpIconField } from "./McpIconField.tsx";
 import { ConnectionField } from "./ui/ConnectionField.tsx";
@@ -12,16 +16,6 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.tsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-
-import {
-  McpConnectionActions,
-  McpConnectionFields,
-  McpFormError,
-  McpFormHeading,
-  McpNewAdvancedToggle,
-} from "./McpConnectionFormElements.tsx";
-import type { MouseEvent, Dispatch, ReactNode, SetStateAction } from "react";
 
 type McpTextFieldProps = Omit<FieldProps, "id" | "label" | "onChange"> & {
   id: string;
@@ -81,22 +75,15 @@ export function McpConnectionForm({
     submitConnection,
   } = useMcpConnectionForm({ connection, onSubmit });
   return (
-    <McpConnectionFields>
-      <McpFormHeading>
-        {hasConnection
-          ? translate({
-              id: "d_pX-f" /* Edit MCP Connection */,
-            })
-          : translate({
-              id: "V57Qz9" /* Add Custom MCP Server URL */,
-            })}
-      </McpFormHeading>
+    <div className="space-y-4 w-full max-w-xl mx-auto">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        {hasConnection ? translate("Edit MCP Connection") : translate("Add Custom MCP Server URL")}
+      </h3>
       {errorMessage ? <McpFormError>{errorMessage}</McpFormError> : null}
-      <Stack
-        as="form"
+      <form
         data-element-id="mcp-new-connection-form"
         onSubmit={submitConnection}
-        space="4"
+        className="space-y-4"
       >
         <McpIconField iconURL={iconURL} setIconURL={setIconURL} disabled={locked} />
         <McpTextField
@@ -107,7 +94,7 @@ export function McpConnectionForm({
           label={
             <>
               {" "}
-              <Trans id="9rG25a" /* Server URL */ />
+              <Trans id="Server URL" />
               {" *"}
             </>
           }
@@ -121,12 +108,10 @@ export function McpConnectionForm({
           data-element-id="mcp-new-name-input"
           id="mcp-name"
           type="text"
-          label={<Trans id="JEoqaL" /* Connection name */ />}
+          label={<Trans id="Connection name" />}
           value={connectionName}
           onChange={setConnectionName}
-          placeholder={translate({
-            id: "JEoqaL" /* Connection name */,
-          })}
+          placeholder={translate("Connection name")}
           disabled={locked}
         />
         <McpDescriptionField
@@ -135,18 +120,23 @@ export function McpConnectionForm({
           disabled={locked}
         />
         <div>
-          <McpNewAdvancedToggle
+          <Button
+            className="flex items-center gap-2 text-sm focus:outline-none"
             icon={
-              showsAdvancedOptions ? <ChevronDownIcon size="3" /> : <ChevronRightIcon size="3" />
+              showsAdvancedOptions ? (
+                <ChevronDownIcon className="w-3 h-3" />
+              ) : (
+                <ChevronRightIcon className="w-3 h-3" />
+              )
             }
             data-element-id="mcp-new-advanced-toggle-button"
             type="button"
             onClick={() => setShowsAdvancedOptions(!showsAdvancedOptions)}
           >
-            <Trans id="x4BdSX" /* Advanced options */ />
-          </McpNewAdvancedToggle>
+            <Trans id="Advanced options" />
+          </Button>
           {showsAdvancedOptions && (
-            <Stack mt="3" space="6" ps="7">
+            <div className="mt-3 space-y-6 ps-7">
               <McpCustomHeadersFields
                 hasCustomHeaders={hasCustomHeaders}
                 setHasCustomHeaders={setHasCustomHeaders}
@@ -165,10 +155,10 @@ export function McpConnectionForm({
                 clientSecret={clientSecret}
                 setClientSecret={setClientSecret}
               />
-            </Stack>
+            </div>
           )}
         </div>
-        <McpConnectionActions>
+        <div className="flex justify-end gap-3 pt-4">
           <ThemedButton
             data-element-id="mcp-new-cancel-button"
             type="button"
@@ -176,7 +166,7 @@ export function McpConnectionForm({
             disabled={locked}
             theme="transparent"
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </ThemedButton>
           <ThemedButton
             data-element-id="mcp-new-submit-button"
@@ -186,8 +176,17 @@ export function McpConnectionForm({
           >
             <McpSubmitLabel isSending={locked} isEditing={hasConnection} />
           </ThemedButton>
-        </McpConnectionActions>
-      </Stack>
-    </McpConnectionFields>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+function McpFormError(props: ComponentProps<"p">) {
+  return (
+    <p
+      className="text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-sm rounded px-4 py-3 border"
+      {...props}
+    />
   );
 }

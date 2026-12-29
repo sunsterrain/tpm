@@ -1,6 +1,5 @@
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import type { FieldLabelProps } from "../../../shared/ui/FieldLabel.tsx";
+import type { ComponentProps } from "react";
 
-export function ShareFieldLabel(props: FieldLabelProps) {
-  return <FieldLabel className="mb-1.5" layout="block" scale="sm" weight="medium" {...props} />;
+export function ShareFieldLabel(props: ComponentProps<"label">) {
+  return <label className="mb-1.5 block text-sm font-medium" {...props} />;
 }

@@ -1,5 +1,5 @@
-import { Button } from "./Button.tsx";
-import type { ButtonProps } from "./Button.tsx";
+import { Button, type ButtonProps } from "./Button.tsx";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 
 // A full-width translucent entry on a dark menu.
 // Every other prop goes to Button.
@@ -10,14 +10,12 @@ export function GlassMenuButton({
   return (
     <Button
       variant="glass"
-      fullWidth
-      align="start"
-      cursor="default"
-      rounded="md"
-      padding="md"
-      transition="colors"
-      layout={layout}
       {...props}
+      className={joinClassNames(
+        "w-full text-start cursor-default rounded-md px-4 py-2 transition-colors flex items-center",
+        layout === "rowBetween" ? "justify-between" : "justify-start",
+        props.className,
+      )}
     />
   );
 }

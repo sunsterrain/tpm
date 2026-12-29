@@ -1,13 +1,12 @@
+import { type FieldProps, Field } from "../../../shared/ui/Field.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { i18n } from "@lingui/core";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { ChatEditTitle } from "./ChatHeaderElements.tsx";
+
 import { RegenerateTitleButton } from "../ui/RegenerateTitleButton.tsx";
 import { toast } from "react-hot-toast";
 import { RefreshIcon } from "../../../shared/icons/RefreshIcon.tsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { Trans } from "@lingui/react";
 import type { Message } from "../../../shared/types";
@@ -48,23 +47,19 @@ export function EditChatTitleDialog({
           setChatTitle((previousChatTitle) => preloadChatData?.chatTitle || previousChatTitle);
         }
       }}
-      title={i18n._({
-        id: "7ttSAw" /* Edit chat title */,
-      })}
+      title={i18n._("Edit chat title")}
       showCloseButton={false}
     >
-      <Column
-        as="form"
+      <form
         data-element-id="chat-edit-title-form"
         onSubmit={(event) => {
           event.preventDefault();
           dialogs.editTitle.setOpen(false);
           onEditChatTitle?.(chatID, chatTitle);
         }}
-        mt="4"
-        gap="4"
+        className="flex flex-col mt-4 gap-4"
       >
-        <Row gap="2">
+        <div className="flex items-center gap-2">
           <ChatEditTitle
             data-element-id="chat-edit-title-input"
             dir="auto"
@@ -77,9 +72,7 @@ export function EditChatTitleDialog({
           <RegenerateTitleButton
             data-element-id="chat-edit-title-regenerate-button"
             type="button"
-            aria-label={i18n._({
-              id: "X6WaFo" /* Regenerate title */,
-            })}
+            aria-label={i18n._("Regenerate title")}
             onClick={async (event) => {
               event.preventDefault();
               setIsHeaderBusy(true);
@@ -90,33 +83,25 @@ export function EditChatTitleDialog({
                 }
               } catch (error) {
                 console.error("Error regenerating title:", error);
-                toast.error(
-                  i18n._({
-                    id: "9mDtZ6" /* Failed to regenerate title. */,
-                  }),
-                );
+                toast.error(i18n._("Failed to regenerate title."));
               } finally {
                 setIsHeaderBusy(false);
               }
             }}
             disabled={isHeaderBusy}
-            {...tooltip(
-              i18n._({
-                id: "X6WaFo" /* Regenerate title */,
-              }),
-            )}
+            {...tooltip(i18n._("Regenerate title"))}
             className="disabled:animate-spin"
           >
-            <RefreshIcon size="5" />
+            <RefreshIcon className="w-5 h-5" />
           </RegenerateTitleButton>
-        </Row>
-        <CenteredRow gap="2">
+        </div>
+        <div className="flex items-center justify-center gap-2">
           <ThemedButton
             data-element-id="chat-edit-title-save-button"
             type="submit"
             disabled={isHeaderBusy}
           >
-            <Trans id="tfDRzk" /* Save */ />
+            <Trans id="Save" />
           </ThemedButton>
           <ThemedButton
             data-element-id="chat-edit-title-cancel-button"
@@ -127,10 +112,21 @@ export function EditChatTitleDialog({
             }}
             disabled={isHeaderBusy}
           >
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </ThemedButton>
-        </CenteredRow>
-      </Column>
+        </div>
+      </form>
     </AppDialog>
+  );
+}
+
+function ChatEditTitle(props: FieldProps) {
+  return (
+    <Field
+      variant="insetSelect"
+      className="rounded-xl px-3 w-full text-base py-3 h-full dark:disabled:bg-white/5"
+      layout="plain"
+      {...props}
+    />
   );
 }

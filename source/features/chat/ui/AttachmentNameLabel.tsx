@@ -1,6 +1,10 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function AttachmentNameLabel(props: TextProps) {
-  return <Text layout="inlineFlex" alignItems="center" gap="1" tone="grayMuted" {...props} />;
+export function AttachmentNameLabel({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1 text-gray-500 dark:text-gray-400 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

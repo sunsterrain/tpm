@@ -1,29 +1,25 @@
 import { joinClassNames } from "../utils/joinClassNames.ts";
-import { CenteredRow } from "./CenteredRow.tsx";
-import { ResponsiveGrid } from "./ResponsiveGrid.tsx";
+
 import { EmptyStateSampleCard } from "./layout/EmptyStateSampleCard.tsx";
-import { Text } from "./Text.tsx";
+
 import type { Key } from "react";
 
 /** The grid of short selling points on an empty library screen. */
 export function EmptyLibraryHighlights({ highlights }: { highlights: any }) {
   return (
-    <ResponsiveGrid columns={{ base: 1, sm: 2 }} gap={2} mt="20">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-20">
       {highlights!.map((highlight: any, index: Key) => (
         <EmptyStateSampleCard key={index}>
-          <CenteredRow
-            rounded="lg"
-            shrinkNone
-            box="7"
-            className={joinClassNames("bg-gradient-to-br", highlight.gradient)}
+          <div
+            className={`flex items-center justify-center rounded-lg flex-shrink-0 h-7 w-7 ${joinClassNames("bg-gradient-to-br", highlight.gradient) ?? ""}`}
           >
             <highlight.icon className="w-3.5 h-3.5 text-white" />
-          </CenteredRow>
-          <Text weight="medium" tone="grayBody" scale="sm">
+          </div>
+          <span className="font-medium text-gray-700 dark:text-gray-200 text-sm">
             {highlight.label}
-          </Text>
+          </span>
         </EmptyStateSampleCard>
       ))}
-    </ResponsiveGrid>
+    </div>
   );
 }

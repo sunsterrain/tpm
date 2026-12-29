@@ -3,7 +3,7 @@ import { normalizeDraftSettings, splitProviderSettings } from "./ProviderCatalog
 import { useLingui } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { ProviderSettingsCard } from "./ProviderSettingsCard.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { createProviderSettingsHandlers } from "./createProviderSettingsHandlers.ts";
 
 interface ProviderSettingsListProps {
@@ -29,7 +29,7 @@ export function ProviderSettingsList({
   onCompleted,
   showActionsMenu = true,
 }: ProviderSettingsListProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [testingByProviderID, setTestingByProviderID] = useState<Record<string, any>>({});
   const [errorsByProviderID, setErrorsByProviderID] = useState<Record<string, any>>({});
   const [draftSettingsByProviderID, setDraftSettingsByProviderID] = useState<Record<string, any>>(
@@ -59,12 +59,12 @@ export function ProviderSettingsList({
     onPatchSettings,
     i18n,
     draftSettingsByProviderID,
-    _,
+    translate,
     onCompleted: onCompleted as any,
     onTestSettings,
   });
   return (
-    <Stack mt="6" space="3">
+    <div className="mt-6 space-y-3">
       {filteredProviders.map((provider) => {
         const draftSettings = draftSettingsByProviderID[provider.id] || {};
         const normalizedDraft = normalizeDraftSettings({
@@ -135,9 +135,7 @@ export function ProviderSettingsList({
                 provider,
                 settings,
                 shouldTest: false,
-                successMessage: _({
-                  id: "KESN48" /* Provider settings cleared. */,
-                }),
+                successMessage: translate("Provider settings cleared."),
               });
             }}
             onTestConnection={(onTestSettings ? () => handleTestSettings(provider) : undefined)!}
@@ -145,6 +143,6 @@ export function ProviderSettingsList({
           />
         );
       })}
-    </Stack>
+    </div>
   );
 }

@@ -10,18 +10,18 @@ interface ContextSummarySettingsProps {
 }
 
 export function ContextSummarySettings({ initialValues, onUpdate }: ContextSummarySettingsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [prompt, setPrompt] = useState(initialValues?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT);
   return (
     <details>
       <BlueSummary>
-        <Trans id="JiIKww" /* Advanced Settings */ />
+        <Trans id="Advanced Settings" />
       </BlueSummary>
       <ResettableInstructionField
-        mt="2"
+        className="mt-2"
+        fullHeight
         data-element-id="settings-context-summary-prompt-textarea"
         type="text"
-        fullHeight
         resetElementId="settings-context-summary-reset-button"
         value={prompt}
         defaultValue={CONTEXT_LIMIT_SUMMARY_PROMPT}
@@ -29,9 +29,7 @@ export function ContextSummarySettings({ initialValues, onUpdate }: ContextSumma
           setPrompt(newPrompt);
           onUpdate("prompt", newPrompt);
         }}
-        placeholder={_({
-          id: "iHZkIX" /* E.g., Summarize the conversation in bullet points. */,
-        })}
+        placeholder={translate("E.g., Summarize the conversation in bullet points.")}
       />
     </details>
   );

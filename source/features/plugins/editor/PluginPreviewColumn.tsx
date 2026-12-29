@@ -1,14 +1,11 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+import type { ComponentProps, Key, MouseEvent } from "react";
+
 import { Trans } from "@lingui/react";
-import { PreviewOutdatedRow, ShowPluginPreviewSection } from "../PluginEditorElements.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { RefreshIcon } from "../../../shared/icons/RefreshIcon.tsx";
 import { PluginPreview } from "../PluginPreview.tsx";
 import type { Plugin } from "../../../shared/types";
-import type { Key, MouseEvent } from "react";
 
 interface PluginPreviewColumnProps {
   previewPlugin: Plugin;
@@ -24,30 +21,30 @@ export function PluginPreviewColumn({
   previewKey,
 }: PluginPreviewColumnProps) {
   return (
-    <Stack fullWidth minHeight="calc(100vh-50px)" pb="2">
-      <Column fullHeight gap="4">
-        <Box tone="strong" textSize="base" weight="semibold">
-          <Trans id="A7RLct" /* Test & preview */ />
-        </Box>
+    <div className="w-full min-h-[calc(100vh-50px)] pb-2">
+      <div className="flex flex-col h-full gap-4">
+        <div className="text-slate-900 dark:text-white text-base font-semibold">
+          <Trans id={"Test & preview"} />
+        </div>
         {previewPlugin ? (
-          <Stack position="relative" grow minHeight="calc(100vh-50px)">
+          <div className="relative flex-1 min-h-[calc(100vh-50px)]">
             {hasUnsavedChanges ? (
               <PreviewOutdatedRow>
-                <Text tone="amber" weight="semibold">
-                  <Trans id="ZSVW8C" /* Preview outdated */ />
-                </Text>
+                <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                  <Trans id="Preview outdated" />
+                </span>
                 <ThemedButton
-                  icon={<RefreshIcon size="4" />}
+                  icon={<RefreshIcon className="w-4 h-4" />}
                   data-element-id="plugins-editor-refresh-preview-button"
                   theme="light-slate"
                   onClick={savePlugin}
                 >
-                  <Trans id="HpK_8d" /* Reload */ />
+                  <Trans id="Reload" />
                 </ThemedButton>
               </PreviewOutdatedRow>
             ) : null}
             <PluginPreview plugin={previewPlugin} key={previewKey} />
-          </Stack>
+          </div>
         ) : (
           <ShowPluginPreviewSection>
             <ThemedButton
@@ -55,11 +52,29 @@ export function PluginPreviewColumn({
               theme="slate"
               onClick={savePlugin}
             >
-              <Trans id="Ytze2W" /* Show plugin preview */ />
+              <Trans id="Show plugin preview" />
             </ThemedButton>
           </ShowPluginPreviewSection>
         )}
-      </Column>
-    </Stack>
+      </div>
+    </div>
+  );
+}
+
+function PreviewOutdatedRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-wrap absolute z-10 inset-0 items-center justify-center gap-3 rounded-xl bg-white/60 dark:bg-black/60 backdrop-blur-sm text-sm"
+      {...props}
+    />
+  );
+}
+
+function ShowPluginPreviewSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex-1 min-h-[calc(100vh-50px)] flex flex-col items-center justify-center gap-3 rounded-xl bg-slate-100 dark:bg-white/10 p-6"
+      {...props}
+    />
   );
 }

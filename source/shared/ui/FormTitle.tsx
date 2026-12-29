@@ -1,11 +1,18 @@
-import { Text } from "./Text.tsx";
-import type { TextProps } from "./Text.tsx";
+import type { ComponentProps } from "react";
+import { joinClassNames } from "../utils/joinClassNames.ts";
+
+type FormTitleProps = ComponentProps<"label"> & { as?: "span" | "div" | "h3" };
 
 // The title of a group of form fields, one size up from FormLabel.
-// Every other prop goes to Text, so spacing and size are props here too.
-export function FormTitle({
-  as = "h3",
-  ...props
-}: Omit<TextProps, "as"> & { as?: "span" | "div" | "h3" }) {
-  return <Text as={as} look="fieldTitle" {...props} />;
+export function FormTitle({ as = "h3", className, ...props }: FormTitleProps) {
+  const Tag = as as "label";
+  return (
+    <Tag
+      className={joinClassNames(
+        "block text-base font-semibold text-slate-900 dark:text-white",
+        className,
+      )}
+      {...props}
+    />
+  );
 }

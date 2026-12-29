@@ -1,12 +1,16 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-
 export function WideColumnsIcon(items: any) {
   const fill = items.fill || "currentColor";
   const secondaryfill = items.secondaryfill || fill;
   const width = items.width || "1em";
   const height = items.height || "1em";
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...items}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...items}
+    >
       <g fill={fill}>
         <rect
           height="13.5"
@@ -108,6 +112,6 @@ export function WideColumnsIcon(items: any) {
           strokeWidth="1.5"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

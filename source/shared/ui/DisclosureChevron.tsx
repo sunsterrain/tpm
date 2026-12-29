@@ -1,3 +1,4 @@
+import { joinClassNames } from "../utils/joinClassNames.ts";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.tsx";
 import type { ComponentProps } from "react";
 
@@ -14,9 +15,12 @@ export function DisclosureChevron({ expanded, invisible, ...props }: DisclosureC
   const turn = expanded ? "rotate-90 rtl:-rotate-90" : "";
   return (
     <ChevronRightIcon
-      transition="transform"
-      className={invisible ? `invisible ${turn}` : turn}
       {...props}
+      className={joinClassNames(
+        "transition-transform",
+        invisible ? `invisible ${turn}` : turn,
+        props.className,
+      )}
     />
   );
 }

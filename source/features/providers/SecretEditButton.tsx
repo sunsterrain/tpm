@@ -19,7 +19,7 @@ export function SecretEditButton({ label, pullsToEdge, ...rest }: SecretEditButt
       aria-label={label}
       {...rest}
     >
-      <EditPencilIcon size="5" />
+      <EditPencilIcon className="w-5 h-5" />
     </button>
   );
 }

@@ -1,4 +1,3 @@
-import { Box } from "../shared/ui/Box.tsx";
 import superjson from "superjson";
 import { loadLocale, resolveLocaleAlias, captureAttributionFromUrl } from "../i18n/Localization.ts";
 import dynamic from "next/dynamic";
@@ -9,7 +8,7 @@ import { useTextDirection } from "../i18n/useTextDirection.ts";
 import { polyfillFindLastIndex } from "../shared/utils/browser.ts";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import { StorageDebug } from "../features/settings/StorageDebug.tsx";
 import { isMarketingRoute } from "../i18n/MarketingRouteCatalog.ts";
 import { McpConnectorProvider } from "../features/plugins/McpConnectorProvider.tsx";
@@ -26,7 +25,6 @@ import { SiteLocationProvider } from "./SiteLocationContext.tsx";
 import { localeLoaders } from "./localeLoaders.ts";
 import { StorageErrorNotice } from "./StorageErrorNotice.tsx";
 import { map } from "./appProvidersHelpers.ts";
-import type { ElementType, ReactNode } from "react";
 
 function ServerHostConfigProvider({
   children,
@@ -153,9 +151,9 @@ function App({ Component, pageProps = {} }: { Component?: any; pageProps?: any }
                       {isPublicMarketingPage ? (
                         <>
                           <LazySaleBanner />
-                          <Box position="relative" className="flow-root">
+                          <div className="relative flow-root">
                             <Component {...chatRuntimeContext} />
-                          </Box>
+                          </div>
                         </>
                       ) : (
                         <Component {...chatRuntimeContext} />

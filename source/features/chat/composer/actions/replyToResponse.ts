@@ -1,9 +1,7 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { ModelBranch } from "../../../../shared/types";
-import type { Agent, Message, ModelParameters, Plugin } from "../../../../shared/types";
+import type { Agent, Message, ModelParameters, Plugin, Folder } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
 import { pickOutputSettings } from "../../generation/prompts.ts";
-import type { Folder } from "../../../../shared/types";
 
 export function replyToResponse(
   {

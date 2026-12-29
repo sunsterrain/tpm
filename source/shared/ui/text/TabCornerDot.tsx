@@ -1,8 +1,7 @@
-import { Text } from "../Text.tsx";
-import type { TextProps } from "../Text.tsx";
+import type { ComponentProps } from "react";
 
-export function TabCornerDot(props: TextProps) {
+export function TabCornerDot({ className, ...props }: ComponentProps<"span">) {
   return (
-    <Text box="2" rounded="full" position="absolute" edges="end" className="top-4" {...props} />
+    <span className={`h-2 w-2 rounded-full absolute end-0 top-4 ${className ?? ""}`} {...props} />
   );
 }

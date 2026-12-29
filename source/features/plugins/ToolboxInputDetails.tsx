@@ -1,67 +1,17 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import type { ComponentProps } from "react";
 import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { ImageContentBlock } from "../chat/conversation/ImageContentBlock.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { Highlight } from "../chat/conversation/Highlight.tsx";
 import { ToolboxChipList } from "./ui/ToolboxChipList.tsx";
-import { CodeText } from "../../shared/ui/CodeText.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
 
-function FilesSection(props: StackProps) {
-  return <Stack space="3" px="4" py="3" textSize="xs" {...props} />;
-}
-
-function ToolboxTaskDescription(props: TextProps) {
-  return <Paragraph tone="grayStrongSoft" scale="sm" leading="6" breakWords {...props} />;
-}
-
-function ToolboxSessionDetails(props: ComponentProps<"dl">) {
+function ToolboxCodeChip(props: ComponentProps<"code">) {
   return (
-    <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2" {...props} />
-  );
-}
-
-function ToolboxCodeChip(props: TextProps) {
-  return (
-    <CodeText
-      tone="grayBody"
-      fill="grayLight"
-      rounded="base"
-      px="1.5"
-      py="0.5"
-      maxWidth="full"
-      breakAll
+    <code
+      className="text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 rounded px-1.5 py-0.5 max-w-full break-all"
       {...props}
     />
-  );
-}
-
-function ToolboxSessionValue(props: ComponentProps<"dd">) {
-  return <dd className="min-w-0 break-all font-mono text-gray-700 dark:text-gray-200" {...props} />;
-}
-
-function ToolboxCodeHeader(props: ComponentProps<typeof SplitRow>) {
-  return (
-    <SplitRow
-      borderTop
-      line="light"
-      px="4"
-      py="1"
-      extraClassName="dark:border-gray-700"
-      {...props}
-    />
-  );
-}
-
-function ToolboxCodeArea(props: StackProps) {
-  return (
-    <Box overflow="auto" fill="grayFaint" className="max-h-96 dark:bg-gray-900/50" {...props} />
   );
 }
 
@@ -76,17 +26,19 @@ export function ToolboxInputDetails({ input, language }: { input: any; language:
   const minWidth = `${String(input.code.split("\n").length).length + 2}ch`;
   const dtClassName = "text-gray-500 dark:text-gray-400";
   return (
-    <Stack minZero>
-      <FilesSection>
+    <div className="min-w-0">
+      <div className="space-y-3 px-4 py-3 text-xs">
         {typeof input.task_description == "string" && input.task_description.trim() ? (
-          <ToolboxTaskDescription>{input.task_description}</ToolboxTaskDescription>
+          <p className="text-gray-900 dark:text-gray-100 text-sm leading-6 break-words">
+            {input.task_description}
+          </p>
         ) : null}
-        <ToolboxSessionDetails>
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2">
           {filteredAttachmentIDs.length ? (
             <>
-              <Box as="dt" tone="grayMuted">
-                <Trans id="sER-bs" /* Files */ />
-              </Box>
+              <dt className="text-gray-500 dark:text-gray-400">
+                <Trans id="Files" />
+              </dt>
               <ToolboxChipList>
                 {filteredAttachmentIDs.map((attachmentID: string) => (
                   <ImageContentBlock attachmentID={attachmentID} inline={true} key={attachmentID} />
@@ -96,13 +48,9 @@ export function ToolboxInputDetails({ input, language }: { input: any; language:
           ) : null}
           {packageNames.length ? (
             <>
-              <Box as="dt" tone="grayMuted">
-                {language === "python" ? (
-                  <Trans id="IzOaIb" /* Packages */ />
-                ) : (
-                  <Trans id="o2Ucvk" /* Libraries */ />
-                )}
-              </Box>
+              <dt className="text-gray-500 dark:text-gray-400">
+                {language === "python" ? <Trans id="Packages" /> : <Trans id="Libraries" />}
+              </dt>
               <ToolboxChipList>
                 {packageNames.map((item) => (
                   <ToolboxCodeChip key={item}>{item}</ToolboxCodeChip>
@@ -112,21 +60,23 @@ export function ToolboxInputDetails({ input, language }: { input: any; language:
           ) : null}
           {typeof input.session_id == "string" && input.session_id ? (
             <>
-              <Box as="dt" tone="grayMuted">
-                <Trans id="CqO9qC" /* Session */ />
-              </Box>
-              <ToolboxSessionValue>{input.session_id}</ToolboxSessionValue>
+              <dt className="text-gray-500 dark:text-gray-400">
+                <Trans id="Session" />
+              </dt>
+              <dd className="min-w-0 break-all font-mono text-gray-700 dark:text-gray-200">
+                {input.session_id}
+              </dd>
             </>
           ) : null}
-        </ToolboxSessionDetails>
-      </FilesSection>
-      <ToolboxCodeHeader>
-        <Text scale="xs" weight="medium" tone="grayMuted">
+        </dl>
+      </div>
+      <div className="flex justify-between items-center border-t border-gray-200 px-4 py-1 dark:border-gray-700">
+        <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
           {language === "python" ? "Python" : "JavaScript"}
-        </Text>
+        </span>
         <CopyContentButton content={input.code} />
-      </ToolboxCodeHeader>
-      <ToolboxCodeArea dir="ltr">
+      </div>
+      <div className="overflow-auto bg-gray-50 max-h-96 dark:bg-gray-900/50" dir="ltr">
         <Highlight
           language={language}
           showLineNumbers={true}
@@ -154,7 +104,7 @@ export function ToolboxInputDetails({ input, language }: { input: any; language:
         >
           {input.code}
         </Highlight>
-      </ToolboxCodeArea>
-    </Stack>
+      </div>
+    </div>
   );
 }

@@ -1,17 +1,9 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LargeAvatarTile(props: StackProps) {
+export function LargeAvatarTile(props: ComponentProps<"div">) {
   return (
-    <Stack
-      fill="slate"
-      layout="row"
-      align="center"
-      justify="center"
-      noShrink
-      rounded="xl"
-      overflow="hidden"
-      className="w-[72px] h-[72px] text-slate-400"
+    <div
+      className="bg-slate-100 dark:bg-white/10 flex items-center justify-center shrink-0 rounded-xl overflow-hidden w-[72px] h-[72px] text-slate-400"
       {...props}
     />
   );

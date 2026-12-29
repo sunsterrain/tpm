@@ -1,7 +1,7 @@
-import { Row } from "../../../shared/ui/Row.tsx";
-import { AgentsEditorPreviewButton, AgentEditorTitleRow } from "../AgentEditorElements.tsx";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
 import { UserIcon } from "../../../shared/icons/libraryIcons.ts";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import type { useAgentEditorState } from "./useAgentEditorState.ts";
 
 export function AgentPreviewHeading({
@@ -9,26 +9,27 @@ export function AgentPreviewHeading({
 }: {
   editor: ReturnType<typeof useAgentEditorState>;
 }) {
-  const { agentTitle, _, characterDescription } = editor;
+  const { agentTitle, translate, characterDescription } = editor;
   return (
-    <Row justify="center" mb="4" align="none">
+    <div className="flex justify-center mb-4">
       <AgentsEditorPreviewButton data-element-id="agents-editor-preview-button">
-        <AgentEditorTitleRow>
+        <div className="flex items-center justify-center text-lg font-semibold mb-2 space-x-2 leading-6">
           <UserIcon className="w-4 h-4" />
-          <span>
-            {agentTitle ||
-              _({
-                id: "abiI8L" /* Your character title */,
-              })}
-          </span>
-        </AgentEditorTitleRow>
-        <Text as="div" scale="xs" tone="captionGray">
-          {characterDescription ||
-            _({
-              id: "BS31Ou" /* Your character description */,
-            })}
-        </Text>
+          <span>{agentTitle || translate("Your character title")}</span>
+        </div>
+        <div className="text-xs text-gray-500">
+          {characterDescription || translate("Your character description")}
+        </div>
       </AgentsEditorPreviewButton>
-    </Row>
+    </div>
+  );
+}
+
+function AgentsEditorPreviewButton(props: ButtonProps) {
+  return (
+    <Button
+      className="flex flex-col border-gray-200 dark:border-gray-600 rounded-xl w-full p-4 text-start border overflow-hidden shadow-sm justify-start items-start"
+      {...props}
+    />
   );
 }

@@ -1,8 +1,6 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { Trans } from "@lingui/react";
 
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-
 interface LicenseActionButtonsProps {
   showsSavedKey: boolean;
   canUpgrade: boolean;
@@ -18,24 +16,19 @@ export function LicenseActionButtons({
   onBuyOrUpgrade,
 }: LicenseActionButtonsProps) {
   return (
-    <WrappingRow mt="4" gap="2">
+    <div className="flex flex-wrap mt-4 gap-2">
       {showsSavedKey ? (
         <ThemedButton
           data-element-id="settings-license-buy-button"
           theme="slate"
           size="compact"
-          nowrap
-          grow="equal"
+          className="whitespace-nowrap flex-1"
           onClick={() => {
             onBuyOrUpgrade?.();
           }}
         >
           <span>
-            {canUpgrade ? (
-              <Trans id="BPeRNf" /* Upgrade license */ />
-            ) : (
-              <Trans id="FfwaxB" /* Buy another license */ />
-            )}
+            {canUpgrade ? <Trans id="Upgrade license" /> : <Trans id="Buy another license" />}
           </span>
         </ThemedButton>
       ) : null}
@@ -44,16 +37,15 @@ export function LicenseActionButtons({
         data-element-id="settings-license-manage-link"
         theme="light-slate"
         size="compact"
-        nowrap
-        grow="equal"
+        className="whitespace-nowrap flex-1"
         target="_blank"
         rel="noopener noreferrer"
         href={manageURL}
       >
         <span>
-          <Trans id="Lmb4Pc" /* Manage license */ />
+          <Trans id="Manage license" />
         </span>
       </ThemedButton>
-    </WrappingRow>
+    </div>
   );
 }

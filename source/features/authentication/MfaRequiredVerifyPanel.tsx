@@ -1,18 +1,11 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { MfaProofFields } from "../account/MfaProofFields.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { MfaShieldIcon } from "./ui/MfaShieldIcon.tsx";
 import { WrappingDialogTitle } from "./ui/WrappingDialogTitle.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
-import type { Dispatch, ReactNode, SetStateAction, ComponentProps } from "react";
 
-function TransMutedText(props: ComponentProps<typeof MutedText>) {
-  return (
-    <MutedText className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10" {...props} />
-  );
-}
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 interface MfaRequiredVerifyPanelProps {
   heading: ReactNode;
@@ -51,25 +44,21 @@ export function MfaRequiredVerifyPanel({
     <div data-element-id="mfa-required-verify-panel">
       <MfaShieldIcon aria-hidden="true" />
       <WrappingDialogTitle as="h2">{heading}</WrappingDialogTitle>
-      <Paragraph mb="4" mt="1" look="muted">
+      <p className="mb-4 mt-1 text-sm text-slate-600 dark:text-slate-400">
         {hasLoadedStatus ? (
           activeMethod === "passkey" ? (
-            <Trans id="hxKpuw" /* Use your passkey to continue. */ />
+            <Trans id="Use your passkey to continue." />
           ) : activeMethod === "recovery_code" ? (
-            <Trans id="Cdqn2p" /* Enter one of your recovery codes to continue. */ />
+            <Trans id="Enter one of your recovery codes to continue." />
           ) : (
-            <Trans
-              id="rgS32K" /* Enter the 6-digit code from your authenticator app to continue. */
-            />
+            <Trans id="Enter the 6-digit code from your authenticator app to continue." />
           )
         ) : null}
-      </Paragraph>
+      </p>
       {hasLoadedStatus ? (
         <MfaProofFields
           data-element-id="mfa-required-verify-form"
-          submitLabel={translate({
-            id: "xGVfLh" /* Continue */,
-          })}
+          submitLabel={translate("Continue")}
           showHelp={false}
           hasAuthenticator={hasAuthenticator}
           canUsePasskey={canUsePasskey}
@@ -80,44 +69,45 @@ export function MfaRequiredVerifyPanel({
           error={error}
         />
       ) : (
-        <CenteredRow
+        <div
           role="status"
-          aria-label={translate({
-            id: "yQE2r9" /* Loading */,
-          })}
-          minHeight="8rem"
+          aria-label={translate("Loading")}
+          className="flex items-center justify-center min-h-[8rem]"
         >
           <LoadingSpinner />
-        </CenteredRow>
+        </div>
       )}
       {passkeyIsOnAnotherDevice ? (
-        <Paragraph data-element-id="mfa-required-passkey-elsewhere-note" mt="4" look="muted">
+        <p
+          data-element-id="mfa-required-passkey-elsewhere-note"
+          className="mt-4 text-sm text-slate-600 dark:text-slate-400"
+        >
           {passkeysSupported ? (
             <Trans
-              id="UwgguB"
-              /* Your passkey doesn't work here. Open {workspaceLabel} at the web address where you added i... */ values={{
+              id="Your passkey doesn't work here. Open {workspaceLabel} at the web address where you added it, or enter a recovery code."
+              values={{
                 workspaceLabel,
               }}
             />
           ) : (
             <Trans
-              id="60xVyt"
-              /* Passkeys don't work in this browser or app. Open {workspaceLabel} in Chrome, Safari, Edge... */ values={{
+              id="Passkeys don't work in this browser or app. Open {workspaceLabel} in Chrome, Safari, Edge or Firefox, or enter a recovery code."
+              values={{
                 workspaceLabel,
               }}
             />
           )}
-        </Paragraph>
+        </p>
       ) : null}
       {hasLoadedStatus && activeMethod === "recovery_code" ? (
-        <TransMutedText as="p">
+        <p className="text-sm text-slate-600 dark:text-slate-400 mt-4 border-t border-slate-200 pt-4 dark:border-white/10">
           <Trans
-            id="BQbOTn"
-            /* If you've lost your recovery codes too, ask an admin of {workspaceLabel} to reset your 2FA... */ values={{
+            id="If you've lost your recovery codes too, ask an admin of {workspaceLabel} to reset your 2FA."
+            values={{
               workspaceLabel,
             }}
           />
-        </TransMutedText>
+        </p>
       ) : null}
       {logOutRow}
     </div>

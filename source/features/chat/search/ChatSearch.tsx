@@ -1,4 +1,4 @@
-import type { Chat } from "../../../shared/types";
+import type { Chat, Agent, Prompt } from "../../../shared/types";
 import { highlightChatMatches } from "./highlightChatMatches.tsx";
 import { ChatSearchDialogContent } from "./ChatSearchDialogContent.tsx";
 import { useCustomModels } from "../../models/modelPreferences.ts";
@@ -13,7 +13,6 @@ import { useOrganizationUsageMetrics } from "../../account/useOrganizationUsageM
 import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filterAndHighlightResults } from "./filterAndHighlightResults.tsx";
-import type { Agent, Prompt } from "../../../shared/types";
 
 interface ChatSearchProps {
   onEscape: (value: { reset?: boolean | undefined }) => void;

@@ -1,14 +1,13 @@
-import { Column } from "../../shared/ui/Column.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { MenuLockedNote } from "./ui/MenuLockedNote.tsx";
 import { Trans } from "@lingui/react";
 import { MenuItem } from "@headlessui/react";
-import { ManagePluginsRow, PluginSettingsIconSlot } from "./PluginsMenuElements.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { SettingsGearIcon } from "../../shared/icons/SettingsGearIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { PlatformShortcut } from "../chat/PlatformShortcut.ts";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface PluginsMenuNoticesProps {
   allowModifyPlugins: boolean;
@@ -28,17 +27,15 @@ export function PluginsMenuNotices({
   setActivatePlugins,
 }: PluginsMenuNoticesProps) {
   return (
-    <Column antialiased gap="2" fixedSize>
+    <div className="flex flex-col antialiased gap-2 flex-none">
       {allowModifyPlugins ? null : (
         <MenuLockedNote>
-          <Trans id="bPwU1X" /* Plugins are locked for this chat */ />
+          <Trans id="Plugins are locked for this chat" />
         </MenuLockedNote>
       )}
       {activatePlugins && inactive ? (
         <MenuLockedNote>
-          <Trans
-            id="-f7Oe7" /* Plugins are ignored because the selected model(s) does not support plugins. */
-          />
+          <Trans id="Plugins are ignored because the selected model(s) does not support plugins." />
         </MenuLockedNote>
       ) : null}
       <MenuItem>
@@ -48,24 +45,24 @@ export function PluginsMenuNotices({
             onOpenPluginSettings();
           }}
         >
-          <Row gap="1" truncate>
-            <PluginSettingsIconSlot>
-              <SettingsGearIcon size="5" />
-            </PluginSettingsIconSlot>
-            <Text truncate>
-              <Trans id="ohUJJM" /* Plugins */ />
-            </Text>
+          <div className="flex items-center gap-1 truncate">
+            <span className="flex items-center justify-center w-[24px] h-[24px]">
+              <SettingsGearIcon className="w-5 h-5" />
+            </span>
+            <span className="truncate">
+              <Trans id="Plugins" />
+            </span>
             {allowModifyPlugins && shortcuts?.togglePlugins ? (
-              <Text ms="1" tone="soft" scale="xs">
+              <span className="ms-1 text-slate-500 dark:text-slate-400 text-xs">
                 <PlatformShortcut
                   // @ts-expect-error passed by the site, not used by the shortcut
                   showBracket={true}
                 >
                   {"⌘⌥" + shortcuts.togglePlugins}
                 </PlatformShortcut>
-              </Text>
+              </span>
             ) : null}
-          </Row>
+          </div>
           {allowModifyPlugins ? (
             <span
               data-element-id="plugins-nav-activate-panel"
@@ -80,6 +77,15 @@ export function PluginsMenuNotices({
           ) : null}
         </ManagePluginsRow>
       </MenuItem>
-    </Column>
+    </div>
+  );
+}
+
+function ManagePluginsRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 text-base sm:text-sm flex items-center justify-between gap-2 w-full rounded-[10px] px-2 py-1.5 cursor-pointer data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20"
+      {...props}
+    />
   );
 }

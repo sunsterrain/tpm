@@ -1,16 +1,9 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ConnectorLinkLine(props: StackProps) {
+export function ConnectorLinkLine(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="row"
-      align="center"
-      grow
-      minZero
-      px="2"
-      tone="grayFaint"
-      className="dark:text-gray-500 self-start pt-[28px] sm:pt-[32px]"
+    <div
+      className="flex items-center flex-1 min-w-0 px-2 text-gray-400 dark:text-gray-500 self-start pt-[28px] sm:pt-[32px]"
       {...props}
     />
   );

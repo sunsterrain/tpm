@@ -16,15 +16,11 @@ function Memories() {
     () => [
       {
         id: "saved",
-        label: i18n._({
-          id: "4MnNRi" /* Saved Memories */,
-        }),
+        label: i18n._("Saved Memories"),
       },
       {
         id: "settings",
-        label: i18n._({
-          id: "Tz0i8g" /* Settings */,
-        }),
+        label: i18n._("Settings"),
       },
     ],
     [],

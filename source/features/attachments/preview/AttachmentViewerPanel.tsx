@@ -1,3 +1,14 @@
+import type {
+  ComponentProps,
+  Dispatch,
+  ElementType,
+  Key,
+  MouseEventHandler,
+  RefObject,
+  SetStateAction,
+  SyntheticEvent,
+} from "react";
+
 import { Button } from "../../../shared/ui/Button.tsx";
 import { AttachmentViewerTitle } from "./AttachmentViewerTitle.tsx";
 import { AttachmentPageNavigation } from "./AttachmentPageNavigation.tsx";
@@ -10,14 +21,6 @@ import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
 
-import { Stack } from "../../../shared/ui/Stack.tsx";
-
-import {
-  AttachmentErrorMessage,
-  AttachmentToolbar,
-  AttachmentViewerSplit,
-} from "./AttachmentViewerPanelElements.tsx";
-
 import {
   AttachmentSourceToggle,
   DownloadAttachmentButton,
@@ -26,15 +29,6 @@ import {
 import { AttachmentImagePreview, AttachmentPlayerPreview } from "./AttachmentMediaPreview.tsx";
 import { AttachmentDocumentPreview } from "./AttachmentDocumentPreview.tsx";
 import type { Attachment, AttachmentMetadata } from "../../../shared/types";
-import type {
-  Dispatch,
-  ElementType,
-  Key,
-  MouseEventHandler,
-  RefObject,
-  SetStateAction,
-  SyntheticEvent,
-} from "react";
 
 interface AttachmentViewerPanelProps {
   title: string;
@@ -124,9 +118,7 @@ export function AttachmentViewerPanel({
   return (
     <AttachmentViewerSplit
       data-element-id="attachment-viewer-panel"
-      aria-label={i18n._({
-        id: "di2vMr" /* Attachment viewer */,
-      })}
+      aria-label={i18n._("Attachment viewer")}
     >
       <AttachmentToolbar>
         <AttachmentViewerTitle
@@ -164,38 +156,27 @@ export function AttachmentViewerPanel({
           data-element-id="attachment-viewer-close-button"
           type="button"
           onClick={onClose}
-          aria-label={i18n._({
-            id: "UHaz0_" /* Close attachment panel */,
-          })}
+          aria-label={i18n._("Close attachment panel")}
           variant="tabBase"
           tabState="idle"
-          noShrink
-          w="9"
+          className="shrink-0 w-9"
         >
-          <CloseIcon size="5" />
+          <CloseIcon className="w-5 h-5" />
         </Button>
       </AttachmentToolbar>
       {downloadFailed ? (
-        <AttachmentErrorMessage role="alert">
-          <Trans id="08z0rD" /* Unable to load this attachment. Please try again. */ />
-        </AttachmentErrorMessage>
+        <div className="px-4 py-3 text-sm text-red-600 dark:text-red-400" role="alert">
+          <Trans id="Unable to load this attachment. Please try again." />
+        </div>
       ) : null}
       {loading ? (
-        <Stack
+        <div
           role="status"
-          layout="row"
-          minHeightZero
-          grow
-          align="center"
-          justify="center"
-          gap="2"
-          fill="slateMist"
-          textSize="sm"
-          extraClassName="dark:bg-zinc-800"
+          className="flex min-h-0 flex-1 items-center justify-center gap-2 bg-slate-100 text-sm dark:bg-zinc-800"
         >
           <LoadingSpinner />
-          <Trans id="nSgEqx" /* Loading preview… */ />
-        </Stack>
+          <Trans id="Loading preview…" />
+        </div>
       ) : isFileLoaded &&
         loadStatus !== "error" &&
         (isImageAttachmentResult || isAudioOrVideo ? src : classifyPreviewFormatResult) ? (
@@ -240,5 +221,23 @@ export function AttachmentViewerPanel({
         />
       )}
     </AttachmentViewerSplit>
+  );
+}
+
+function AttachmentViewerSplit(props: ComponentProps<"section">) {
+  return (
+    <section
+      className="flex h-full min-h-0 flex-col border-s border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
+      {...props}
+    />
+  );
+}
+
+function AttachmentToolbar(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center shrink-0 gap-1 border-b border-slate-200 dark:border-slate-700 px-3 py-1 pt-safe-offset-1"
+      {...props}
+    />
   );
 }

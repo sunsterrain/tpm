@@ -1,11 +1,15 @@
-import { SvgIcon } from "../ui/SvgIcon.tsx";
-
 export function StackedCopyIcon(props: {
   className: string;
   "aria-hidden"?: boolean | "true" | "false";
 }) {
   return (
-    <SvgIcon height="24" width="24" viewBox="0 0 24 24" className={props.className}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height="24"
+      width="24"
+      viewBox="0 0 24 24"
+      className={props.className}
+    >
       <g fill="currentColor" strokeLinecap="round" strokeLinejoin="round">
         <path
           d="M7 14H4C3.44772 14 3 13.5523 3 13L3 6.17622C3 5.90392 3.11104 5.6434 3.30747 5.45483L6.61603 2.27861C6.80226 2.09983 7.05041 2 7.30856 2H12C12.5523 2 13 2.44772 13 3V5.75"
@@ -26,6 +30,6 @@ export function StackedCopyIcon(props: {
           strokeWidth="2"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

@@ -1,5 +1,5 @@
 import { useServerHostConfig } from "../api/serverHostConfig.ts";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStoredUserPrompts } from "./SyncResponseParser.ts";
 import { useUserCharacters } from "../../features/agents/useUserCharacters.ts";
 import { useInstalledPlugins } from "../../features/plugins/useInstalledPlugins.ts";
@@ -30,7 +30,6 @@ import {
 import { useDeletedPromptIDs } from "../../features/prompts/promptPreferences.ts";
 import { useDeletedPluginIDs } from "../../features/plugins/pluginPreferences.ts";
 import { SessionContext } from "./Session.ts";
-import type { ReactNode } from "react";
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const serverHostConfig = useServerHostConfig();

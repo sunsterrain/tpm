@@ -1,6 +1,5 @@
-import type { UserProfile } from "../../shared/types";
-import type { Provider } from "../../shared/types";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import type { UserProfile, Provider } from "../../shared/types";
+
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { ProviderSettingsList } from "../providers/ProviderSettingsList.tsx";
@@ -31,18 +30,14 @@ export function ProfileApiKeySettings({
   setSelectedProfile,
 }: ProfileApiKeySettingsProps) {
   return (
-    <Stack space="4">
+    <div className="space-y-4">
       <ConfigurableToggleSwitch
         data-element-id="profile-setting-assign-api-keys-toggle"
         size="small"
         labelOrder="last"
         labelClassName="text-sm font-semibold"
-        label={CoreI18n._({
-          id: "veO8PQ" /* Assign API keys for this profile */,
-        })}
-        description={CoreI18n._({
-          id: "tkUj2P" /* The assigned API keys will be used for the respective features. */,
-        })}
+        label={CoreI18n._("Assign API keys for this profile")}
+        description={CoreI18n._("The assigned API keys will be used for the respective features.")}
         enabled={!!selectedProfile.providerSettings}
         setEnabled={() => {
           const selectedProfileID = selectedProfile?.id;
@@ -59,7 +54,7 @@ export function ProfileApiKeySettings({
         }}
       />
       {selectedProfile.providerSettings ? (
-        <Stack space="4">
+        <div className="space-y-4">
           <ProviderSettingsList
             providers={providersNeedingKeys}
             providerSettings={selectedProfile.providerSettings}
@@ -72,8 +67,8 @@ export function ProfileApiKeySettings({
               setSelectedProfile={setSelectedProfile}
             />
           ) : null}
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

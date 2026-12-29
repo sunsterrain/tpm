@@ -4,76 +4,33 @@ import { useLocalizedPath } from "../../application/SiteLocationContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { SaleCouponButton, CouponCodeCopyButton } from "./SaleCouponButton.tsx";
 import { useActivePromotion } from "./useActivePromotion.ts";
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState, type ComponentProps } from "react";
 import { getSaleBannerDismissedKey, BUY_PATH } from "../../i18n/MarketingRouteCatalog.ts";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
 
-function MarketingSaleBannerPanel(props: StackProps) {
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
+
+function MarketingSaleBannerPanel(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="row"
-      align="center"
-      position="sticky"
-      tone="white"
-      layer="60"
-      insetTo="top"
-      h="9"
-      className="bg-gradient-to-r from-pink-500 to-red-600"
+    <div
+      className="flex items-center sticky text-white z-[60] top-0 h-9 bg-gradient-to-r from-pink-500 to-red-600"
       {...props}
     />
   );
 }
 
-function OffPremiumRow(props: ComponentProps<typeof Row>) {
+function OffPremiumRow(props: ComponentProps<"div">) {
   return (
-    <Row
-      grow
-      minZero
-      textSize="xs"
-      gapX="2"
-      gapXSm="2.5"
-      overflow="hidden"
-      ps="3"
-      nowrap
-      className="[justify-content:safe_center] sm:ps-10 sm:text-sm"
+    <div
+      className="flex items-center flex-1 min-w-0 text-xs gap-x-2 sm:gap-x-2.5 overflow-hidden ps-3 whitespace-nowrap [justify-content:safe_center] sm:ps-10 sm:text-sm"
       {...props}
     />
   );
 }
 
-function MarketingSaleBannerOfferLink(props: TextProps) {
+function MarketingSaleBannerCtaLink(props: ComponentProps<"a">) {
   return (
-    <Anchor
-      weight="bold"
-      underlineOnHover
-      className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-      {...props}
-    />
-  );
-}
-
-function MarketingSaleBannerCtaLink(props: TextProps) {
-  return (
-    <Anchor
-      tone="red"
-      scale="xs"
-      weight="semibold"
-      gap="1"
-      rounded="md"
-      px="2"
-      py="0.5"
-      hidden
-      fill="white"
-      alignItems="center"
-      className="hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+    <a
+      className="text-red-600 text-xs font-semibold gap-1 rounded-md px-2 py-0.5 hidden bg-white items-center hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
       {...props}
     />
   );
@@ -82,16 +39,7 @@ function MarketingSaleBannerCtaLink(props: TextProps) {
 function MarketingSaleBannerDismissButton(props: ButtonProps) {
   return (
     <Button
-      layout="rowCenter"
-      box="7"
-      rounded="md"
-      noShrink
-      ring
-      me="1"
-      outlineColor="white"
-      outlineWidth="2"
-      hoverTone="white"
-      className="text-white/90 hover:bg-white/15 sm:me-2"
+      className="flex items-center justify-center h-7 w-7 rounded-md shrink-0 focus-visible:outline me-1 focus-visible:outline-white focus-visible:outline-2 hover:text-white text-white/90 hover:bg-white/15 sm:me-2"
       {...props}
     />
   );
@@ -107,7 +55,7 @@ function isSaleBannerDismissed(storageKey: string) {
 }
 
 function SaleBanner() {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const campaign: any = useActivePromotion();
   const localizedPath = useLocalizedPath();
   const saleBannerDismissedKey = campaign ? getSaleBannerDismissedKey(campaign.promotionId) : null;
@@ -133,61 +81,60 @@ function SaleBanner() {
   return (
     <MarketingSaleBannerPanel
       role="region"
-      aria-label={_({
-        id: "yHdbuH" /* Sale */,
-      })}
+      aria-label={translate("Sale")}
       data-element-id="marketing-sale-banner-panel"
     >
       <OffPremiumRow>
-        <MarketingSaleBannerOfferLink
+        <a
+          className="font-bold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           href={localizedPath(BUY_PATH)}
           dir="auto"
           data-element-id="marketing-sale-banner-offer-link"
         >
           <span aria-hidden="true">{"🎉 "}</span>
-          <Text hidden from="smallInline">
+          <span className="hidden sm:inline">
             <SaleCouponButton campaign={campaign} />
             {" ·"}{" "}
-          </Text>
+          </span>
           <Trans
-            id="h6P_DK"
-            /* {percentOff}% off Premium */ values={{
+            id="{percentOff}% off Premium"
+            values={{
               percentOff,
             }}
           />
-        </MarketingSaleBannerOfferLink>
+        </a>
         <span aria-hidden="true">·</span>
-        <Text layout="inlineFlex" alignItems="center" gap="1.5">
-          <Text hidden displayLg="inline">
-            <Trans id="G5u0JQ" /* Use code */ />
-          </Text>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="hidden lg:inline">
+            <Trans id="Use code" />
+          </span>
           <CouponCodeCopyButton code={code} />
-        </Text>
-        <Text hidden displayMd="inline" className="text-white/90">
+        </span>
+        <span className="hidden md:inline text-white/90">
           <span aria-hidden="true">{"· "}</span>
-          <Text hidden displayLg="inline">
+          <span className="hidden lg:inline">
             <Trans
-              id="Q-niJN"
-              /* Ends {endDate} */ values={{
+              id="Ends {endDate}"
+              values={{
                 endDate,
               }}
             />
-          </Text>
-          <Text displayLg="hidden">
+          </span>
+          <span className="lg:hidden">
             <Trans
-              id="Z2PtAw"
-              /* Ends {endDateShort} */ values={{
+              id="Ends {endDateShort}"
+              values={{
                 endDateShort,
               }}
             />
-          </Text>
-        </Text>
+          </span>
+        </span>
         <MarketingSaleBannerCtaLink
           href={localizedPath(BUY_PATH)}
           data-element-id="marketing-sale-banner-cta-link"
         >
-          <Trans id="ADdmVT" /* Get the deal */ />
-          <ArrowRightIcon size="3" />
+          <Trans id="Get the deal" />
+          <ArrowRightIcon className="w-3 h-3" />
         </MarketingSaleBannerCtaLink>
       </OffPremiumRow>
       <MarketingSaleBannerDismissButton
@@ -203,12 +150,10 @@ function SaleBanner() {
             dismissed: true,
           });
         }}
-        aria-label={_({
-          id: "1QfxQT" /* Dismiss */,
-        })}
+        aria-label={translate("Dismiss")}
         data-element-id="marketing-sale-banner-dismiss-button"
       >
-        <CloseIcon size="4" />
+        <CloseIcon className="w-4 h-4" />
       </MarketingSaleBannerDismissButton>
     </MarketingSaleBannerPanel>
   );

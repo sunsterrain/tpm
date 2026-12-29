@@ -20,9 +20,7 @@ import { useUserCharacters } from "./useUserCharacters.ts";
 import { useInstalledModels } from "../models/useInstalledModels.ts";
 import { useSession } from "../../services/sync/Session.ts";
 import { useLingui } from "@lingui/react";
-import { useEffect, useMemo, useState } from "react";
-
-import { Stack } from "../../shared/ui/Stack.tsx";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 
 import { useAgentFilter } from "./useAgentFilter.ts";
 import { useCharacterVersions } from "./useCharacterVersions.ts";
@@ -32,7 +30,6 @@ import { LibraryAgentEditor } from "./library/LibraryAgentEditor.tsx";
 import { AgentLibraryHeader } from "./library/AgentLibraryHeader.tsx";
 import { AgentStoreImportDialog } from "./library/AgentStoreImportDialog.tsx";
 import type { Agent } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface AgentLibraryProps {
   onCharacterSelected?: (agent: Agent) => void;
@@ -128,7 +125,7 @@ export function AgentLibrary({
   return (
     <>
       {showAddCharacter || editingCharacter ? (
-        <Stack fullHeight>
+        <div className="h-full">
           <LibraryAgentEditor
             userCategories={userCategories}
             cloudTokenPayload={cloudTokenPayload}
@@ -150,7 +147,7 @@ export function AgentLibrary({
             setMatchingCharacterVersion={setMatchingCharacterVersion}
             characterVersions={characterVersions}
           />
-        </Stack>
+        </div>
       ) : (
         <div>
           <AgentLibraryHeader

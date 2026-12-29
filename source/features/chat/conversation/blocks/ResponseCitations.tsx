@@ -1,47 +1,20 @@
-import { Box } from "../../../../shared/ui/Box.tsx";
-import { Text } from "../../../../shared/ui/Text.tsx";
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 import { IsHttpUrl } from "../../../../shared/utils/IsHttpUrl.ts";
 import { Trans } from "@lingui/react";
-import { Row } from "../../../../shared/ui/Row.tsx";
-import { Anchor } from "../../../../shared/ui/Anchor.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import { SummaryLine } from "../../../../shared/ui/SummaryLine.tsx";
-import type { StackProps } from "../../../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../../../shared/ui/Text.tsx";
 
-function ResponseCitationsToggle(props: TextProps) {
+function ResponseCitationsToggle(props: ComponentProps<"summary">) {
   return (
-    <SummaryLine
-      hoverFill="glassPressed"
-      layout="inlineCenter"
-      line="slateDeep"
-      gap="2"
-      rounded="md"
-      px="2"
-      py="1"
-      border
-      transition="colors"
-      cursor="pointer"
+    <summary
+      className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 inline-flex items-center justify-center border-slate-400 dark:border-slate-600 gap-2 rounded-md px-2 py-1 border transition-colors cursor-pointer"
       {...props}
     />
-  );
-}
-
-function ResponseCitationsList(props: StackProps) {
-  return <Stack mt="1" ps="4" sideLine="startThick" pt="2" space="1" {...props} />;
-}
-
-function ResponseCitationsLink(props: TextProps) {
-  return (
-    <Anchor tone="body" scale="sm" underlineOnHover className="hover:!text-blue-500" {...props} />
   );
 }
 
 export function ResponseCitations({ citations }: { citations: any[] }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <Box as="details" open={isOpen} tone="strong" textSize="sm" mb="1">
+    <details open={isOpen} className="text-slate-900 dark:text-white text-sm mb-1">
       <ResponseCitationsToggle
         data-element-id="response-citations-toggle-button"
         onClick={(event) => {
@@ -50,19 +23,21 @@ export function ResponseCitations({ citations }: { citations: any[] }) {
         }}
       >
         <span>
-          <Trans id="u7yVRn" /* Sources: */ />
+          <Trans id="Sources:" />
         </span>
-        <Text transition="transform" rotate={isOpen ? "0" : "-90"} className="transform">
+        <span className={`transition-transform transform ${isOpen ? "rotate-0" : "-rotate-90"}`}>
           ▼
-        </Text>
+        </span>
       </ResponseCitationsToggle>
-      <ResponseCitationsList data-element-id="response-citations-list">
+      <div
+        className="mt-1 ps-4 border-s-2 pt-2 space-y-1"
+        data-element-id="response-citations-list"
+      >
         {citations.map((citation, index) => (
-          <Row spaceX="2" key={index}>
-            <Text as="div" tone="grayLabel">
-              {index + 1}:
-            </Text>
-            <ResponseCitationsLink
+          <div className="flex items-center space-x-2" key={index}>
+            <div className="text-gray-700 dark:text-gray-300">{index + 1}:</div>
+            <a
+              className="text-slate-600 dark:text-slate-400 text-sm hover:underline hover:!text-blue-500"
               data-element-id="response-citations-link"
               data-element-key={citation.url}
               href={IsHttpUrl(citation.url) ? citation.url : undefined}
@@ -70,10 +45,10 @@ export function ResponseCitations({ citations }: { citations: any[] }) {
               rel="noopener noreferrer"
             >
               {citation.title}
-            </ResponseCitationsLink>
-          </Row>
+            </a>
+          </div>
         ))}
-      </ResponseCitationsList>
-    </Box>
+      </div>
+    </details>
   );
 }

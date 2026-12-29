@@ -1,21 +1,9 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
 export function SyncMenuButton(props: ButtonProps) {
   return (
     <Button
-      menuFocus
-      fullWidth
-      rounded="tenPx"
-      antialiased
-      fixedSize
-      scale="sm"
-      layout="row"
-      gap="2"
-      truncate
-      padding="slim"
-      cursor="pointer"
-      extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
+      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-sm flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
       {...props}
     />
   );

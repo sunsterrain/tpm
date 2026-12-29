@@ -1,6 +1,5 @@
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function TagsEmptyNote(props: TextProps) {
-  return <Paragraph py="2" scale="sm" tone="grayMuted" layout="center" {...props} />;
+export function TagsEmptyNote(props: ComponentProps<"p">) {
+  return <p className="py-2 text-sm text-gray-500 dark:text-gray-400 text-center" {...props} />;
 }

@@ -3,28 +3,28 @@ export const GEMINI_SAFETY_THRESHOLDS: any[] = [
   {
     label: "none",
     labelMsg: {
-      id: "rx-A3z" /* Block none */,
+      id: "Block none",
     },
     value: "BLOCK_NONE",
   },
   {
     label: "few",
     labelMsg: {
-      id: "CqwVKx" /* few */,
+      id: "few",
     },
     value: "BLOCK_ONLY_HIGH",
   },
   {
     label: "some",
     labelMsg: {
-      id: "nkDDjy" /* some */,
+      id: "some",
     },
     value: "BLOCK_MEDIUM_AND_ABOVE",
   },
   {
     label: "most",
     labelMsg: {
-      id: "4_Hpmq" /* most */,
+      id: "most",
     },
     value: "BLOCK_LOW_AND_ABOVE",
   },

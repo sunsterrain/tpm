@@ -1,15 +1,13 @@
 import type { Translate } from "../../shared/types";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
+
 import { Trans } from "@lingui/react";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { CommandSnippetRow } from "./ui/CommandSnippetRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { StatusMessageRow } from "./ui/StatusMessageRow.tsx";
 import { GreenCheckIcon } from "./ui/GreenCheckIcon.tsx";
@@ -45,61 +43,57 @@ export function McpConnectorSetupForm({
   errorMessage,
 }: McpConnectorSetupFormProps) {
   return (
-    <Stack
-      as="form"
+    <form
       data-element-id="mcp-setup-remote-form"
       onSubmit={(event) => {
         event.preventDefault();
         checkConnectorURL();
       }}
-      mt="4"
-      space="4"
+      className="mt-4 space-y-4"
     >
       <div>
-        <FieldLabel weight="semibold" scale="sm">
+        <label className="font-semibold text-sm">
           <span>
-            <Trans id="HcoErl" /* Run this command on your remote server: */ />
+            <Trans id="Run this command on your remote server:" />
           </span>{" "}
-          <TextLink
+          <a
             data-element-id="mcp-setup-remote-help-link"
-            variant="link"
+            className="hover:underline text-blue-500"
             href="https://www.typingmind.com/mcp"
             target="_blank"
           >
-            <Trans id="iOB_aF" /* (Need help?) */ />
-          </TextLink>
-        </FieldLabel>
-        <Stack my="1" tone="captionGray" textSize="sm">
+            <Trans id="(Need help?)" />
+          </a>
+        </label>
+        <div className="my-1 text-gray-500 text-sm">
           <Trans
-            id="fH9oBd" /* System requirements: NodeJS 18+. Change the "PORT" and "auth-token" to your own value. Mak... */
+            id={
+              'System requirements: NodeJS 18+. Change the "PORT" and "auth-token" to your own value. Make sure the server is reachable from the port you have set.'
+            }
           />
-        </Stack>
+        </div>
         <CommandSnippetRow>
-          <Text truncate ps="2">
-            {npxCommandWithPort}
-          </Text>
+          <span className="truncate ps-2">{npxCommandWithPort}</span>
           <CopyContentButton content={npxCommandWithPort} />
         </CommandSnippetRow>
       </div>
-      <Stack space="1">
-        <FieldLabel weight="semibold" scale="sm">
-          <Trans id="JzzUuP" /* Enter your server URL: */ />
-        </FieldLabel>
+      <div className="space-y-1">
+        <label className="font-semibold text-sm">
+          <Trans id="Enter your server URL:" />
+        </label>
         <div>
           <StyledTextInput
             data-element-id="mcp-setup-remote-url-input"
-            placeholder={translate({
-              id: "qaFowd" /* http://mcp.yourcompany.com:8080 */,
-            })}
+            placeholder={translate("http://mcp.yourcompany.com:8080")}
             value={connectorURL}
             onChange={(event) => setConnectorURL(event.target.value)}
           />
         </div>
-      </Stack>
-      <Stack space="1">
-        <FieldLabel weight="semibold" scale="sm">
-          <Trans id="qh_ejJ" /* Authentication Token: */ />
-        </FieldLabel>
+      </div>
+      <div className="space-y-1">
+        <label className="font-semibold text-sm">
+          <Trans id="Authentication Token:" />
+        </label>
         <div>
           <StyledTextInput
             data-element-id="mcp-setup-remote-token-input"
@@ -108,8 +102,8 @@ export function McpConnectorSetupForm({
             onChange={(event) => setConnectorAuthToken(event.target.value)}
           />
         </div>
-      </Stack>
-      <SplitRow gap="2">
+      </div>
+      <div className="flex justify-between items-center gap-2">
         {connectorType !== "" ? (
           <ThemedButton
             data-element-id="mcp-setup-back-button"
@@ -118,16 +112,16 @@ export function McpConnectorSetupForm({
             }}
             theme="slate"
           >
-            <Trans id="iH8pgl" /* Back */ />
+            <Trans id="Back" />
           </ThemedButton>
         ) : null}
         {connectionStatus === "waiting" ? (
-          <Row justify="start" gap="2" textSize="sm">
+          <div className="flex items-center justify-start gap-2 text-sm">
             <LoadingSpinner />{" "}
             <span>
-              <Trans id="_BBXeA" /* Connecting to server... */ />
+              <Trans id="Connecting to server..." />
             </span>
-          </Row>
+          </div>
         ) : (
           <div />
         )}
@@ -136,43 +130,43 @@ export function McpConnectorSetupForm({
           disabled={connectionStatus === "waiting"}
           type="submit"
         >
-          <Trans id="iSLIjg" /* Connect */ />
+          <Trans id="Connect" />
         </ThemedButton>
-      </SplitRow>
+      </div>
       {connectionStatus === "connected" && (
         <div>
           <StatusMessageRow>
             <GreenCheckIcon />{" "}
             <span>
-              <Trans id="aW2EC2" /* Connected to remote server! */ />
+              <Trans id="Connected to remote server!" />
             </span>
           </StatusMessageRow>
-          <Stack mt="4">
+          <div className="mt-4">
             <ThemedButton
               data-element-id="mcp-setup-get-started-button"
               onClick={saveAndConnect}
-              fullWidth
+              className="w-full"
             >
               <span>→</span>
               <span>
-                <Trans id="ZDIydz" /* Get started */ />
+                <Trans id="Get started" />
               </span>
             </ThemedButton>
-          </Stack>
+          </div>
         </div>
       )}
       {connectionStatus === "error" && (
-        <StatusMessageRow tone="error">
+        <StatusMessageRow className="text-red-500">
           <span>
             <Trans
-              id="Uhcg5w"
-              /* Error: {errorMessage} */ values={{
+              id="Error: {errorMessage}"
+              values={{
                 errorMessage,
               }}
             />
           </span>
         </StatusMessageRow>
       )}
-    </Stack>
+    </form>
   );
 }

@@ -1,100 +1,87 @@
-import type { Model } from "../../types";
-import { useMemo, useState } from "react";
-import { Combobox } from "@headlessui/react";
+import { type ComponentProps, type ReactNode, useMemo, useState } from "react";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import type { Model, Agent } from "../../types";
+import { ComboboxOption, Combobox } from "@headlessui/react";
 import { CheckIcon } from "../../icons/CheckIcon.tsx";
 import { ChevronUpDownIcon } from "../../icons/ChevronUpDownIcon.tsx";
-import { Row } from "../Row.tsx";
+
 import { ScreenReaderText } from "../ScreenReaderText.tsx";
-import { Stack } from "../Stack.tsx";
+
 import { SelectorOpenButton } from "../buttons/SelectorOpenButton.tsx";
 import { SelectorSearchField } from "../fields/SelectorSearchField.tsx";
-import { FieldLeadingOverlay } from "../layout/FieldLeadingOverlay.tsx";
+
 import { OptionHoverBar } from "../text/OptionHoverBar.tsx";
 import { OptionTitle } from "../text/OptionTitle.tsx";
 import { SelectedOptionMark } from "../text/SelectedOptionMark.tsx";
-import { OptionRow } from "../OptionRow.tsx";
-import { OptionList } from "../OptionList.tsx";
-import type { OptionListProps } from "../OptionList.tsx";
-import type { Agent } from "../../types";
-import type { OptionRowProps } from "../OptionRow.tsx";
-import type { ReactNode } from "react";
-
-const MAX_HEIGHTS: Record<string, any> = {
-  "300px": "[--anchor-max-height:300px]",
-  "388px": "[--anchor-max-height:388px]",
-};
+import { OptionList, type OptionListProps } from "../OptionList.tsx";
 
 /** Floating list under a selector field, as wide as the field. */
-function SelectorOptionList({
-  maxHeight,
-  ...props
-}: Omit<OptionListProps, "maxHeight"> & { maxHeight: string }) {
+function SelectorOptionList({ className, ...props }: OptionListProps) {
   return (
     <OptionList
       surface="popup"
-      layout="column"
-      rounded="xl"
-      padding="2"
-      placement="floating"
-      scroll="hidden"
+      className={joinClassNames("flex flex-col rounded-xl p-2 absolute overflow-hidden", className)}
       anchor={{ to: "bottom start", gap: 10 }}
       modal={false}
       style={{ width: "var(--input-width)" }}
-      className={MAX_HEIGHTS[maxHeight]}
-      {...props}
-    />
-  );
-}
-
-function SelectorOption(props: OptionRowProps) {
-  return (
-    <OptionRow
-      tone="strong"
-      padding="2"
-      cursor="default"
-      noSelect
-      position="relative"
-      className="rounded-xl"
       {...props}
     />
   );
 }
 
 type SelectorChoiceProps = Omit<
-  WithDefaults<OptionRowProps, "value">,
-  "option" | "icon" | "size" | "titleProps"
+  WithDefaults<ComponentProps<typeof ComboboxOption>, "value">,
+  "option" | "icon" | "size" | "className" | "titleClassName"
 > & {
   option: Agent;
   icon: ReactNode;
   size: string;
-  titleProps: { italic: boolean } | undefined;
+  className?: string;
+  titleClassName?: string;
 };
 
 /** One entry in the open list: hover bar, icon, title and a tick when it is chosen. */
-function SelectorChoice({ option, icon, size, titleProps, ...props }: SelectorChoiceProps) {
+function SelectorChoice({
+  option,
+  icon,
+  size,
+  className,
+  titleClassName,
+  ...props
+}: SelectorChoiceProps) {
   return (
-    <SelectorOption data-element-key={option.id} value={option} {...props}>
+    <ComboboxOption
+      className={joinClassNames(
+        "text-slate-900 dark:text-white p-2 cursor-default select-none relative rounded-xl",
+        className,
+      )}
+      data-element-key={option.id}
+      value={option}
+      {...props}
+    >
       {({ selected, focus }) => (
         <>
           <OptionHoverBar highlighted={focus} />
-          <Row gap="2">
+          <div className="flex items-center gap-2">
             {icon}
             <OptionTitle
-              weight={selected ? "semibold" : "normal"}
-              textSizeSm={size === "small" ? "sm" : undefined}
-              {...titleProps}
+              className={joinClassNames(
+                selected ? "font-semibold" : "font-normal",
+                size === "small" && "sm:text-sm",
+                titleClassName,
+              )}
             >
               {option.title}
             </OptionTitle>
-          </Row>
+          </div>
           {selected ? (
             <SelectedOptionMark>
-              <CheckIcon size="5" aria-hidden="true" />
+              <CheckIcon className="w-5 h-5" aria-hidden="true" />
             </SelectedOptionMark>
           ) : null}
         </>
       )}
-    </SelectorOption>
+    </ComboboxOption>
   );
 }
 
@@ -110,10 +97,11 @@ interface SearchableSelectorProps {
   renderEmptyNote: (query: string) => ReactNode;
   disabled: boolean | undefined;
   size: string;
-  fieldProps: any;
-  listProps: any;
-  optionProps?: { group: boolean };
-  getTitleProps?: (agent: Agent) => { italic: boolean };
+  fieldLook?: string;
+  fieldClassName: string;
+  listClassName: string;
+  optionClassName?: string;
+  getTitleClassName?: (agent: Agent) => string;
 }
 
 /**
@@ -133,10 +121,11 @@ export function SearchableSelector({
   renderEmptyNote,
   disabled,
   size,
-  fieldProps,
-  listProps,
-  optionProps,
-  getTitleProps,
+  fieldLook,
+  fieldClassName,
+  listClassName,
+  optionClassName,
+  getTitleClassName,
 }: SearchableSelectorProps) {
   const [query, setQuery] = useState("");
   const matchingOptions = useMemo(() => filterOptions(options, query), [options, query]);
@@ -153,11 +142,13 @@ export function SearchableSelector({
       onClose={() => setQuery("")}
       disabled={isDisabled}
     >
-      <Row data-element-id={elementIDs.root} position="relative" fullWidth align="none">
-        <FieldLeadingOverlay>{renderIcon(selectedOption)}</FieldLeadingOverlay>
+      <div data-element-id={elementIDs.root} className="flex relative w-full">
+        <div className="top-1/2 -translate-y-1/2 absolute pointer-events-none ps-0.5 start-2 transform">
+          {renderIcon(selectedOption)}
+        </div>
         <SelectorOpenButton data-element-id={elementIDs.button} disabled={isDisabled}>
           <ScreenReaderText>{openLabel}</ScreenReaderText>
-          <ChevronUpDownIcon size="5" />
+          <ChevronUpDownIcon className="w-5 h-5" />
         </SelectorOpenButton>
         <SelectorSearchField
           data-element-id={elementIDs.input}
@@ -166,24 +157,25 @@ export function SearchableSelector({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={placeholder}
           size={size}
-          {...fieldProps}
+          look={fieldLook}
+          className={fieldClassName}
         />
-      </Row>
-      <SelectorOptionList data-element-id={elementIDs.list} {...listProps}>
-        <Stack overflow="auto" scrollbar>
+      </div>
+      <SelectorOptionList data-element-id={elementIDs.list} className={listClassName}>
+        <div className="overflow-auto custom-scrollbar">
           {matchingOptions.map((option: Agent) => (
             <SelectorChoice
               data-element-id={elementIDs.option}
               option={option}
               icon={renderIcon(option)}
               size={size}
-              titleProps={getTitleProps?.(option)}
+              className={optionClassName}
+              titleClassName={getTitleClassName?.(option)}
               key={option.id}
-              {...optionProps}
             />
           ))}
           {matchingOptions.length === 0 && query !== "" && renderEmptyNote(query)}
-        </Stack>
+        </div>
       </SelectorOptionList>
     </Combobox>
   );

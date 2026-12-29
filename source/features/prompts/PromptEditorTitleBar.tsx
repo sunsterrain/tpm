@@ -1,22 +1,18 @@
-import {
-  PromptEditorHeader,
-  PromptTitleRow,
-  PromptStarredIcon,
-  PromptUnstarredIcon,
-  InUseRow,
-} from "./PromptFormElements.tsx";
+import type { ComponentProps, MouseEvent } from "react";
+
+import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.tsx";
+import { StarOutlineIcon } from "../../shared/icons/StarOutlineIcon.tsx";
+
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { IconButton } from "../../shared/ui/IconButton.tsx";
 import { StatusDot } from "../../shared/ui/StatusDot.tsx";
 import { Trans, useLingui } from "@lingui/react";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
-import type { MouseEvent } from "react";
 
 interface PromptEditorTitleBarProps {
   editorHeaderClassName: any;
@@ -47,47 +43,42 @@ export function PromptEditorTitleBar({
   return (
     <PromptEditorHeader
       data-element-id="prompt-editor-header"
-      line="dark zinc-700"
-      className={joinClassNames("@[640px]:sticky @[640px]:gap-5", editorHeaderClassName)}
+      className={`dark:border-zinc-700 ${joinClassNames("@[640px]:sticky @[640px]:gap-5", editorHeaderClassName) ?? ""}`}
     >
-      <Column minZero truncate>
-        <PromptTitleRow>
-          <Stack truncate>
-            {title ||
-              translate({
-                id: "_bH4kC" /* My Prompt */,
-              })}
-          </Stack>
+      <div className="flex flex-col min-w-0 truncate">
+        <div className="flex items-center truncate min-w-0 w-full gap-1 font-medium dark:text-white">
+          <div className="truncate">{title || translate("My Prompt")}</div>
           {showFavoriteAction ? (
             <IconButton
               data-element-id="prompt-library-form-favorite-button"
               onClick={() => setFavoritedAt(!favoritedAt)}
               variant="menu"
-              rounded="lg"
-              compactFrom="medium"
-              aria-label={translate({
-                id: "6Ki4Pv" /* Favorite */,
-              })}
+              className="rounded-lg md:p-1 md:rounded-md"
+              aria-label={translate("Favorite")}
             >
-              {favoritedAt ? <PromptStarredIcon /> : <PromptUnstarredIcon />}
+              {favoritedAt ? (
+                <StarFilledIcon className="w-5 h-5 md:w-4 md:h-4 text-yellow-500 shrink-0" />
+              ) : (
+                <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
+              )}
             </IconButton>
           ) : null}
-        </PromptTitleRow>
-        <InUseRow>
+        </div>
+        <span className="flex items-center sm:mt-0 -mt-1 gap-1 text-xs text-gray-600 dark:text-gray-400">
           {hasPromptItem ? (
             <>
               <StatusDot tone="success" />
-              <Trans id="Opr5hc" /* In-use */ />
+              <Trans id="In-use" />
             </>
           ) : (
             <>
               <StatusDot tone="idle" />
-              <Trans id="eneWvv" /* Draft */ />
+              <Trans id="Draft" />
             </>
           )}
-        </InUseRow>
-      </Column>
-      <Row gapX="2" justify="end" textAlign="center">
+        </span>
+      </div>
+      <div className="flex items-center gap-x-2 justify-end text-center">
         {hasPromptItem ? (
           <ThemedButton
             data-element-id="update-prompt-button"
@@ -95,22 +86,22 @@ export function PromptEditorTitleBar({
             disabled={loading}
           >
             {loading && <LoadingSpinner />}
-            <Text from="small" hidden>
-              <Trans id="IUwGEM" /* Save Changes */ />
-            </Text>
-            <Text block from="onlyPhone">
-              <Trans id="tfDRzk" /* Save */ />
-            </Text>
+            <span className="sm:block hidden">
+              <Trans id="Save Changes" />
+            </span>
+            <span className="block sm:hidden">
+              <Trans id="Save" />
+            </span>
           </ThemedButton>
         ) : (
           <ThemedButton
             loading={loading}
-            icon={<PlusIcon size="4" />}
+            icon={<PlusIcon className="w-4 h-4" />}
             data-element-id="add-new-prompt-button"
             disabled={loading}
             onClick={submitPrompt}
           >
-            <Trans id="OawP82" /* Add prompt */ />
+            <Trans id="Add prompt" />
           </ThemedButton>
         )}
         <ThemedButton
@@ -119,9 +110,18 @@ export function PromptEditorTitleBar({
           disabled={loading}
           theme="transparent"
         >
-          <Trans id="dEgA5A" /* Cancel */ />
+          <Trans id="Cancel" />
         </ThemedButton>
-      </Row>
+      </div>
     </PromptEditorHeader>
+  );
+}
+
+function PromptEditorHeader({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`bg-white dark:bg-[--main-dark-color] flex items-center justify-between gap-2 w-full fixed px-4 py-3 sm:px-6 border-b z-10 top-0 ${className ?? ""}`}
+      {...props}
+    />
   );
 }

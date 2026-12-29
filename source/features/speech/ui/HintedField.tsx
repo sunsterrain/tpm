@@ -1,6 +1,3 @@
-import { FieldLabel } from "../../../shared/ui/FieldLabel.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
 import { RaisedTextField } from "../../../shared/ui/fields/RaisedTextField.tsx";
 import type { ChangeEvent, ReactNode } from "react";
 
@@ -22,10 +19,8 @@ export function HintedField({
   children,
 }: HintedFieldProps) {
   return (
-    <Stack space="2" pb="2">
-      <FieldLabel weight="semibold" fixed>
-        {label}
-      </FieldLabel>
+    <div className="space-y-2 pb-2">
+      <label className="font-semibold shrink-0">{label}</label>
       <RaisedTextField
         data-element-id={elementId}
         type="text"
@@ -35,9 +30,7 @@ export function HintedField({
         value={value}
         onChange={onChange}
       />
-      <Paragraph scale="xs" tone="captionGray">
-        {children}
-      </Paragraph>
-    </Stack>
+      <p className="text-xs text-gray-500">{children}</p>
+    </div>
   );
 }

@@ -1,17 +1,14 @@
-import { Transition, Dialog, TransitionChild } from "@headlessui/react";
-import { Fragment } from "react";
 import {
-  LandingDialogBackdrop,
-  LandingDialogFrame,
-  LandingDialog,
-  LandingCloseButton,
-  LandingScrollbar,
-  LandingScrollThumb,
-} from "./LandingPageElements.tsx";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Root, Viewport } from "@radix-ui/react-scroll-area";
+  type ComponentProps,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+  Fragment,
+} from "react";
+import { DialogPanel, Transition, Dialog, TransitionChild } from "@headlessui/react";
+import { ScrollAreaScrollbar, ScrollAreaThumb, Root, Viewport } from "@radix-ui/react-scroll-area";
+
 import { SmallCloseIcon } from "../../shared/icons/libraryIcons.ts";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
 
 interface LandingPromotionDialogProps {
   open: boolean;
@@ -43,10 +40,10 @@ export function LandingPromotionDialog({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <LandingDialogBackdrop className="bg-opacity-60" />
+          <div className="fixed bg-black inset-0 transition-opacity bg-opacity-60" />
         </TransitionChild>
-        <ContainerBox position="fixed" antialiased edges="all">
-          <LandingDialogFrame>
+        <div className="@container fixed antialiased inset-0">
+          <div className="flex items-end text-slate-900 justify-center text-center sm:items-center sm:p-0">
             <TransitionChild
               as={Fragment}
               enter="ease-out duration-700"
@@ -73,9 +70,48 @@ export function LandingPromotionDialog({
                 </LandingScrollbar>
               </Root>
             </TransitionChild>
-          </LandingDialogFrame>
-        </ContainerBox>
+          </div>
+        </div>
       </Dialog>
     </Transition>
+  );
+}
+
+function LandingDialog(props: ComponentProps<typeof DialogPanel>) {
+  return (
+    <DialogPanel
+      className="@container relative transform rounded-t-2xl sm:rounded-t-[45px] h-full bg-white transition-all max-w-6xl 0 mt-16 sm:mt-8 sm:mx-6 lg:mx-16 xl:mx-auto"
+      {...props}
+    />
+  );
+}
+
+function LandingCloseButton(props: ComponentProps<"button">) {
+  return (
+    <button
+      className="fixed end-0 lg:end-8 xl:end-20 top-6 p-1 sm:p-0.5 sm:top-8 text-slate-50 z-10 text-sm bg-gray-900 rounded-s-lg sm:rounded-lg"
+      {...props}
+    />
+  );
+}
+
+function LandingScrollbar(props: {
+  orientation?: "vertical" | "horizontal";
+  children?: ReactNode;
+}) {
+  return (
+    <ScrollAreaScrollbar
+      className="flex touch-none p-0.5 rounded-full bg-gray-100 transition-colors duration-150 ease-out hover:bg-gray-200 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2.5 dark:bg-transparent"
+      {...props}
+    />
+  );
+}
+
+function LandingScrollThumb(props: {}) {
+  return (
+    <ScrollAreaThumb
+      className="flex-1 bg-gray-400 rounded-full relative dark:bg-zinc-700"
+      {...props}
+    />
   );
 }

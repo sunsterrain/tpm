@@ -1,23 +1,20 @@
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
+import { LoadingSpinner } from "../../../../shared/icons/LoadingSpinner.tsx";
+import { MagicWandIcon } from "../../../../shared/icons/MagicWandIcon.tsx";
 import { Button } from "../../../../shared/ui/Button.tsx";
-import { Box } from "../../../../shared/ui/Box.tsx";
+
 import { tooltip } from "../../../../shared/ui/tooltip.ts";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import {
-  SummarizingSpinner,
-  ContextSummaryIcon,
-  ContextSummaryHeading,
-  ContextSummaryText,
-} from "./ConversationMessagesElements.tsx";
+
 import { Trans } from "@lingui/react";
 import { MessageItem } from "../MessageContent.tsx";
 import type { Message, Translate } from "../../../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface ContextSummaryCardProps {
   message: Message;
   contentWidth: string | number;
   isSummaryPending: boolean;
-  _: Translate;
+  translate: Translate;
   showRaw: boolean;
   setShowRaw: Dispatch<SetStateAction<boolean>>;
   index: number;
@@ -31,7 +28,7 @@ export function ContextSummaryCard({
   message,
   contentWidth,
   isSummaryPending,
-  _,
+  translate,
   showRaw,
   setShowRaw,
   index,
@@ -40,66 +37,55 @@ export function ContextSummaryCard({
   onEditMessage,
 }: ContextSummaryCardProps) {
   return (
-    <Box
+    <div
       data-element-id="context-summary-divider"
       data-element-key={message.uuid}
-      hoverFill="gray-50 | gray-900"
-      position="relative"
-      padding="2"
-      textSize="xs"
-      textAlign="start"
-      mx="auto"
-      my="2"
-      group
-      tone="grayFaint"
-      line="dark zinc-700"
-      className="response-block dark:text-zinc-500"
+      className="hover:bg-gray-50 dark:hover:bg-gray-900 relative p-2 text-xs text-start mx-auto my-2 group text-gray-400 dark:border-zinc-700 response-block dark:text-zinc-500"
       style={{
         maxWidth: contentWidth,
       }}
     >
-      <Stack weight="semibold">
+      <div className="font-semibold">
         {isSummaryPending ? (
           <>
-            <SummarizingSpinner />
-            <Trans id="y9yTo2" /* Summarizing context... */ />
+            <LoadingSpinner className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />
+            <Trans id="Summarizing context..." />
           </>
         ) : (
           <span>
-            <ContextSummaryIcon />
+            <MagicWandIcon className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />
             <span
               {...tooltip(
-                _({
-                  id: "QodY4d" /* {0} messages from the begining of the conversation has been condensed into a summary. You... */,
-                  values: {
+                translate(
+                  "{0} messages from the begining of the conversation has been condensed into a summary. You can disable this feature in the app settings.",
+                  {
                     0: message.contextSummary?.summarizedMessagesCount || "Some",
                   },
-                }),
+                ),
               )}
             >
-              <Trans id="Gn62Xj" /* Context summarized */ />{" "}
+              <Trans id="Context summarized" />{" "}
             </span>
             {showRaw ? (
               <Button
                 data-element-id="response-collapse-raw-button"
                 onClick={() => setShowRaw(false)}
-                weight="normal"
-                underline
+                className="font-normal underline"
               >
-                <Trans id="-53zPu" /* (Collapse) */ />
+                <Trans id="(Collapse)" />
               </Button>
             ) : null}
           </span>
         )}
-      </Stack>
+      </div>
       {showRaw && !isSummaryPending ? (
         <div>
           <ContextSummaryHeading>
-            <Trans
-              id="cJPJA9" /* This is a summary of the early part of the conversation (note: some recent messages above... */
-            />
+            <Trans id="This is a summary of the early part of the conversation (note: some recent messages above this point are intentionally not included in the summary). You can customize the summary by updating the summarizer prompt in the app settings." />
           </ContextSummaryHeading>
-          <ContextSummaryText>{message.contextSummary?.content}</ContextSummaryText>
+          <div className="text-gray-500 dark:text-gray-400 p-4 text-xs text-start mt-2 whitespace-pre-line">
+            {message.contextSummary?.content}
+          </div>
         </div>
       ) : null}
       {isSummaryPending ? null : (
@@ -122,6 +108,15 @@ export function ContextSummaryCard({
           onlyShowActions={["edit", "show-raw", "delete"]}
         />
       )}
-    </Box>
+    </div>
+  );
+}
+
+function ContextSummaryHeading(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="p-2 rounded-md text-xs mt-2 mx-2 border text-gray-500 border-gray-200 bg-gray-50 italic dark:bg-gray-800 dark:border-zinc-600"
+      {...props}
+    />
   );
 }

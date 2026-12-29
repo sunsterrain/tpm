@@ -1,8 +1,8 @@
-import { ChatSearchPopup } from "./ComposerTextAreaElements.tsx";
+import type { ComponentProps, RefObject } from "react";
+
 import { ChatSearch } from "../search/ChatSearch.tsx";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import type { Agent, Model, Prompt } from "../../../shared/types";
-import type { RefObject } from "react";
 
 interface OutputSettingsPopupProps {
   outputSettingsMenuRef: RefObject<any> | ((instance: any) => void | (() => void));
@@ -124,5 +124,14 @@ export function OutputSettingsPopup({
         renderShortcut={renderShortcut}
       />
     </ChatSearchPopup>
+  );
+}
+
+function ChatSearchPopup(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="ring-1 ring-slate-200 dark:ring-white/[15%] bg-white dark:bg-zinc-900 absolute p-2 rounded-xl mx-0 overflow-hidden z-50 start-0 shadow-lg h-fit dark:bg-[--main-dark-popup-color] w-[calc(100vw-2rem)] sm:w-[330px] focus:outline-none bottom-full -translate-y-2"
+      {...props}
+    />
   );
 }

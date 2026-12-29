@@ -1,42 +1,35 @@
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import type { ComponentProps } from "react";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { REVIEW_SITE_BADGES } from "./reviewSiteBadges.ts";
 import { useLingui } from "@lingui/react";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function ReviewSiteGrid({ roomy, ...props }: Omit<StackProps, "roomy"> & { roomy: boolean }) {
+function ReviewSiteGrid({
+  roomy,
+  className,
+  ...props
+}: Omit<ComponentProps<"div">, "roomy"> & { roomy: boolean }) {
   return (
-    <Stack
-      layout="grid"
-      align="center"
-      justify="center"
-      gapX="5"
-      columns="2"
-      mx="auto"
-      fitWidth
-      className={roomy ? "@[650px]:grid-cols-4" : "@[465px]:grid-cols-4"}
+    <div
+      className={`grid items-center justify-center gap-x-5 grid-cols-2 mx-auto w-fit ${roomy ? "@[650px]:grid-cols-4" : "@[465px]:grid-cols-4"} ${className ?? ""}`}
       {...props}
     />
   );
 }
 
-type ReviewSiteBadgeProps = Omit<ComponentProps<typeof SplitRow>, "roomy" | "secondRow"> & {
+type ReviewSiteBadgeProps = Omit<ComponentProps<"div">, "roomy" | "secondRow"> & {
   roomy: boolean;
   secondRow: boolean;
 };
 
 function ReviewSiteBadge({ roomy, secondRow, ...props }: ReviewSiteBadgeProps) {
   return (
-    <SplitRow
-      aspect="572/506"
-      className={joinClassNames(
+    <div
+      className={`flex justify-between items-center aspect-[572/506] ${joinClassNames(
         roomy ? "w-[145px] @[420px]:w-[160px]" : "w-[120px]",
         secondRow ? (roomy ? "-mt-8 @[650px]:mt-0" : "-mt-6 @[465px]:mt-0") : "",
-      )}
+      )}`}
       {...props}
     />
   );
@@ -49,43 +42,33 @@ export function ReviewSiteBadgeRow({
   size?: "small" | "medium";
   includeDarkMode?: boolean;
 }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <ContainerBox>
-      <ReviewSiteGrid mt="-5" roomy={size === "medium"}>
+    <div className="@container">
+      <ReviewSiteGrid className="-mt-5" roomy={size === "medium"}>
         {REVIEW_SITE_BADGES.map(({ name, badge, darkBadge }, index) => (
           <ReviewSiteBadge
             roomy={size === "medium"}
             secondRow={index === 2 || index === 3}
             key={index}
           >
-            <Box
-              as="img"
+            <img
               src={badge}
-              layout="block"
-              display={includeDarkMode ? "dark hidden" : undefined}
-              alt={_({
-                id: "DmyGvx" /* {name} - TypingMind reviews */,
-                values: {
-                  name,
-                },
+              className={`block ${includeDarkMode ? "dark:hidden" : ""}`}
+              alt={translate("{name} - TypingMind reviews", {
+                name,
               })}
             />
-            <Box
-              as="img"
+            <img
               src={darkBadge}
-              hidden
-              display={includeDarkMode ? "dark block" : undefined}
-              alt={_({
-                id: "DmyGvx" /* {name} - TypingMind reviews */,
-                values: {
-                  name,
-                },
+              className={`hidden ${includeDarkMode ? "dark:block" : ""}`}
+              alt={translate("{name} - TypingMind reviews", {
+                name,
               })}
             />
           </ReviewSiteBadge>
         ))}
       </ReviewSiteGrid>
-    </ContainerBox>
+    </div>
   );
 }

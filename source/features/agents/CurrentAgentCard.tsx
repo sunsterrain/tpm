@@ -1,23 +1,18 @@
+import type { ComponentProps, MouseEventHandler, ReactNode } from "react";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import {
-  CurrentCharacterCard,
-  ChangeAiAgentColumn,
-  ChangeAiAgentSection,
-  CharacterCardDescription,
-  MappedRow,
-} from "./CurrentCharacterElements.tsx";
+
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { i18n } from "@lingui/core";
 import { CardIconButton } from "./ui/CardIconButton.tsx";
 import { SwapArrowsIcon } from "../../shared/icons/SwapArrowsIcon.tsx";
 import { HistoryRefreshIcon } from "../../shared/icons/HistoryRefreshIcon.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { SpeakerWavesIcon } from "../../shared/icons/SpeakerWavesIcon.tsx";
 import { Trans } from "@lingui/react";
 import { AgentMemoriesPopover } from "./AgentMemoriesPopover.tsx";
 import type { Agent } from "../../shared/types";
-import type { MouseEventHandler, ReactNode } from "react";
 
 interface CurrentAgentCardProps {
   character: Agent;
@@ -44,68 +39,63 @@ export function CurrentAgentCard({
 }: CurrentAgentCardProps) {
   return (
     <CurrentCharacterCard data-element-id="current-character">
-      <ChangeAiAgentColumn>
+      <div className="flex flex-col items-center justify-center gap-4 antialiased">
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
-        <Stack textAlign="center">
-          <Box pxMd={showResetButtons ? "20" : undefined}>
-            <Stack layout="inlineBlock" position="relative">
-              <Stack textSize="lg" weight="semibold" wrapText="balance">
-                {character.title}
-              </Stack>
+        <div className="text-center">
+          <div className={showResetButtons ? "md:px-20" : ""}>
+            <div className="inline-block relative">
+              <div className="text-lg font-semibold text-balance">{character.title}</div>
               {showResetButtons ? (
-                <ChangeAiAgentSection>
+                <div className="flex items-center justify-center md:mt-0 mt-1 md:absolute md:start-full md:top-1/2 md:ms-1.5 md:-translate-y-1/2">
                   {allowChange ? (
                     <CardIconButton
                       data-element-id="change-character-button"
-                      label={i18n._({
-                        id: "RRTUOA" /* Change AI agent */,
-                      })}
+                      label={i18n._("Change AI agent")}
                       onClick={onChange}
                     >
-                      <SwapArrowsIcon size="5" sizeMd="4" />
+                      <SwapArrowsIcon className="w-5 h-5 md:w-4 md:h-4" />
                     </CardIconButton>
                   ) : null}
                   <CardIconButton
                     data-element-id="reset-character-button"
-                    label={i18n._({
-                      id: "OfhWJH" /* Reset */,
-                    })}
+                    label={i18n._("Reset")}
                     onClick={onReset}
                   >
-                    <HistoryRefreshIcon size="5" sizeMd="4" />
+                    <HistoryRefreshIcon className="w-5 h-5 md:w-4 md:h-4" />
                   </CardIconButton>
-                </ChangeAiAgentSection>
+                </div>
               ) : null}
-            </Stack>
-          </Box>
+            </div>
+          </div>
           {character.description ? (
-            <CharacterCardDescription data-element-id="current-character-description">
+            <div
+              className="text-slate-600 dark:text-slate-400 text-sm mt-2 whitespace-pre-line"
+              data-element-id="current-character-description"
+            >
               {character.description}
-            </CharacterCardDescription>
+            </div>
           ) : null}
-          <MappedRow>
+          <div className="flex items-center justify-center mt-3 gap-x-4 gap-y-1.5 flex-wrap empty:hidden cursor-default">
             {assignedPluginBadges}
             {hasEnforcedVoice ? (
-              <Box
-                {...tooltip(
-                  i18n._({
-                    id: "k5Es8x" /* This AI agent has an assigned voice */,
-                  }),
-                )}
-                tone="strong"
-                cursor="default"
-                className="text-xs flex items-center antialiased font-semibold gap-1"
+              <div
+                {...tooltip(i18n._("This AI agent has an assigned voice"))}
+                className="text-slate-900 dark:text-white cursor-default text-xs flex items-center antialiased font-semibold gap-1"
               >
-                <SpeakerWavesIcon size="4" />
+                <SpeakerWavesIcon className="w-4 h-4" />
                 <span>
-                  <Trans id="KAXSwC" /* Voice */ />
+                  <Trans id="Voice" />
                 </span>
-              </Box>
+              </div>
             ) : null}
             {memoryCount > 0 ? <AgentMemoriesPopover memories={memories} showCount={true} /> : null}
-          </MappedRow>
-        </Stack>
-      </ChangeAiAgentColumn>
+          </div>
+        </div>
+      </div>
     </CurrentCharacterCard>
   );
+}
+
+function CurrentCharacterCard(props: ComponentProps<"div">) {
+  return <div className="p-4 flex items-center justify-center mb-8 max-w-lg mx-auto" {...props} />;
 }

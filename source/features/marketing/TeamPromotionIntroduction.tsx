@@ -1,14 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  AiCompanyComSection,
-  TeamBrowserFrame,
-  TeamBrowserBar,
-  AiCompanyComRow,
-  TeamScreenshots,
-} from "./TeamPromotionPanelElements.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
+
 import { teamHighlights } from "./teamHighlights.tsx";
 import { useLingui } from "@lingui/react";
 
@@ -19,23 +10,20 @@ export function TeamPromotionIntroduction({
   inApp: boolean;
   activeItem: any;
 }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <AiCompanyComSection>
-      <Stack
-        position="relative"
-        mx="auto"
-        wSm={inApp ? "3/4" : undefined}
-        maxWidth={inApp ? undefined : "58rem"}
+    <div className="w-full px-4 sm:px-6 relative">
+      <div
+        className={`relative mx-auto ${inApp ? "sm:w-3/4" : ""} ${inApp ? "" : "max-w-[58rem]"}`}
       >
-        <TeamBrowserFrame>
+        <div className="p-1.5 rounded-xl md:p-2.5 border shadow-xl md:rounded-3xl bg-white/30 backdrop-blur border-white">
           <TeamBrowserBar>
-            <Row gap="1.5">
-              <Text box="2.5" rounded="full" className="bg-[#ff5f57]" />
-              <Text box="2.5" rounded="full" className="bg-[#febc2e]" />
-              <Text box="2.5" rounded="full" className="bg-[#28c840]" />
-            </Row>
-            <Row gap="1" ms="0.5" className="text-gray-400/70">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+            </div>
+            <div className="flex items-center gap-1 ms-0.5 text-gray-400/70">
               <svg
                 className="w-3.5 h-3.5"
                 fill="none"
@@ -55,8 +43,8 @@ export function TeamPromotionIntroduction({
                   clipRule="evenodd"
                 />
               </svg>
-            </Row>
-            <Row gap="2.5" ms="0.5" className="text-gray-300/70">
+            </div>
+            <div className="flex items-center gap-2.5 ms-0.5 text-gray-300/70">
               <svg
                 className="w-3.5 h-3.5"
                 fill="none"
@@ -75,8 +63,8 @@ export function TeamPromotionIntroduction({
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-            </Row>
-            <Row grow justify="center" align="none">
+            </div>
+            <div className="flex flex-1 justify-center">
               <AiCompanyComRow>
                 <svg
                   className="w-2.5 h-2.5 text-gray-400/80 shrink-0"
@@ -88,42 +76,49 @@ export function TeamPromotionIntroduction({
                   <rect x="5" y="11" width="14" height="10" rx="2" />
                   <path d="M8 11V7a4 4 0 118 0v4" />
                 </svg>
-                <Text weight="normal" className="text-gray-600">
-                  ai.company.com
-                </Text>
+                <span className="font-normal text-gray-600">ai.company.com</span>
               </AiCompanyComRow>
-            </Row>
+            </div>
           </TeamBrowserBar>
-          <TeamScreenshots
+          <div
+            className="w-full relative rounded-lg overflow-hidden rounded-b-lg md:rounded-b-2xl md:rounded-t-none md:rounded-2xl"
             style={{
               aspectRatio: "3160 / 1496",
             }}
           >
             {teamHighlights.map((item) => (
-              <Box
-                as="img"
+              <img
                 loading="lazy"
                 decoding="async"
                 width="3160"
                 height="1496"
-                alt={_({
-                  id: "DKZO1B" /* The comprehensive AI chat solution for teams */,
-                })}
+                alt={translate("The comprehensive AI chat solution for teams")}
                 src={`/assets/landing-page/${item.image}`}
-                fullWidth
-                position="absolute"
-                fullHeight
-                edges="all"
-                transition="opacity"
-                duration="300"
-                fit="cover"
-                opacity={item.name === activeItem!.name ? "full" : "none"}
+                className={`w-full absolute h-full inset-0 transition-opacity duration-300 object-cover ${item.name === activeItem!.name ? "opacity-100" : "opacity-0"}`}
                 key={item.name}
               />
             ))}
-          </TeamScreenshots>
-        </TeamBrowserFrame>
-      </Stack>
-    </AiCompanyComSection>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TeamBrowserBar(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 border-b border-gray-100 bg-gray-50/80 backdrop-blur-xl rounded-t-2xl"
+      {...props}
+    />
+  );
+}
+
+function AiCompanyComRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center gap-1.5 rounded-md text-xs px-3 py-0.5 border text-gray-500 bg-white/70 backdrop-blur min-w-[220px] border-gray-200/60"
+      {...props}
+    />
   );
 }

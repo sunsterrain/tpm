@@ -22,7 +22,7 @@ export function SortIndicator({
         ascending ? "-scale-y-100" : "",
       )}
     >
-      <ChevronDownIcon size="3.5" noShrink aria-hidden="true" />
+      <ChevronDownIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
     </span>
   );
 }

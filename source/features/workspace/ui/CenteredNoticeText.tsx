@@ -1,8 +1,5 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function CenteredNoticeText(props: StackProps) {
-  return (
-    <Stack weight="medium" textAlign="center" tone="grayPlain" maxWidth="md" mx="auto" {...props} />
-  );
+export function CenteredNoticeText(props: ComponentProps<"div">) {
+  return <div className="font-medium text-center text-gray-700 max-w-md mx-auto" {...props} />;
 }

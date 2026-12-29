@@ -7,7 +7,7 @@ import type { I18n } from "@lingui/core";
 import type { SyncStats } from "../../shared/types";
 
 const thisSyncTooMuchDataToMessage = {
-  id: "Z8x6z3" /* This sync has too much data to upload at once. Your data is still on this device. Contact... */,
+  id: "This sync has too much data to upload at once. Your data is still on this device. Contact support so we can help you sync it.",
 };
 
 async function readErrorResponse({

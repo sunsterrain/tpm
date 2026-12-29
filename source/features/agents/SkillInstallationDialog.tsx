@@ -1,3 +1,13 @@
+import type {
+  ElementType,
+  ComponentProps,
+  MouseEvent,
+  ReactNode,
+  Dispatch,
+  SetStateAction,
+} from "react";
+
+import { SparkleHexagonIcon } from "../../shared/icons/SparkleHexagonIcon.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { AlertCircleIcon } from "../../shared/icons/AlertCircleIcon.tsx";
@@ -8,33 +18,16 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { formatBytes } from "../../shared/utils/text.ts";
 import { SkillsSourceLink } from "./SkillsSourceLink.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { GreenCard } from "./ui/GreenCard.tsx";
 import { ClampedItemDescription } from "../../shared/ui/text/ClampedItemDescription.tsx";
 import { SkillSelectionLink } from "./ui/SkillSelectionLink.tsx";
 import { SmallPlusIcon } from "../../shared/ui/icons/SmallPlusIcon.tsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.tsx";
 import { WrappingBaselineRow } from "./ui/WrappingBaselineRow.tsx";
-import {
-  GitHubRepoOrFolderLabel,
-  ReadyToInstallRow,
-  SkillHeadingPill,
-  SkillInstallActions,
-  SkillInstallationDialogSidebarIconButton,
-  SkillListIcon,
-  SkillPreviewIcon,
-  SkillSelectionError,
-  SkillsSelectionItem,
-} from "./SkillInstallationDialogElements.tsx";
+
 import type { Skill, Translate } from "../../shared/types";
-import type { MouseEvent, ReactNode } from "react";
+import { toggleInSet } from "../../shared/utils/toggleSelection.ts";
 
 interface SkillInstallationDialogProps {
   hasPreviews: boolean;
@@ -72,7 +65,7 @@ export function SkillInstallationDialog({
         onClick={onCancel}
         disabled={installing}
       >
-        <Trans id="dEgA5A" /* Cancel */ />
+        <Trans id="Cancel" />
       </ThemedButton>
       {onSignIn ? (
         <ThemedButton
@@ -81,9 +74,9 @@ export function SkillInstallationDialog({
           theme="blue"
           onClick={onSignIn}
         >
-          <Text nowrap>
-            <Trans id="5lWFkC" /* Sign in */ />
-          </Text>
+          <span className="whitespace-nowrap">
+            <Trans id="Sign in" />
+          </span>
         </ThemedButton>
       ) : hasPreviews ? (
         <ThemedButton
@@ -94,30 +87,30 @@ export function SkillInstallationDialog({
           disabled={installing || installCount === 0}
         >
           {installing ? <LoadingSpinner className="text-white" /> : <SmallPlusIcon />}
-          <Text nowrap>
+          <span className="whitespace-nowrap">
             {installing ? (
               hasMultipleSkills ? (
                 <Trans
-                  id="3yMqUG"
-                  /* Installing {installCurrent} of {installCount}… */ values={{
+                  id="Installing {installCurrent} of {installCount}…"
+                  values={{
                     installCurrent,
                     installCount,
                   }}
                 />
               ) : (
-                <Trans id="ETSnTt" /* Installing skill… */ />
+                <Trans id="Installing skill…" />
               )
             ) : hasMultipleSkills ? (
               <Trans
-                id="nGrYXR"
-                /* Install {installCount} skills */ values={{
+                id="Install {installCount} skills"
+                values={{
                   installCount,
                 }}
               />
             ) : (
-              <Trans id="3qDsdf" /* Install skill */ />
+              <Trans id="Install skill" />
             )}
-          </Text>
+          </span>
         </ThemedButton>
       ) : (
         <ThemedButton
@@ -127,9 +120,9 @@ export function SkillInstallationDialog({
           disabled={!canSubmit}
         >
           {validating ? <LoadingSpinner className="text-white" /> : null}
-          <Text nowrap>
-            <Trans id="xGVfLh" /* Continue */ />
-          </Text>
+          <span className="whitespace-nowrap">
+            <Trans id="Continue" />
+          </span>
         </ThemedButton>
       )}
     </SkillInstallActions>
@@ -147,12 +140,15 @@ interface SkillUrlInputProps {
 }
 
 export function SkillUrlInput({ url, setUrl, disabled }: SkillUrlInputProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <Column gap="1.5">
-      <GitHubRepoOrFolderLabel htmlFor="add-skill-github-url">
-        <Trans id="tVCa6I" /* GitHub repo or folder */ />
-      </GitHubRepoOrFolderLabel>
+    <div className="flex flex-col gap-1.5">
+      <label
+        className="text-sm font-medium text-slate-800 dark:text-slate-200"
+        htmlFor="add-skill-github-url"
+      >
+        <Trans id="GitHub repo or folder" />
+      </label>
       <StyledTextInput
         data-element-id="skills-add-github-url-input"
         id="add-skill-github-url"
@@ -161,22 +157,20 @@ export function SkillUrlInput({ url, setUrl, disabled }: SkillUrlInputProps) {
         value={url}
         onChange={(event) => setUrl(event.target.value)}
         disabled={disabled}
-        placeholder={_({
-          id: "AN14Dp" /* username/repo or https://github.com/... */,
-        })}
+        placeholder={translate("username/repo or https://github.com/...")}
         autoComplete="off"
         autoFocus={true}
       />
-      <Paragraph scale="xs" tone="soft">
+      <p className="text-xs text-slate-500 dark:text-slate-400">
         <Trans
-          id="6KNVO8"
-          /* Paste a GitHub URL or use the <0><owner>/<repo></0> shorthand. Points to a single skill fo... */ components={{
+          id="Paste a GitHub URL or use the <0><owner>/<repo></0> shorthand. Points to a single skill folder, or any folder that contains multiple skills (e.g. a <1>skills/</1> subfolder). Public repos only."
+          components={{
             0: <code />,
             1: <code />,
           }}
         />
-      </Paragraph>
-    </Column>
+      </p>
+    </div>
   );
 }
 
@@ -190,42 +184,42 @@ export function SkillPreview({ preview }: SkillPreviewProps) {
   const size = Number.isFinite(resourceZipSize) ? resourceZipSize : repackagedBlob?.size;
   return (
     <GreenCard>
-      <ReadyToInstallRow>
-        <SidebarIconButton size="4" />
-        <Trans id="33bEjA" /* Ready to install */ />
-      </ReadyToInstallRow>
-      <Row gap="3" align="none">
-        <SkillPreviewIcon />
-        <Stack minZero grow space="1.5">
+      <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-400 mb-3">
+        <SidebarIconButton className="w-4 h-4" />
+        <Trans id="Ready to install" />
+      </div>
+      <div className="flex gap-3">
+        <SparkleHexagonIcon className="w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
+        <div className="min-w-0 flex-1 space-y-1.5">
           <WrappingBaselineRow>
-            <Text weight="semibold" tone="strong" truncate>
+            <span className="font-semibold text-slate-900 dark:text-white truncate">
               {catalogueEntry.title}
-            </Text>
+            </span>
             {skill.name ? (
-              <Text scale="xs" tone="soft" mono>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                 {skill.name}
-              </Text>
+              </span>
             ) : null}
           </WrappingBaselineRow>
           {skill.description ? (
-            <Paragraph tone="label" scale="sm" breakWords>
+            <p className="text-slate-700 dark:text-slate-300 text-sm break-words">
               {skill.description}
-            </Paragraph>
+            </p>
           ) : null}
           {size ? (
-            <WrappingRow gap="1.5" pt="1">
+            <div className="flex flex-wrap gap-1.5 pt-1">
               <SkillBadge>
-                <Trans id="7zcrGU" /* Bundle: */ /> {formatBytes(size)}
+                <Trans id="Bundle:" /> {formatBytes(size)}
               </SkillBadge>
-            </WrappingRow>
+            </div>
           ) : null}
           {skill.sourceURL ? (
-            <Stack pt="0.5" textSize="xs">
+            <div className="pt-0.5 text-xs">
               <SkillsSourceLink sourceURL={skill.sourceURL} />
-            </Stack>
+            </div>
           ) : null}
-        </Stack>
-      </Row>
+        </div>
+      </div>
     </GreenCard>
   );
 }
@@ -237,7 +231,7 @@ interface SkillInstallationControlProps {
   hasFailed: boolean;
   isChecked: boolean;
   skill: Skill;
-  setSelectedNames: (value: (previousSelectedNames: Iterable<string>) => Set<string>) => void;
+  setSelectedNames: Dispatch<SetStateAction<Set<string>>>;
   disabled: boolean;
 }
 
@@ -255,11 +249,7 @@ function SkillInstallationControl({
     return (
       <SidebarIconButton
         className="w-5 h-5 text-green-600 dark:text-green-400"
-        {...tooltip(
-          translate({
-            id: "eQkgKV" /* Installed */,
-          }),
-        )}
+        {...tooltip(translate("Installed"))}
       />
     );
   if (isInstalling) return <LoadingSpinner className="text-blue-600 dark:text-blue-400" />;
@@ -267,11 +257,7 @@ function SkillInstallationControl({
     return (
       <AlertCircleIcon
         className="w-5 h-5 text-red-600 dark:text-red-400"
-        {...tooltip(
-          translate({
-            id: "Eje-qh" /* Install failed */,
-          }),
-        )}
+        {...tooltip(translate("Install failed"))}
       />
     );
   return (
@@ -280,15 +266,7 @@ function SkillInstallationControl({
       checked={isChecked}
       onChange={() => {
         const name = skill.name;
-        setSelectedNames((previousSelectedNames) => {
-          const previousSelectedNamesSet = new Set(previousSelectedNames);
-          if (previousSelectedNamesSet.has(name)) {
-            previousSelectedNamesSet.delete(name);
-          } else {
-            previousSelectedNamesSet.add(name);
-          }
-          return previousSelectedNamesSet;
-        });
+        setSelectedNames((previousItems) => toggleInSet(previousItems, name));
       }}
       disabled={disabled}
     />
@@ -298,9 +276,7 @@ function SkillInstallationControl({
 interface SkillPreviewListProps {
   previews: any[];
   selectedNames: Set<any>;
-  setSelectedNames: (
-    value: Set<any> | ((previousSelectedNames: Iterable<string>) => Set<string>),
-  ) => void;
+  setSelectedNames: Dispatch<SetStateAction<Set<string>>>;
   disabled: boolean;
   installingName: string;
   completedNames: Set<any>;
@@ -324,12 +300,12 @@ export function SkillPreviewList({
   const allFilteredMatch = skillNames.every((item) => !selectedNames.has(item));
   return (
     <GreenCard>
-      <SplitRow gap="3" mb="3">
+      <div className="flex justify-between items-center gap-3 mb-3">
         <SkillInstallationDialogSidebarIconButton>
-          <SidebarIconButton size="4" />
+          <SidebarIconButton className="w-4 h-4" />
           <Trans
-            id="cydPNE"
-            /* Found {0} skills — select which to install */ values={{
+            id="Found {0} skills — select which to install"
+            values={{
               0: previews.length,
             }}
           />
@@ -345,16 +321,12 @@ export function SkillPreviewList({
             }
           }}
           disabled={disabled}
-          noShrink
+          className="shrink-0"
         >
-          {areAllFilteredSelected ? (
-            <Trans id="U-R4tW" /* Deselect all */ />
-          ) : (
-            <Trans id="wgNoIs" /* Select all */ />
-          )}
+          {areAllFilteredSelected ? <Trans id="Deselect all" /> : <Trans id="Select all" />}
         </SkillSelectionLink>
-      </SplitRow>
-      <Column as="ul" gap="2">
+      </div>
+      <ul className="flex flex-col gap-2">
         {previews.map((preview) => {
           const { catalogueEntry, repackagedBlob, resourceZipSize } = preview;
           const skill = catalogueEntry?.skill || {};
@@ -370,7 +342,7 @@ export function SkillPreviewList({
               data-element-key={skill.name}
               key={skill.name || catalogueEntry.id}
             >
-              <CenteredRow pt="0.5" box="6" noShrink>
+              <div className="flex items-center justify-center pt-0.5 h-6 w-6 shrink-0">
                 <SkillInstallationControl
                   isInstalled={isInstalled}
                   translate={translate}
@@ -381,37 +353,76 @@ export function SkillPreviewList({
                   setSelectedNames={setSelectedNames}
                   disabled={disabled}
                 />
-              </CenteredRow>
-              <SkillListIcon />
-              <Stack minZero grow space="1">
+              </div>
+              <SparkleHexagonIcon className="w-7 h-7 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
+              <div className="min-w-0 flex-1 space-y-1">
                 <WrappingBaselineRow>
                   <TruncatedTitle>{catalogueEntry.title}</TruncatedTitle>
                   {skill.name ? (
-                    <Text scale="xs" tone="soft" mono>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                       {skill.name}
-                    </Text>
+                    </span>
                   ) : null}
                 </WrappingBaselineRow>
                 {skill.description ? (
                   <ClampedItemDescription>{skill.description}</ClampedItemDescription>
                 ) : null}
                 {size ? (
-                  <WrappingRow gap="1.5" pt="0.5">
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
                     <SkillBadge>
-                      <Trans id="7zcrGU" /* Bundle: */ /> {formatBytes(size)}
+                      <Trans id="Bundle:" /> {formatBytes(size)}
                     </SkillBadge>
-                  </WrappingRow>
+                  </div>
                 ) : null}
-              </Stack>
+              </div>
             </SkillsSelectionItem>
           );
         })}
-      </Column>
+      </ul>
       {allFilteredMatch ? (
-        <SkillSelectionError>
-          <Trans id="Ff_C9G" /* Select at least one skill to continue. */ />
-        </SkillSelectionError>
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 italic">
+          <Trans id="Select at least one skill to continue." />
+        </p>
       ) : null}
     </GreenCard>
+  );
+}
+
+function SkillInstallActions(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col-reverse border-slate-200 dark:border-white/10 gap-2 pt-4 border-t sm:flex-row sm:justify-end"
+      {...props}
+    />
+  );
+}
+
+function SkillHeadingPill(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-slate-700 dark:text-slate-200 inline-flex items-center bg-white dark:bg-white/10 border-slate-200 dark:border-white/10 text-xs rounded-full px-2 py-0.5 border"
+      {...props}
+    />
+  );
+}
+
+function SkillInstallationDialogSidebarIconButton(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="uppercase tracking-wide flex items-center gap-1.5 text-xs font-semibold text-green-700 dark:text-green-400"
+      {...props}
+    />
+  );
+}
+
+function SkillsSelectionItem({
+  as: Tag = "div",
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
+  return (
+    <Tag
+      className="flex items-start rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.04] p-3 gap-3"
+      {...props}
+    />
   );
 }

@@ -1,4 +1,5 @@
-import type { PluginSettingDefinition } from "../../shared/types";
+import { type ComponentProps, useState } from "react";
+import type { PluginSettingDefinition, Model } from "../../shared/types";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { useModelsSettings } from "../models/modelPreferences.ts";
@@ -7,29 +8,11 @@ import { checkEndpointReachability } from "./checkEndpointReachability.ts";
 import { getProviderApiType } from "./ProviderCatalog.ts";
 import { useProviders } from "./useProviders.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { Model } from "../../shared/types";
 
-function CorsSolvedNote(props: StackProps) {
-  return <Stack my="4" weight="semibold" textSize="sm" tone="successLight" {...props} />;
-}
-
-function CorsErrorPanel(props: StackProps) {
+function CorsErrorPanel(props: ComponentProps<"div">) {
   return (
-    <Stack
-      my="4"
-      tone="error"
-      weight="medium"
-      textSize="sm"
-      extraClassName="bg-red-50 border-red-200"
-      bordered
-      padding="4"
-      rounded="xl"
-      textAlign="start"
-      space="2"
-      mx="4"
+    <div
+      className="my-4 text-red-500 font-medium text-sm bg-red-50 border-red-200 border p-4 rounded-xl text-start space-y-2 mx-4"
       {...props}
     />
   );
@@ -102,48 +85,46 @@ export function CorsErrorNotice({ modelID, modelInfo }: { modelID: string; model
   }
   if (isProxyEnabled) {
     return (
-      <CorsSolvedNote>
-        <Trans id="ksODI8" /* TypingMind AI Gateway enabled. Click "Regenerate" to try again. */ />
-      </CorsSolvedNote>
+      <div className="my-4 font-semibold text-sm text-green-500">
+        <Trans id={'TypingMind AI Gateway enabled. Click "Regenerate" to try again.'} />
+      </div>
     );
   }
   return (
     <CorsErrorPanel>
-      <Stack weight="bold">
+      <div className="font-bold">
         <Trans
-          id="Adz6Uy"
-          /* Unable to create a direct connection to {modelName} */ values={{
+          id="Unable to create a direct connection to {modelName}"
+          values={{
             modelName: title,
           }}
         />
-      </Stack>
-      <Stack weight="normal">
-        <Trans
-          id="fAzJWm" /* Connecting via TypingMind AI Gateway may help resolve this issue. TypingMind provides this... */
-        />
-      </Stack>
+      </div>
+      <div className="font-normal">
+        <Trans id="Connecting via TypingMind AI Gateway may help resolve this issue. TypingMind provides this temporary free service for incidents like this. With the gateway on, your API key and messages, including attachments, go through TypingMind's servers to the provider. Click the button below to enable it." />
+      </div>
       <ThemedButton
         data-element-id="cors-error-enable-proxy-button"
         onClick={enableTypingMindProxy}
         size="size10"
       >
-        <Trans id="5EqvKl" /* Enable TypingMind AI Gateway for 24 Hours */ />
+        <Trans id="Enable TypingMind AI Gateway for 24 Hours" />
       </ThemedButton>
-      <Stack weight="normal">
-        <Trans
-          id="eqr3af" /* You can disable TypingMind AI Gateway anytime from the model settings. */
-        />
-      </Stack>
+      <div className="font-normal">
+        <Trans id="You can disable TypingMind AI Gateway anytime from the model settings." />
+      </div>
       {suggestsProxy ? (
-        <Stack weight="normal">
+        <div className="font-normal">
           <Trans
-            id="ISZEPH"
-            /* To keep it on for all {providerTitle} models, turn on "{routingSettingLabel}" in {provider... */ values={{
+            id={
+              'To keep it on for all {providerTitle} models, turn on "{routingSettingLabel}" in {providerTitle}\'s settings in Models.'
+            }
+            values={{
               providerTitle,
               routingSettingLabel,
             }}
           />
-        </Stack>
+        </div>
       ) : null}
     </CorsErrorPanel>
   );

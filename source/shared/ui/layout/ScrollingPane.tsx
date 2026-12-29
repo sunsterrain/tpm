@@ -1,6 +1,10 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ScrollingPane(props: StackProps) {
-  return <Stack grow overflow="yAuto" minHeightZero scrollbar {...props} />;
+export function ScrollingPane({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex-1 overflow-y-auto min-h-0 custom-scrollbar ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

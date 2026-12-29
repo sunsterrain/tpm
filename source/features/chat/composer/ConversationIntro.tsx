@@ -1,3 +1,6 @@
+import type { ComponentProps } from "react";
+import { IconButton } from "../../../shared/ui/IconButton.tsx";
+
 import {
   useWorkspaceOptions,
   useChatPageActions,
@@ -21,14 +24,6 @@ import { Trans } from "@lingui/react";
 import { PinnedCharacters } from "../../agents/PinnedCharacters.tsx";
 import { CurrentCharacter } from "../../agents/CurrentCharacter.tsx";
 import { DynamicContextResults } from "../../agents/DynamicContextResults.tsx";
-
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import {
-  ChatInitialContextButton,
-  TemporaryChatSection,
-  WelcomeMessageColumn,
-} from "./ConversationBodyElements.tsx";
 
 /** What is shown above the first message: the logo, the welcome text, the agent and its context. */
 export function ConversationIntro() {
@@ -55,14 +50,14 @@ export function ConversationIntro() {
   return (
     <>
       {isTemporaryChat ? (
-        <Stack mx="auto" padding="4" textAlign="center">
+        <div className="mx-auto p-4 text-center">
           <TemporaryChatSection>
-            <Trans id="fcu9l_" /* Temporary Chat */ />
+            <Trans id="Temporary Chat" />
           </TemporaryChatSection>
-          <Stack mt="2" tone="captionGray" textSize="sm">
-            <Trans id="NXJNUg" /* This chat won't appear in your history */ />
-          </Stack>
-        </Stack>
+          <div className="mt-2 text-gray-500 text-sm">
+            <Trans id="This chat won't appear in your history" />
+          </div>
+        </div>
       ) : (
         <>
           {fallbackCharacter || !isNewChat ? null : (
@@ -73,8 +68,9 @@ export function ConversationIntro() {
                 <TypingMindLogoHeading align={logoAlign} />
               )}
               {welcomeMessage && isNewChat && showWelcomeMessage && (
-                <Row maxWidth="full" justify="center" align="none">
-                  <WelcomeMessageColumn
+                <div className="flex max-w-full justify-center">
+                  <div
+                    className="flex flex-col prose prose-sm dark:prose-invert px-10 mb-10 org-welcome-message text-center items-center"
                     style={{
                       maxWidth: contentWidth,
                     }}
@@ -86,8 +82,8 @@ export function ConversationIntro() {
                     >
                       {welcomeMessage}
                     </MathRenderer>
-                  </WelcomeMessageColumn>
-                </Row>
+                  </div>
+                </div>
               )}
             </>
           )}
@@ -149,26 +145,44 @@ export function ConversationIntro() {
         />
       ) : null}
       {initialChatSystemMessage ? (
-        <Row px="6" justify="center" align="none">
+        <div className="flex px-6 justify-center">
           <ChatInitialContextButton
-            icon={<CheckIcon tone="green-500" />}
+            icon={<CheckIcon className="text-green-500" />}
             data-element-id="chat-initial-context-button"
             onClick={() => modelSettings.openModelSettings()}
           >
-            <Trans id="BjFC8p" /* Initial Context Applied */ />
+            <Trans id="Initial Context Applied" />
           </ChatInitialContextButton>
-        </Row>
+        </div>
       ) : null}
       {contextResults.length ? (
-        <Stack
-          mx="auto"
+        <div
+          className="mx-auto"
           style={{
             maxWidth: contentWidth,
           }}
         >
           <DynamicContextResults results={contextResults} />
-        </Stack>
+        </div>
       ) : null}
     </>
+  );
+}
+
+function TemporaryChatSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-white bg-black px-4 py-1 rounded-full font-medium w-fit mx-auto"
+      {...props}
+    />
+  );
+}
+
+function ChatInitialContextButton(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      className="rounded-md inline-flex items-center gap-2 text-sm cursor-pointer text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 justify-start hover:bg-gray-200 dark:hover:bg-gray-700"
+      {...props}
+    />
   );
 }

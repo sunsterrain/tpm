@@ -60,7 +60,7 @@ function copyTableToClipboard(sourceTable: any) {
 }
 
 export function useCopyTable() {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -75,11 +75,7 @@ export function useCopyTable() {
         setCopied(true);
       } catch (error) {
         console.error("Failed to copy table:", error);
-        toast.error(
-          _({
-            id: "vWznoP" /* Failed to copy table */,
-          }),
-        );
+        toast.error(translate("Failed to copy table"));
       }
     },
   };

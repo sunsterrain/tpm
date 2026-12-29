@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import {
@@ -9,7 +9,7 @@ import {
 } from "../plugins/dynamicContextEndpoints.ts";
 import { v4 as uuidv4 } from "uuid";
 import { EndpointList } from "./EndpointList.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { Button } from "../../shared/ui/Button.tsx";
 import type { DynamicContextEndpoint } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
@@ -65,10 +65,8 @@ export function DynamicContextEndpointEditor({
   return (
     <div>
       {readOnly || !showTips ? null : (
-        <MutedText>
-          <Trans
-            id="k2RpBx" /* Create dynamic context with variables or retrieve from an API and inject into the system p... */
-          />{" "}
+        <div className="text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="Create dynamic context with variables or retrieve from an API and inject into the system prompt. This can be used to add live information to the AI or implement Retrieval-Augmented Generation (RAG) from your own data sources (e.g., vector store database)." />{" "}
           <InlineLink
             data-element-id="dynamic-context-docs-link"
             target="_blank"
@@ -78,11 +76,11 @@ export function DynamicContextEndpointEditor({
               "/guides/dynamic-context"
             }
           >
-            <Trans id="cer5ho" /* (Learn more) */ />
+            <Trans id="(Learn more)" />
           </InlineLink>
-        </MutedText>
+        </div>
       )}
-      <Stack space="4">
+      <div className="space-y-4">
         {dynamicContextEndpoints.map((dynamicContextEndpoint) => (
           <EndpointList
             endpoint={dynamicContextEndpoint}
@@ -117,7 +115,7 @@ export function DynamicContextEndpointEditor({
         <div>
           {readOnly ? null : MAX_DYNAMIC_CONTEXT_ENDPOINTS > dynamicContextEndpoints.length ? (
             <Button
-              icon={<PlusIcon size="4" />}
+              icon={<PlusIcon className="w-4 h-4" />}
               data-element-id="dynamic-context-add-endpoint-button"
               type="button"
               onClick={() => {
@@ -134,22 +132,19 @@ export function DynamicContextEndpointEditor({
                   },
                 ]);
               }}
-              layout="inlineRow"
-              gap="1.5"
+              className="inline-flex items-center gap-1.5"
               variant="textLink"
               disabled={disabled}
             >
-              <Trans id="LksjCS" /* Add context */ />
+              <Trans id="Add context" />
             </Button>
           ) : (
-            <MutedText>
-              <Trans
-                id="hzwvwf" /* You have reached the maximum number of dynamic context endpoints. */
-              />
-            </MutedText>
+            <div className="text-sm text-slate-600 dark:text-slate-400">
+              <Trans id="You have reached the maximum number of dynamic context endpoints." />
+            </div>
           )}
         </div>
-      </Stack>
+      </div>
     </div>
   );
 }

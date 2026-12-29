@@ -1,17 +1,21 @@
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { useResolvedSidebarTheme } from "../useResolvedSidebarTheme.ts";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
-import { SvgIcon } from "../../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../../shared/ui/SvgIcon.tsx";
 import type { ComponentProps, ElementType, MouseEventHandler } from "react";
 
-export function SidebarIconButton(props: SvgIconProps) {
+export function SidebarIconButton(props: ComponentProps<"svg">) {
   const fill = props.fill || "currentColor";
   const secondaryfill = (props as any).secondaryfill || fill;
   const width = props.width || "1em";
   const height = props.height || "1em";
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...props}
+    >
       <g fill={fill}>
         <circle
           cx="9"
@@ -32,7 +36,7 @@ export function SidebarIconButton(props: SvgIconProps) {
           strokeWidth="1.5"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }
 

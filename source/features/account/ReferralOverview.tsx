@@ -1,34 +1,24 @@
+import type { ComponentProps, MouseEventHandler, RefObject } from "react";
+import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ReferralOfferCard } from "./ReferralOfferCard.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
+
 import { ReferralStat } from "./ReferralStat.tsx";
 import { i18n } from "@lingui/core";
-import {
-  YourUniqueLinkLabel,
-  SettingsReferralLink,
-  SettingsReferralCopyButton,
-  RecentReferralList,
-  ReferralRewardText,
-  ReferralDate,
-  NoReferralsSection,
-  ReferralEmptyIcon,
-  NoReferralsText,
-  TermsSection,
-  ReferralRuleList,
-} from "./ReferralSettingsElements.tsx";
+
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { CopyIcon } from "../../shared/icons/CopyIcon.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { AccountActionButton } from "./AccountActionButton.tsx";
 import { trackVercelEvent, referralBonusHardCapGB } from "./accountHelpers.ts";
 import { MailIcon } from "../../shared/icons/MailIcon.tsx";
 import { XLogoIcon, LinkedInShareIcon } from "../../shared/icons/libraryIcons.ts";
 import { CapsSectionHeading } from "./ui/CapsSectionHeading.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { GiftIcon } from "../../shared/icons/GiftIcon.tsx";
-import type { MouseEventHandler, RefObject } from "react";
 
 interface ReferralOverviewProps {
   totalGBEarned: any;
@@ -54,24 +44,14 @@ export function ReferralOverview({
   return (
     <div>
       <ReferralOfferCard />
-      <ResponsiveGrid columns={2} gap={3} mb="6">
-        <ReferralStat
-          label={i18n._({
-            id: "z4ZWde" /* You've earned */,
-          })}
-          friendsPurchased={`${totalGBEarned} GB`}
-        />
-        <ReferralStat
-          label={i18n._({
-            id: "P4bhCz" /* Friends who bought */,
-          })}
-          friendsPurchased={friendsPurchased}
-        />
-      </ResponsiveGrid>
-      <YourUniqueLinkLabel>
-        <Trans id="GLkg7p" /* Your unique link */ />
-      </YourUniqueLinkLabel>
-      <Stack position="relative" mb="3">
+      <div className="grid grid-cols-2 gap-3 mb-6">
+        <ReferralStat label={i18n._("You've earned")} friendsPurchased={`${totalGBEarned} GB`} />
+        <ReferralStat label={i18n._("Friends who bought")} friendsPurchased={friendsPurchased} />
+      </div>
+      <label className="text-slate-500 dark:text-slate-400 uppercase tracking-wide block text-xs font-semibold mb-2">
+        <Trans id="Your unique link" />
+      </label>
+      <div className="relative mb-3">
         <SettingsReferralLink
           data-element-id="settings-referral-link-input"
           ref={linkInputRef}
@@ -84,29 +64,15 @@ export function ReferralOverview({
           data-element-id="settings-referral-copy-button"
           type="button"
           onClick={copyReferralLink}
-          {...tooltip(
-            isCopied
-              ? i18n._({
-                  id: "PiH3UR" /* Copied! */,
-                })
-              : i18n._({
-                  id: "y1eoq1" /* Copy link */,
-                }),
-          )}
+          {...tooltip(isCopied ? i18n._("Copied!") : i18n._("Copy link"))}
         >
-          <CopyIcon size="4" />
-          <Text ms="2" scale="sm" weight="semibold">
-            {isCopied
-              ? i18n._({
-                  id: "PiH3UR" /* Copied! */,
-                })
-              : i18n._({
-                  id: "he3ygx" /* Copy */,
-                })}
-          </Text>
+          <CopyIcon className="w-4 h-4" />
+          <span className="ms-2 text-sm font-semibold">
+            {isCopied ? i18n._("Copied!") : i18n._("Copy")}
+          </span>
         </SettingsReferralCopyButton>
-      </Stack>
-      <ResponsiveGrid columns={3} gap={2} mb="8">
+      </div>
+      <div className="grid grid-cols-3 gap-2 mb-8">
         <AccountActionButton
           data-element-id="settings-referral-share-email-button"
           mode="auto"
@@ -120,9 +86,9 @@ export function ReferralOverview({
             window.open(shareLinks.email, "_blank", "noopener,noreferrer");
           }}
         >
-          <MailIcon size="4" />
+          <MailIcon className="w-4 h-4" />
           <span>
-            <Trans id="O3oNi5" /* Email */ />
+            <Trans id="Email" />
           </span>
         </AccountActionButton>
         <AccountActionButton
@@ -140,7 +106,7 @@ export function ReferralOverview({
         >
           <XLogoIcon className="w-4 h-4" />
           <span>
-            <Trans id="0gv-T2" /* X */ />
+            <Trans id="X" />
           </span>
         </AccountActionButton>
         <AccountActionButton
@@ -158,68 +124,113 @@ export function ReferralOverview({
         >
           <LinkedInShareIcon className="w-4 h-4" />
           <span>
-            <Trans id="gggTBm" /* LinkedIn */ />
+            <Trans id="LinkedIn" />
           </span>
         </AccountActionButton>
-      </ResponsiveGrid>
+      </div>
       {recentReferrals && recentReferrals.length ? (
         <div>
           <CapsSectionHeading>
-            <Trans id="MVQNt0" /* Recent referrals */ />
+            <Trans id="Recent referrals" />
           </CapsSectionHeading>
-          <RecentReferralList>
+          <ul className="divide-y divide-slate-200 dark:divide-white/10 border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden border">
             {recentReferrals.map((recentReferral, index) => (
-              <SplitRow as="li" px="4" py="3" fill="page" key={index}>
-                <Row gap="3" minZero>
+              <li
+                className="flex justify-between items-center px-4 py-3 bg-white dark:bg-zinc-900"
+                key={index}
+              >
+                <div className="flex items-center gap-3 min-w-0">
                   <ReferralRewardText>+0.5</ReferralRewardText>
-                  <Text scale="sm" tone="heading" truncate>
+                  <span className="text-sm text-slate-700 dark:text-slate-200 truncate">
                     {recentReferral.maskedEmail}
-                  </Text>
-                </Row>
-                <ReferralDate>
+                  </span>
+                </div>
+                <span className="text-xs text-slate-500 dark:text-slate-400 ms-2 flex-shrink-0">
                   {recentReferral.createdAt
                     ? new Date(recentReferral.createdAt).toLocaleDateString()
                     : ""}
-                </ReferralDate>
-              </SplitRow>
+                </span>
+              </li>
             ))}
-          </RecentReferralList>
+          </ul>
         </div>
       ) : (
         <NoReferralsSection>
           <ReferralEmptyIcon>
             <GiftIcon width="20px" height="20px" />
           </ReferralEmptyIcon>
-          <NoReferralsText>
-            <Trans
-              id="PWOdIg" /* No referrals yet. Share your link to get started — every friend who buys a license adds 0.... */
-            />
-          </NoReferralsText>
+          <p className="text-slate-600 dark:text-slate-300 text-sm max-w-sm mx-auto">
+            <Trans id="No referrals yet. Share your link to get started — every friend who buys a license adds 0.5 GB to your account, forever." />
+          </p>
         </NoReferralsSection>
       )}
-      <TermsSection>
+      <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
         <CapsSectionHeading>
-          <Trans id="4Y5H-g" /* Terms */ />
+          <Trans id="Terms" />
         </CapsSectionHeading>
-        <ReferralRuleList>
+        <ul className="text-slate-500 dark:text-slate-400 space-y-1.5 text-xs ps-5 list-disc">
           <li>
             <Trans
-              id="IhPzAI"
-              /* You can earn up to <0>{REFERRAL_BONUS_HARD_CAP_GB} GB</0> of cloud storage in total throug... */ values={{
+              id="You can earn up to <0>{REFERRAL_BONUS_HARD_CAP_GB} GB</0> of cloud storage in total through the referral program."
+              values={{
                 REFERRAL_BONUS_HARD_CAP_GB: referralBonusHardCapGB,
               }}
               components={{
-                0: <Text tone="heading" weight="semibold" />,
+                0: <span className="text-slate-700 dark:text-slate-200 font-semibold" />,
               }}
             />
           </li>
           <li>
-            <Trans
-              id="B7Vt1l" /* The 0.5 GB bonus will be removed from your account if your friend requests a refund for th... */
-            />
+            <Trans id="The 0.5 GB bonus will be removed from your account if your friend requests a refund for their license purchase." />
           </li>
-        </ReferralRuleList>
-      </TermsSection>
+        </ul>
+      </div>
     </div>
+  );
+}
+
+function SettingsReferralLink(props: FieldProps) {
+  return (
+    <Field
+      layout="filled"
+      className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white rounded-xl w-full text-sm ps-4 h-12 placeholder:text-slate-400 font-mono dark:placeholder:text-slate-400 pe-28 grow truncate"
+      {...props}
+    />
+  );
+}
+
+function SettingsReferralCopyButton(props: ButtonProps) {
+  return (
+    <Button
+      className="hover:bg-slate-200 active:bg-slate-300 dark:hover:bg-white/10 dark:active:bg-white/15 inline-flex items-center justify-center text-slate-700 dark:text-slate-200 rounded-lg transition-colors px-3 absolute focus-visible:outline-blue-600 end-1.5 top-1.5 bottom-1.5"
+      {...props}
+    />
+  );
+}
+
+function ReferralRewardText(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-green-600 dark:text-green-400 flex items-center h-8 w-8 text-xs font-bold rounded-full justify-center flex-shrink-0 bg-green-50 dark:bg-green-500/10"
+      {...props}
+    />
+  );
+}
+
+function NoReferralsSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="rounded-2xl border border-dashed border-slate-300 dark:border-white/10 px-6 py-8 text-center"
+      {...props}
+    />
+  );
+}
+
+function ReferralEmptyIcon(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-white/5 h-10 w-10 flex items-center justify-center rounded-xl mb-3 mx-auto"
+      {...props}
+    />
   );
 }

@@ -1,4 +1,12 @@
-import type { Agent, Chat, ContentPart, Message, Plugin, ToolCall } from "../../shared/types";
+import type {
+  Agent,
+  Chat,
+  ContentPart,
+  Plugin,
+  ToolCall,
+  Folder,
+  Prompt,
+} from "../../shared/types";
 import { ObjectPathPatcher } from "../../shared/utils/ObjectPathPatcher.ts";
 import {
   listMessageEntries,
@@ -8,7 +16,6 @@ import { createShortId } from "../../shared/utils/text.ts";
 import { SKILL_RESOURCE_TYPE } from "../../shared/constants/ApplicationConstants.ts";
 import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.ts";
 import { v4 as uuidv4 } from "uuid";
-import type { Folder, Prompt } from "../../shared/types";
 
 /** Gives every imported item a new id and points all references at the new ids. Changes `allData` in place. */
 export function giveImportedItemsNewIDs(

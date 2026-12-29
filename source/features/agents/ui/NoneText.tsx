@@ -1,11 +1,10 @@
 import { Trans } from "@lingui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
 
 /** "None", shown where an agent has nothing set. */
-export function NoneText({ as }: { as?: "div" }) {
+export function NoneText({ as: Tag = "span" }: { as?: "div" | "span" }) {
   return (
-    <Text as={as} tone="captionGray" italic>
-      <Trans id="EdQY6l" /* None */ />
-    </Text>
+    <Tag className="text-gray-500 italic">
+      <Trans id="None" />
+    </Tag>
   );
 }

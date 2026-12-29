@@ -46,7 +46,7 @@ export const limitRuleTypeOptions = [
     limitBy: LIMIT_RULE_TYPE.MESSAGES_BY_TIME,
     limitCheckIn: LIMIT_CHECK_IN.PERIOD,
     label: {
-      id: "gHFvtg" /* messages */,
+      id: "messages",
     },
     defaultQuantity: 25,
     defaultTimeValue: 3,
@@ -55,7 +55,7 @@ export const limitRuleTypeOptions = [
     limitBy: LIMIT_RULE_TYPE.TOKENS_BY_TIME,
     limitCheckIn: LIMIT_CHECK_IN.PERIOD,
     label: {
-      id: "WOr-hW" /* tokens */,
+      id: "tokens",
     },
     defaultQuantity: 10_000,
     defaultTimeValue: 1,
@@ -64,7 +64,7 @@ export const limitRuleTypeOptions = [
     limitBy: LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME,
     limitCheckIn: LIMIT_CHECK_IN.PERIOD,
     label: {
-      id: "87RRXI" /* characters */,
+      id: "characters",
     },
     defaultQuantity: 20_000,
     defaultTimeValue: 1,
@@ -73,7 +73,7 @@ export const limitRuleTypeOptions = [
     limitBy: LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE,
     limitCheckIn: LIMIT_CHECK_IN.EVERYTIME,
     label: {
-      id: "ef61Lo" /* characters per message */,
+      id: "characters per message",
     },
     defaultQuantity: 4000,
     defaultTimeValue: 1,

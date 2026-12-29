@@ -1,8 +1,7 @@
 import { Fragment, useMemo, useState } from "react";
 import { appendDeltaToDisplayPlan, buildDisplayPlan } from "./MessageContent.tsx";
 import { ActivityGroup } from "./ActivityGroup.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import type { ContentPart, Message } from "../../../shared/types";
 
 interface ChatAvatarContainerProps {
@@ -108,24 +107,16 @@ export function ChatAvatarContainer({
                 .join(" ")}
               className={activityGroupClassName}
             >
-              <Stack
-                position="relative"
-                mx="auto"
-                pe="2"
-                ps={showAvatar ? "12" : "2"}
+              <div
+                className={`relative mx-auto pe-2 ${showAvatar ? "ps-12" : "ps-2"}`}
                 style={{
                   maxWidth: contentWidth,
                 }}
               >
                 {showAvatar && !areBothActivityGroups && renderAvatar ? (
-                  <Box
-                    data-element-id="chat-avatar-container"
-                    position="absolute"
-                    edge="top2"
-                    start="2"
-                  >
+                  <div data-element-id="chat-avatar-container" className="absolute top-2 start-2">
                     {renderAvatar(hasNoFinalError ? undefined : error.message)}
-                  </Box>
+                  </div>
                 ) : null}
                 <ActivityGroup
                   group={itemGroup}
@@ -139,7 +130,7 @@ export function ChatAvatarContainer({
                   }
                   lookupPluginByCallParam={lookupPluginByCallParam}
                 />
-              </Stack>
+              </div>
             </div>
             {itemGroup.parts.map((part: any) => {
               if ((!showThinkingBlock && part.renderOnly === "thinking") || !isInVisibleRange(part))

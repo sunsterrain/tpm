@@ -1,15 +1,6 @@
 import { Tooltip } from "react-tooltip";
-import type { ComponentProps } from "react";
-import type { I18n } from "@lingui/core";
 
-function FeatureTooltipText(props: ComponentProps<"span">) {
-  return (
-    <span
-      className="underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
-      {...props}
-    />
-  );
-}
+import type { I18n } from "@lingui/core";
 
 export const PRICING_TOOLTIP_ID = "pricing-tooltip";
 export function PricingTooltip() {
@@ -38,13 +29,14 @@ export function FeatureDescription({
   return Array.isArray(features)
     ? features.map((feature, index) =>
         feature.text ? (
-          <FeatureTooltipText
+          <span
+            className="underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
             data-tooltip-id={PRICING_TOOLTIP_ID}
             data-tooltip-content={i18n._(feature.tooltip)}
             key={index}
           >
             {i18n._(feature.text)}
-          </FeatureTooltipText>
+          </span>
         ) : (
           <span key={index}>{i18n._(feature)}</span>
         ),

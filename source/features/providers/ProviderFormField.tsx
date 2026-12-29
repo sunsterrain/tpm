@@ -1,3 +1,7 @@
+import { type ComponentProps, useEffect, useMemo, useRef, useState } from "react";
+
+import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
+import { Button } from "../../shared/ui/Button.tsx";
 import type { Provider, ProviderSettingDefinition } from "../../shared/types";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ProviderSettingFields } from "./ProviderSettingFields.tsx";
@@ -9,22 +13,9 @@ import { translateApiSettingText } from "./translateApiSettingText.ts";
 import { splitProviderSettings, maskSecret } from "./ProviderCatalog.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { GuideIconLink } from "../../shared/ui/text/GuideIconLink.tsx";
 import { ProviderFieldLabel } from "./ui/ProviderFieldLabel.tsx";
-import {
-  ChangeSection,
-  ProviderFieldHint,
-  ProviderFormFieldProviderFieldLabel,
-  ProviderSettingsFormChangeButton,
-  ProviderSettingsFormField,
-  ProviderSettingsFormFieldItem,
-} from "./ProviderFormFieldElements.tsx";
 
 interface ProviderFormFieldProps {
   provider: Provider;
@@ -93,32 +84,29 @@ export function ProviderFormField({
         ? !!draftSetting
         : !!(typeof savedToggle == "boolean" ? savedToggle : setting.defaultValue);
       return (
-        <ProviderSettingsFormFieldItem
+        <div
+          className="flex items-center gap-3 py-2"
           data-element-id="provider-settings-form-field-item"
           data-element-key={setting.name}
           key={setting.name}
         >
-          <Column grow>
+          <div className="flex flex-col flex-1">
             <ProviderFieldLabel htmlFor={provider.id + setting.name}>
               {translateApiSettingText({
                 i18n,
                 text: setting.label,
               })}
-              {required ? (
-                <Text tone="error" ms="1">
-                  *
-                </Text>
-              ) : null}
+              {required ? <span className="text-red-500 ms-1">*</span> : null}
             </ProviderFieldLabel>
             {setting.description ? (
-              <ProviderFieldHint>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-5 text-balance">
                 {translateApiSettingText({
                   i18n,
                   text: setting.description,
                 })}
-              </ProviderFieldHint>
+              </p>
             ) : null}
-          </Column>
+          </div>
           <ConfigurableToggleSwitch
             data-element-id="provider-settings-form-field-toggle"
             ariaLabel={setting.label}
@@ -131,27 +119,26 @@ export function ProviderFormField({
               })
             }
           />
-        </ProviderSettingsFormFieldItem>
+        </div>
       );
     }
     return (
-      <Stack
+      <div
         data-element-id="provider-settings-form-field-item"
         data-element-key={setting.name}
-        layout="column"
+        className="flex flex-col"
         key={setting.name}
       >
-        <ProviderFormFieldProviderFieldLabel htmlFor={provider.id + setting.name}>
+        <label
+          className="dark:text-white text-slate-900 text-sm font-semibold gap-2 leading-5 flex items-center antialiased"
+          htmlFor={provider.id + setting.name}
+        >
           <span>
             {translateApiSettingText({
               i18n,
               text: setting.label,
             })}
-            {required ? (
-              <Text tone="error" ms="1">
-                *
-              </Text>
-            ) : null}
+            {required ? <span className="text-red-500 ms-1">*</span> : null}
           </span>
           {provider.guideURL && showGuideURL ? (
             <GuideIconLink
@@ -159,34 +146,29 @@ export function ProviderFormField({
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              {...tooltip(
-                CoreI18n._({
-                  id: "R70oN4" /* Learn how to get your API key */,
-                }),
-              )}
-              aria-label={CoreI18n._({
-                id: "R70oN4" /* Learn how to get your API key */,
-              })}
+              {...tooltip(CoreI18n._("Learn how to get your API key"))}
+              aria-label={CoreI18n._("Learn how to get your API key")}
             >
               <ExternalLinkIcon width={14} height={14} />
             </GuideIconLink>
           ) : null}
-        </ProviderFormFieldProviderFieldLabel>
+        </label>
         {setting.description ? (
-          <Paragraph scale="xs" tone="body" leading="5">
+          <p className="text-xs text-slate-600 dark:text-slate-400 leading-5">
             {translateApiSettingText({
               i18n,
               text: setting.description,
             })}
-          </Paragraph>
+          </p>
         ) : null}
         {showsSavedValue ? (
           <ChangeSection>
-            <Text dir="ltr" truncate>
+            <span dir="ltr" className="truncate">
               {displayedValue}
-            </Text>
+            </span>
             {canClear ? (
-              <ProviderSettingsFormChangeButton
+              <Button
+                className={`whitespace-nowrap text-blue-500 disabled:opacity-50 ms-auto ${!disabled ? "hover:underline" : ""}`}
                 data-element-id="provider-settings-form-change-button"
                 type="button"
                 disabled={disabled}
@@ -205,14 +187,13 @@ export function ProviderFormField({
                     isPassword: isSecret,
                   });
                 }}
-                underlineOnHover={!disabled}
               >
-                <Trans id="o-XJ9D" /* Change */ />
-              </ProviderSettingsFormChangeButton>
+                <Trans id="Change" />
+              </Button>
             ) : null}
           </ChangeSection>
         ) : (
-          <Row mt="2" gap="2" align="none">
+          <div className="flex mt-2 gap-2">
             <ProviderSettingsFormField
               dir="ltr"
               data-element-id="provider-settings-form-field-input"
@@ -247,12 +228,12 @@ export function ProviderFormField({
                 theme="slate"
                 className="h-11"
               >
-                <Trans id="dEgA5A" /* Cancel */ />
+                <Trans id="Cancel" />
               </ThemedButton>
             ) : null}
-          </Row>
+          </div>
         )}
-      </Stack>
+      </div>
     );
   };
   return (
@@ -265,6 +246,26 @@ export function ProviderFormField({
       disabled={disabled}
       showChevronUpIcon={showChevronUpIcon}
       optionalSettingCount={optionalSettingCount}
+    />
+  );
+}
+
+function ChangeSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-base sm:text-sm text-slate-900 dark:text-white flex items-center gap-2 w-full min-w-0 rounded-xl text-start mt-2 px-3 py-2 overflow-hidden border border-gray-300 h-11 grow cursor-text bg-slate-200/60 dark:bg-white/10 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:ring-blue-600 focus:ring-2 border-none focus:ring-inset dark:border-gray-500 dark:bg-zinc-700"
+      {...props}
+    />
+  );
+}
+
+function ProviderSettingsFormField(props: FieldProps) {
+  return (
+    <Field
+      variant="inset"
+      className="rounded-xl px-4 w-full text-sm h-11 placeholder:opacity-50"
+      layout="plain"
+      {...props}
     />
   );
 }

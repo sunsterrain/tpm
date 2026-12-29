@@ -1,30 +1,26 @@
+import { type MenuTriggerProps, MenuTrigger } from "../../shared/ui/MenuTrigger.tsx";
+import { type MenuPanelProps, MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
 import { SearchInput } from "../../shared/ui/SearchInput.tsx";
 import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Dropdown } from "../../shared/ui/Dropdown.tsx";
-import {
-  AgentsCreateMenu,
-  AgentsImportJsonMenuItem,
-  CreateChatacterMenu,
-} from "./AgentLibraryElements.tsx";
+
 import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 /** The page title with its one-line explanation. */
 export function AgentLibraryHeading({ className }: { className: string }) {
   return (
     <div className={className}>
-      <Heading scale="xl3" weight="bold">
-        <Trans id="8Uv5e6" /* Agents */ />
-      </Heading>
-      <Paragraph tone="captionGray" scale="sm">
-        <Trans id="AP0pC3" /* Agents are pre-built AI assistants for specific tasks. */ />
-      </Paragraph>
+      <h2 className="text-3xl font-bold">
+        <Trans id="Agents" />
+      </h2>
+      <p className="text-gray-500 text-sm">
+        <Trans id="Agents are pre-built AI assistants for specific tasks." />
+      </p>
     </div>
   );
 }
@@ -45,9 +41,7 @@ export function AgentSearchInput({
     <SearchInput
       containerClassName={className}
       data-element-id="search-characters"
-      placeholder={CoreI18n._({
-        id: "4IdIIf" /* Search AI agents... */,
-      })}
+      placeholder={CoreI18n._("Search AI agents...")}
       value={searchQuery}
       onChange={(event) => setSearchQuery(event.target.value)}
       onKeyDown={(event) => {
@@ -71,32 +65,54 @@ export function CreateAgentOptionsMenu({
   isImportingFile,
 }: CreateAgentOptionsMenuProps) {
   return (
-    <Dropdown position="relative" layout="block" joined>
+    <Menu as="div" className="relative block -ms-px">
       <CreateChatacterMenu data-element-id="create-chatacter" disabled={isImportingFile}>
         <ScreenReaderText>
-          <Trans id="aR3Jrq" /* Open options */ />
+          <Trans id="Open options" />
         </ScreenReaderText>
         <ChevronDownIcon className="w-6 h-6" aria-hidden="true" />
       </CreateChatacterMenu>
       <AgentsCreateMenu data-element-id="agents-create-menu" modal={false}>
-        <Stack padding="1">
+        <div className="p-1">
           <MenuItem>
             <AgentsImportJsonMenuItem
               data-element-id="agents-import-json-menu-item"
               onClick={importAgentFile}
               disabled={isImportingFile}
             >
-              {isImportingFile ? (
-                CoreI18n._({
-                  id: "hdsaJo" /* Importing... */,
-                })
-              ) : (
-                <Trans id="Owtkdq" /* Import from JSON */ />
-              )}
+              {isImportingFile ? CoreI18n._("Importing...") : <Trans id="Import from JSON" />}
             </AgentsImportJsonMenuItem>
           </MenuItem>
-        </Stack>
+        </div>
       </AgentsCreateMenu>
-    </Dropdown>
+    </Menu>
+  );
+}
+
+function CreateChatacterMenu(props: MenuTriggerProps) {
+  return (
+    <MenuTrigger
+      variant="solid"
+      className="inline-flex items-center justify-center rounded-xl gap-2 transition-colors overflow-hidden focus-visible:outline-offset-2 h-10 rounded-s-none border-s p-2.5 border-black border-opacity-40"
+      {...props}
+    />
+  );
+}
+
+function AgentsCreateMenu(props: MenuPanelProps) {
+  return (
+    <MenuPanel
+      className="ring-1 ring-black ring-opacity-5 absolute end-0 bg-white dark:bg-[--main-dark-popup-color] rounded-lg mt-2 z-20 origin-top-right focus:outline-none shadow-md -me-1 dark:ring-white/[15%]"
+      {...props}
+    />
+  );
+}
+
+function AgentsImportJsonMenuItem(props: ButtonProps) {
+  return (
+    <Button
+      className="flex items-center gap-2 text-sm px-4 py-2 whitespace-nowrap text-slate-900 dark:text-white rounded-[5px] justify-end hover:bg-slate-100 dark:hover:bg-white/20"
+      {...props}
+    />
   );
 }

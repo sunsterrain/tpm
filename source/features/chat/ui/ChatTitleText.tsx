@@ -1,13 +1,9 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function ChatTitleText(props: TextProps) {
+export function ChatTitleText(props: ComponentProps<"span">) {
   return (
-    <Text
-      tone="strong"
-      scale="sm"
-      truncate
-      className="max-w-[200px] [unicode-bidi:plaintext]"
+    <span
+      className="text-slate-900 dark:text-white text-sm truncate max-w-[200px] [unicode-bidi:plaintext]"
       {...props}
     />
   );

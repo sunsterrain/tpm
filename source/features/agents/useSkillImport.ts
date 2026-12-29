@@ -5,8 +5,7 @@ import { SIGN_IN_REQUIRED_CODE } from "./skillArchiveUtilitiesHelpers.ts";
 import { readSkillMarkdownFile } from "./SkillArchiveUtilities.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { SetStateAction, Dispatch } from "react";
+import { useEffect, useMemo, useRef, useState, type SetStateAction, type Dispatch } from "react";
 
 /** Loads skills from GitHub or a file, lets the user pick some, and installs them one by one. */
 export function useSkillImport({
@@ -26,7 +25,7 @@ export function useSkillImport({
   signInSessionKey: string | null | undefined;
   onSignIn: () => void;
 }) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [selectedSourceID, setSelectedSourceID] = useState(SOURCE_GITHUB);
   const [url, setUrl] = useState("");
   const [file, setFile] = useState<any>(null);
@@ -85,12 +84,7 @@ export function useSkillImport({
             : await readSkillArchive({
                 file,
               });
-        if (!previews?.length)
-          throw Error(
-            _({
-              id: "jNFnXk" /* No skills were found. */,
-            }),
-          );
+        if (!previews?.length) throw Error(translate("No skills were found."));
         setCompletedNames(new Set<any>());
         setFailedName(null);
         setPreviews(previews);
@@ -109,10 +103,7 @@ export function useSkillImport({
           handleI18nMessage({
             i18n,
             message: error?.message,
-          }) ||
-            _({
-              id: "k53LCJ" /* Could not read this skill. */,
-            }),
+          }) || translate("Could not read this skill."),
         );
       } finally {
         setValidating(false);
@@ -169,31 +160,23 @@ export function useSkillImport({
           if (name) {
             setFailedName(name);
           }
-          const title =
-            item.catalogueEntry?.title ||
-            name ||
-            _({
-              id: "xFUrXM" /* this skill */,
-            });
+          const title = item.catalogueEntry?.title || name || translate("this skill");
           const baseMessage =
             handleI18nMessage({
               i18n,
               message: error?.message,
-            }) ||
-            _({
-              id: "ruPS0I" /* Failed to install. Please try again. */,
-            });
+            }) || translate("Failed to install. Please try again.");
           setMessage(
             installedCount > 0
-              ? _({
-                  id: "927RVk" /* Installed {installedCount} of {0} skill(s). Failed on "{failedTitle}": {baseMessage} */,
-                  values: {
+              ? translate(
+                  'Installed {installedCount} of {0} skill(s). Failed on "{failedTitle}": {baseMessage}',
+                  {
                     installedCount,
                     0: selectedPreviews.length,
                     failedTitle: title,
                     baseMessage,
                   },
-                })
+                )
               : baseMessage,
           );
           return;
@@ -201,14 +184,9 @@ export function useSkillImport({
       }
       toast.success(
         installedCount === 1
-          ? _({
-              id: "eoMfA7" /* Skill installed. */,
-            })
-          : _({
-              id: "ijWJPx" /* {installedCount} skills installed. */,
-              values: {
-                installedCount,
-              },
+          ? translate("Skill installed.")
+          : translate("{installedCount} skills installed.", {
+              installedCount,
             }),
       );
       setOpen(false);

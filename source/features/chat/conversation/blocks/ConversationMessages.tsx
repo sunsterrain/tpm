@@ -1,4 +1,14 @@
-import { Box } from "../../../../shared/ui/Box.tsx";
+import {
+  type ComponentProps,
+  type Key,
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
 import { ResponseBlock } from "./ResponseBlock.tsx";
 import { AssistantMessageContent } from "./AssistantMessageContent.tsx";
 import { MessageToolUse } from "./MessageToolUse.tsx";
@@ -7,7 +17,6 @@ import { ThreadPager } from "./ThreadPager.tsx";
 import { ToolResponseContent } from "./ToolResponseContent.tsx";
 import { UserMessageContent } from "./UserMessageContent.tsx";
 import { SpeechPlayer } from "../../../speech/SpeechPlayer.tsx";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   isMessageIncomplete,
   getTruncationReason,
@@ -29,7 +38,7 @@ import {
 import { DEFAULT_CONTENT_WIDTH } from "../../../../shared/constants/ApplicationConstants.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginOauthDisconnectButton } from "./PluginOauthDisconnectButton.tsx";
-import { ConnectedAccountNote } from "./ConversationMessagesElements.tsx";
+
 import { ClearContextDivider } from "./ClearContextDivider.tsx";
 import { ContextSummaryCard } from "./ContextSummaryCard.tsx";
 import { collectFileAttachments, collectWebSearchSources } from "./messageSources.ts";
@@ -41,7 +50,6 @@ import {
 import { renderMessageBlock } from "./renderMessageBlock.tsx";
 import { useTypingAnimation } from "./useTypingAnimation.ts";
 import type { Attachment, Message, ContentPart } from "../../../../shared/types";
-import type { Key } from "react";
 
 interface ConversationMessagesProps {
   index?: any;
@@ -145,7 +153,7 @@ export const ConversationMessages = memo(function ConversationMessages({
   onWebSearchSourcesClick,
   onShareArtifact,
 }: ConversationMessagesProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const rendersContent = !renderOnlyPart || renderOnlyPart === "content";
   const isTruncated = rendersContent && isMessageIncomplete(message);
   const truncationReason = isTruncated ? getTruncationReason(message) : null;
@@ -242,11 +250,11 @@ export const ConversationMessages = memo(function ConversationMessages({
   if (message.type === "tool-response" && message.format === "error") return null;
   if (usesConnectedAccount)
     return (
-      <Box overflowX="clip">
+      <div className="overflow-x-clip">
         <ConnectedAccountNote>
           <Trans
-            id="mo4Tok"
-            /* Answered using your connected account data via {0} <0/> */ values={{
+            id="Answered using your connected account data via {0} <0/>"
+            values={{
               0: plugin.title,
             }}
             components={{
@@ -254,7 +262,7 @@ export const ConversationMessages = memo(function ConversationMessages({
             }}
           />
         </ConnectedAccountNote>
-      </Box>
+      </div>
     );
   if (
     isMessageHidden({
@@ -287,7 +295,7 @@ export const ConversationMessages = memo(function ConversationMessages({
         message={message}
         contentWidth={contentWidth}
         isSummaryPending={isSummaryPending}
-        _={_}
+        translate={translate}
         showRaw={showRaw}
         setShowRaw={setShowRaw}
         index={index}
@@ -471,3 +479,12 @@ export const ConversationMessages = memo(function ConversationMessages({
     </ResponseBlock>
   );
 });
+
+function ConnectedAccountNote(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-xs text-start px-2 text-gray-500 bg-white italic ps-[56px] dark:bg-gray-950 [box-shadow:--shadow] dark:[box-shadow:--shadow-dark]"
+      {...props}
+    />
+  );
+}

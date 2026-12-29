@@ -1,21 +1,16 @@
-import type { Dispatch, SetStateAction } from "react";
-import { Text } from "../../shared/ui/Text.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import { ContainerBox } from "../../shared/ui/ContainerBox.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { Trans } from "@lingui/react";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import {
-  PromptTagRow,
-  StorePromptTitle,
-  PromptTagText,
-  PromptStorePromptAddButton,
-} from "./PromptStoreElements.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import type { Agent } from "../../shared/types";
+import { toggleInList } from "../../shared/utils/toggleSelection.ts";
 
 interface PromptStoreResultsProps {
   searchText: string;
@@ -35,55 +30,43 @@ export function PromptStoreResults({
   onSelected,
 }: PromptStoreResultsProps) {
   return (
-    <ContainerBox overflow="auto" my="2">
+    <div className="@container overflow-auto my-2">
       {searchText && visiblePrompts.length === 0 ? (
-        <Box tone="body" textSize="base" textAlign="center">
-          <Trans id="KaEIDi" /* No prompts found */ />
-        </Box>
+        <div className="text-slate-600 dark:text-slate-400 text-base text-center">
+          <Trans id="No prompts found" />
+        </div>
       ) : null}
-      <ResponsiveGrid
-        columns={{
-          "@750": 2,
-        }}
-        gap={4}
-      >
+      <div className="grid @[750px]:grid-cols-2 gap-4">
         {visiblePrompts.map((item: any) => {
           const { tag } = item;
           return (
             <PromptTagRow key={item.id}>
-              <Column gap="4">
-                <StorePromptTitle>{item.title}</StorePromptTitle>
-                <Text
-                  as="p"
+              <div className="flex flex-col gap-4">
+                <h3 className="leading-5 line-clamp-1 text-lg font-semibold">{item.title}</h3>
+                <p
                   style={{
                     overflowWrap: "anywhere",
                   }}
-                  lineClamp="1"
+                  className="line-clamp-1"
                 >
                   {item.prompt}
-                </Text>
-                <PromptTagText>
+                </p>
+                <div className="flex flex-wrap items-center gap-1 text-slate-600 dark:text-slate-400 text-xs leading-5">
                   <Trans
-                    id="L6Cyx4"
-                    /* Tags: {promptTag} */ values={{
+                    id="Tags: {promptTag}"
+                    values={{
                       promptTag: tag,
                     }}
                   />
-                </PromptTagText>
-              </Column>
+                </div>
+              </div>
               {isSelectingMultiple ? (
                 <LabeledCheckbox
                   data-element-id="prompt-store-prompt-checkbox"
                   data-element-key={item.id}
                   checked={selectedPromptIDs.includes(item.id)}
                   onChange={() => {
-                    if (selectedPromptIDs.includes(item.id)) {
-                      setSelectedPromptIDs((previousItems) =>
-                        previousItems.filter((previousItem) => previousItem !== item.id),
-                      );
-                    } else {
-                      setSelectedPromptIDs((previousItems) => [...previousItems, item.id]);
-                    }
+                    setSelectedPromptIDs((previousItems) => toggleInList(previousItems, item.id));
                   }}
                 />
               ) : (
@@ -94,11 +77,7 @@ export function PromptStoreResults({
                     onSelected([item.id]);
                     setSelectedPromptIDs([]);
                   }}
-                  {...tooltip(
-                    CoreI18n._({
-                      id: "m16xKo" /* Add */,
-                    }),
-                  )}
+                  {...tooltip(CoreI18n._("Add"))}
                 >
                   <PlusIcon />
                 </PromptStorePromptAddButton>
@@ -106,7 +85,25 @@ export function PromptStoreResults({
             </PromptTagRow>
           );
         })}
-      </ResponsiveGrid>
-    </ContainerBox>
+      </div>
+    </div>
+  );
+}
+
+function PromptTagRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center p-4 border border-gray-200 dark:border-gray-600 rounded-xl gap-4 h-full w-full"
+      {...props}
+    />
+  );
+}
+
+function PromptStorePromptAddButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-md font-medium inline-flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-offset-2 text-sm px-3 py-1.5 border text-white border-transparent bg-green-600 shadow-sm disabled:bg-gray-400 h-fit hover:bg-green-600/80 active:bg-green-600/75 focus:ring-green-600"
+      {...props}
+    />
   );
 }

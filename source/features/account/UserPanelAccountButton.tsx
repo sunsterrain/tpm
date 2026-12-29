@@ -23,10 +23,10 @@ export function UserPanelAccountButton({
     return (
       <UserPanelMenuButton
         data-element-id="user-panel-account-button"
-        icon={<UserOutlineIcon size="4" className="text-gray-300" />}
+        icon={<UserOutlineIcon className="w-4 h-4 text-gray-300" />}
         onClick={onOpenAccount}
       >
-        <Trans id="AeXO77" /* Account */ />
+        <Trans id="Account" />
       </UserPanelMenuButton>
     );
   if (!canLogIn) return null;
@@ -36,7 +36,7 @@ export function UserPanelAccountButton({
       icon={<span>→</span>}
       onClick={onLogin}
     >
-      <Trans id="BmQS0i" /* Login to {workspaceName} */ values={{ workspaceName }} />
+      <Trans id="Login to {workspaceName}" values={{ workspaceName }} />
     </UserPanelMenuButton>
   );
 }

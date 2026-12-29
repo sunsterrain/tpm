@@ -1,24 +1,13 @@
-import { Box } from "../../shared/ui/Box.tsx";
-import {
-  MarketingFooterFrame,
-  MarketingFooterContent,
-  FooterWordmark,
-  FooterLogoFrame,
-  PageFooterSocialLink,
-  FooterBadgeSprite,
-  FooterLinkGrid,
-  CopyrightAllRigColumn,
-  FooterStatusDot,
-} from "./MarketingFooterElements.tsx";
-import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import type { ComponentProps, MouseEvent } from "react";
+
+import { SpriteImage } from "../../i18n/SiteLocaleHook.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { socialLinks } from "./socialLinks.ts";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
 import { COMPLIANCE_BADGES } from "../../shared/constants/ApplicationConstants.ts";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { StarIcon } from "../../shared/icons/libraryIcons.ts";
 import { REVIEW_SITE_BADGES } from "./reviewSiteBadges.ts";
 import { FullSizeSprite } from "./ui/FullSizeSprite.tsx";
@@ -34,9 +23,8 @@ import { footerToolLinks } from "./footerToolLinks.ts";
 import { guideLinks } from "./guideLinks.ts";
 import { MarketingLanguageSwitcher } from "./MarketingLanguageSwitcher.tsx";
 import { currentYear } from "./currentYear.ts";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
+
 import { PingRing } from "../../shared/ui/text/PingRing.tsx";
-import type { MouseEvent } from "react";
 
 interface FooterLinkColumnsProps {
   localizeHref: (text: string) => void;
@@ -44,197 +32,194 @@ interface FooterLinkColumnsProps {
 }
 
 export function FooterLinkColumns({ localizeHref, rememberPageLocale }: FooterLinkColumnsProps) {
-  const { _, i18n } = useLingui();
+  const { _: translate, i18n } = useLingui();
   return (
-    <MarketingFooterFrame>
-      <MarketingFooterContent>
-        <ResponsiveGrid
-          columns={{
-            base: 1,
-            md: 4,
-            xl: 5,
-          }}
-          gap={8}
-        >
-          <Column spanCols="1" gap="6">
-            <Column gap="2">
+    <footer className="bg-neutral-900 text-white pt-10 pb-10 sm:pt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 xl:grid-cols-5 gap-8">
+          <div className="flex flex-col col-span-1 gap-6">
+            <div className="flex flex-col gap-2">
               <FooterWordmark>
-                <FooterLogoFrame>
-                  <Box
-                    as="img"
+                <div className="h-10 w-10 shrink-0 rounded-xl overflow-hidden">
+                  <img
                     loading="lazy"
                     decoding="async"
                     src="/logo.png"
                     alt="TypingMind"
-                    box="10"
-                    noShrink
+                    className="h-10 w-10 shrink-0"
                   />
-                </FooterLogoFrame>
+                </div>
                 <span>
-                  Typing<Text tone="accentLight">Mind</Text>
+                  Typing<span className="text-blue-500">Mind</span>
                 </span>
               </FooterWordmark>
-              <Paragraph layout="start" tone="grayPale" scale="sm">
-                <Trans id="Y5Q-jJ" /* Your personal AI workspace */ />
-              </Paragraph>
-            </Column>
-            <Row as="ul" position="relative" layer="10" extraClassName="flex-row">
+              <p className="text-start text-gray-300 text-sm">
+                <Trans id="Your personal AI workspace" />
+              </p>
+            </div>
+            <ul className="flex items-center relative z-10 flex-row">
               {socialLinks.map((socialLink) => (
-                <Box as="li" ms="-2" key={socialLink.name}>
-                  <PageFooterSocialLink
+                <li className="-ms-2" key={socialLink.name}>
+                  <a
+                    className="text-gray-400 block transition-all hover:text-blue-500 p-2"
                     data-element-id="page-footer-social-link"
                     data-element-key={socialLink.link}
                     href={socialLink.link}
                     target="_blank"
                   >
                     <socialLink.icon className="h-5 w-5" />
-                  </PageFooterSocialLink>
+                  </a>
                   <ScreenReaderText>{socialLink.name}</ScreenReaderText>
-                </Box>
+                </li>
               ))}
-            </Row>
-            <Row as="ul" gap="2">
+            </ul>
+            <ul className="flex items-center gap-2">
               {COMPLIANCE_BADGES.map((item) => (
-                <Box as="li" box="14" squareAspect key={item.name}>
-                  <FooterBadgeSprite alt={item.name} src={item.link} />
-                </Box>
+                <li className="h-14 w-14 aspect-square" key={item.name}>
+                  <SpriteImage
+                    className="block h-14 w-14 aspect-square shrink-0"
+                    alt={item.name}
+                    src={item.link}
+                  />
+                </li>
               ))}
-            </Row>
-            <Column as="ul" gap="4">
+            </ul>
+            <ul className="flex flex-col gap-4">
               <li>
-                <Text layout="rowStart" className="text-yellow-400">
+                <span className="flex items-center justify-start text-yellow-400">
                   {[...[, , , , ,].keys()].map((item) => (
                     <StarIcon className="h-4 w-4 shrink-0" key={item} />
                   ))}
-                </Text>
+                </span>
               </li>
               {REVIEW_SITE_BADGES.map(({ name, stars, smallLogo }) => (
-                <Row as="li" gap="2" textSize="sm" cursor="default" key={name}>
-                  <Text block w="5" noShrink>
+                <li className="flex items-center gap-2 text-sm cursor-default" key={name}>
+                  <span className="block w-5 shrink-0">
                     <FullSizeSprite src={smallLogo} />
-                  </Text>
+                  </span>
                   <p>
                     <Trans
-                      id="uTy7Fp"
-                      /* {stars} on {name} */ values={{
+                      id="{stars} on {name}"
+                      values={{
                         stars,
                         name,
                       }}
                     />
                   </p>
-                </Row>
+                </li>
               ))}
-            </Column>
-          </Column>
-          <FooterLinkGrid>
+            </ul>
+          </div>
+          <div className="gap-4 lg:grid-cols-4 sm:grid-cols-2 col-span-3 xl:col-span-4 columns-2 sm:grid">
             {PageFooterLink({
-              name: _({
-                id: "N0qXpE" /* Products */,
-              }),
+              name: translate("Products"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: footerProductLinks,
             })}
-            <Box as="br" layout="block" from="onlyPhone" />
+            <br className="block sm:hidden" />
             {PageFooterLink({
-              name: _({
-                id: "uyJsf6" /* About */,
-              }),
+              name: translate("About"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: footerCompanyLinks,
             })}
-            <Box as="br" layout="block" from="onlyPhone" />
+            <br className="block sm:hidden" />
             {PageFooterLink({
-              name: _({
-                id: "s-MGs7" /* Resources */,
-              }),
+              name: translate("Resources"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: footerBlogLinks,
             })}
-            <Box as="br" layout="block" from="onlyPhone" />
+            <br className="block sm:hidden" />
             {PageFooterLink({
-              name: _({
-                id: "Q_eZYF" /* Legal & Security */,
-              }),
+              name: translate("Legal & Security"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: footerLegalLinks,
             })}
-            <Box as="br" layout="block" from="onlyPhone" />
+            <br className="block sm:hidden" />
             {PageFooterLink({
-              name: _({
-                id: "FvET-4" /* Use cases */,
-              }),
+              name: translate("Use cases"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: [...teamExamples, ...industryExamples],
             })}
-            <Box as="br" layout="block" from="onlyPhone" />
+            <br className="block sm:hidden" />
             {PageFooterLink({
-              name: _({
-                id: "5xK1jE" /* Customer stories */,
-              }),
+              name: translate("Customer stories"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: footerCaseStudyLinks,
             })}
-            <Box as="br" layout="block" from="onlyPhone" />
+            <br className="block sm:hidden" />
             {PageFooterLink({
-              name: _({
-                id: "9d6Ymc" /* Free tools */,
-              }),
+              name: translate("Free tools"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: footerToolLinks,
             })}
-            <Box as="br" layout="block" from="onlyPhone" />
+            <br className="block sm:hidden" />
             {PageFooterLink({
-              name: _({
-                id: "KkOthv" /* Guide */,
-              }),
+              name: translate("Guide"),
               i18n,
               localizeHref,
               rememberPageLocale,
               data: guideLinks,
             })}
-          </FooterLinkGrid>
-        </ResponsiveGrid>
+          </div>
+        </div>
         <CopyrightAllRigColumn>
           <MarketingLanguageSwitcher tone="dark" anchor="top start" />
-          <Paragraph tone="grayPale" scale="sm">
+          <p className="text-gray-300 text-sm">
             <Trans
-              id="M3uJX7"
-              /* Copyright © {currentYear}, All Rights Reserved */ values={{
+              id="Copyright © {currentYear}, All Rights Reserved"
+              values={{
                 currentYear,
               }}
             />
-          </Paragraph>
-          <Anchor
+          </p>
+          <a
             data-element-id="page-footer-status-link"
             target="_blank"
             href="https://status.typingmind.ai/"
-            layout="row"
-            gap="2"
+            className="flex items-center gap-2"
           >
-            <Text position="relative" flex box="2">
-              <PingRing fill="green-400" />
-              <FooterStatusDot />
-            </Text>
-            <Text tone="grayPale" scale="sm">
-              <Trans id="UQbwrz" /* All systems operational */ />
-            </Text>
-          </Anchor>
+            <span className="relative flex h-2 w-2">
+              <PingRing className="bg-green-400" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+            </span>
+            <span className="text-gray-300 text-sm">
+              <Trans id="All systems operational" />
+            </span>
+          </a>
         </CopyrightAllRigColumn>
-      </MarketingFooterContent>
-    </MarketingFooterFrame>
+      </div>
+    </footer>
+  );
+}
+
+function FooterWordmark(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center cursor-default gap-2 px-2 py-1.5 text-xl font-semibold rounded-xl"
+      {...props}
+    />
+  );
+}
+
+function CopyrightAllRigColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col border-t border-gray-700 pt-8 gap-2 md:flex-row justify-between items-center"
+      {...props}
+    />
   );
 }

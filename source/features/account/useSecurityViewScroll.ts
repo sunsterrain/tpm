@@ -1,5 +1,4 @@
-import type { Dispatch, SetStateAction } from "react";
-import { useRef, useLayoutEffect, useEffect } from "react";
+import { type Dispatch, type SetStateAction, useRef, useLayoutEffect, useEffect } from "react";
 
 const findScrollParent = (current: any) => {
   let parentElement = current?.parentElement;

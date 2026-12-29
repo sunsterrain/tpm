@@ -1,25 +1,13 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useHostedUser } from "../account/HostedUserProvider.tsx";
-import { useEffect } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { OrganizationLogin } from "../organization/OrganizationLogin.tsx";
-import { DialogHeading } from "../../shared/ui/DialogHeading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { SmallArrowRight } from "../../shared/ui/icons/SmallArrowRight.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
+
 import type { HostConfig } from "../../shared/types";
-import type { Dispatch, SetStateAction, ComponentProps } from "react";
-
-function AdminAuthPanel(props: ComponentProps<"div">) {
-  return <div className="antialiased bg-white -m-4 sm:-m-6 p-4 sm:p-6" {...props} />;
-}
-
-function AdminAuthHeading(props: ComponentProps<typeof Heading>) {
-  return <Heading mt="6" scale="xl" weight="semibold" tone="slateStrong" {...props} />;
-}
 
 function TrialExplanation({
   hasOrgHadTrial,
@@ -30,34 +18,34 @@ function TrialExplanation({
 }) {
   if (hasOrgHadTrial && hostConfig.currentUserCanStartTrial)
     return (
-      <Paragraph mt="2" scale="sm" tone="captionSlate">
+      <p className="mt-2 text-sm text-slate-600">
         {"You currently do not have access to "}
         <b>{hostConfig.name}</b>. Choose a plan to continue using your AI workspace.
-      </Paragraph>
+      </p>
     );
   if (hasOrgHadTrial)
     return (
-      <Paragraph mt="2" scale="sm" tone="captionSlate">
+      <p className="mt-2 text-sm text-slate-600">
         {"You currently do not have access to "}
         <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan to continue using your AI
         workspace.
-      </Paragraph>
+      </p>
     );
   if (hostConfig.currentUserCanStartTrial)
     return (
-      <Paragraph mt="2" scale="sm" tone="captionSlate">
+      <p className="mt-2 text-sm text-slate-600">
         {"Please start your "}
         <b>14-day free trial</b>
         {" to continue using"} <b>{hostConfig.name}</b>.
-      </Paragraph>
+      </p>
     );
   return (
-    <Paragraph mt="2" scale="sm" tone="captionSlate">
+    <p className="mt-2 text-sm text-slate-600">
       {"Ask a workspace admin to start the "}
       <b>14-day free trial</b>
       {" to continue using "}
       <b>{hostConfig.name}</b>.
-    </Paragraph>
+    </p>
   );
 }
 
@@ -99,76 +87,71 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }: AdminA
       {orgActive ? (
         user ? (
           <div>
-            <DialogHeading weight="bold">⛔ Server License Expired</DialogHeading>
-            <Paragraph my="4" scale="sm" layout="center">
+            <h2 className="text-center text-xl font-bold">⛔ Server License Expired</h2>
+            <p className="my-4 text-sm text-center">
               {"Action Required: "}
               <b>{hostConfig.name}</b>
               {
                 " server license has expired. Please contact your server administrator to renew the license. If you are the server administrator, please go to the Admin panel to see more details."
               }
-            </Paragraph>
-            <CenteredActions mt="4" spaceX="2">
+            </p>
+            <div className="text-center flex items-center justify-center mt-4 space-x-2">
               <ActionButton
                 data-element-id="admin-unauth-close-button"
                 onClick={() => setOpen(false)}
                 variant="field"
-                gap="space1"
+                className="space-x-1"
               >
                 <span>Close</span>
               </ActionButton>
-            </CenteredActions>
+            </div>
           </div>
         ) : (
           <div>
-            <DialogHeading weight="bold">Please login first</DialogHeading>
-            <Paragraph my="4" scale="sm" layout="center">
+            <h2 className="text-center text-xl font-bold">Please login first</h2>
+            <p className="my-4 text-sm text-center">
               <b>{hostConfig.name}</b>
               {" requires an account. Please login to continue."}
-            </Paragraph>
+            </p>
             <OrganizationLogin
               hostConfig={hostConfig}
               onLoggedIn={() => {
                 window.location.reload();
               }}
             />
-            <CenteredActions mt="4" spaceX="2">
+            <div className="text-center flex items-center justify-center mt-4 space-x-2">
               <ActionButton
                 data-element-id="admin-unauth-close-button"
                 onClick={() => setOpen(false)}
                 variant="field"
-                gap="space1"
+                className="space-x-1"
               >
                 <span>I'll login later</span>
               </ActionButton>
-            </CenteredActions>
+            </div>
           </div>
         )
       ) : (
-        <AdminAuthPanel>
-          <Box mt="-4" mx="-4" mtSm="-6" mxSm="-6">
-            <Box
-              as="img"
+        <div className="antialiased bg-white -m-4 sm:-m-6 p-4 sm:p-6">
+          <div className="-mt-4 -mx-4 sm:-mt-6 sm:-mx-6">
+            <img
               src="/assets/onboarding/trial-required.webp"
               alt={""}
-              fullWidth
-              h="56"
-              fit="cover"
-              hSm="250px"
+              className="w-full h-56 object-cover sm:h-[250px]"
             />
-          </Box>
-          <AdminAuthHeading>
+          </div>
+          <h2 className="mt-6 text-xl font-semibold text-slate-900">
             {hasOrgHadTrial
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
-          </AdminAuthHeading>
+          </h2>
           <TrialExplanation hasOrgHadTrial={hasOrgHadTrial} hostConfig={hostConfig} />
           {hostConfig.currentUserCanStartTrial ? (
             <ThemedButton
               data-element-id="admin-unauth-subscribe-link"
               as="a"
               href="/admin/billing/subscribe"
-              fullWidth
-              mt="6"
+              className="w-full mt-6"
             >
               {hasOrgHadTrial ? "Choose a plan" : "Start 14-day free trial"}
               <SmallArrowRight />
@@ -176,14 +159,13 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }: AdminA
           ) : (
             <ThemedButton
               data-element-id="admin-unauth-dismiss-button"
-              fullWidth
-              mt="6"
+              className="w-full mt-6"
               onClick={() => setOpen(false)}
             >
               Got it
             </ThemedButton>
           )}
-        </AdminAuthPanel>
+        </div>
       )}
     </AppDialog>
   );

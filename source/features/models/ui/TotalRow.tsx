@@ -1,11 +1,10 @@
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
 import type { ReactNode } from "react";
 
 export function TotalRow({ label, message }: { label: ReactNode; message: ReactNode }) {
   return (
-    <SplitRow weight="semibold" tone="body">
+    <div className="flex justify-between items-center font-semibold text-slate-600 dark:text-slate-400">
       <div>{label}</div>
       <div>{message}</div>
-    </SplitRow>
+    </div>
   );
 }

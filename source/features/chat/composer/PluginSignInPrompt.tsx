@@ -1,9 +1,10 @@
+import type { ComponentProps } from "react";
+
 import { Button } from "../../../shared/ui/Button.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { DismissPluginAuthenticationSection } from "./ConversationBodyElements.tsx";
+
 import { i18n } from "@lingui/core";
 import { CloseSolidIcon } from "../../../shared/icons/libraryIcons.ts";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { PluginIcon } from "../../plugins/PluginIcon.tsx";
 import { Trans } from "@lingui/react";
 import { PluginOAuthAuthentication } from "../../plugins/PluginOAuthAuthentication.tsx";
@@ -24,31 +25,27 @@ export function PluginSignInPrompt({
   messages,
 }: PluginSignInPromptProps) {
   return (
-    <Stack px="4">
+    <div className="px-4">
       <DismissPluginAuthenticationSection>
         <Button
           data-element-id="chat-plugin-auth-dismiss-button"
-          position="absolute"
-          edge="top2"
-          end="2"
-          aria-label={i18n._({
-            id: "UM7E_l" /* Dismiss plugin authentication */,
-          })}
+          className="absolute top-2 end-2"
+          aria-label={i18n._("Dismiss plugin authentication")}
           onClick={() => setPluginNeedingSignIn(null)}
         >
           <CloseSolidIcon className="w-6 h-6 text-gray-500 hover:opacity-50" />
         </Button>
-        <Row justify="start" gap="4" mb="2">
+        <div className="flex items-center justify-start gap-4 mb-2">
           <PluginIcon size="regular" plugin={pluginNeedingSignIn} />
-          <Stack weight="bold">
+          <div className="font-bold">
             <Trans
-              id="J_hVSQ"
-              /* {0} */ values={{
+              id="{0}"
+              values={{
                 0: pluginNeedingSignIn.title,
               }}
             />
-          </Stack>
-        </Row>
+          </div>
+        </div>
         <PluginOAuthAuthentication
           onAuthenticated={() => {
             setPluginNeedingSignIn(null);
@@ -57,6 +54,15 @@ export function PluginSignInPrompt({
           plugin={pluginNeedingSignIn}
         />
       </DismissPluginAuthenticationSection>
-    </Stack>
+    </div>
+  );
+}
+
+function DismissPluginAuthenticationSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="relative p-4 text-sm rounded-md border text-gray-500 border-gray-300 dark:border-gray-700"
+      {...props}
+    />
   );
 }

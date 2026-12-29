@@ -1,10 +1,9 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { PluginSettingsTabs } from "./PluginSettingsTabs.tsx";
 
 import { useLingui, Trans } from "@lingui/react";
 
 import { useUserMcpConnections } from "./useUserMcpConnections.ts";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { McpConnectorClient } from "./McpConnectorClient.ts";
 
@@ -13,34 +12,29 @@ import RemarkGfmRemarkGfm from "remark-gfm";
 import { MathRenderer } from "../../shared/ui/MathRenderer.tsx";
 import { SkillsSourceLink } from "../agents/SkillsSourceLink.tsx";
 
-import { Row } from "../../shared/ui/Row.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
 import { DetailsEmptyNote } from "../../shared/ui/text/DetailsEmptyNote.tsx";
 
-import { SkillFacts, SkillInstructions, SourceRow } from "./PluginDetailsAndSettingsElements.tsx";
 import { useEnabledPluginsMap, useUserPluginSettings } from "./pluginPreferences.ts";
 import type { Plugin, PluginSettingDefinition, Skill } from "../../shared/types";
-import type { ComponentProps, ReactNode } from "react";
 
 const TAB_LABELS: Record<string, any> = {
   Overview: {
-    id: "6_dCYd" /* Overview */,
+    id: "Overview",
   },
   Settings: {
-    id: "Tz0i8g" /* Settings */,
+    id: "Settings",
   },
   Auth: {
-    id: "kIuOL4" /* Auth */,
+    id: "Auth",
   },
   "MCP Connector": {
-    id: "wIGJyX" /* MCP Connector */,
+    id: "MCP Connector",
   },
   Tools: {
-    id: "xdA_-p" /* Tools */,
+    id: "Tools",
   },
   Functions: {
-    id: "xANKBj" /* Functions */,
+    id: "Functions",
   },
 };
 
@@ -145,14 +139,14 @@ const components = {
 export function PluginSkillInstructions({ plugin }: { plugin: Plugin }) {
   const body = plugin?.skill?.body;
   return body ? (
-    <SkillInstructions>
+    <div className="prose prose-sm dark:prose-invert bg-slate-50 dark:bg-white/5 p-4 rounded-xl max-w-full">
       <MathRenderer remarkPlugins={remarkPlugins} components={components}>
         {body}
       </MathRenderer>
-    </SkillInstructions>
+    </div>
   ) : (
     <DetailsEmptyNote>
-      <Trans id="TqX6uB" /* This skill has no instructions. */ />
+      <Trans id="This skill has no instructions." />
     </DetailsEmptyNote>
   );
 }
@@ -160,40 +154,47 @@ export function PluginSkillInstructions({ plugin }: { plugin: Plugin }) {
 export function PluginSkillOverview({ plugin }: { plugin: Plugin }) {
   const skill: Partial<Skill> = plugin?.skill || {};
   return (
-    <Box as="section" fill="mist" padding="4" rounded="xl">
-      <Box prose="small" textSize="sm" maxWidth="full">
+    <section className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
+      <div className="prose prose-sm dark:prose-invert text-sm max-w-full">
         {skill.description ? (
-          <Text as="p" wrapText="keepLoose">
-            {skill.description}
-          </Text>
+          <p className="whitespace-pre-wrap">{skill.description}</p>
         ) : (
-          <Paragraph italic tone="soft">
-            <Trans id="nsi5FV" /* No description provided. */ />
-          </Paragraph>
+          <p className="italic text-slate-500 dark:text-slate-400">
+            <Trans id="No description provided." />
+          </p>
         )}
-      </Box>
+      </div>
       {skill.compatibility || skill.sourceURL ? (
         <SkillFacts>
           {skill.compatibility ? (
-            <Row gap="2" spanColsSm="2" align="none">
-              <Box as="dt" weight="semibold">
-                <Trans id="Na6zmY" /* Compatibility */ />
-              </Box>
+            <div className="flex gap-2 sm:col-span-2">
+              <dt className="font-semibold">
+                <Trans id="Compatibility" />
+              </dt>
               <dd>{skill.compatibility}</dd>
-            </Row>
+            </div>
           ) : null}
           {skill.sourceURL ? (
-            <SourceRow>
-              <Box as="dt" noShrink weight="semibold">
-                <Trans id="wdxz7K" /* Source */ />
-              </Box>
-              <Box as="dd" grow minZero>
+            <div className="flex gap-2 sm:col-span-2 min-w-0">
+              <dt className="shrink-0 font-semibold">
+                <Trans id="Source" />
+              </dt>
+              <dd className="flex-1 min-w-0">
                 <SkillsSourceLink sourceURL={skill.sourceURL} />
-              </Box>
-            </SourceRow>
+              </dd>
+            </div>
           ) : null}
         </SkillFacts>
       ) : null}
-    </Box>
+    </section>
+  );
+}
+
+function SkillFacts(props: ComponentProps<"dl">) {
+  return (
+    <dl
+      className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400"
+      {...props}
+    />
   );
 }

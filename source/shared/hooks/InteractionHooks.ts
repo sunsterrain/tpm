@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState } from "react";
-import type { RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
-export function useDebouncedValue<Value>(currentValue: Value, delay: number) {
-  const [debouncedValue, setDebouncedValue] = useState(currentValue);
+/** Follows `currentValue` once it has stopped changing for `delay` milliseconds. */
+export function useDebouncedValue<Value>(
+  currentValue: Value,
+  delay: number,
+  initialValue: Value = currentValue,
+) {
+  const [debouncedValue, setDebouncedValue] = useState(initialValue);
   useEffect(() => {
     const timeoutID = setTimeout(() => {
       setDebouncedValue(currentValue);

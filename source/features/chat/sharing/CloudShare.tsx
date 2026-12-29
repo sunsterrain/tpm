@@ -3,13 +3,12 @@ import { getResponseError } from "../../../services/api/responseError.ts";
 import { CloudShareResult } from "./CloudShareResult.tsx";
 import { CloudShareForm } from "./CloudShareForm.tsx";
 import { ObjectPathPatcher } from "../../../shared/utils/ObjectPathPatcher.ts";
-import { useState } from "react";
+import { useState, type MouseEventHandler } from "react";
 import { somethingWentWrongMessage } from "../../../shared/constants/errorMessages.ts";
 
 import { collectLocalBlobAttachments } from "../../../services/storage/chatStorageHelpers.ts";
 import { getBlobAsDataURL, getPluginFunctions } from "../../../services/storage/ChatStorage.ts";
 import { collectReferencedAttachmentIds } from "../../attachments/AttachmentReferenceResolver.ts";
-import { cloneValue } from "../../../shared/utils/data.ts";
 import { md5Hash } from "../../../shared/utils/encryption.ts";
 import { getApiOrigin } from "../../../services/api/appUrls.ts";
 import { useAvailablePlugins } from "../../agents/SkillArchiveUtilities.ts";
@@ -21,7 +20,6 @@ import { removeHiddenToolCalls } from "../generation/removeHiddenToolCalls.ts";
 import pick from "lodash/pick";
 import stableStringify from "fast-json-stable-stringify";
 import type { Message, Plugin, ToolCall } from "../../../shared/types";
-import type { MouseEventHandler } from "react";
 
 function findPluginOfToolCall({ plugins, toolCall }: { plugins: Plugin[]; toolCall: ToolCall }) {
   if (toolCall?.pluginUUID) return plugins.find((plugin) => plugin.uuid === toolCall.pluginUUID);
@@ -80,7 +78,7 @@ export function CloudShare({
     setUserMessage("");
     try {
       const apiOrigin = getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL);
-      const clonedValue = cloneValue(chatData);
+      const clonedValue = structuredClone(chatData);
       clonedValue.messages = hidePluginUsageInMessages({
         messages: clonedValue.messages,
         plugins: allPlugins,
@@ -128,9 +126,7 @@ export function CloudShare({
       });
       if (response.status === 413) {
         setUserMessage(
-          CoreI18n._({
-            id: "3IkOye" /* Share failed: Your chat is too large to share. Please contact support. */,
-          }),
+          CoreI18n._("Share failed: Your chat is too large to share. Please contact support."),
         );
         setIsSharing(false);
         return;
@@ -144,11 +140,7 @@ export function CloudShare({
       const responseData = await response.json();
       setResponseData(responseData);
       if (hasMissingAttachment) {
-        toast(
-          CoreI18n._({
-            id: "Ixs_M0" /* Some attachments are not available in the shared chat. */,
-          }),
-        );
+        toast(CoreI18n._("Some attachments are not available in the shared chat."));
       }
     } catch (error) {
       setUserMessage(i18n._(somethingWentWrongMessage));

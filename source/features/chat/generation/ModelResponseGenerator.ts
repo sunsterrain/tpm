@@ -1,8 +1,12 @@
-import type { Attachment } from "../../../shared/types";
+import type {
+  Attachment,
+  ContentPart,
+  Message,
+  Plugin,
+  PluginFunction,
+} from "../../../shared/types";
 import type { ModelResponseGeneratorOptions } from "./generatorTypes.ts";
-import type { CacheController } from "./generatorTypes.ts";
-import type { BlobStorageController } from "./generatorTypes.ts";
-import type { ContentPart, Message, Plugin, PluginFunction } from "../../../shared/types";
+
 import { DynamicContextManager } from "./DynamicContextManager.ts";
 import {
   PluginAuthRequiredError,
@@ -29,35 +33,12 @@ import { createModelResponseStreamEmitter } from "./createModelResponseStreamEmi
 import { buildSkillResourceContent } from "./buildSkillResourceContent.ts";
 import { getPluginOAuthAccessToken } from "./getPluginOAuthAccessToken.ts";
 import { run } from "./tools/run.ts";
-import { checkAndExecuteTools } from "./tools/checkAndExecuteTools.ts";
-import { knowledgeBaseHandler } from "./tools/knowledgeBaseHandler.ts";
-import { knowledgeBaseChunksContentHandler } from "./tools/knowledgeBaseChunksContentHandler.ts";
-import { attachmentCmdHandler } from "./tools/attachmentCmdHandler.ts";
-import { toolboxHandler } from "./tools/toolboxHandler.ts";
-import { memoryCmdHandler } from "./tools/memoryCmdHandler.ts";
-import { loadSkillHandler } from "./tools/loadSkillHandler.ts";
-import { readSkillResourceHandler } from "./tools/readSkillResourceHandler.ts";
-import { saveOutputAttachments } from "./tools/saveOutputAttachments.ts";
-import { pluginHandler } from "./tools/pluginHandler.ts";
-import { resolveAttachmentParamsForPlugin } from "./tools/resolveAttachmentParamsForPlugin.ts";
-import { processAuthorizedResourcesBeforeExposing } from "./tools/processAuthorizedResourcesBeforeExposing.ts";
 import { createPresignedURLsForAttachments } from "./tools/createPresignedURLsForAttachments.ts";
-import { createPresignedURLsForMessageAttachments } from "./tools/createPresignedURLsForMessageAttachments.ts";
-import { createPresignedURLsForAgentTrainingFiles } from "./tools/createPresignedURLsForAgentTrainingFiles.ts";
-import { extractFunctionsFromPlugin } from "./tools/extractFunctionsFromPlugin.ts";
 import { pollBackgroundMessageResult } from "./tools/pollBackgroundMessageResult.ts";
-import { processMessageResult } from "./tools/processMessageResult.ts";
 import { processToolContentBlocks } from "./tools/processToolContentBlocks.ts";
-import { checkAndSummarizeContextIfNeeded } from "./tools/checkAndSummarizeContextIfNeeded.ts";
 import { LOAD_SKILL_FUNCTION } from "../../agents/skills.ts";
 import { v4 as uuidv4 } from "uuid";
 import { parseAndReplaceJSON } from "../../plugins/PluginVariableInterpolation.ts";
-
-interface LocalInput {
-  skillUUID: string;
-  skill: string;
-  path: any;
-}
 
 export class ModelResponseGenerator extends EventEmitter {
   declare _advertisedSkillsByName: Map<string, any>;
@@ -246,8 +227,8 @@ export class ModelResponseGenerator extends EventEmitter {
   getID = () => this.id;
   getMetadata = () => this.metadata;
   isClosed = () => this.closed;
-  async run(...args: any[]) {
-    return run.call(this, ...args);
+  async run(options: any) {
+    return run(this, options);
   }
   getFirstResponseMessage = async (
     runOptions:
@@ -289,17 +270,6 @@ export class ModelResponseGenerator extends EventEmitter {
     this.remainingQueuedMessages.push(queuedMessage);
     this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
   };
-  _checkAndExecuteTools = (...args: Parameters<typeof checkAndExecuteTools>) =>
-    checkAndExecuteTools.call(this, ...args);
-  _knowledgeBaseHandler = (...args: Parameters<typeof knowledgeBaseHandler>) =>
-    knowledgeBaseHandler.call(this, ...args);
-  _knowledgeBaseChunksContentHandler = (
-    ...args: Parameters<typeof knowledgeBaseChunksContentHandler>
-  ) => knowledgeBaseChunksContentHandler.call(this, ...args);
-  _attachmentCmdHandler = (...args: Parameters<typeof attachmentCmdHandler>) =>
-    attachmentCmdHandler.call(this, ...args);
-  _toolboxHandler = (...args: Parameters<typeof toolboxHandler>) =>
-    toolboxHandler.call(this, ...args);
   _getMemoryStore = async () => {
     if (!this._memoryStore) {
       this._memoryStore = await loadMemoriesForScopes({
@@ -309,8 +279,6 @@ export class ModelResponseGenerator extends EventEmitter {
     }
     return this._memoryStore;
   };
-  _memoryCmdHandler = (...args: Parameters<typeof memoryCmdHandler>) =>
-    memoryCmdHandler.call(this, ...args);
   _rehydrateActivatedSkillsFromHistory = (historyMessages: Message[]) => {
     if (Array.isArray(historyMessages)) {
       for (const item of historyMessages) {
@@ -390,10 +358,6 @@ export class ModelResponseGenerator extends EventEmitter {
   });
   _concealSkillContent = async (content: any) =>
     this.getConcealPluginOutputID ? await this.getConcealPluginOutputID(content) : content;
-  _loadSkillHandler = (...args: Parameters<typeof loadSkillHandler>) =>
-    loadSkillHandler.call(this, ...args);
-  _readSkillResourceHandler = (...args: Parameters<typeof readSkillResourceHandler>) =>
-    readSkillResourceHandler.call(this, ...args);
   _loadSkillResourceContent = async ({ skillUUID, skill, path }: ContentPart) => {
     try {
       const skillPlugin = await this.getPluginByUUID!(skillUUID);
@@ -448,14 +412,6 @@ export class ModelResponseGenerator extends EventEmitter {
         };
       }),
     );
-  _saveOutputAttachments = (...args: Parameters<typeof saveOutputAttachments>) =>
-    saveOutputAttachments.call(this, ...args);
-  _pluginHandler = (...args: Parameters<typeof pluginHandler>) => pluginHandler.call(this, ...args);
-  _resolveAttachmentParamsForPlugin = (
-    ...args: Parameters<typeof resolveAttachmentParamsForPlugin>
-  ) => resolveAttachmentParamsForPlugin.call(this, ...args);
-  _processAuthorizedResourcesBeforeExposing = (resources: any) =>
-    processAuthorizedResourcesBeforeExposing.call(this, resources);
   getPluginAccessToken = async (plugin: Plugin) => {
     const pluginCredentials = await this.getPluginUserCredentialsByUUID!(plugin.uuid);
     const pluginSettingValues = await this.getPluginSettingValuesByUUID!(plugin.uuid);
@@ -583,11 +539,6 @@ export class ModelResponseGenerator extends EventEmitter {
           ? item.content.some((part: ContentPart) => part.text?.trim())
           : item.content?.trim()),
     );
-  _createPresignedURLsForAttachments = (
-    ...args: Parameters<typeof createPresignedURLsForAttachments>
-  ) => createPresignedURLsForAttachments.call(this, ...args);
-  _createPresignedURLsForMessageAttachments = (items: any[]) =>
-    createPresignedURLsForMessageAttachments.call(this, items);
   _cutOffContextSummaries = (items: any[]) => {
     const systemMessages = items.filter((item) => item.role === "system");
     const conversationMessages = items.filter((item) => item.role !== "system");
@@ -615,7 +566,7 @@ export class ModelResponseGenerator extends EventEmitter {
   };
   _createPresignedURLsForProjectTrainingFiles = async (project: any) => {
     if (!this.createPresignedBlobURLs || !project?.settings?.files?.length) return project;
-    const files = await this._createPresignedURLsForAttachments(project.settings.files);
+    const files = await createPresignedURLsForAttachments(this, project.settings.files);
     return {
       ...project,
       settings: {
@@ -624,8 +575,6 @@ export class ModelResponseGenerator extends EventEmitter {
       },
     };
   };
-  _createPresignedURLsForAgentTrainingFiles = (presignedURLs: string[]) =>
-    createPresignedURLsForAgentTrainingFiles.call(this, presignedURLs);
   _sendEvent = (event: string, payload?: any) => {
     if (this.emitStreamEvent) {
       this.emitStreamEvent({
@@ -672,8 +621,6 @@ export class ModelResponseGenerator extends EventEmitter {
     }
     return duplicates;
   };
-  _extractFunctionsFromPlugin = (...args: Parameters<typeof extractFunctionsFromPlugin>) =>
-    extractFunctionsFromPlugin.call(this, ...args);
   _getPluginMCPConnectorClient = async (plugin: Plugin) => {
     if (plugin.mcpDetails?.generated && plugin.mcpDetails?.connector) {
       const { url, authToken } = plugin.mcpDetails?.connector || {};
@@ -731,9 +678,6 @@ export class ModelResponseGenerator extends EventEmitter {
     };
     return parseAndReplaceJSON(JSON.stringify(mcpServer), variables);
   };
-  _pollBackgroundMessageResult = () => pollBackgroundMessageResult.call(this);
-  _processMessageResult = (...args: Parameters<typeof processMessageResult>) =>
-    processMessageResult.call(this, ...args);
   _processMCPResponse = async ({
     mcpResponse,
     callID,
@@ -757,7 +701,7 @@ export class ModelResponseGenerator extends EventEmitter {
             },
           ]
         : [];
-    return await this._processToolContentBlocks({
+    return await processToolContentBlocks(this, {
       content: [...content, ...items],
       callID,
       pluginItem,
@@ -769,8 +713,6 @@ export class ModelResponseGenerator extends EventEmitter {
       },
     });
   };
-  _processToolContentBlocks = (...args: Parameters<typeof processToolContentBlocks>) =>
-    processToolContentBlocks.call(this, ...args);
   _checkTokenUsageLimit = async ({
     modelID,
     characterID,
@@ -785,9 +727,6 @@ export class ModelResponseGenerator extends EventEmitter {
       });
     }
   };
-  _checkAndSummarizeContextIfNeeded = (
-    ...args: Parameters<typeof checkAndSummarizeContextIfNeeded>
-  ) => checkAndSummarizeContextIfNeeded.call(this, ...args);
   _close = () => {
     if (!this.closed) {
       this._sendEvent("closed");
@@ -807,6 +746,6 @@ export class ModelResponseGenerator extends EventEmitter {
     this.backgroundRequest = savedState.backgroundRequest;
     this.metadata = savedState.metadata || {};
     this.stateful = true;
-    return this._pollBackgroundMessageResult();
+    return pollBackgroundMessageResult(this);
   };
 }

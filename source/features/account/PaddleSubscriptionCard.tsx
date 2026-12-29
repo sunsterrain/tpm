@@ -1,16 +1,10 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { translateSubscriptionStatus } from "./accountHelpers.ts";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { SubscriptionCard } from "./ui/SubscriptionCard.tsx";
 import { SubscriptionStatusTag } from "./ui/SubscriptionStatusTag.tsx";
-import {
-  CancelledRow,
-  CancelledSection,
-  SelectAPlanColumn,
-  UpdatePlanSection,
-} from "./PaddleSubscriptionCardElements.tsx";
+
 import type { I18n } from "@lingui/core";
 import type { MouseEvent, ReactNode } from "react";
 
@@ -49,20 +43,20 @@ export function PaddleSubscriptionCard({
     <SubscriptionCard
       data-element-id="cloud-sync-paddle-subscription-item"
       data-element-key={subscription.id}
-      gap="4"
+      className="gap-4"
     >
-      <CancelledRow>
-        <CancelledSection>
+      <div className="flex justify-between items-start flex-row gap-3 flex-wrap">
+        <div className="text-sm font-semibold inline-flex items-center flex-wrap gap-2.5">
           {isCancelled ? (
-            <SubscriptionStatusTag fill="dot">
-              <Trans id="vv7kpg" /* Cancelled */ />
+            <SubscriptionStatusTag className="bg-red-500">
+              <Trans id="Cancelled" />
             </SubscriptionStatusTag>
           ) : isActive ? (
-            <SubscriptionStatusTag fill="green">
-              <Trans id="F6pfE9" /* Active */ />
+            <SubscriptionStatusTag className="bg-green-500">
+              <Trans id="Active" />
             </SubscriptionStatusTag>
           ) : (
-            <SubscriptionStatusTag fill="gray-500">
+            <SubscriptionStatusTag className="bg-gray-500">
               {translateSubscriptionStatus({
                 i18n,
                 status: subscriptionStatus,
@@ -70,18 +64,18 @@ export function PaddleSubscriptionCard({
             </SubscriptionStatusTag>
           )}
           <span>
-            <Trans id="Ie5XDH" /* TypingMind Cloud */ />
+            <Trans id="TypingMind Cloud" />
           </span>
-        </CancelledSection>
-        <UpdatePlanSection>
+        </div>
+        <div className="shrink-0 inline-flex items-center gap-2 flex-wrap">
           {isActive ? (
             <ThemedButton
               data-element-id="cloud-sync-subscription-update-plan-button"
               theme="slate"
               onClick={onTogglePlanEditor}
-              nowrap
+              className="whitespace-nowrap"
             >
-              <Trans id="tIoZo5" /* Update plan */ />
+              <Trans id="Update plan" />
             </ThemedButton>
           ) : null}
           <ThemedButton
@@ -89,36 +83,38 @@ export function PaddleSubscriptionCard({
             data-element-id="cloud-sync-subscription-manage-billing-button"
             onClick={onManageBilling}
             disabled={isOpeningBillingPortal}
-            nowrap
+            className="whitespace-nowrap"
           >
-            <Trans id="53hao2" /* Manage Billing */ />
+            <Trans id="Manage Billing" />
           </ThemedButton>
-        </UpdatePlanSection>
-      </CancelledRow>
+        </div>
+      </div>
       {planSummary}
       {isCancelled && subscription?.currentBillingPeriod?.endsAt ? (
-        <Text as="div" scale="xs" tone="soft">
-          <Trans id="FP9FYD" /* Subscription ends at */ />
+        <div className="text-xs text-slate-500 dark:text-slate-400">
+          <Trans id="Subscription ends at" />
           {":"}{" "}
-          <Text tone="heading">
+          <span className="text-slate-700 dark:text-slate-200">
             {new Date(subscription.currentBillingPeriod.endsAt).toLocaleString(i18nLocale)}
-          </Text>
-        </Text>
+          </span>
+        </div>
       ) : null}
       {!isCancelled && subscription?.nextBilledAt ? (
-        <Text as="div" scale="xs" tone="soft">
-          <Trans id="nusEoP" /* Next billing date */ />
+        <div className="text-xs text-slate-500 dark:text-slate-400">
+          <Trans id="Next billing date" />
           {":"}{" "}
-          <Text tone="heading">
+          <span className="text-slate-700 dark:text-slate-200">
             {new Date(subscription.nextBilledAt).toLocaleString(i18nLocale)}
-          </Text>
-        </Text>
+          </span>
+        </div>
       ) : null}
-      {planEditor ? <SelectAPlanColumn>{planEditor}</SelectAPlanColumn> : null}
+      {planEditor ? (
+        <div className="flex flex-col mt-1 gap-3 pt-3 border-t border-slate-200 dark:border-white/10">
+          {planEditor}
+        </div>
+      ) : null}
       {billingPortalError ? (
-        <Stack textSize="sm" tone="error" textAlign="center">
-          {billingPortalError}
-        </Stack>
+        <div className="text-sm text-red-500 text-center">{billingPortalError}</div>
       ) : null}
       {billingPortalDialog}
     </SubscriptionCard>

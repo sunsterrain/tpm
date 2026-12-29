@@ -7,13 +7,12 @@ import { i18n } from "@lingui/core";
 
 import { useHostedUser } from "../account/HostedUserProvider.tsx";
 import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { SEARCH_KB_PLUGIN_ID } from "../../shared/constants/ApplicationConstants.ts";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { ScreenScroller } from "../../shared/ui/common/ScreenScroller.tsx";
 
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
-import type { MouseEvent } from "react";
 
 interface FilesProps {
   goToAgentPage?: (event: MouseEvent<any>) => void;

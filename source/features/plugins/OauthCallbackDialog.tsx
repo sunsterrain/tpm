@@ -1,18 +1,11 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { getOAuthStorageKey } from "../chat/generation/ModelResponse.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function AuthenticationFailedColumn(props: StackProps) {
-  return <Column align="center" justify="center" gap="2" padding="4" {...props} />;
-}
+import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 
 export function OauthCallbackDialog() {
   const router = useRouter();
@@ -31,11 +24,7 @@ export function OauthCallbackDialog() {
         setIsOpen(true);
       } catch (error) {
         console.error("Failed to save OAuth callback params", error);
-        setErrorMessage(
-          i18n._({
-            id: "3bFjpl" /* Failed to save authentication data */,
-          }),
-        );
+        setErrorMessage(i18n._("Failed to save authentication data"));
         setIsOpen(true);
       }
     }
@@ -47,39 +36,35 @@ export function OauthCallbackDialog() {
       setOpen={() => {}}
       showCloseButton={false}
     >
-      <AuthenticationFailedColumn>
-        <Stack textAlign="center">
+      <div className="flex flex-col items-center justify-center gap-2 p-4">
+        <div className="text-center">
           {errorMessage ? (
-            <Stack textSize="xl" weight="semibold">
-              <Trans id="htuqBH" /* Authentication failed */ />
-            </Stack>
+            <div className="text-xl font-semibold">
+              <Trans id="Authentication failed" />
+            </div>
           ) : (
-            <Stack textSize="xl" weight="semibold">
-              <Trans id="EswTGJ" /* Authentication successful */ />
-            </Stack>
+            <div className="text-xl font-semibold">
+              <Trans id="Authentication successful" />
+            </div>
           )}
-          <Stack my="2">
-            <Trans id="acFGPW" /* You can now close this window. */ />
-          </Stack>
+          <div className="my-2">
+            <Trans id="You can now close this window." />
+          </div>
           <ActionButton
             data-element-id="oauth-callback-close-button"
             onClick={() => {
               window.close();
             }}
-            gap="2"
+            className="gap-2"
             padding="compact"
           >
             <span>
-              <Trans id="aRI3Om" /* Close Window */ />
+              <Trans id="Close Window" />
             </span>
           </ActionButton>
-        </Stack>
-        {errorMessage ? (
-          <Text as="div" tone="error">
-            {errorMessage}
-          </Text>
-        ) : null}
-      </AuthenticationFailedColumn>
+        </div>
+        {errorMessage ? <div className="text-red-500">{errorMessage}</div> : null}
+      </div>
     </AppDialog>
   );
 }

@@ -1,11 +1,8 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { CloudLoginForm } from "../authentication/CloudLoginForm.tsx";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
 
 import { CloudLoginIntro } from "../authentication/CloudLoginIntro.tsx";
 
-import { WorkspaceMessageColumn } from "./ChatWorkspaceElements.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 interface CloudLoginDialogProps {
@@ -31,11 +28,11 @@ export function CloudLoginDialog({
       size="3xl"
       padding={false}
     >
-      <WorkspaceMessageColumn>
-        <Box wSm="1/2">
+      <div className="flex flex-col items-stretch justify-center w-full sm:flex-row">
+        <div className="sm:w-1/2">
           <CloudLoginIntro />
-        </Box>
-        <CenteredRow wSm="1/2" padding="4">
+        </div>
+        <div className="flex items-center justify-center sm:w-1/2 p-4">
           <CloudLoginForm
             defaultEmail={defaultEmail}
             onLoggedIn={() => {
@@ -43,8 +40,8 @@ export function CloudLoginDialog({
               onLoggedIn();
             }}
           />
-        </CenteredRow>
-      </WorkspaceMessageColumn>
+        </div>
+      </div>
     </AppDialog>
   );
 }

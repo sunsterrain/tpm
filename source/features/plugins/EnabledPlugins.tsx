@@ -5,18 +5,18 @@ import { enableOnlyPlugins } from "../agents/enableOnlyPlugins.ts";
 import { useKeyboardShortcuts } from "../settings/appPreferences.ts";
 import { usePluginPresets, useEnabledPluginsMap } from "./pluginPreferences.ts";
 import { PluginIcon } from "./PluginIcon.tsx";
-import { PLUGIN_TYPE_SKILL } from "../agents/skills.ts";
 import { keyboardShortcuts } from "../settings/settingsDefaults.ts";
 import { filterByTitleOrDescription } from "../../shared/utils/text.ts";
 import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.ts";
 import { i18n } from "@lingui/core";
 import { useMemo, useRef, useState } from "react";
 import { PluginsNavPluginMenuItem } from "./PluginsNavPluginMenuItem.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { OverlapRow } from "./ui/OverlapRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { OverlappingIconBadge } from "./ui/OverlappingIconBadge.tsx";
 import type { Plugin } from "../../shared/types";
+import { usePluginsByKind } from "./usePluginGroups.ts";
 
 interface IsPresetActiveInput {
   preset: any;
@@ -112,13 +112,9 @@ function usePluginPresetSelection({
       });
       const disabledReason =
         presetPlugins.length === 0
-          ? i18n._({
-              id: "CBTBO3" /* No installed plugins in this preset */,
-            })
+          ? i18n._("No installed plugins in this preset")
           : enabledPresetPlugins.length === 0
-            ? i18n._({
-                id: "U0O0Es" /* Not supported by the selected model */,
-              })
+            ? i18n._("Not supported by the selected model")
             : null;
       return {
         members: presetPlugins,
@@ -238,29 +234,7 @@ export function EnabledPlugins({
       pluginPreset.title.toLowerCase().includes(lowerCased),
     );
   }, [pluginPresets, searchKeyword]);
-  const mcpPlugins = useMemo(
-    () =>
-      items.filter(
-        (item) =>
-          item.pluginType === "PLUGIN_TYPE_MCP" || item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
-      ),
-    [items],
-  );
-  const skillPlugins = useMemo(
-    () => items.filter((item) => item.pluginType === PLUGIN_TYPE_SKILL),
-    [items],
-  );
-  const otherPlugins = useMemo(
-    () =>
-      items.filter(
-        (item) =>
-          item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
-          item.pluginType !== "PLUGIN_TYPE_MCP" &&
-          item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
-          item.pluginType !== PLUGIN_TYPE_SKILL,
-      ),
-    [items],
-  );
+  const { mcpPlugins, skillPlugins, otherPlugins } = usePluginsByKind(items);
   const shortcuts = {
     ...keyboardShortcuts,
     ...savedShortcuts,
@@ -268,7 +242,10 @@ export function EnabledPlugins({
   const renderPluginGroup = (groupPlugins: unknown[]) => {
     const previewPlugins = groupPlugins.slice(0, 3).reverse();
     return (
-      <Row data-element="enabled-plugins-indicator" gapX="1.5" grayscale={inactive}>
+      <div
+        data-element="enabled-plugins-indicator"
+        className={`flex items-center gap-x-1.5 ${inactive ? "grayscale" : ""}`}
+      >
         <OverlapRow>
           {previewPlugins.map((plugin: any) => {
             const isUnsupportedProviderTool =
@@ -279,7 +256,7 @@ export function EnabledPlugins({
               <OverlappingIconBadge
                 data-element-id="enabled-plugin-icon"
                 data-element-key={plugin.uuid}
-                opacity={isUnsupportedProviderTool ? "half" : undefined}
+                className={isUnsupportedProviderTool ? "opacity-50" : ""}
                 key={plugin.uuid}
               >
                 <PluginIcon plugin={plugin} size="extra-small" />
@@ -288,11 +265,14 @@ export function EnabledPlugins({
           })}
         </OverlapRow>
         {groupPlugins.length > 3 && (
-          <Text data-element-id="enabled-plugins-count" tone="strong" scale="sm" leading="none">
+          <span
+            data-element-id="enabled-plugins-count"
+            className="text-slate-900 dark:text-white text-sm leading-none"
+          >
             +{groupPlugins.length - 3}
-          </Text>
+          </span>
         )}
-      </Row>
+      </div>
     );
   };
   const renderPluginsNavPluginMenuItem = (plugin: Plugin) => {
@@ -309,11 +289,8 @@ export function EnabledPlugins({
         disabled={titles.length > 0}
         disabledReason={
           titles.length > 0
-            ? i18n._({
-                id: "bslhtr" /* Not supported by: {0} */,
-                values: {
-                  0: titles.join(", "),
-                },
+            ? i18n._("Not supported by: {0}", {
+                0: titles.join(", "),
               })
             : ""
         }

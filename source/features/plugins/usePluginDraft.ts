@@ -1,7 +1,6 @@
-import type { Dispatch } from "react";
+import { type Dispatch, useState, useMemo, useCallback } from "react";
 import type { I18n } from "@lingui/core";
 import type { Plugin, Translate } from "../../shared/types";
-import { useState, useMemo, useCallback } from "react";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { getPluginFunctions } from "../../services/storage/ChatStorage.ts";
 import { PluginValidationError } from "./pluginsHelpers.ts";
@@ -16,7 +15,7 @@ import { buildPluginFromDraft } from "./buildPluginFromDraft.ts";
 export function usePluginDraft({
   plugin,
   tabID,
-  _,
+  translate,
   onSaved,
   i18n,
   extraHTTPActionVariables,
@@ -26,7 +25,7 @@ export function usePluginDraft({
 }: {
   plugin: Plugin;
   tabID: string;
-  _: Translate;
+  translate: Translate;
   onSaved: (event: any[]) => void;
   i18n: I18n;
   extraHTTPActionVariables: any[];
@@ -69,7 +68,7 @@ export function usePluginDraft({
       buildPluginFromDraft({
         tabID,
         pluginJSON,
-        _,
+        translate,
         pluginTitle,
         editedIconURL,
         draftOverview,
@@ -98,7 +97,7 @@ export function usePluginDraft({
       pluginJSON,
       draftFunctions,
       resolvedFunctions,
-      _,
+      translate,
     ],
   );
   const saveBuiltPlugin = () => {
@@ -142,14 +141,11 @@ export function usePluginDraft({
     } catch (error) {
       if (error instanceof PluginValidationError) {
         toast.error(
-          _({
-            id: "rlmIaD" /* Cannot preview plugin: {0} */,
-            values: {
-              0: handleI18nMessage({
-                i18n,
-                message: error.message,
-              }),
-            },
+          translate("Cannot preview plugin: {0}", {
+            0: handleI18nMessage({
+              i18n,
+              message: error.message,
+            }),
           }),
         );
         return;

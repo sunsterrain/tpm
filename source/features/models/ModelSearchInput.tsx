@@ -1,34 +1,26 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import type { Model } from "../../shared/types";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.tsx";
 import { filterByTitleSearch } from "../../shared/utils/text.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+
 import { OptionHoverBar } from "../../shared/ui/text/OptionHoverBar.tsx";
 import { OptionTitle } from "../../shared/ui/text/OptionTitle.tsx";
 import { SearchEmptyNote } from "../../shared/ui/layout/SearchEmptyNote.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import { Field } from "../../shared/ui/Field.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { FieldProps } from "../../shared/ui/Field.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
+import { Field, type FieldProps } from "../../shared/ui/Field.tsx";
 
 function ModelSearchInputFrame(props: FieldProps) {
   return (
     <Field
       variant="soft15"
       layout="filled"
-      dimmedWhenDisabled="dark"
-      greyWhenDisabled
-      rounded="xl"
-      padding="x4"
-      fullWidth
-      text="base"
-      font="normal"
-      leading="normal"
-      growWide
       {...props}
+      className={joinClassNames(
+        "dark:disabled:bg-gray-700 dark:disabled:text-neutral-500 dark:disabled:opacity-50 disabled:bg-gray-200 disabled:text-neutral-400 rounded-xl px-4 w-full text-base font-normal leading-normal flex-grow",
+        props.className,
+      )}
     />
   );
 }
@@ -36,14 +28,7 @@ function ModelSearchInputFrame(props: FieldProps) {
 function ModelPickerModelItem(props: ButtonProps) {
   return (
     <Button
-      tone="strong"
-      rounded="xl"
-      layout="block"
-      fullWidth
-      padding="iconMd"
-      cursor="pointer"
-      position="relative"
-      className="select-none hover:bg-gray-100 dark:hover:bg-gray-600"
+      className="text-slate-900 dark:text-white rounded-xl block w-full p-2 cursor-pointer relative select-none hover:bg-gray-100 dark:hover:bg-gray-600"
       {...props}
     />
   );
@@ -63,27 +48,24 @@ export function ModelSearchInput({
   disabled,
   size = "medium",
 }: ModelSearchInputProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [inputText, setInputText] = useState("");
   const matchingModels = useMemo(
     () => filterByTitleSearch(allModels, inputText),
     [inputText, allModels],
   );
   return (
-    <Stack space="2">
-      <Row position="relative" fullWidth align="none">
+    <div className="space-y-2">
+      <div className="flex relative w-full">
         <ModelSearchInputFrame
           data-element-id="model-search-input"
           disabled={disabled || allModels.length === 0}
           onChange={(event) => setInputText(event.target.value)}
-          placeholder={_({
-            id: "cxgWdM" /* Search models */,
-          })}
-          py={size === "small" ? "3" : "2.5"}
-          scaleSm={size === "small" ? "sm" : undefined}
+          placeholder={translate("Search models")}
+          className={`${size === "small" ? "py-3" : "py-2.5"} ${size === "small" ? "sm:text-sm" : ""}`}
         />
-      </Row>
-      <Stack overflow="auto" scrollbar maxHeight="300px">
+      </div>
+      <div className="overflow-auto custom-scrollbar max-h-[300px]">
         {matchingModels.map((item) => (
           <ModelPickerModelItem
             data-element-id="model-picker-model-item"
@@ -95,26 +77,26 @@ export function ModelSearchInput({
             key={item.id}
           >
             <OptionHoverBar />
-            <InlineRow gap="2">
+            <span className="flex items-center gap-2">
               <ModelAndProviderIcons
                 model={item.id}
                 defaultURL={item.iconUrl}
                 size="rounded-small"
               />
-              <OptionTitle textSizeSm={size === "small" ? "sm" : undefined}>
+              <OptionTitle className={size === "small" ? "sm:text-sm" : ""}>
                 {item.title}
               </OptionTitle>
-            </InlineRow>
+            </span>
           </ModelPickerModelItem>
         ))}
         {matchingModels.length === 0 && inputText !== "" && (
           <SearchEmptyNote>
-            <Trans id="ensdru" /* Nothing found for */ />
+            <Trans id="Nothing found for" />
             {' "'}
             {inputText}"
           </SearchEmptyNote>
         )}
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 }

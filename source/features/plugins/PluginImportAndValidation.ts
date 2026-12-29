@@ -1,6 +1,5 @@
-import type { Message, PluginFunction } from "../../shared/types";
+import type { PluginFunction, FunctionSpec } from "../../shared/types";
 import { PLUGIN_VARIABLES_REGEX } from "./PluginVariableInterpolation.ts";
-import type { FunctionSpec } from "../../shared/types";
 
 class PluginFunctionValidationError extends Error {
   constructor(message: string) {

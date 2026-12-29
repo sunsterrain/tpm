@@ -1,6 +1,5 @@
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { HintedField } from "./ui/HintedField.tsx";
 import type { ReactNode } from "react";
 
@@ -26,18 +25,18 @@ export function WhisperPromptField({
     <HintedField
       label={label}
       data-element-id={elementId}
-      placeholder={i18n._({ id: "ZMHXQC" /* Enter your prompt here... */ })}
+      placeholder={i18n._("Enter your prompt here...")}
       value={value}
       onChange={(event) => onChangeValue(event.target.value)}
     >
       <Trans
-        id="PyaHIt"
-        /* * Find more information about the prompt <0>here</0> */ components={{
+        id="* Find more information about the prompt <0>here</0>"
+        components={{
           0: (
-            <TextLink
+            <a
               data-element-id={guideElementId}
               href={guideUrl}
-              variant="link"
+              className="hover:underline text-blue-500"
               target="_blank"
             />
           ),

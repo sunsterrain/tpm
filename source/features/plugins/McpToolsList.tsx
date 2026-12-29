@@ -1,54 +1,14 @@
-import { Text } from "../../shared/ui/Text.tsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
 import { Trans } from "@lingui/react";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+import { useState, type ComponentProps } from "react";
+
 import { ClampedItemDescription } from "../../shared/ui/text/ClampedItemDescription.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import type { ComponentProps } from "react";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 
-function McpToolsItem(props: ComponentProps<typeof Row>) {
+function McpToolsItem(props: ComponentProps<"div">) {
   return (
-    <Row
-      grow
-      minZero
-      align="start"
-      gap="2"
-      fill="mist"
-      padding="3"
-      rounded="xl"
-      overflow="hidden"
-      {...props}
-    />
-  );
-}
-
-function ReadOnlyText(props: TextProps) {
-  return (
-    <Text
-      scale="xs"
-      px="2"
-      py="0.5"
-      className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-      rounded="md"
-      {...props}
-    />
-  );
-}
-
-function DestructiveText(props: TextProps) {
-  return (
-    <Text
-      scale="xs"
-      px="2"
-      py="0.5"
-      tone="dangerSoft"
-      className="bg-red-100 dark:bg-red-900"
-      rounded="md"
+    <div
+      className="flex items-start flex-1 min-w-0 gap-2 bg-slate-50 dark:bg-white/5 p-3 rounded-xl overflow-hidden"
       {...props}
     />
   );
@@ -58,29 +18,7 @@ function McpToolsItemShowMoreButton(props: ButtonProps) {
   return (
     <Button
       variant="linkHover"
-      edges="bottomEnd"
-      scale="xs"
-      position="absolute"
-      focusOutline="none"
-      fill="grayFaint"
-      ps="1"
-      underlineOnHover
-      focusRingColor="blue"
-      className="dark:hover:text-blue-300 dark:bg-gray-800 focus:ring-2 focus:ring-offset-1 [box-shadow:-4px_0_4px_4px_rgba(249,250,251,1)] dark:[box-shadow:-4px_0_4px_4px_rgba(31,41,55,1)]"
-      {...props}
-    />
-  );
-}
-
-function McpToolsItemShowLessButton(props: ButtonProps) {
-  return (
-    <Button
-      variant="linkHover"
-      scale="xs"
-      focusOutline="none"
-      underlineOnHover
-      focusRingColor="blue"
-      className="dark:hover:text-blue-300 mt-1 focus:ring-2 focus:ring-offset-1"
+      className="bottom-0 end-0 text-xs absolute focus:outline-none bg-gray-50 ps-1 hover:underline focus:ring-blue-500 dark:hover:text-blue-300 dark:bg-gray-800 focus:ring-2 focus:ring-offset-1 [box-shadow:-4px_0_4px_4px_rgba(249,250,251,1)] dark:[box-shadow:-4px_0_4px_4px_rgba(31,41,55,1)]"
       {...props}
     />
   );
@@ -112,15 +50,15 @@ export function McpToolsList({
   const length = tools.length;
   return (
     <div>
-      <Text as="h5" tone="strong" weight="semibold" mb="3">
+      <h5 className="text-slate-900 dark:text-white font-semibold mb-3">
         <Trans
-          id="RcbSmw"
-          /* Tools ({toolsCount}) */ values={{
+          id="Tools ({toolsCount})"
+          values={{
             toolsCount: length,
           }}
         />
-      </Text>
-      <Stack space="2">
+      </h5>
+      <div className="space-y-2">
         {tools.map((tool, index) => {
           const toolKey = `${tool.name || index}`;
           const isExpanded = expandedTools.has(toolKey);
@@ -131,8 +69,8 @@ export function McpToolsList({
               data-element-key={tool.name}
               key={tool.name || index}
             >
-              <Stack grow minZero>
-                <Row gap="2" wrapItems mb="2">
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap mb-2">
                   <ConfigurableToggleSwitch
                     data-element-id="mcp-tools-item-toggle"
                     enabled={enabled}
@@ -146,29 +84,29 @@ export function McpToolsList({
                     }}
                     locked={disabled}
                     label={
-                      <Row gap="2" wrapItems>
+                      <div className="flex items-center gap-2 flex-wrap">
                         <span>{tool.annotations?.title || tool.name}</span>
                         {tool.annotations?.readOnlyHint && (
-                          <ReadOnlyText>
-                            <Trans id="6pSHJ5" /* Read-only */ />
-                          </ReadOnlyText>
+                          <span className="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-md">
+                            <Trans id="Read-only" />
+                          </span>
                         )}
                         {tool.annotations?.destructiveHint && (
-                          <DestructiveText>
-                            <Trans id="MmvxuN" /* Destructive */ />
-                          </DestructiveText>
+                          <span className="text-xs px-2 py-0.5 text-red-700 dark:text-red-300 bg-red-100 dark:bg-red-900 rounded-md">
+                            <Trans id="Destructive" />
+                          </span>
                         )}
-                      </Row>
+                      </div>
                     }
                     labelOrder="last"
                     size="small"
                   />
-                </Row>
+                </div>
                 {tool.description && (
-                  <Stack mt="1">
+                  <div className="mt-1">
                     {tool.description.length > 100 && !isExpanded ? (
-                      <Stack position="relative">
-                        <ClampedItemDescription whitespace="normal">
+                      <div className="relative">
+                        <ClampedItemDescription className="whitespace-normal">
                           {tool.description}
                         </ClampedItemDescription>
                         <McpToolsItemShowMoreButton
@@ -181,21 +119,20 @@ export function McpToolsList({
                             });
                           }}
                         >
-                          <Trans id="fMPkxb" /* Show more */ />
+                          <Trans id="Show more" />
                         </McpToolsItemShowMoreButton>
-                      </Stack>
+                      </div>
                     ) : (
                       <>
-                        <Paragraph
-                          tone="body"
-                          scale="xs"
-                          wrapText="keepAndWrap"
-                          lineClamp={!isExpanded ? "2" : undefined}
+                        <p
+                          className={`text-slate-600 dark:text-slate-400 text-xs whitespace-pre-wrap break-words ${!isExpanded ? "line-clamp-2" : ""}`}
                         >
                           {tool.description}
-                        </Paragraph>
+                        </p>
                         {tool.description.length > 100 && isExpanded && (
-                          <McpToolsItemShowLessButton
+                          <Button
+                            variant="linkHover"
+                            className="text-xs focus:outline-none hover:underline focus:ring-blue-500 dark:hover:text-blue-300 mt-1 focus:ring-2 focus:ring-offset-1"
                             data-element-id="mcp-tools-item-show-less-button"
                             onClick={() => {
                               setExpandedTools((previousState) => {
@@ -205,18 +142,18 @@ export function McpToolsList({
                               });
                             }}
                           >
-                            <Trans id="6lGV3K" /* Show less */ />
-                          </McpToolsItemShowLessButton>
+                            <Trans id="Show less" />
+                          </Button>
                         )}
                       </>
                     )}
-                  </Stack>
+                  </div>
                 )}
-              </Stack>
+              </div>
             </McpToolsItem>
           );
         })}
-      </Stack>
+      </div>
     </div>
   );
 }

@@ -14,17 +14,17 @@ import { McpConnectorUpgradeRequiredError } from "./McpConnectorClient.ts";
 export function showMcpConnectError(error: any, mcpConnection: { url: any }) {
   if (error instanceof OAuthClientRequiredError) {
     toast.error(
-      i18n._({
-        id: "I1aRhy" /* This MCP connection requires OAuth client configuration. Please update the connection sett... */,
-      }),
+      i18n._(
+        "This MCP connection requires OAuth client configuration. Please update the connection settings.",
+      ),
     );
     return;
   }
   if (error instanceof McpConnectorClientNotInitializedError) {
     toast.error(
-      i18n._({
-        id: "xKe1CJ" /* MCP Connector client is not initialized. Please set it up or select another connector. */,
-      }),
+      i18n._(
+        "MCP Connector client is not initialized. Please set it up or select another connector.",
+      ),
     );
     return;
   }
@@ -32,29 +32,20 @@ export function showMcpConnectError(error: any, mcpConnection: { url: any }) {
     const { url } = mcpConnection;
     const { message } = error;
     toast.error(
-      i18n._({
-        id: "KAog8q" /* The target MCP server ({mcpURL}) has rejected the connection. Original error message: {ori... */,
-        values: {
+      i18n._(
+        "The target MCP server ({mcpURL}) has rejected the connection. Original error message: {originalErrorMessage}",
+        {
           mcpURL: url,
           originalErrorMessage: message,
         },
-      }),
+      ),
     );
     return;
   } else if (error instanceof OAuthRefreshTokenError) {
-    toast.error(
-      i18n._({
-        id: "FvM1VE" /* Your session has expired and needs to be re-authenticated. */,
-      }),
-    );
+    toast.error(i18n._("Your session has expired and needs to be re-authenticated."));
     return;
   } else if (error instanceof McpConnectorUpgradeRequiredError) {
-    toast.error(
-      error.message ||
-        i18n._({
-          id: "xuI-s6" /* Failed to fetch MCP connector. */,
-        }),
-    );
+    toast.error(error.message || i18n._("Failed to fetch MCP connector."));
     return;
   } else if (error instanceof MCPClientError) {
     toast.error(error.message);
@@ -62,9 +53,5 @@ export function showMcpConnectError(error: any, mcpConnection: { url: any }) {
   }
   console.error("MCP connect error:", error);
   captureException(error);
-  toast.error(
-    i18n._({
-      id: "DZqMMX" /* Failed to connect to the MCP server. */,
-    }),
-  );
+  toast.error(i18n._("Failed to connect to the MCP server."));
 }

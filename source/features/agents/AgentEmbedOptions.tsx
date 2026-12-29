@@ -1,51 +1,17 @@
+import { type ComponentProps, useState } from "react";
 import { LinkChainIcon, CodeBracketsIcon } from "../../shared/icons/libraryIcons.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
-import { CodeText } from "../../shared/ui/CodeText.tsx";
-import { Anchor } from "../../shared/ui/Anchor.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { Button } from "../../shared/ui/Button.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
+
 import type { Agent } from "../../shared/types";
 
-function AgentEmbedOptionsFrame(props: TextProps) {
-  return <Anchor tone="accentLight" ms="7" cursor="pointer" underline {...props} />;
-}
-
-function ApiKeyPlaceholderNote(props: StackProps) {
-  return <Box textSize="sm" mb="2" ms="7" className="text-gray-600" {...props} />;
-}
-
-function WidgetCodeBox(props: StackProps) {
-  return <Box padding="2" overflow="auto" ms="7" nowrap className="bg-gray-200" {...props} />;
-}
-
-function WidgetUrlRow(props: StackProps) {
+function WidgetUrlRow(props: ComponentProps<"div">) {
   return (
-    <CenteredRow
-      mt="2"
-      rounded="xl"
-      px="2"
-      py="1"
-      bordered
-      line="medium"
-      shadow="sm"
-      fitWidth
-      extraClassName="ms-7"
+    <div
+      className="flex items-center justify-center mt-2 rounded-xl px-2 py-1 border border-gray-300 shadow-sm w-fit ms-7"
       {...props}
     />
-  );
-}
-
-function AgentsWidgetApiCopyButton(props: ButtonProps) {
-  return (
-    <Button weight="semibold" layout="row" gap="1" scale="sm" align="center" w="24" {...props} />
   );
 }
 
@@ -60,7 +26,7 @@ export function AgentEmbedOptions({
   instanceBaseURL,
   isOrgAdmin,
 }: AgentEmbedOptionsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const curlExample = `curl --location '${instanceBaseURL}/api/v2/agents/${character.id}/chat' 
   --header 'Content-Type: application/json'
   --header 'X-API-KEY: your-typingmind-api-key'
@@ -85,67 +51,60 @@ export function AgentEmbedOptions({
     }
   };
   const statusLabels: Record<string, any> = {
-    idle: _({
-      id: "NmPNJJ" /* Copy code */,
-    }),
-    copied: _({
-      id: "PiH3UR" /* Copied! */,
-    }),
-    failed: _({
-      id: "AEGM8s" /* Failed to copy */,
-    }),
+    idle: translate("Copy code"),
+    copied: translate("Copied!"),
+    failed: translate("Failed to copy"),
   };
   return (
-    <Column gap="6" pt="2">
-      <Column gap="1">
-        <Paragraph layout="row" gap="2" weight="semibold">
+    <div className="flex flex-col gap-6 pt-2">
+      <div className="flex flex-col gap-1">
+        <p className="flex items-center gap-2 font-semibold">
           <LinkChainIcon className="h-5 w-5" />
-          <Trans id="jgVkKn" /* Chat via a direct URL */ />
-        </Paragraph>
-        <AgentEmbedOptionsFrame
+          <Trans id="Chat via a direct URL" />
+        </p>
+        <a
+          className="text-blue-500 ms-7 cursor-pointer underline"
           data-element-id="agents-widget-direct-url-link"
           href={instanceBaseURL + `?agent=${character.id}`}
           target="_blank"
         >
           {instanceBaseURL + `?agent=${character.id}`}
-        </AgentEmbedOptionsFrame>
-      </Column>
+        </a>
+      </div>
       {isOrgAdmin ? (
-        <Column gap="1">
-          <Paragraph layout="row" gap="2" weight="semibold">
+        <div className="flex flex-col gap-1">
+          <p className="flex items-center gap-2 font-semibold">
             <CodeBracketsIcon className="h-5 w-5" />
-            <Trans id="fr9vN2" /* Chat via public API */ />
-          </Paragraph>
-          <ApiKeyPlaceholderNote>
-            <Trans id="f8mmPH" /* Note: Replace X-API-KEY with your actual API key. */ />{" "}
-            <TextLink
+            <Trans id="Chat via public API" />
+          </p>
+          <div className="text-sm mb-2 ms-7 text-gray-600">
+            <Trans id="Note: Replace X-API-KEY with your actual API key." />{" "}
+            <a
               data-element-id="agents-widget-api-docs-link"
               href="/admin/integration-api-keys"
               target="_blank"
-              className="text-blue-500"
-              variant="underline"
+              className="text-blue-500 underline"
             >
-              <Trans id="cfRkDx" /* View API documentation */ />
-            </TextLink>
-          </ApiKeyPlaceholderNote>
-          <WidgetCodeBox>
+              <Trans id="View API documentation" />
+            </a>
+          </div>
+          <div className="p-2 overflow-auto ms-7 whitespace-nowrap bg-gray-200">
             <pre>
-              <CodeText scale="sm" w="fit">
-                {curlExample}
-              </CodeText>
+              <code className="text-sm w-fit">{curlExample}</code>
             </pre>
-          </WidgetCodeBox>
+          </div>
           <WidgetUrlRow>
-            <AgentsWidgetApiCopyButton
+            <Button
+              className="font-semibold flex items-center gap-1 text-sm text-center w-24"
               data-element-id="agents-widget-api-copy-button"
               onClick={() => handleWriteText(curlExample)}
             >
               <CodeBracketsIcon className="size-4" />
               {statusLabels[copyStatus]}
-            </AgentsWidgetApiCopyButton>
+            </Button>
           </WidgetUrlRow>
-        </Column>
+        </div>
       ) : null}
-    </Column>
+    </div>
   );
 }

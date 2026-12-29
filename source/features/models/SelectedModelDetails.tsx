@@ -1,7 +1,6 @@
 import type { CustomModel } from "../../shared/types";
 import { ModelDetails } from "./ModelDetails.tsx";
 import { defaultModelId } from "./modelDefaults.ts";
-import { cloneValue } from "../../shared/utils/data.ts";
 import { v4 as uuidv4 } from "uuid";
 import { i18n } from "@lingui/core";
 import type { ElementType } from "react";
@@ -100,7 +99,7 @@ export function SelectedModelDetails({
   const duplicateModel = () => {
     const originalModel = customModels.find((customModel) => customModel.id === selectedModelID);
     const copiedModel = {
-      ...cloneValue(originalModel),
+      ...structuredClone(originalModel),
       title: getCopyTitle(originalModel.title, customModels),
       id: uuidv4(),
     };
@@ -137,9 +136,7 @@ export function SelectedModelDetails({
           ? [
               {
                 id: "parameters",
-                label: i18n._({
-                  id: "F18WP3" /* Parameters */,
-                }),
+                label: i18n._("Parameters"),
                 hasIndicator: modelsWithCustomParams.includes(selectedModelID),
                 content: <ModelInfoView modelInfo={getModelInfo(selectedModelID)} />,
               },

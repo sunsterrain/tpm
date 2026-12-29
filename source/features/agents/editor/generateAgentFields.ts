@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { Model, Translate } from "../../../shared/types"; import type { I18n } from "@lingui/core";
+import type { Model, Translate } from "../../../shared/types";
+import type { I18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { getMessageText } from "../../chat/conversation/messageText.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
@@ -7,7 +8,7 @@ import { networkTroubleMessage } from "../../../shared/constants/errorMessages.t
 
 export async function generateAgentFields(
   {
-    _,
+    translate,
     getSimpleCompletion,
     i18n,
     availableModels,
@@ -22,7 +23,7 @@ export async function generateAgentFields(
     getModelToAutoFillCharacter,
     canFillWithAI,
   }: {
-    _: Translate;
+    translate: Translate;
     getSimpleCompletion: (...args: any[]) => any;
     i18n: I18n;
     availableModels: Model[];
@@ -40,11 +41,7 @@ export async function generateAgentFields(
   fieldName: string,
 ) {
   if (!canFillWithAI) {
-    toast.error(
-      _({
-        id: "GhBsU-" /* You need to buy a license key to use this feature. */,
-      }),
-    );
+    toast.error(translate("You need to buy a license key to use this feature."));
     return;
   }
   setIsGeneratingFields(true);

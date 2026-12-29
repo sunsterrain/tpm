@@ -4,32 +4,11 @@ import { LocalizedFileSizeFormatter } from "../attachments/LocalizedFileSizeForm
 import { StorageDebug } from "./StorageDebug.tsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { Trans } from "@lingui/react";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+
 import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import { GaugeEndMark } from "./ui/GaugeEndMark.tsx";
 import { StorageGaugeTrack } from "./ui/StorageGaugeTrack.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-
-function DebugPagesSection(props: StackProps) {
-  return <Stack mt="6" borderTop line="zinc" pt="4" {...props} />;
-}
-
-function StorageStatsDebugPagesButton(props: ButtonProps) {
-  return (
-    <Button
-      layout="row"
-      tone="gray"
-      scale="sm"
-      className="hover:text-gray-900 dark:hover:text-white"
-      {...props}
-    />
-  );
-}
 
 export function StorageStats() {
   const [storageStats, setStorageStats] = useState<{
@@ -68,27 +47,25 @@ export function StorageStats() {
   }, []);
   return (
     <div>
-      <Heading level={3} scale="xl" weight="bold">
-        <Trans id="RlyAC4" /* Storage Stats */ />
-      </Heading>
-      <Stack textSize="xs" my="2">
-        <Trans
-          id="9jrTB-" /* All of your data is stored locally in your browser. Each browser has a different limit of... */
-        />
-      </Stack>
+      <h3 className="text-xl font-bold">
+        <Trans id="Storage Stats" />
+      </h3>
+      <div className="text-xs my-2">
+        <Trans id="All of your data is stored locally in your browser. Each browser has a different limit of how much data you can store. If you are running out of space, you can delete some of your old chats." />
+      </div>
       {storageStats ? (
-        <Stack my="4" textSize="xs">
-          <Stack weight="semibold" textSize="sm">
-            <Trans id="0ivkbP" /* Metadata & User Data: */ />{" "}
+        <div className="my-4 text-xs">
+          <div className="font-semibold text-sm">
+            <Trans id={"Metadata & User Data:"} />{" "}
             <UnderlineButton
               data-element-id="storage-stats-report-toggle-button"
               onClick={() => {
                 setShowStorageDebug((previousState) => !previousState);
               }}
             >
-              <Trans id="in4V91" /* (View Report) */ />
+              <Trans id="(View Report)" />
             </UnderlineButton>
-          </Stack>
+          </div>
           {showStorageDebug ? <StorageDebug /> : null}
           <div>
             <StorageGaugeTrack>
@@ -98,26 +75,26 @@ export function StorageStats() {
                 }}
               />
             </StorageGaugeTrack>
-            <SplitRow>
+            <div className="flex justify-between items-center">
               <div>
-                <Trans id="2iTmdZ" /* Local Storage: */ />{" "}
+                <Trans id="Local Storage:" />{" "}
                 <b>{(storageStats.usedSpace / 1024 / 1024).toFixed(2) + " MB"}</b>
                 {" ("}
                 {storageStats.usagePercentage}%)
               </div>
               <div>
-                <Trans id="ml4bvW" /* Limit: */ />{" "}
+                <Trans id="Limit:" />{" "}
                 <b>{(storageStats.totalSpace / 1024 / 1024).toFixed(2) + " MB"}</b>{" "}
               </div>
-            </SplitRow>
+            </div>
           </div>
-        </Stack>
+        </div>
       ) : null}
       {storageEstimate ? (
-        <Stack my="4" textSize="xs">
-          <Stack weight="semibold" textSize="sm">
-            <Trans id="2tuzFd" /* Local Chat Data: */ />
-          </Stack>
+        <div className="my-4 text-xs">
+          <div className="font-semibold text-sm">
+            <Trans id="Local Chat Data:" />
+          </div>
           <div>
             <StorageGaugeTrack>
               <GaugeEndMark
@@ -126,9 +103,9 @@ export function StorageStats() {
                 }}
               />
             </StorageGaugeTrack>
-            <SplitRow>
+            <div className="flex justify-between items-center">
               <div>
-                <Trans id="bV4ePT" /* IndexedDB: */ />{" "}
+                <Trans id="IndexedDB:" />{" "}
                 <b>
                   {LocalizedFileSizeFormatter(
                     storageEstimate?.usageDetails?.indexedDB || storageEstimate?.usage || 0,
@@ -136,52 +113,53 @@ export function StorageStats() {
                 </b>{" "}
               </div>
               <div>
-                <Trans id="ml4bvW" /* Limit: */ />{" "}
+                <Trans id="Limit:" />{" "}
                 <b>{LocalizedFileSizeFormatter(storageEstimate.quota || 0)}</b>{" "}
               </div>
-            </SplitRow>
+            </div>
           </div>
-        </Stack>
+        </div>
       ) : null}
       {chatRuntimeContext.serverHostConfig?.managed ? null : (
-        <Stack textSize="xs" my="2" tone="error">
+        <div className="text-xs my-2 text-red-500">
           <Trans
-            id="vbl882"
-            /* Please export and backup your chats regularly to avoid data lost! <0>Learn how to protect... */ components={{
+            id="Please export and backup your chats regularly to avoid data lost! <0>Learn how to protect your data.</0>"
+            components={{
               0: (
-                <TextLink
+                <a
                   data-element-id="storage-stats-data-loss-help-link"
                   target="_blank"
-                  variant="link"
+                  className="hover:underline text-blue-500"
                   href="https://docs.typingmind.com/troubleshooting/your-chat-data-is-lost-causes-and-solutions"
                 />
               ),
             }}
           />
-        </Stack>
+        </div>
       )}
-      <DebugPagesSection>
-        <StorageStatsDebugPagesButton
+      <div className="mt-6 border-t border-gray-200 dark:border-zinc-700 pt-4">
+        <Button
+          className="flex items-center text-gray-600 dark:text-gray-400 text-sm hover:text-gray-900 dark:hover:text-white"
           data-element-id="storage-stats-debug-pages-button"
           type="button"
           onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
         >
-          <DisclosureChevron width={16} height={16} me="1" expanded={isExpanded} />
-          <Trans id="7lIehl" /* Debug pages */ />
-        </StorageStatsDebugPagesButton>
+          <DisclosureChevron width={16} height={16} className="me-1" expanded={isExpanded} />
+          <Trans id="Debug pages" />
+        </Button>
         {isExpanded ? (
-          <Stack mt="2" ms="5" textSize="sm">
-            <TextLink
+          <div className="mt-2 ms-5 text-sm">
+            <a
               data-element-id="storage-stats-debug-storage-link"
               href="/debug/storage"
               target="_blank"
-              variant="link"
+              className="hover:underline text-blue-500"
             >
-              <Trans id="AAcIPu" /* Storage Debug */ />
-            </TextLink>
-          </Stack>
+              <Trans id="Storage Debug" />
+            </a>
+          </div>
         ) : null}
-      </DebugPagesSection>
+      </div>
     </div>
   );
 }

@@ -14,9 +14,11 @@ import {
   joinTextsWithinBudget,
 } from "../../../plugins/Toolbox.ts";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
+import { processToolContentBlocks } from "./processToolContentBlocks.ts";
+import { resolveAttachmentParamsForPlugin } from "./resolveAttachmentParamsForPlugin.ts";
 
 export async function toolboxHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   {
     callID,
     params,
@@ -41,7 +43,8 @@ export async function toolboxHandler(
       (typeof inputParams.session_id != "string" || !inputParams.session_id)
     )
       throw Error("session_id must be a non-empty string.");
-    if (!this.pluginRunner?.runPlugin) throw Error("Toolbox is unavailable in this environment.");
+    if (!generator.pluginRunner?.runPlugin)
+      throw Error("Toolbox is unavailable in this environment.");
     if (
       inputParams.attachmentIDs !== undefined &&
       (!Array.isArray(inputParams.attachmentIDs) ||
@@ -50,7 +53,7 @@ export async function toolboxHandler(
         ))
     )
       throw Error("attachmentIDs must be an array of attachment IDs.");
-    const pluginSettingValues = await this.getPluginSettingValuesByUUID?.(TOOLBOX_PLUGIN.uuid);
+    const pluginSettingValues = await generator.getPluginSettingValuesByUUID?.(TOOLBOX_PLUGIN.uuid);
     handleFunctionNameParamsResult = await buildToolboxPayload({
       functionName: targetPluginFunction.openaiSpec!.name,
       params: inputParams,
@@ -62,7 +65,7 @@ export async function toolboxHandler(
     const maxInlinePayloadLength = getMaxInlinePayloadLength({
       runsOnServer: false,
     });
-    const attachments = await this._resolveAttachmentParamsForPlugin({
+    const attachments = await resolveAttachmentParamsForPlugin(generator, {
       parameters: targetPluginFunction.openaiSpec!.parameters,
       params: inputParams,
       inlineContent: true,
@@ -73,7 +76,7 @@ export async function toolboxHandler(
           maxRequestLength: maxInlinePayloadLength,
         }),
     });
-    const runResult = await this.pluginRunner.runPlugin({
+    const runResult = await generator.pluginRunner.runPlugin({
       id: callID,
       name: targetPluginFunction.openaiSpec!.name,
       code: handleFunctionNameParamsResult.code,
@@ -94,7 +97,7 @@ export async function toolboxHandler(
         runtime: handleFunctionNameParamsResult.language,
       },
       networkAccess: pluginSettingValues?.networkAccess === "Enabled",
-      timeout: this.pluginExecutionTimeout,
+      timeout: generator.pluginExecutionTimeout,
     });
     describeToolboxSessionResult = describeToolboxSession({
       session: runResult?.session,
@@ -111,7 +114,7 @@ export async function toolboxHandler(
     if (runResult?.response?.error) throw runResult.response.error;
     if (!Array.isArray(runResult?.response?.content))
       throw Error("Toolbox returned invalid content.");
-    const items = await this._processToolContentBlocks({
+    const items = await processToolContentBlocks(generator, {
       content: joinTextsWithinBudget(runResult.response.content),
       callID,
       pluginItem: TOOLBOX_PLUGIN,
@@ -127,7 +130,7 @@ export async function toolboxHandler(
       });
     }
     const files: any[] = [];
-    return this._toolMessage({
+    return generator._toolMessage({
       name: targetPluginFunction.openaiSpec!.name,
       callID,
       content: items,
@@ -153,7 +156,7 @@ export async function toolboxHandler(
 
 ${wrapToolboxSession(describeToolboxSessionResult)}`;
     }
-    return this._toolErrorMessage({
+    return generator._toolErrorMessage({
       name: targetPluginFunction.openaiSpec!.name,
       callID,
       message: ErrorCodeViewResult,

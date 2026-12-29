@@ -1,18 +1,14 @@
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { StorageBreakdownBar } from "./AccountElements.tsx";
+import type { ComponentProps } from "react";
 
-type StorageUsageFillProps = Omit<StackProps, "nearlyFull" | "gettingFull"> & {
+type StorageUsageFillProps = Omit<ComponentProps<"div">, "nearlyFull" | "gettingFull"> & {
   nearlyFull: boolean;
   gettingFull: boolean;
 };
 
 function StorageUsageFill({ nearlyFull, gettingFull, ...props }: StorageUsageFillProps) {
   return (
-    <Stack
-      rounded="lg"
-      fullHeight
-      className={nearlyFull ? "bg-red-500" : gettingFull ? "bg-yellow-500" : "bg-green-500"}
+    <div
+      className={`rounded-lg h-full ${nearlyFull ? "bg-red-500" : gettingFull ? "bg-yellow-500" : "bg-green-500"}`}
       {...props}
     />
   );
@@ -35,8 +31,8 @@ export function StorageUsageSummary({
   );
   const usedPercentage = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
   return (
-    <Stack fullWidth opacity={syncLoading ? "half" : undefined}>
-      <StorageBreakdownBar>
+    <div className={`w-full ${syncLoading ? "opacity-50" : ""}`}>
+      <div className="ring-1 ring-inset ring-slate-200 w-full rounded-lg overflow-hidden bg-white h-2.5 dark:ring-white/10 dark:bg-white/20">
         <StorageUsageFill
           nearlyFull={usedPercentage > 90}
           gettingFull={usedPercentage > 60}
@@ -44,7 +40,7 @@ export function StorageUsageSummary({
             width: `${Math.min(usedPercentage, 100)}%`,
           }}
         />
-      </StorageBreakdownBar>
-    </Stack>
+      </div>
+    </div>
   );
 }

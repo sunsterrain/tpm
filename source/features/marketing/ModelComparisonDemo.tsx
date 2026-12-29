@@ -1,11 +1,9 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { type ComponentProps, useEffect, useState } from "react";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
-import { useEffect, useState } from "react";
 import { ArrowRightFromFrameIcon } from "../../shared/icons/ArrowRightFromFrameIcon.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+
 import { RoundAvatar } from "./ui/RoundAvatar.tsx";
 import { CoverImage } from "../../shared/ui/common/CoverImage.tsx";
 import { DemoMessageBubble } from "./ui/DemoMessageBubble.tsx";
@@ -13,44 +11,18 @@ import { DemoPromptBubble } from "./ui/DemoPromptBubble.tsx";
 import { DemoTextColumn } from "../../shared/ui/text/DemoTextColumn.tsx";
 import { FullSizeSprite } from "./ui/FullSizeSprite.tsx";
 import { PingRing } from "../../shared/ui/text/PingRing.tsx";
-import { RoundIconSlot } from "../../shared/ui/text/RoundIconSlot.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-
-function InlineRowColumn(props: StackProps) {
-  return <Column cursor="default" padding="6" textSize="sm" gap="4" fullHeight {...props} />;
-}
-
-function ComparisonAnswerColumn(props: TextProps) {
-  return <Text flex column gap="2" position="relative" {...props} />;
-}
 
 function ComparisonAvatar({
   selected,
+  className,
   ...props
-}: Omit<TextProps, "selected"> & { selected: boolean }) {
+}: Omit<ComponentProps<"span">, "selected"> & { selected: boolean }) {
   return (
-    <Text
-      box="8"
-      noShrink
-      block
-      rounded="full"
-      position="relative"
-      layer="10"
-      overflowHidden
-      className={selected ? "ring-1 ring-green-500 ring-offset-2 scale-125" : "scale-100"}
+    <span
+      className={`h-8 w-8 shrink-0 block rounded-full relative z-10 overflow-hidden ${selected ? "ring-1 ring-green-500 ring-offset-2 scale-125" : "scale-100"} ${className ?? ""}`}
       {...props}
     />
   );
-}
-
-function ComparisonDivider(props: TextProps) {
-  return <Text block fill="inkSoft" fullHeight className="w-px" {...props} />;
-}
-
-function ComparisonModelLogo(props: TextProps) {
-  return <Text box="4" rounded="full" extraClassName="overflow-hidden" noShrink block {...props} />;
 }
 
 export function ModelComparisonDemo() {
@@ -89,88 +61,64 @@ export function ModelComparisonDemo() {
     return () => clearInterval(intervalID);
   }, [items.length]);
   return (
-    <InlineRowColumn>
-      <InlineRow gap="2" scale="sm" tone="captionSlate">
+    <div className="flex flex-col cursor-default p-6 text-sm gap-4 h-full">
+      <span className="flex items-center gap-2 text-sm text-slate-600">
         <RoundAvatar>
           <FullSizeSprite src="/assets/ai-characters/realistic-portraits.png" />
         </RoundAvatar>
-        <DemoPromptBubble nowrap>
-          <Trans id="38qqRe" /* build an MVP for this idea */ />
+        <DemoPromptBubble className="whitespace-nowrap">
+          <Trans id="build an MVP for this idea" />
         </DemoPromptBubble>
-      </InlineRow>
-      <InlineRow gap="2" scale="xs" tone="captionSlate">
-        <Trans id="4naYOx" /* Multi-model response */ /> <ChevronDownIcon size="3" />
-      </InlineRow>
-      <InlineRow gap="3">
+      </span>
+      <span className="flex items-center gap-2 text-xs text-slate-600">
+        <Trans id="Multi-model response" /> <ChevronDownIcon className="w-3 h-3" />
+      </span>
+      <span className="flex items-center gap-3">
         {items.map((item, index) => (
-          <ComparisonAnswerColumn key={index}>
-            <Text position="relative">
+          <span className="flex flex-col gap-2 relative" key={index}>
+            <span className="relative">
               <ComparisonAvatar
-                transition="transform"
-                duration="300"
+                className="transition-transform duration-300"
                 selected={activeIndex === index}
               >
                 <CoverImage loading="lazy" decoding="async" src={item.logo} alt={item.model} />
               </ComparisonAvatar>
-              {activeIndex === index ? <PingRing edges="all" fill="green-400" /> : null}
-            </Text>
-          </ComparisonAnswerColumn>
+              {activeIndex === index ? <PingRing className="inset-0 bg-green-400" /> : null}
+            </span>
+          </span>
         ))}
-        <ComparisonDivider />
-        <RoundIconSlot ring="1" className="ring-slate-900/10">
-          <ArrowRightFromFrameIcon size="4" noShrink />
-        </RoundIconSlot>
-      </InlineRow>
+        <span className="block bg-slate-900/10 h-full w-px" />
+        <span className="flex items-center h-8 w-8 rounded-full justify-center ring-1 ring-slate-900/10">
+          <ArrowRightFromFrameIcon className="w-4 h-4 shrink-0" />
+        </span>
+      </span>
       <DemoMessageBubble>
-        <ComparisonModelLogo>
-          <Box
-            as="img"
+        <span className="h-4 w-4 rounded-full overflow-hidden shrink-0 block">
+          <img
             loading="lazy"
             decoding="async"
             src={items[activeIndex].logo}
             alt={items[activeIndex].model}
-            transition="opacity"
-            duration="300"
-            opacity={isVisible ? "full" : "none"}
+            className={`transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
           />
-        </ComparisonModelLogo>
-        <DemoTextColumn layout="start">
-          <Text
-            tone="captionSlate"
-            scale="xs"
-            weight="medium"
-            transition="opacity"
-            tracking="tight"
-            duration="300"
-            opacity={isVisible ? "full" : "none"}
+        </span>
+        <DemoTextColumn className="text-start">
+          <span
+            className={`text-slate-600 text-xs font-medium transition-opacity tracking-tight duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
           >
             {items[activeIndex].model}
-          </Text>
-          <Text
-            skeleton
-            rounded="full"
-            fill="inkFaint"
-            opacity={isVisible ? "full" : "none"}
-            h="2"
-            className={items[activeIndex].bars[0]}
+          </span>
+          <span
+            className={`animate-pulse duration-500 transition-all rounded-full bg-slate-900/5 h-2 ${isVisible ? "opacity-100" : "opacity-0"} ${items[activeIndex].bars[0] ?? ""}`}
           />
-          <Text
-            skeleton
-            rounded="full"
-            fill="inkSoft"
-            opacity={isVisible ? "full" : "none"}
-            h="2"
-            className={items[activeIndex].bars[1]}
+          <span
+            className={`animate-pulse duration-500 transition-all rounded-full bg-slate-900/10 h-2 ${isVisible ? "opacity-100" : "opacity-0"} ${items[activeIndex].bars[1] ?? ""}`}
           />
-          <Text
-            skeleton
-            rounded="full"
-            opacity={isVisible ? "full" : "none"}
-            h="2"
-            className={joinClassNames("bg-slate-900/15", items[activeIndex].bars[2])}
+          <span
+            className={`animate-pulse duration-500 transition-all rounded-full h-2 ${isVisible ? "opacity-100" : "opacity-0"} ${joinClassNames("bg-slate-900/15", items[activeIndex].bars[2]) ?? ""}`}
           />
         </DemoTextColumn>
       </DemoMessageBubble>
-    </InlineRowColumn>
+    </div>
   );
 }

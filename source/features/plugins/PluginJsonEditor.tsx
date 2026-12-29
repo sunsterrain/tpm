@@ -2,16 +2,15 @@ import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import { PluginsGithubImportForm } from "./PluginsGithubImportForm.tsx";
 import { PluginHttpActionEditor } from "./PluginHttpActionEditor.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import type { HttpAction } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface PluginJsonEditorProps {
   json: string;
@@ -30,7 +29,7 @@ export function PluginJsonEditor({
   testFunction,
   extraHTTPActionVariables,
 }: PluginJsonEditorProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const { serverHostConfig } = useChatRuntimeContext() || {};
   const [showsVisualEditor, setShowsVisualEditor] = useState(false);
   const [httpAction, setHttpAction] = useState<HttpAction | null | undefined>(null);
@@ -50,22 +49,18 @@ export function PluginJsonEditor({
           ...extraHTTPActionVariables,
         ]);
       } catch (error) {
-        setError(
-          _({
-            id: "JGKNhD" /* Invalid plugin/HTTP Action JSON */,
-          }),
-        );
+        setError(translate("Invalid plugin/HTTP Action JSON"));
       }
     }
   }, [json, isHTTPPlugin, showsVisualEditor]);
   const [showPluginsGithubImportForm, setShowPluginsGithubImportForm] = useState(false);
   return (
-    <Stack fullWidth>
+    <div className="w-full">
       <div>
-        <MutedText>
+        <div className="text-sm text-slate-600 dark:text-slate-400">
           <Trans
-            id="VYIIuD"
-            /* For quick development and testing of a new plugin. You can also import a plugin from GitHu... */ components={{
+            id="For quick development and testing of a new plugin. You can also import a plugin from GitHub and modify it before saving it to use. For additional information on the plugin data format and instructions for sharing via GitHub, please refer to <0>this guide</0>."
+            components={{
               0: (
                 <InlineLink
                   data-element-id="plugins-json-docs-link"
@@ -79,9 +74,9 @@ export function PluginJsonEditor({
               ),
             }}
           />
-        </MutedText>
+        </div>
       </div>
-      <Stack mt="4">
+      <div className="mt-4">
         <ThemedButton
           data-element-id="plugins-json-github-import-button"
           theme="light-slate"
@@ -90,7 +85,7 @@ export function PluginJsonEditor({
           }}
         >
           <span>
-            <Trans id="dSVyu4" /* Load from GitHub */ />
+            <Trans id="Load from GitHub" />
           </span>
         </ThemedButton>
         {showPluginsGithubImportForm ? (
@@ -101,8 +96,8 @@ export function PluginJsonEditor({
             }}
           />
         ) : null}
-      </Stack>
-      <Stack mt="4">
+      </div>
+      <div className="mt-4">
         <StyledTextarea
           dir="ltr"
           data-element-id="plugins-json-textarea"
@@ -111,19 +106,15 @@ export function PluginJsonEditor({
           name="json-file"
           id="json-file"
           className="font-mono min-h-[700px]"
-          placeholder={_({
-            id: "rcutoA" /* Enter your JSON content here */,
-          })}
+          placeholder={translate("Enter your JSON content here")}
           rows={10}
         />
-      </Stack>
+      </div>
       {isHTTPPlugin ? (
-        <Stack mt="4">
+        <div className="mt-4">
           <LabeledCheckbox
             data-element-id="plugins-json-test-http-action-checkbox"
-            label={_({
-              id: "KCpMQB" /* Test HTTP Action */,
-            })}
+            label={translate("Test HTTP Action")}
             labelClassName="text-sm"
             checked={showsVisualEditor}
             onChange={(event) => {
@@ -135,10 +126,10 @@ export function PluginJsonEditor({
               setShowsVisualEditor(checked);
             }}
           />
-        </Stack>
+        </div>
       ) : null}
       {isHTTPPlugin && showsVisualEditor && httpAction && !error ? (
-        <Stack mt="4">
+        <div className="mt-4">
           <PluginHttpActionEditor
             hideDetails={true}
             readOnly={true}
@@ -147,8 +138,8 @@ export function PluginJsonEditor({
             testFunction={testFunction}
             variables={variables}
           />
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

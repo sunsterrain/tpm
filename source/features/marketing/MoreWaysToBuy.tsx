@@ -1,30 +1,18 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import {
-  MoreWaysToBuyHeading,
-  BulkLicenseGrid,
-  BulkLicenseHeading,
-  SharedLicenseNote,
-  WrappingRowBox,
-  LicenseDiscountRow,
-  LicenseDiscountText,
-  OriginalPriceText,
-  PricingBulkLicenseBuyButton,
-  PricingCountdown,
-  ForTeamsColumn,
-  ForTeamsHeading,
-  ExploreTeamsSection,
-} from "./LicensePricingElements.tsx";
+import type { ComponentProps } from "react";
+
+import { PromotionCountdown } from "./PromotionCountdown.tsx";
+
 import { Trans } from "@lingui/react";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { ApiKeyIcon } from "../providers/ApiKeyIcon.tsx";
 import { StrongText } from "./ui/StrongText.tsx";
 import { discountPercentage } from "./discountPercentage.ts";
 import { licensePrice } from "./licensePrice.ts";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { PriceStrikeLine } from "./ui/PriceStrikeLine.tsx";
 import SharedEnvironment from "../../services/api/SharedEnvironment.ts";
 import { UserGroupIcon } from "../../shared/icons/UserGroupIcon.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 
 interface MoreWaysToBuyProps {
@@ -38,53 +26,47 @@ interface MoreWaysToBuyProps {
 
 export function MoreWaysToBuy({ handleRememberPageLocale, localizeHref }: MoreWaysToBuyProps) {
   return (
-    <Stack as="section" mt="24" space="8">
-      <MoreWaysToBuyHeading>
-        <Trans id="ZR-NTl" /* More ways to buy */ />
-      </MoreWaysToBuyHeading>
-      <Column gap="4">
-        <BulkLicenseGrid
-          gap={{
-            sm: 4,
-          }}
-        >
-          <Box spaceSm="2" display="contents" displaySm="block">
-            <Column gap="2">
-              <ApiKeyIcon size="5" tone="green-600 | green-400" />
-              <BulkLicenseHeading>
-                <Trans id="HttmMg" /* Bulk license */ />
-              </BulkLicenseHeading>
-            </Column>
-            <SharedLicenseNote>
+    <section className="mt-24 space-y-8">
+      <h2 className="sm:text-center text-start text-3xl sm:text-4xl font-semibold">
+        <Trans id="More ways to buy" />
+      </h2>
+      <div className="flex flex-col gap-4">
+        <div className="grid sm:gap-4 grid-cols-[1fr_auto] gap-x-3 gap-y-3 p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl items-center sm:flex sm:flex-row sm:items-center sm:justify-between">
+          <div className="sm:space-y-2 contents sm:block">
+            <div className="flex flex-col gap-2">
+              <ApiKeyIcon className="w-5 h-5 text-green-600 dark:text-green-400" />
+              <h3 className="text-lg sm:text-xl font-semibold whitespace-nowrap sm:whitespace-normal">
+                <Trans id="Bulk license" />
+              </h3>
+            </div>
+            <div className="text-slate-600 dark:text-slate-300 text-sm col-span-2 row-start-2 sm:col-auto sm:row-auto">
               <Trans
-                id="9IfllE"
-                /* A shared License Key for up to <0>10 users</0> on 50 different devices. Comes with <1>Prem... */ components={{
+                id="A shared License Key for up to <0>10 users</0> on 50 different devices. Comes with <1>Premium</1> plan's benefits at only <2>half the price.</2>"
+                components={{
                   0: <StrongText />,
                   1: <StrongText />,
                   2: <StrongText />,
                 }}
               />
-            </SharedLicenseNote>
-          </Box>
-          <WrappingRowBox>
-            <LicenseDiscountRow>
+            </div>
+          </div>
+          <div className="contents sm:flex sm:w-full sm:flex-col sm:gap-2 sm:max-w-[200px] sm:items-end">
+            <div className="flex flex-wrap col-start-2 row-start-1 sm:col-auto sm:row-auto items-center justify-end gap-x-1.5 gap-y-1">
               <LicenseDiscountText>
                 -{discountPercentage(licensePrice)}
                 {"% "}
-                <Trans id="Bdtwnw" /* off */ />
+                <Trans id="off" />
               </LicenseDiscountText>
-              <Text scale="xl3" weight="bold">
-                ${licensePrice.price}
-              </Text>
-              <OriginalPriceText>
+              <span className="text-3xl font-bold">${licensePrice.price}</span>
+              <span className="relative text-base font-medium text-slate-600 dark:text-slate-300">
                 ${licensePrice.originalPrice}
                 <PriceStrikeLine />
-              </OriginalPriceText>
-            </LicenseDiscountRow>
-            <PricingBulkLicenseBuyButton
+              </span>
+            </div>
+            <ThemedButton
+              className="col-span-2 row-start-3 sm:col-auto sm:row-auto sm:w-fit w-full"
               data-element-id="pricing-bulk-license-buy-button"
               theme="blue"
-              fullWidth
               onClick={() => {
                 handleRememberPageLocale({
                   name: "Bulk License",
@@ -93,42 +75,60 @@ export function MoreWaysToBuy({ handleRememberPageLocale, localizeHref }: MoreWa
                 });
               }}
             >
-              <Trans id="HK09MK" /* Buy Bulk license */ />
-            </PricingBulkLicenseBuyButton>
-            <PricingCountdown />
-          </WrappingRowBox>
-        </BulkLicenseGrid>
+              <Trans id="Buy Bulk license" />
+            </ThemedButton>
+            <PromotionCountdown className="sm:mx-0 mx-auto col-span-2 row-start-4 sm:col-auto sm:row-auto text-xs" />
+          </div>
+        </div>
         <ForTeamsColumn>
-          <Stack space="2">
-            <UserGroupIcon size="5" tone="blue-600 | blue-400" />
-            <ForTeamsHeading>
+          <div className="space-y-2">
+            <UserGroupIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-lg sm:text-xl font-semibold">
               {"TypingMind "}
-              <Trans id="Ank_43" /* for Teams */ />
-            </ForTeamsHeading>
-            <Box tone="bodyLight" textSize="sm">
+              <Trans id="for Teams" />
+            </h3>
+            <div className="text-slate-600 dark:text-slate-300 text-sm">
               <Trans
-                id="Ix4ZTb"
-                /* A custom branded <0>private AI workspace</0> for your company, with all TypingMind feature... */ components={{
+                id="A custom branded <0>private AI workspace</0> for your company, with all TypingMind features and <1>easy team management.</1>"
+                components={{
                   0: <StrongText />,
                   1: <StrongText />,
                 }}
               />
-            </Box>
-          </Stack>
-          <ExploreTeamsSection>
+            </div>
+          </div>
+          <div className="flex flex-col items-start gap-2 w-full sm:items-end sm:max-w-[155px]">
             <ThemedButton
               data-element-id="pricing-custom-link"
               as="a"
               theme="slate"
-              fullWidth
+              className="w-full"
               href={localizeHref("https://custom.typingmind.com")}
               target="_blank"
             >
-              <Trans id="DMAOgZ" /* Explore Teams */ />
+              <Trans id="Explore Teams" />
             </ThemedButton>
-          </ExploreTeamsSection>
+          </div>
         </ForTeamsColumn>
-      </Column>
-    </Stack>
+      </div>
+    </section>
+  );
+}
+
+function LicenseDiscountText(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-white text-[11px] font-semibold shrink-0 whitespace-nowrap rounded-full px-1.5 py-0.5 border bg-gradient-to-r from-pink-500 to-pink-600 sm:text-xs border-pink-400"
+      {...props}
+    />
+  );
+}
+
+function ForTeamsColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl sm:flex-row items-start sm:items-center justify-between gap-4"
+      {...props}
+    />
   );
 }

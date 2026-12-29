@@ -1,5 +1,6 @@
-import { Heading } from "./Heading.tsx";
-import { DialogTitleText } from "./DialogTitleText.tsx";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
+import { DialogTitle } from "@headlessui/react";
 import type { ReactNode } from "react";
 
 interface DialogSectionHeadingProps {
@@ -10,21 +11,19 @@ interface DialogSectionHeadingProps {
 
 export function DialogSectionHeading({ inDialog, className, children }: DialogSectionHeadingProps) {
   return inDialog ? (
-    <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold" className={className}>
-      {children}
-    </DialogTitleText>
-  ) : (
-    <Heading
-      level={4}
-      data-step-heading={true}
-      tabIndex={-1}
-      tone="strong"
-      scale="base"
-      weight="semibold"
-      outline="none"
-      className={className}
+    <DialogTitle
+      className={joinClassNames("text-slate-900 dark:text-white text-xl font-semibold", className)}
+      as="h2"
     >
       {children}
-    </Heading>
+    </DialogTitle>
+  ) : (
+    <h4
+      className={`text-slate-900 dark:text-white text-base font-semibold outline-none ${className ?? ""}`}
+      data-step-heading={true}
+      tabIndex={-1}
+    >
+      {children}
+    </h4>
   );
 }

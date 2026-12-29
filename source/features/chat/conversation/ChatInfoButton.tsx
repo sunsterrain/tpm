@@ -1,11 +1,11 @@
+import type { ComponentProps, MouseEvent } from "react";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Button } from "../../../shared/ui/Button.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { HeaderCountBadge, HeaderInfoBadge } from "./ConversationStartElements.tsx";
+
 import { InfoIcon } from "../../../shared/icons/InfoIcon.tsx";
 import { CommentAlertIcon } from "../../../shared/icons/CommentAlertIcon.tsx";
-import type { MouseEvent } from "react";
 
 interface ChatInfoButtonProps {
   item: Record<string, any>;
@@ -34,35 +34,14 @@ export function ChatInfoButton({
       data-element-id="chat-info-button"
       data-element-key={item.id}
       onClick={(event) => runAction(item.id, event)}
-      {...(tooltip(
-        CoreI18n._({
-          id: "B8fJxx" /* About this chat */,
-        }),
-      ) as any)}
-      aria-label={CoreI18n._({
-        id: "B8fJxx" /* About this chat */,
-      })}
+      {...(tooltip(CoreI18n._("About this chat")) as any)}
+      aria-label={CoreI18n._("About this chat")}
       aria-pressed={isChatInfoOpen}
       variant="menu"
-      mutedWhenDisabled
-      slateOutline
-      rounded="lg"
-      layout="inlineCenter"
-      gap="2"
-      padding="chip"
-      noShrink
-      position="relative"
-      outlineOffset
-      h="9"
-      w="auto"
-      className="aria-pressed:bg-slate-900/10 dark:aria-pressed:bg-white/10"
+      className="dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-slate-500 rounded-lg inline-flex items-center justify-center gap-2 px-2 shrink-0 relative focus-visible:outline-offset-2 h-9 w-auto aria-pressed:bg-slate-900/10 dark:aria-pressed:bg-white/10"
     >
       {showCostEstimation && showEstimatedCost && estimatedCost?.totalCostUSD > 0 ? (
-        <Text
-          tone="soft"
-          scale="xs"
-          weight="normal"
-        >{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
+        <span className="text-slate-500 dark:text-slate-400 text-xs font-normal">{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</span>
       ) : null}
       {showContextLengthIndicator ? (
         <HeaderCountBadge
@@ -70,13 +49,22 @@ export function ChatInfoButton({
             backgroundImage: contextLengthImage,
           }}
         >
-          <HeaderInfoBadge>
-            <InfoIcon size="3" />
-          </HeaderInfoBadge>
+          <span className="flex items-center rounded-full bg-white justify-center w-3.5 h-3.5 dark:bg-slate-900">
+            <InfoIcon className="w-3 h-3" />
+          </span>
         </HeaderCountBadge>
       ) : (
-        <CommentAlertIcon size="18px" noShrink />
+        <CommentAlertIcon className="w-[18px] h-[18px] shrink-0" />
       )}
     </Button>
+  );
+}
+
+function HeaderCountBadge(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="inline-flex items-center justify-center h-5 w-5 text-xs font-semibold rounded-full relative transition-all aspect-square group bg-slate-400 dark:bg-slate-500"
+      {...props}
+    />
   );
 }

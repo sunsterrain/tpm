@@ -13,164 +13,80 @@ export function getDocumentPreviewLabels() {
   if (!countFormatCache.has(cacheKey)) {
     countFormatCache.set(cacheKey, {
       locale,
-      spreadsheetTools: i18n._({
-        id: "xwMYWT" /* Spreadsheet tools */,
+      spreadsheetTools: i18n._("Spreadsheet tools"),
+      findInSheet: i18n._("Find in this sheet"),
+      fullCellValue: i18n._("Full cell value"),
+      cellFormula: i18n._("Cell formula"),
+      expand: i18n._("Expand"),
+      collapse: i18n._("Collapse"),
+      gridDescription: i18n._(
+        "Spreadsheet. Use arrow keys to navigate, Shift to select, and Control or Command C to copy.",
+      ),
+      selectAllCells: i18n._("Select all cells"),
+      resizeHandle: i18n._("Drag to resize; double-click to fit contents"),
+      calculating: i18n._("Calculating…"),
+      countStat: i18n._("Count {value}", {
+        value: COUNT_VALUE_PLACEHOLDER,
       }),
-      findInSheet: i18n._({
-        id: "qX5q3z" /* Find in this sheet */,
+      numericCountStat: i18n._("Nums {value}", {
+        value: COUNT_VALUE_PLACEHOLDER,
       }),
-      fullCellValue: i18n._({
-        id: "lvR7lB" /* Full cell value */,
+      sumStat: i18n._("Sum {value}", {
+        value: COUNT_VALUE_PLACEHOLDER,
       }),
-      cellFormula: i18n._({
-        id: "EUynFA" /* Cell formula */,
+      averageStat: i18n._("Avg {value}", {
+        value: COUNT_VALUE_PLACEHOLDER,
       }),
-      expand: i18n._({
-        id: "1A3EXy" /* Expand */,
+      minimumStat: i18n._("Min {value}", {
+        value: COUNT_VALUE_PLACEHOLDER,
       }),
-      collapse: i18n._({
-        id: "H86f9p" /* Collapse */,
+      maximumStat: i18n._("Max {value}", {
+        value: COUNT_VALUE_PLACEHOLDER,
       }),
-      gridDescription: i18n._({
-        id: "7yGU4b" /* Spreadsheet. Use arrow keys to navigate, Shift to select, and Control or Command C to copy... */,
+      outOfRange: i18n._("Out of range"),
+      wrapText: i18n._("Wrap text"),
+      matchPosition: i18n._("{current} of {total}", {
+        current: "{current}",
+        total: "{total}",
       }),
-      selectAllCells: i18n._({
-        id: "hNjsIA" /* Select all cells */,
-      }),
-      resizeHandle: i18n._({
-        id: "sFUfu4" /* Drag to resize; double-click to fit contents */,
-      }),
-      calculating: i18n._({
-        id: "uXYtBt" /* Calculating… */,
-      }),
-      countStat: i18n._({
-        id: "5hmqB9" /* Count {value} */,
-        values: {
-          value: COUNT_VALUE_PLACEHOLDER,
-        },
-      }),
-      numericCountStat: i18n._({
-        id: "J5mmsU" /* Nums {value} */,
-        values: {
-          value: COUNT_VALUE_PLACEHOLDER,
-        },
-      }),
-      sumStat: i18n._({
-        id: "PolCZb" /* Sum {value} */,
-        values: {
-          value: COUNT_VALUE_PLACEHOLDER,
-        },
-      }),
-      averageStat: i18n._({
-        id: "2SApZs" /* Avg {value} */,
-        values: {
-          value: COUNT_VALUE_PLACEHOLDER,
-        },
-      }),
-      minimumStat: i18n._({
-        id: "lllhSi" /* Min {value} */,
-        values: {
-          value: COUNT_VALUE_PLACEHOLDER,
-        },
-      }),
-      maximumStat: i18n._({
-        id: "yMMrDS" /* Max {value} */,
-        values: {
-          value: COUNT_VALUE_PLACEHOLDER,
-        },
-      }),
-      outOfRange: i18n._({
-        id: "i3Z-_Z" /* Out of range */,
-      }),
-      wrapText: i18n._({
-        id: "ABs-Wx" /* Wrap cacheKey */,
-      }),
-      matchPosition: i18n._({
-        id: "BEuwx9" /* {current} of {total} */,
-        values: {
-          current: "{current}",
-          total: "{total}",
-        },
-      }),
-      previous: i18n._({
-        id: "DHhJ7s" /* Previous */,
-      }),
-      next: i18n._({
-        id: "hXzOVo" /* Next */,
-      }),
-      searching: i18n._({
-        id: "SBTElJ" /* Searching… */,
-      }),
-      noMatches: i18n._({
-        id: "4TVVsS" /* No matches */,
-      }),
-      close: i18n._({
-        id: "yz7wBu" /* Close */,
-      }),
-      copyTooManyCells: i18n._({
-        id: "9EZR5m" /* Selection is too large to copy. Select fewer than 1,000,000 cells. */,
-      }),
-      copyTooLarge: i18n._({
-        id: "WXTrYm" /* Selection is too large to copy. Select a smaller range. */,
-      }),
-      copyUnavailable: i18n._({
-        id: "CZgtoJ" /* Copy unavailable. Copy a value from the full cell value field. */,
-      }),
-      selectionCopied: i18n._({
-        id: "VDCm0b" /* Selection copied */,
-      }),
-      copy: i18n._({
-        id: "he3ygx" /* Copy */,
-      }),
-      copyFailed: i18n._({
-        id: "EHtlEQ" /* Could not copy. Copy from the full cell value field. */,
-      }),
-      copyFailedUseShortcut: i18n._({
-        id: "5KcMVi" /* Could not copy. Use Control/Command+C, or copy from the full cell value field. */,
-      }),
-      viewOptions: i18n._({
-        id: "J2n2Ss" /* View options */,
-      }),
-      fitColumns: i18n._({
-        id: "2u1hAR" /* Fit columns */,
-      }),
-      fitRows: i18n._({
-        id: "gwJHOu" /* Fit rows */,
-      }),
-      resetSizes: i18n._({
-        id: "Lhf-QA" /* Reset sizes */,
-      }),
-      find: i18n._({
-        id: "KujtjC" /* Find */,
-      }),
-      worksheets: i18n._({
-        id: "r57Bdo" /* Worksheets */,
-      }),
-      sheetSize: i18n._({
-        id: "EgG7qi" /* {rows} · {columns} */,
-        values: {
-          rows: "{rows}",
-          columns: "{columns}",
-        },
+      previous: i18n._("Previous"),
+      next: i18n._("Next"),
+      searching: i18n._("Searching…"),
+      noMatches: i18n._("No matches"),
+      close: i18n._("Close"),
+      copyTooManyCells: i18n._(
+        "Selection is too large to copy. Select fewer than 1,000,000 cells.",
+      ),
+      copyTooLarge: i18n._("Selection is too large to copy. Select a smaller range."),
+      copyUnavailable: i18n._("Copy unavailable. Copy a value from the full cell value field."),
+      selectionCopied: i18n._("Selection copied"),
+      copy: i18n._("Copy"),
+      copyFailed: i18n._("Could not copy. Copy from the full cell value field."),
+      copyFailedUseShortcut: i18n._(
+        "Could not copy. Use Control/Command+C, or copy from the full cell value field.",
+      ),
+      viewOptions: i18n._("View options"),
+      fitColumns: i18n._("Fit columns"),
+      fitRows: i18n._("Fit rows"),
+      resetSizes: i18n._("Reset sizes"),
+      find: i18n._("Find"),
+      worksheets: i18n._("Worksheets"),
+      sheetSize: i18n._("{rows} · {columns}", {
+        rows: "{rows}",
+        columns: "{columns}",
       }),
       rowCount: createCountTemplates({
         locale,
         renderCount: (count: number) =>
-          i18n._({
-            id: "dxKZ7P" /* {count} rows */,
-            values: {
-              count,
-            },
+          i18n._("{count, plural, one {# row} other {# rows}}", {
+            count,
           }),
       }),
       columnCount: createCountTemplates({
         locale,
         renderCount: (count: number) =>
-          i18n._({
-            id: "OODJK9" /* {count} columns */,
-            values: {
-              count,
-            },
+          i18n._("{count, plural, one {# column} other {# columns}}", {
+            count,
           }),
       }),
     });

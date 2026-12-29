@@ -1,11 +1,10 @@
 import { DialogSectionHeading } from "../../../shared/ui/DialogSectionHeading.tsx";
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
-import { MutedText } from "../../../shared/ui/MutedText.tsx";
+
 import { Trans } from "@lingui/react";
 import { MfaProofFields } from "../MfaProofFields.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { WarningAlert } from "../../../shared/ui/blocks/WarningAlert.tsx";
 import { DialogButtonRow } from "../../../shared/ui/layout/DialogButtonRow.tsx";
 import type { MouseEvent, ReactNode } from "react";
@@ -44,10 +43,10 @@ export function RemoveMethodPanel({
 }: RemoveMethodPanelProps) {
   return (
     <div data-element-id={`${elementID}-panel`}>
-      <Stack space="0.5" mb="4">
+      <div className="space-y-0.5 mb-4">
         <DialogSectionHeading className={titleClassName}>{title}</DialogSectionHeading>
-        <MutedText as="p">{description}</MutedText>
-      </Stack>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{description}</p>
+      </div>
       {needsProof ? (
         <MfaProofFields
           data-element-id={proofFormElementID}
@@ -62,12 +61,10 @@ export function RemoveMethodPanel({
           key={String(canUsePasskey)}
         />
       ) : (
-        <Column gap="3">
+        <div className="flex flex-col gap-3">
           {error ? (
             <WarningAlert tone="error">
-              <Stack minZero grow>
-                {error}
-              </Stack>
+              <div className="min-w-0 flex-1">{error}</div>
             </WarningAlert>
           ) : null}
           <DialogButtonRow>
@@ -77,7 +74,7 @@ export function RemoveMethodPanel({
               disabled={loading}
               onClick={onCancel}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ThemedButton>
             <ThemedButton
               data-element-id={`${elementID}-confirm-button`}
@@ -89,7 +86,7 @@ export function RemoveMethodPanel({
               {confirmLabel}
             </ThemedButton>
           </DialogButtonRow>
-        </Column>
+        </div>
       )}
     </div>
   );

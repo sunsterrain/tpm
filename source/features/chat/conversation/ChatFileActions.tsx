@@ -1,3 +1,5 @@
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
 import { ChatFileMenu } from "./ChatFileMenu.tsx";
 import { ChatFilesToolbar } from "./ChatFilesToolbar.tsx";
 import { ChatFilesGrid } from "./ChatFilesGrid.tsx";
@@ -24,15 +26,7 @@ import { i18n } from "@lingui/core";
 
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
-import { Column } from "../../../shared/ui/Column.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
 
-import {
-  ChatFilesFilterButton,
-  FileFilterRow,
-  NoChatFilesNote,
-} from "./ChatFileActionsElements.tsx";
 import { FileSyncStatusIcon } from "./FileSyncStatusIcon.tsx";
 import { ImageFileThumbnail } from "./ImageFileThumbnail.tsx";
 import type { Attachment } from "../../../shared/types";
@@ -56,21 +50,15 @@ export function ChatFileActions({
 }: ChatFileActionsProps) {
   const filters = [
     {
-      label: i18n._({
-        id: "N40H-G" /* All */,
-      }),
+      label: i18n._("All"),
       id: FILE_FILTER.ALL,
     },
     {
-      label: i18n._({
-        id: "xYilR2" /* Media */,
-      }),
+      label: i18n._("Media"),
       id: FILE_FILTER.MEDIA,
     },
     {
-      label: i18n._({
-        id: "E_muDO" /* Documents */,
-      }),
+      label: i18n._("Documents"),
       id: FILE_FILTER.DOCUMENTS,
     },
   ];
@@ -96,9 +84,7 @@ export function ChatFileActions({
               key: "internal-data",
               internal: true,
               metadata: {
-                name: i18n._({
-                  id: "73kBI8" /* Internal data */,
-                }),
+                name: i18n._("Internal data"),
                 size: internalDataSize,
               },
             },
@@ -106,9 +92,9 @@ export function ChatFileActions({
     ],
     [attachments, internalDataSize],
   );
-  const internalFileHint = i18n._({
-    id: "xNzQOd" /* Data the AI provider needs to continue this chat, such as reasoning signatures. It is not... */,
-  });
+  const internalFileHint = i18n._(
+    "Data the AI provider needs to continue this chat, such as reasoning signatures. It is not shown in messages.",
+  );
   const openFileMessage = (attachment: Attachment) => {
     if (!attachment.internal) {
       onOpenMessage(attachment);
@@ -167,24 +153,24 @@ export function ChatFileActions({
     { iconClassName }: { iconClassName?: string },
   ) =>
     attachment.internal ? (
-      <CenteredRow fullWidth fullHeight>
+      <div className="flex items-center justify-center w-full h-full">
         <DatabaseIcon className={iconClassName} />
-      </CenteredRow>
+      </div>
     ) : isImageAttachment(attachment) ? (
       <ImageFileThumbnail attachment={attachment} iconClassName={iconClassName} />
     ) : (
-      <CenteredRow fullWidth fullHeight>
+      <div className="flex items-center justify-center w-full h-full">
         <AttachmentTypeIcon attachment={attachment} className={iconClassName} />
-      </CenteredRow>
+      </div>
     );
   const closeSearch = () => {
     setShowSearchInput(false);
     setSearchText("");
   };
   return (
-    <Column data-element-id="chat-files-filter-list" gap="4">
-      <Row gap="2">
-        <FileFilterRow>
+    <div data-element-id="chat-files-filter-list" className="flex flex-col gap-4">
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto grow no-scrollbar">
           {filters.map((item) => {
             const isSelected = activeFilterID === item.id;
             return (
@@ -203,7 +189,7 @@ export function ChatFileActions({
               </ChatFilesFilterButton>
             );
           })}
-        </FileFilterRow>
+        </div>
         <ChatFilesToolbar
           showSearchInput={showSearchInput}
           closeSearch={closeSearch}
@@ -211,14 +197,12 @@ export function ChatFileActions({
           viewMode={viewMode}
           setViewMode={setViewMode}
         />
-      </Row>
+      </div>
       {showSearchInput ? (
         <SearchInput
           data-element-id="chat-files-search-input"
           autoFocus={true}
-          placeholder={i18n._({
-            id: "tKpj8Q" /* Search by file name */,
-          })}
+          placeholder={i18n._("Search by file name")}
           value={searchText}
           onChange={(event) => setSearchText(event.target.value)}
           onKeyDown={(event) => {
@@ -229,13 +213,13 @@ export function ChatFileActions({
         />
       ) : null}
       {visibleFiles.length === 0 ? (
-        <NoChatFilesNote>
+        <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
           {fileEntries.length === 0 ? (
-            <Trans id="hxASOt" /* No files in this chat yet. */ />
+            <Trans id="No files in this chat yet." />
           ) : (
-            <Trans id="sVa9ZP" /* No files match your search. */ />
+            <Trans id="No files match your search." />
           )}
-        </NoChatFilesNote>
+        </div>
       ) : viewMode === VIEW_GRID ? (
         <ChatFilesGrid
           visibleFiles={visibleFiles}
@@ -255,6 +239,22 @@ export function ChatFileActions({
           renderMenu={renderMenu}
         />
       )}
-    </Column>
+    </div>
+  );
+}
+
+function ChatFilesFilterButton({
+  isSelected,
+  ...props
+}: Omit<ButtonProps, "isSelected"> & { isSelected: boolean }) {
+  return (
+    <Button
+      className={`rounded-full font-medium transition-all text-sm px-3 py-1.5 whitespace-nowrap focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+        isSelected
+          ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+          : "text-gray-600 hover:text-black bg-gray-100 hover:bg-gray-200 dark:text-gray-200 dark:hover:text-white dark:bg-gray-700 dark:hover:bg-gray-600"
+      }`}
+      {...props}
+    />
   );
 }

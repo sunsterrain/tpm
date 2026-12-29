@@ -63,19 +63,15 @@ export function useProjectSettingsForm({
           const memoryBlobURL = file.metadata?.memoryBlobURL;
           if (!memoryBlobURL) return file;
           const localBlobID = file.metadata?.localBlobID || file.id || uuidv4();
-          const name =
-            file.metadata?.name ||
-            i18n._({
-              id: "-K1Lj4" /* Unknown file */,
-            });
+          const name = file.metadata?.name || i18n._("Unknown file");
           if (!memoryBlobURL.startsWith("blob:"))
             throw {
-              userMessage: i18n._({
-                id: "e0KUgA" /* The project document "{fileName}" is no longer available or invalid. Please remove it and... */,
-                values: {
+              userMessage: i18n._(
+                'The project document "{fileName}" is no longer available or invalid. Please remove it and upload again.',
+                {
                   fileName: name,
                 },
-              }),
+              ),
             };
           try {
             const response = await fetch(memoryBlobURL);
@@ -85,12 +81,12 @@ export function useProjectSettingsForm({
           }
           if (!blob || (file.metadata?.size > 0 && blob.size === 0))
             throw {
-              userMessage: i18n._({
-                id: "e0KUgA" /* The project document "{fileName}" is no longer available or invalid. Please remove it and... */,
-                values: {
+              userMessage: i18n._(
+                'The project document "{fileName}" is no longer available or invalid. Please remove it and upload again.',
+                {
                   fileName: name,
                 },
-              }),
+              ),
             };
           await saveBlob({
             id: localBlobID,
@@ -118,11 +114,7 @@ export function useProjectSettingsForm({
           (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
       )
     ) {
-      toast.error(
-        i18n._({
-          id: "NdMF3Q" /* All Dynamic Context Endpoints must have a name and a URL */,
-        }),
-      );
+      toast.error(i18n._("All Dynamic Context Endpoints must have a name and a URL"));
       return;
     }
     try {
@@ -142,13 +134,7 @@ export function useProjectSettingsForm({
       scheduleSync();
     } catch (error: any) {
       console.error("Error saving project settings:", error);
-      toast.error(
-        error.userMessage ||
-          error.message ||
-          i18n._({
-            id: "TXBwm_" /* Error saving project */,
-          }),
-      );
+      toast.error(error.userMessage || error.message || i18n._("Error saving project"));
     }
   };
   const getIds = (files: File[]) => files.map((file: any) => file.id).join("");

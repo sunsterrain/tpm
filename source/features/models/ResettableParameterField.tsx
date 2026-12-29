@@ -38,7 +38,7 @@ export function ResettableParameterField({
   onPatchModelParameters,
   children,
 }: ResettableParameterFieldProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const isDefault = value === null;
 
   const renderAction = () => {
@@ -57,16 +57,9 @@ export function ResettableParameterField({
           })
         }
         variant="linkAuto"
-        weight="semibold"
-        scale="xs"
+        className="font-semibold text-xs"
       >
-        (
-        {isDefault ? (
-          <Trans id="o-XJ9D" /* Change */ />
-        ) : (
-          <Trans id="L-rMC9" /* Reset to default */ />
-        )}
-        )
+        ({isDefault ? <Trans id="Change" /> : <Trans id="Reset to default" />})
       </LinkButton>
     );
   };
@@ -75,10 +68,7 @@ export function ResettableParameterField({
     <ParameterField
       labelClassName={labelClassName}
       label={
-        <Trans
-          id={labelMessageId!}
-          values={{ 0: isDefault ? _({ id: "23umQ0" /* DEFAULT */ }) : valueLabel }}
-        />
+        <Trans id={labelMessageId!} values={{ 0: isDefault ? translate("DEFAULT") : valueLabel }} />
       }
       action={renderAction()}
       hint={hint}
@@ -110,9 +100,7 @@ export function ParameterSlider({
     <RangeSlider
       data-element-id={`${elementIdPrefix}-input`}
       type="range"
-      plainLook
-      cursor="pointer"
-      className="transparent"
+      className="appearance-none cursor-pointer transparent"
       value={value!}
       min={definition?.min ?? 0}
       max={definition?.max ?? defaultMax}

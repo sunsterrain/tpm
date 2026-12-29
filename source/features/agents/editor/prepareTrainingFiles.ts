@@ -3,10 +3,10 @@ import { v4 as uuidv4 } from "uuid";
 import { saveBlob } from "../../../services/storage/ChatStorage.ts";
 
 export async function prepareTrainingFiles({
-  _,
+  translate,
   getAgentData,
 }: {
-  _: Translate;
+  translate: Translate;
   getAgentData: () => Record<string, any>;
 }) {
   const agentData = getAgentData();
@@ -17,19 +17,15 @@ export async function prepareTrainingFiles({
       const memoryBlobURL = trainingFile.metadata?.memoryBlobURL;
       if (!memoryBlobURL) return trainingFile;
       const localBlobID = trainingFile.metadata?.localBlobID || trainingFile.id || uuidv4();
-      const name =
-        trainingFile.metadata?.name ||
-        _({
-          id: "-K1Lj4" /* Unknown file */,
-        });
+      const name = trainingFile.metadata?.name || translate("Unknown file");
       if (!memoryBlobURL.startsWith("blob:"))
         throw {
-          userMessage: _({
-            id: "Tibn1I" /* The training file "{fileName}" is no longer available or invalid. Please remove it and upl... */,
-            values: {
+          userMessage: translate(
+            'The training file "{fileName}" is no longer available or invalid. Please remove it and upload again.',
+            {
               fileName: name,
             },
-          }),
+          ),
         };
       try {
         const response = await fetch(memoryBlobURL);
@@ -39,12 +35,12 @@ export async function prepareTrainingFiles({
       }
       if (!blob || (trainingFile.metadata?.size! > 0 && blob.size === 0))
         throw {
-          userMessage: _({
-            id: "Tibn1I" /* The training file "{fileName}" is no longer available or invalid. Please remove it and upl... */,
-            values: {
+          userMessage: translate(
+            'The training file "{fileName}" is no longer available or invalid. Please remove it and upload again.',
+            {
               fileName: name,
             },
-          }),
+          ),
         };
       await saveBlob({
         id: localBlobID,

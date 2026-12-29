@@ -1,8 +1,8 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
+
 import { RoomyTextField } from "./ui/RoomyTextField.tsx";
 import { EditableTag } from "./tags/EditableTag.tsx";
 import { TagSuggestions } from "./tags/TagSuggestions.tsx";
@@ -40,17 +40,9 @@ export const PromptTagsInput = ({
   allowBackspace = true,
   "data-element-id": inputElementID = "tag-input-text-input",
 }: PromptTagsInputProps) => {
-  const { _ } = useLingui();
-  const resolvedPlaceholder =
-    placeholder ??
-    _({
-      id: "ENWqZw" /* Enter new tag */,
-    });
-  const resolvedNewTagText =
-    newTagText ??
-    _({
-      id: "uFQF6u" /* Create new tag: */,
-    });
+  const { _: translate } = useLingui();
+  const resolvedPlaceholder = placeholder ?? translate("Enter new tag");
+  const resolvedNewTagText = newTagText ?? translate("Create new tag:");
   const [tagName, setTagName] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
@@ -126,9 +118,9 @@ export const PromptTagsInput = ({
   }, [highlightedIndex]);
   return (
     <div data-element-id="add-new-prompt-tags-input" className={className}>
-      <Stack fullWidth>
+      <div className="w-full">
         {tags.length ? (
-          <WrappingRow gap="2" fullWidth mb="2">
+          <div className="flex flex-wrap gap-2 w-full mb-2">
             {tags.map((tag, index) => (
               <EditableTag
                 key={tag.id}
@@ -137,12 +129,12 @@ export const PromptTagsInput = ({
                 updateTags={updateTags}
                 index={index}
                 inputRef={inputRef}
-                _={_}
+                translate={translate}
               />
             ))}
-          </WrappingRow>
+          </div>
         ) : null}
-        <Stack position="relative" fullWidth>
+        <div className="relative w-full">
           <RoomyTextField
             data-element-id={inputElementID}
             ref={inputRef}
@@ -197,8 +189,7 @@ export const PromptTagsInput = ({
               setShowSuggestions(true);
             }}
             placeholder={resolvedPlaceholder}
-            lineColor="dark gray-500"
-            className={inputClassName}
+            className={joinClassNames("dark:border-gray-500", inputClassName)}
             aria-label={resolvedPlaceholder}
             aria-autocomplete="list"
             aria-controls="tag-suggestions"
@@ -216,8 +207,8 @@ export const PromptTagsInput = ({
               resolvedNewTagText={resolvedNewTagText}
             />
           )}
-        </Stack>
-      </Stack>
+        </div>
+      </div>
     </div>
   );
 };

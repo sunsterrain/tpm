@@ -5,11 +5,7 @@ export function PinnedAgentsLink(props: ComponentProps<typeof LinkButton>) {
   return (
     <LinkButton
       variant="linkHover"
-      weight="semibold"
-      transition="colors"
-      scale="sm"
-      align="center"
-      className="md:text-base leading-normal font-inter"
+      className="font-semibold transition-colors text-sm text-center md:text-base leading-normal font-inter"
       {...props}
     />
   );

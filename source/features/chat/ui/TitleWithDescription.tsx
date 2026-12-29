@@ -1,18 +1,12 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 function OptionTitleText({
   active,
   ...props
-}: Omit<StackProps, "active"> & { active: boolean | undefined }) {
+}: Omit<ComponentProps<"div">, "active"> & { active: boolean | undefined }) {
   return (
-    <Box
-      tone="black"
-      fullWidth
-      weight="medium"
-      truncate
-      className={active ? "!text-white" : undefined}
+    <div
+      className={`text-black dark:text-white w-full font-medium truncate ${active ? "!text-white" : ""}`}
       {...props}
     />
   );
@@ -21,15 +15,10 @@ function OptionTitleText({
 function OptionDescriptionText({
   active,
   ...props
-}: Omit<StackProps, "active"> & { active: boolean | undefined }) {
+}: Omit<ComponentProps<"div">, "active"> & { active: boolean | undefined }) {
   return (
-    <Box
-      tone="grayMuted"
-      fullWidth
-      textSize="xs"
-      weight="normal"
-      truncate
-      className={active ? "!text-gray-300" : undefined}
+    <div
+      className={`text-gray-500 dark:text-gray-400 w-full text-xs font-normal truncate ${active ? "!text-gray-300" : ""}`}
       {...props}
     />
   );

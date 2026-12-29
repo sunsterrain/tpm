@@ -1,6 +1,10 @@
-import { Row } from "../../../shared/ui/Row.tsx";
 import type { ComponentProps } from "react";
 
-export function StoreTitleRow(props: ComponentProps<typeof Row>) {
-  return <Row gap="2" textSize="base" noShrink pb="4" {...props} />;
+export function StoreTitleRow({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex items-center gap-2 text-base shrink-0 pb-4 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

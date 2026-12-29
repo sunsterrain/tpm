@@ -1,6 +1,5 @@
-import { CharacterSummaryFrame, WelcomeMessageBox } from "./CharacterSummaryElements.tsx";
 import { ChatAvatarContainer } from "../chat/conversation/ChatAvatarContainer.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { ConversationMessages } from "../chat/conversation/blocks/ConversationMessages.tsx";
 import { MultiResponseGroup } from "../chat/conversation/MultiResponseGroup.tsx";
 import type { AgentSummary, Chat, Message, ToolCall } from "../../shared/types";
@@ -59,7 +58,7 @@ export function CharacterSummaryMessages({
   showOpenInCodePen,
 }: CharacterSummaryMessagesProps) {
   return (
-    <CharacterSummaryFrame>
+    <div className="chat-messages-container mx-auto w-full pb-10">
       <ChatAvatarContainer
         messages={chat.messages}
         showThinkingBlock={showThinkingBlock}
@@ -82,7 +81,7 @@ export function CharacterSummaryMessages({
             const artifactsPinned =
               collapseArtifacts && !expandedMessageIDs.has(repliedMessage.uuid);
             return (
-              <Stack mb="2">
+              <div className="mb-2">
                 <ConversationMessages
                   fontSize="small"
                   showSystemMessage={!character}
@@ -122,7 +121,7 @@ export function CharacterSummaryMessages({
                   showOpenInCodePen={showOpenInCodePen}
                   showThinkingBlock={showThinkingBlock}
                 />
-              </Stack>
+              </div>
             );
           };
           return message.type === "tm_multi_responses" ? (
@@ -137,16 +136,16 @@ export function CharacterSummaryMessages({
               key={message.uuid || index}
             />
           ) : (
-            <WelcomeMessageBox key={message.uuid || index}>
+            <div className="px-4 rounded-lg max-w-2xl mx-auto" key={message.uuid || index}>
               {renderMessage({
                 message,
                 renderOnly,
                 suppressAvatar,
               })}
-            </WelcomeMessageBox>
+            </div>
           );
         }}
       />
-    </CharacterSummaryFrame>
+    </div>
   );
 }

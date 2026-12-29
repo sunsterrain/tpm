@@ -1,10 +1,9 @@
-import type { Chat } from "../../shared/types";
-import type { RefObject } from "react"; import { SettingsPanelContent } from "./SettingsPanelContent.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { HostConfig, LicensePayload } from "../../shared/types";
+import type { Chat, HostConfig, LicensePayload } from "../../shared/types";
+import type { RefObject } from "react";
+import { SettingsPanelContent } from "./SettingsPanelContent.tsx";
 
 export const ownSomethingWentWrongMessage = {
-  id: "_nDSZq" /* Something went wrong. Please try again. Open Developer Console to see more details. */,
+  id: "Something went wrong. Please try again. Open Developer Console to see more details.",
 };
 
 interface SettingsPanelProps {
@@ -45,7 +44,7 @@ function SettingsPanel({
   onNavigateToKB,
 }: SettingsPanelProps) {
   return (
-    <Stack padding="6" h="screen" overflow="yAuto">
+    <div className="p-6 h-screen overflow-y-auto">
       <SettingsPanelContent
         userDataStoreRef={userDataStoreRef}
         hostConfig={hostConfig}
@@ -64,7 +63,7 @@ function SettingsPanel({
         onPluginShortcutClick={onPluginShortcutClick}
         onNavigateToKB={onNavigateToKB}
       />
-    </Stack>
+    </div>
   );
 }
 

@@ -1,8 +1,11 @@
-import { ChatFolderHeader } from "./ChatFolderElements.tsx";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
+import { type ComponentProps, useCallback, useEffect, useRef, useState } from "react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.tsx";
-import { useCallback, useEffect, useRef, useState } from "react";
 import { FolderDepthLines } from "./FolderDepthLines.tsx";
 import { FolderOpenIcon } from "./FolderOpenIcon.tsx";
 import { PlusIcon } from "../../../shared/icons/PlusIcon.tsx";
@@ -14,10 +17,7 @@ import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.tsx";
 import { i18n } from "@lingui/core";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
-import { ChatFolderToggle, NewChatSection, UntitledRow } from "./ChatFolderElements.tsx";
+
 import { FolderTitleInput } from "./FolderTitleInput.tsx";
 import { FolderTitleLabel } from "./FolderTitleLabel.tsx";
 import { FolderActionsMenu } from "./FolderActionsMenu.tsx";
@@ -61,12 +61,7 @@ export const ChatFolder = ({
   compactStyle,
 }: ChatFolderProps) => {
   const [isEditingTitle, setIsEditingTitle] = useState(false);
-  const [inputText, setInputText] = useState(
-    folder?.title ||
-      i18n._({
-        id: "-VXUp8" /* New Project */,
-      }),
-  );
+  const [inputText, setInputText] = useState(folder?.title || i18n._("New Project"));
   const titleInputRef = useRef<HTMLInputElement>(null!);
   const spanRef = useRef<HTMLSpanElement | null>(null);
   const hasAutoStartedEditRef = useRef(false);
@@ -116,10 +111,10 @@ export const ChatFolder = ({
     }
   }, [folderTitle]);
   return (
-    <Stack
+    <div
       data-element-id="chat-folder-item"
       data-element-key={folder.id}
-      position="relative"
+      className="relative"
       style={{
         paddingInlineStart: `${16 * depth}px`,
       }}
@@ -145,11 +140,11 @@ export const ChatFolder = ({
           }}
         >
           {open ? (
-            <FolderOpenIcon size="6" shrinkNone tone="slate-400" />
+            <FolderOpenIcon className="w-6 h-6 flex-shrink-0 text-slate-400" />
           ) : (
-            <FolderFilledIcon size="6" shrinkNone tone="slate-400" />
+            <FolderFilledIcon className="w-6 h-6 flex-shrink-0 text-slate-400" />
           )}
-          <UntitledRow>
+          <span className="flex items-center text-start space-y-1 w-full min-w-0 justify-center">
             {isEditingTitle ? (
               <FolderTitleInput
                 titleInputRef={titleInputRef}
@@ -161,7 +156,7 @@ export const ChatFolder = ({
                 resolvedSidebarTheme={resolvedSidebarTheme}
               />
             ) : (
-              <InlineRow scale="sm" weight="medium" fullWidth>
+              <span className="flex items-center text-sm font-medium w-full">
                 <FolderTitleLabel
                   spanRef={spanRef}
                   isTitleTruncated={isTitleTruncated}
@@ -171,32 +166,28 @@ export const ChatFolder = ({
                   model={model}
                   getAgentByID={getAgentByID}
                 />
-              </InlineRow>
+              </span>
             )}
-          </UntitledRow>
+          </span>
         </ChatFolderToggle>
         <div>
           {isEditingTitle ? (
-            <CenteredRow gapX="0" gapXSm="0.5" pe="2">
+            <div className="flex items-center justify-center gap-x-0 sm:gap-x-0.5 pe-2">
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-confirm-button"
                 onClick={saveFolderTitle}
                 icon={CheckIcon}
-                aria-label={i18n._({
-                  id: "WADQsp" /* Confirm changes */,
-                })}
+                aria-label={i18n._("Confirm changes")}
                 size="small"
               />
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-cancel-button"
                 onClick={cancelEditing}
                 icon={CloseIcon}
-                aria-label={i18n._({
-                  id: "ifkrYE" /* Cancel changes */,
-                })}
+                aria-label={i18n._("Cancel changes")}
                 size="small"
               />
-            </CenteredRow>
+            </div>
           ) : (
             <NewChatSection>
               <SidebarThemedIconButton
@@ -206,14 +197,8 @@ export const ChatFolder = ({
                   setOpen!(true);
                 }}
                 icon={PlusIcon}
-                {...tooltip(
-                  i18n._({
-                    id: "q2-WzE" /* New Chat */,
-                  }),
-                )}
-                aria-label={i18n._({
-                  id: "q2-WzE" /* New Chat */,
-                })}
+                {...tooltip(i18n._("New Chat"))}
+                aria-label={i18n._("New Chat")}
                 size="small"
               />
               <FolderActionsMenu
@@ -236,6 +221,44 @@ export const ChatFolder = ({
         compactStyle={compactStyle}
         resolvedSidebarTheme={resolvedSidebarTheme}
       />
-    </Stack>
+    </div>
   );
 };
+
+function ChatFolderToggle(props: ButtonProps) {
+  return (
+    <Button
+      className="py-2 ps-2 cursor-default flex items-center justify-start space-x-2 min-w-0 w-full text-sm"
+      {...props}
+    />
+  );
+}
+
+function NewChatSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center gap-x-0.5 transition pe-2 sm:opacity-0 group-hover:opacity-100"
+      {...props}
+    />
+  );
+}
+
+type ChatFolderHeaderProps = Omit<ComponentProps<"div">, "alwaysDark" | "isEditingTitle"> & {
+  alwaysDark: boolean;
+  isEditingTitle: boolean;
+};
+
+function ChatFolderHeader({ alwaysDark, isEditingTitle, ...props }: ChatFolderHeaderProps) {
+  return (
+    <div
+      className={joinClassNames(
+        alwaysDark
+          ? "text-white sm:hover:bg-white/10"
+          : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
+        isEditingTitle ? null : "select-none touch-manipulation [-webkit-touch-callout:none]",
+        "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
+      )}
+      {...props}
+    />
+  );
+}

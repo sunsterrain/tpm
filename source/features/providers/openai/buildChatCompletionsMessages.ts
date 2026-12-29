@@ -1,5 +1,7 @@
-import type { CacheController } from "../../chat/generation/generatorTypes.ts";
-import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
+import type {
+  CacheController,
+  BlobStorageController,
+} from "../../chat/generation/generatorTypes.ts";
 import type { Attachment, Message } from "../../../shared/types";
 import { omitAnimatedGifImage } from "./OpenAIChatCompletionsAdapter.ts";
 import { joinTextParts } from "../../chat/generation/ContextWindowTruncation.ts";

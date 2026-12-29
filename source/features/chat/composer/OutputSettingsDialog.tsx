@@ -1,7 +1,6 @@
-import type { Dispatch, SetStateAction } from "react";
-import { Text } from "../../../shared/ui/Text.tsx";
+import { type Dispatch, type SetStateAction, useEffect, useState } from "react";
+
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
-import { useEffect, useState } from "react";
 import { ClearOutputSettingsButton } from "./ClearOutputSettingsButton.tsx";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
 import { i18n } from "@lingui/core";
@@ -11,7 +10,7 @@ import { OutputToneSettingContainer } from "./OutputToneSettingContainer.tsx";
 import { OutputWritingSettingContainer } from "./OutputWritingSettingContainer.tsx";
 import { OutputLanguageSettings } from "./OutputLanguageSettings.tsx";
 import { OutputCustomInstructionsSettingContainer } from "./OutputCustomInstructionsSettingContainer.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import type { ToolCall } from "../../../shared/types";
 
 interface OutputSettingsDialogProps {
@@ -62,20 +61,18 @@ export function OutputSettingsDialog({
       data-element-id="output-settings-dialog"
       open={open}
       setOpen={handleOpenChange}
-      title={i18n._({
-        id: "WKm6XW" /* Style & Instructions */,
-      })}
+      title={i18n._("Style & Instructions")}
       showCloseButton={false}
     >
-      <Stack space="4" my="4">
-        <Text as="div" scale="sm" tone="captionGray">
+      <div className="space-y-4 my-4">
+        <div className="text-sm text-gray-500">
           <Trans
-            id="Ns55mB"
-            /* <0>How it works:</0> Everything you set here is added to the end of every message you send... */ components={{
+            id="<0>How it works:</0> Everything you set here is added to the end of every message you send in this chat."
+            components={{
               0: <b />,
             }}
           />
-        </Text>
+        </div>
         <OutputFormatSettings outputFormat={outputFormat} setOutputFormat={setOutputFormat} />
         <OutputToneSettingContainer outputTone={outputTone} setOutputTone={setOutputTone} />
         <OutputWritingSettingContainer outputStyle={outputStyle} setOutputStyle={setOutputStyle} />
@@ -97,12 +94,12 @@ export function OutputSettingsDialog({
         />
         <ThemedButton
           data-element-id="output-settings-done-button"
-          fullWidth
+          className="w-full"
           onClick={() => handleOpenChange(false)}
         >
-          <Trans id="DPfwMq" /* Done */ />
+          <Trans id="Done" />
         </ThemedButton>
-      </Stack>
+      </div>
     </AppDialog>
   );
 }

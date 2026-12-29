@@ -1,5 +1,4 @@
-import { Button } from "./Button.tsx";
-import type { ButtonProps } from "./Button.tsx";
+import { Button, type ButtonProps } from "./Button.tsx";
 
 type LinkButtonProps = Omit<ButtonProps, "variant"> & {
   variant?: "linkSoft" | "link" | "linkAuto" | "linkHover" | "linkMuted";

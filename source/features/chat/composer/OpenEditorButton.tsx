@@ -2,7 +2,7 @@ import { ComposerIconButton } from "../../../shared/ui/buttons/ComposerIconButto
 import { PencilLineIcon } from "../../../shared/icons/PencilLineIcon.tsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import type { MouseEventHandler } from "react";
 
 interface OpenEditorButtonProps {
@@ -17,25 +17,19 @@ export function OpenEditorButton({ showsLabel, isHighlighted, onClick }: OpenEdi
     <ComposerIconButton
       data-element-id="chat-input-open-editor-button"
       type="button"
-      aria-label={i18n._({
-        id: "-2KIdc" /* Open Editor */,
-      })}
-      data-tooltip-content={
-        showsLabel
-          ? undefined
-          : i18n._({
-              id: "-2KIdc" /* Open Editor */,
-            })
-      }
+      aria-label={i18n._("Open Editor")}
+      data-tooltip-content={showsLabel ? undefined : i18n._("Open Editor")}
       data-tooltip-id={showsLabel ? undefined : "global"}
       onClick={onClick}
       showsLabel={showsLabel}
     >
-      <PencilLineIcon size="5" noShrink />
+      <PencilLineIcon className="w-5 h-5 shrink-0" />
       {showsLabel ? (
-        <Text scale="sm" nowrap animate={isHighlighted ? "activity-text" : undefined}>
-          <Trans id="-2KIdc" /* Open Editor */ />
-        </Text>
+        <span
+          className={`text-sm whitespace-nowrap ${isHighlighted ? "animate-activity-text" : ""}`}
+        >
+          <Trans id="Open Editor" />
+        </span>
       ) : null}
     </ComposerIconButton>
   );

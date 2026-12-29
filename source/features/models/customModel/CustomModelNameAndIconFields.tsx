@@ -1,13 +1,13 @@
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { Field } from "../../../shared/ui/Field.tsx";
-import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.tsx";
+
 import { formLabelClasses } from "../modelsHelpers.ts";
 import { Trans } from "@lingui/react";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { ImageUploader } from "../../attachments/ImageUploader.tsx";
 import { RequiredLabel } from "../ui/RequiredLabel.tsx";
 import { RemoveTextButton } from "../../../shared/ui/buttons/RemoveTextButton.tsx";
-import { CustomModelIcon, ModelIconLabel } from "./CustomModelNameAndIconFieldsElements.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface CustomModelNameAndIconFieldsProps {
   formatExample: (example: string) => any;
@@ -35,25 +35,17 @@ export function CustomModelNameAndIconFields({
   uploadIconAsPublic,
 }: CustomModelNameAndIconFieldsProps) {
   return (
-    <ResponsiveGrid columns="[1fr_auto]" gap={3} align="end">
+    <div className="grid grid-cols-[1fr_auto] gap-3 items-end">
       <div>
         <RequiredLabel className={formLabelClasses}>
-          <Trans id="6YtxFj" /* Name */ />
+          <Trans id="Name" />
         </RequiredLabel>
         <Field
           data-element-id="custom-model-name-input"
           type="text"
           placeholder={formatExample("Kimi 2.5")}
           variant="inset"
-          rounded="xl"
-          padding="x4"
-          fullWidth
-          text="sm"
-          borderless
-          h="11"
-          focusRing="2"
-          disabledCursor="default"
-          placeholderOpacity="50"
+          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
           value={modelTitle}
           onChange={(event) => setModelTitle(event.target.value)}
           disabled={locked}
@@ -61,12 +53,16 @@ export function CustomModelNameAndIconFields({
         />
       </div>
       {showIconInput ? (
-        <Row gap="2">
+        <div className="flex items-center gap-2">
           {iconUrl ? (
-            <CustomModelIcon src={iconUrl} alt={""} />
+            <img
+              className="w-11 h-11 rounded-xl object-cover border border-slate-900/20 dark:border-white/20"
+              src={iconUrl}
+              alt={""}
+            />
           ) : (
             <ModelIconLabel>
-              <Trans id="wwu18a" /* Icon */ />
+              <Trans id="Icon" />
             </ModelIconLabel>
           )}
           <ImageUploader
@@ -80,15 +76,23 @@ export function CustomModelNameAndIconFields({
               data-element-id="custom-model-icon-remove-button"
               type="button"
               onClick={() => setIconUrl("")}
-              mutedWhenDisabled
-              disabledFill="hoverClear"
+              className="dark:disabled:text-neutral-500 disabled:text-neutral-400 disabled:hover:bg-transparent"
               disabled={locked || isIconLoading}
             >
-              <Trans id="t_YqKh" /* Remove */ />
+              <Trans id="Remove" />
             </RemoveTextButton>
           ) : null}
-        </Row>
+        </div>
       ) : null}
-    </ResponsiveGrid>
+    </div>
+  );
+}
+
+function ModelIconLabel(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-600 dark:text-slate-400 flex items-center justify-center rounded-xl text-xs border h-11 w-11 border-dashed border-slate-900/20 dark:border-white/20"
+      {...props}
+    />
   );
 }

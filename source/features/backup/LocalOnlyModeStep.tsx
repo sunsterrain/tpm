@@ -1,11 +1,10 @@
 import { Field } from "../../shared/ui/Field.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { Trans } from "@lingui/react";
 import { BulletList } from "./ui/BulletList.tsx";
 import { RedStrong } from "./ui/RedStrong.tsx";
 import { LicenseKeyDisplay } from "../../shared/ui/layout/LicenseKeyDisplay.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -27,89 +26,87 @@ export function LocalOnlyModeStep({
   isContinuing,
 }: LocalOnlyModeStepProps) {
   return (
-    <Stack padding="4">
-      <Stack weight="semibold" my="2">
-        <Trans id="rXS98F" /* Local Only Mode */ />
-      </Stack>
+    <div className="p-4">
+      <div className="font-semibold my-2">
+        <Trans id="Local Only Mode" />
+      </div>
       <BulletList>
         <li>
           <Trans
-            id="ib3_yS"
-            /* <0>Stored on device</0>: Your data is stored only on this device, no one else can see your... */ components={{
+            id="<0>Stored on device</0>: Your data is stored only on this device, no one else can see your data. If you need to use TypingMind on another device you need to export/import manually."
+            components={{
               0: <b />,
             }}
           />
         </li>
         <li>
           <Trans
-            id="G8VkJu"
-            /* <0>Unlimited storage</0>: You can store as much data as your device can handle. There is n... */ components={{
+            id="<0>Unlimited storage</0>: You can store as much data as your device can handle. There is no limit set by the app."
+            components={{
               0: <b />,
             }}
           />
         </li>
         <li>
           <Trans
-            id="reZ4Yn"
-            /* <0>Login with License Key</0>: Use your license key to activate the app on a new device. I... */ components={{
+            id="<0>Login with License Key</0>: Use your license key to activate the app on a new device. If you lose your license key, recover it from your receipt email."
+            components={{
               0: <b />,
             }}
           />
         </li>
         <li>
           <Trans
-            id="Wk4fQl"
-            /* <0>Data lost risk</0>: If you lose your device or your browser cache/storage/cookies is cl... */ components={{
+            id="<0>Data lost risk</0>: If you lose your device or your browser cache/storage/cookies is cleared, you will lose all your data. Make sure to backup your data regularly using our export feature."
+            components={{
               0: <RedStrong />,
             }}
           />
         </li>
       </BulletList>
       <div>
-        <Stack my="2">
+        <div className="my-2">
           <Trans
-            id="LFGDRf"
-            /* Here is your <0>License Key</0>. <1>Please save this key in a safe place.</1> */ components={{
+            id="Here is your <0>License Key</0>. <1>Please save this key in a safe place.</1>"
+            components={{
               0: <b />,
               1: <RedStrong />,
             }}
           />
-        </Stack>
+        </div>
         <LicenseKeyDisplay
           data-element-id="data-mode-copy-license-key-button"
-          fill="grayMist"
+          className="bg-gray-100"
           onClick={() => navigator.clipboard.writeText(savedLicenseKey)}
         >
           {savedLicenseKey}
         </LicenseKeyDisplay>
-        <Stack my="2">
+        <div className="my-2">
           <Trans
-            id="d_uOLs"
-            /* You will need this license key when you use TypingMind on another device. You will also re... */ components={{
+            id="You will need this license key when you use TypingMind on another device. You will also receive a receipt and a license key <0>in your email shortly</0>."
+            components={{
               0: <b />,
             }}
           />
-        </Stack>
+        </div>
       </div>
-      <Stack my="4">
-        <FieldLabel layout="rowStart" gap="1" className="text-red-500">
+      <div className="my-4">
+        <label className="flex items-center justify-start gap-1 text-red-500">
           <Field
             data-element-id="data-mode-understood-checkbox"
             type="checkbox"
-            me="2"
+            className="me-2"
             checked={hasConfirmed}
             onChange={(event) => {
               setHasConfirmed(event.target.checked);
             }}
           />
-          <Text scale="sm">
-            <Trans
-              id="24Fs8p" /* I understand that all of my data (chat messages, agents, prompts, etc.) will be lost if my... */
-            />
-          </Text>
-        </FieldLabel>
-      </Stack>
-      <Stack my="2" textAlign="center">
+          <span className="text-sm">
+            <Trans id="I understand that all of my data (chat messages, agents, prompts, etc.) will be lost if my browser cache or site data is cleared." />
+          </span>
+        </label>
+      </div>
+      <div className="my-2 text-center">
         <ActionButton
           loading={isContinuing}
           icon={"→"}
@@ -119,12 +116,12 @@ export function LocalOnlyModeStep({
             onLocalOnlyModeConfirmed();
           }}
           type="submit"
-          gap="2"
+          className="gap-2"
           disabled={!hasConfirmed}
         >
-          <Trans id="xGVfLh" /* Continue */ />
+          <Trans id="Continue" />
         </ActionButton>
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 }

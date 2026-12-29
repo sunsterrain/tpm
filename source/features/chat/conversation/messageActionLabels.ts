@@ -1,29 +1,29 @@
 export const messageActionLabels: Record<string, any> = {
   Regenerate: {
-    id: "6exX-8" /* Regenerate */,
+    id: "Regenerate",
   },
   Share: {
-    id: "Z8lGw6" /* Share */,
+    id: "Share",
   },
   "Reset Chat": {
-    id: "Xi0sEu" /* Reset chat */,
+    id: "Reset chat",
   },
   "Clear Context": {
-    id: "B3nz9K" /* Clear context */,
+    id: "Clear context",
   },
   "New Chat": {
-    id: "hIQkLb" /* New chat */,
+    id: "New chat",
   },
   "List More": {
-    id: "aPY7WC" /* List more */,
+    id: "List more",
   },
   "Search In Chat": {
-    id: "Jd06dl" /* Search in chat */,
+    id: "Search in chat",
   },
   "About this chat": {
-    id: "B8fJxx" /* About this chat */,
+    id: "About this chat",
   },
   "Select Mode": {
-    id: "3rbKwr" /* Toggle select mode */,
+    id: "Toggle select mode",
   },
 };

@@ -11,35 +11,16 @@ import { isOwnAppUrl } from "../../services/browser/RuntimeEnvironment.ts";
 import { useActivePromotion } from "../marketing/useActivePromotion.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { IS_SELF_HOSTED_BUILD } from "../../services/storage/ChatStorage.ts";
 import { OfferIconBadge } from "../../shared/ui/text/OfferIconBadge.tsx";
-import { Button } from "../../shared/ui/Button.tsx";
-import type { ButtonProps } from "../../shared/ui/Button.tsx";
+import { Button, type ButtonProps } from "../../shared/ui/Button.tsx";
 import type { HostConfig } from "../../shared/types";
 
 function UpgradeOfferBadgeOpenButton(props: ButtonProps) {
   return (
     <Button
-      layout="row"
-      rounded="lg"
-      gap="2"
-      fullWidth
-      transition="colors"
-      scale="sm"
-      padding="y2"
-      align="start"
-      border
-      outlineOffset
-      ring
-      tone="white"
-      shadow="lg"
-      ps="2"
-      pe="9"
-      outlineColor="white"
-      outlineWidth="2"
-      className="border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 shadow-red-500/25 hover:from-pink-800 hover:to-red-800"
+      className="flex items-center rounded-lg gap-2 w-full transition-colors text-sm py-2 text-start border focus-visible:outline-offset-2 focus-visible:outline text-white shadow-lg ps-2 pe-9 focus-visible:outline-white focus-visible:outline-2 border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 shadow-red-500/25 hover:from-pink-800 hover:to-red-800"
       {...props}
     />
   );
@@ -48,18 +29,7 @@ function UpgradeOfferBadgeOpenButton(props: ButtonProps) {
 function UpgradeOfferBadgeCloseButton(props: ButtonProps) {
   return (
     <Button
-      layout="rowCenter"
-      box="7"
-      insetTo="middle"
-      rounded="md"
-      transition="colors"
-      position="absolute"
-      ring
-      tone="whiteSoft"
-      outlineColor="white"
-      outlineWidth="2"
-      hoverTone="white"
-      className="end-3 hover:bg-white/15"
+      className="flex items-center justify-center h-7 w-7 top-1/2 -translate-y-1/2 rounded-md transition-colors absolute focus-visible:outline text-white/80 focus-visible:outline-white focus-visible:outline-2 hover:text-white end-3 hover:bg-white/15"
       {...props}
     />
   );
@@ -78,7 +48,7 @@ export function UpgradeOfferBadge({
   licensePlan,
   setOpenBuy,
 }: UpgradeOfferBadgeProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const activePromotion = useActivePromotion();
   const [isOwnApp, setIsOwnApp] = useState(false);
   const [dismissedUpgradeOfferPromotionIDs, setDismissedUpgradeOfferPromotionIDs] =
@@ -102,49 +72,43 @@ export function UpgradeOfferBadge({
     return null;
   const price = `$${formatPrice(promotionUpgradePrice.price)}`;
   return (
-    <Stack position="relative" padding="2" data-element-id="upgrade-offer-badge">
+    <div className="relative p-2" data-element-id="upgrade-offer-badge">
       <UpgradeOfferBadgeOpenButton
         type="button"
         data-element-id="upgrade-offer-badge-open"
         onClick={() => setOpenBuy(true)}
       >
-        <OfferIconBadge rounded="lg">
-          <GemIcon size="5" aria-hidden="true" />
+        <OfferIconBadge className="rounded-lg">
+          <GemIcon className="w-5 h-5" aria-hidden="true" />
         </OfferIconBadge>
-        <Text minZero dir="auto">
-          <Text block weight="semibold">
-            <Trans id="XZFk-E" /* Upgrade to Premium */ />
-          </Text>
-          <Text block scale="xs" tone="white">
+        <span className="min-w-0" dir="auto">
+          <span className="block font-semibold">
+            <Trans id="Upgrade to Premium" />
+          </span>
+          <span className="block text-xs text-white">
             {activePromotion!.isCyberMonday ? (
               <Trans
-                id="i0NUMm"
-                /* Cyber Monday price: {price} */ values={{
+                id="Cyber Monday price: {price}"
+                values={{
                   price,
                 }}
               />
             ) : (
               <Trans
-                id="qjnPvt"
-                /* Black Friday price: {price} */ values={{
+                id="Black Friday price: {price}"
+                values={{
                   price,
                 }}
               />
             )}
-          </Text>
-        </Text>
+          </span>
+        </span>
       </UpgradeOfferBadgeOpenButton>
       <UpgradeOfferBadgeCloseButton
         type="button"
         data-element-id="upgrade-offer-badge-close"
-        aria-label={_({
-          id: "yz7wBu" /* Close */,
-        })}
-        {...tooltip(
-          _({
-            id: "yz7wBu" /* Close */,
-          }),
-        )}
+        aria-label={translate("Close")}
+        {...tooltip(translate("Close"))}
         onClick={() =>
           setDismissedUpgradeOfferPromotionIDs((previousDismissedUpgradeOfferPromotionIDs) => ({
             ...(previousDismissedUpgradeOfferPromotionIDs || {}),
@@ -152,8 +116,8 @@ export function UpgradeOfferBadge({
           }))
         }
       >
-        <CloseIcon size="4" aria-hidden="true" />
+        <CloseIcon className="w-4 h-4" aria-hidden="true" />
       </UpgradeOfferBadgeCloseButton>
-    </Stack>
+    </div>
   );
 }

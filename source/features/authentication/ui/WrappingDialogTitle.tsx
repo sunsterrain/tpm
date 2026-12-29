@@ -1,6 +1,11 @@
-import { DialogTitleText } from "../../../shared/ui/DialogTitleText.tsx";
-import type { DialogTitleTextProps } from "../../../shared/ui/DialogTitleText.tsx";
+import type { ComponentProps } from "react";
+import { DialogTitle } from "@headlessui/react";
 
-export function WrappingDialogTitle(props: DialogTitleTextProps) {
-  return <DialogTitleText tone="strong" scale="xl" weight="semibold" breakWords {...props} />;
+export function WrappingDialogTitle(props: ComponentProps<typeof DialogTitle>) {
+  return (
+    <DialogTitle
+      className="text-slate-900 dark:text-white text-xl font-semibold break-words"
+      {...props}
+    />
+  );
 }

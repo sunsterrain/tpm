@@ -1,23 +1,19 @@
+import { type ComponentProps, type Key, useEffect, useState } from "react";
 import type { PluginSettingDefinition } from "../../shared/types";
 import { BlockFieldLabel } from "../../shared/ui/fields/BlockFieldLabel.tsx";
-import type { FieldLabelProps } from "../../shared/ui/FieldLabel.tsx";
 import { Field } from "../../shared/ui/Field.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SecretInput } from "../../shared/ui/SecretInput.tsx";
 import { Trans } from "@lingui/react";
-import { useEffect, useState } from "react";
 import { isMaskedSecret } from "../../shared/utils/maskedSecrets.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { InsetSelectField } from "../../shared/ui/fields/InsetSelectField.tsx";
-import type { Key } from "react";
 
 function PluginSettingLabel({
   missing,
   ...props
-}: Omit<FieldLabelProps, "missing"> & { missing: boolean }) {
+}: Omit<ComponentProps<"label">, "missing"> & { missing: boolean }) {
   return <BlockFieldLabel className={missing ? "text-red-600 dark:text-red-400" : ""} {...props} />;
 }
 
@@ -57,18 +53,18 @@ export function PluginUserSettingsForm({
     (item) => settingsDraft[item] !== entries[item],
   );
   return (
-    <Column gap="4">
+    <div className="flex flex-col gap-4">
       {(userSettings || []).length === 0 ? (
-        <Paragraph layout="center" tone="soft" padding="4">
-          <Trans id="saqKEO" /* This plugin does not require any settings. */ />
-        </Paragraph>
+        <p className="text-center text-slate-500 dark:text-slate-400 p-4">
+          <Trans id="This plugin does not require any settings." />
+        </p>
       ) : null}
-      <Stack space="2">
+      <div className="space-y-2">
         {(userSettings || []).map((userSetting: PluginSettingDefinition, index: Key) => (
-          <Column
+          <div
             data-element-id="plugins-user-settings-item"
             data-element-key={userSetting.name}
-            gap="2"
+            className="flex flex-col gap-2"
             key={index}
           >
             <div>
@@ -79,9 +75,9 @@ export function PluginUserSettingsForm({
                 {userSetting.required ? " *" : ""}
               </PluginSettingLabel>
               {userSetting.description ? (
-                <Text as="div" scale="xs" tone="soft">
+                <div className="text-xs text-slate-500 dark:text-slate-400">
                   {userSetting.description}
-                </Text>
+                </div>
               ) : null}
             </div>
             {showInput ? (
@@ -101,7 +97,7 @@ export function PluginUserSettingsForm({
                     disabled={isSaving || readOnly}
                   >
                     <option value={""}>
-                      <Trans id="nMAlk3" /* (Default) */ />
+                      <Trans id="(Default)" />
                     </option>
                     {(userSetting.values || []).map((optionValue, index: Key) => (
                       <option value={optionValue} key={index}>
@@ -132,7 +128,7 @@ export function PluginUserSettingsForm({
                     variant="inset"
                     scale="tall"
                     layout="plain"
-                    rounded="lg"
+                    className="rounded-lg"
                     autoComplete="new-password"
                     data-1p-ignore={true}
                     data-lpignore="true"
@@ -152,9 +148,9 @@ export function PluginUserSettingsForm({
                 )}
               </>
             ) : null}
-          </Column>
+          </div>
         ))}
-      </Stack>
+      </div>
       {readOnly || (userSettings || []).length === 0 ? null : (
         <ThemedButton
           loading={isSaving}
@@ -163,11 +159,11 @@ export function PluginUserSettingsForm({
           disabled={!hasChanges || isSaving || readOnly}
           type="submit"
           theme="blue"
-          fitWidth
+          className="w-fit"
         >
-          <Trans id="tfDRzk" /* Save */ />
+          <Trans id="Save" />
         </ThemedButton>
       )}
-    </Column>
+    </div>
   );
 }

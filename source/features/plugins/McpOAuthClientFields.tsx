@@ -1,14 +1,13 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
+import type { ComponentProps, Dispatch, SetStateAction } from "react";
+
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
-import { Row } from "../../shared/ui/Row.tsx";
-import { CallbackUrlText } from "./McpConnectionFormElements.tsx";
+
 import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { FormFieldLabel } from "./ui/FormFieldLabel.tsx";
 import { ConnectionField } from "./ui/ConnectionField.tsx";
 import { ConnectionSecretInput } from "./ui/ConnectionSecretInput.tsx";
-import type { Dispatch, SetStateAction } from "react";
 
 interface McpOAuthClientFieldsProps {
   hasCustomOAuth: boolean;
@@ -33,38 +32,36 @@ export function McpOAuthClientFields({
 }: McpOAuthClientFieldsProps) {
   const { _: translate } = useLingui();
   return (
-    <Stack space="3">
+    <div className="space-y-3">
       <ConfigurableToggleSwitch
         data-element-id="mcp-new-oauth-toggle"
         enabled={hasCustomOAuth}
         setEnabled={setHasCustomOAuth}
-        label={translate({
-          id: "UBjp3P" /* OAuth Client */,
-        })}
-        description={translate({
-          id: "kSDYjO" /* Some MCP connections require OAuth client credentials to connect. */,
-        })}
+        label={translate("OAuth Client")}
+        description={translate("Some MCP connections require OAuth client credentials to connect.")}
         locked={locked}
         labelOrder="last"
       />
       {hasCustomOAuth && (
-        <Stack space="3">
+        <div className="space-y-3">
           {callbackURL ? (
             <>
-              <Paragraph scale="sm" tone="body">
+              <p className="text-sm text-slate-600 dark:text-slate-400">
                 <Trans
-                  id="QXR8CD" /* To use a custom oauth client, enter your oauth client id/secret here. Here is your workspa... */
+                  id={
+                    'To use a custom oauth client, enter your oauth client id/secret here. Here is your workspace callback URL (or "redirect URI"):'
+                  }
                 />
-              </Paragraph>
-              <Row gap="2">
+              </p>
+              <div className="flex items-center gap-2">
                 <CallbackUrlText>{callbackURL}</CallbackUrlText>
                 <CopyContentButton content={callbackURL} />
-              </Row>
+              </div>
             </>
           ) : null}
           <div>
             <FormFieldLabel htmlFor="oauth-client-id">
-              <Trans id="FHJMtd" /* OAuth Client ID */ />
+              <Trans id="OAuth Client ID" />
             </FormFieldLabel>
             <ConnectionField
               data-element-id="mcp-new-oauth-client-id-input"
@@ -72,9 +69,7 @@ export function McpOAuthClientFields({
               type="text"
               value={clientID}
               onChange={(event) => setClientID(event.target.value)}
-              placeholder={translate({
-                id: "b9Y4up" /* Client ID */,
-              })}
+              placeholder={translate("Client ID")}
               disabled={locked}
               data-1p-ignore={true}
               data-lpignore="true"
@@ -83,21 +78,28 @@ export function McpOAuthClientFields({
           </div>
           <div>
             <FormFieldLabel htmlFor="oauth-client-secret">
-              <Trans id="EAEmSC" /* OAuth Client Secret */ />
+              <Trans id="OAuth Client Secret" />
             </FormFieldLabel>
             <ConnectionSecretInput
               data-element-id="mcp-new-oauth-client-secret-input"
               id="oauth-client-secret"
               value={clientSecret}
               onChange={setClientSecret}
-              placeholder={translate({
-                id: "Bdj4LI" /* Client Secret */,
-              })}
+              placeholder={translate("Client Secret")}
               disabled={locked}
             />
           </div>
-        </Stack>
+        </div>
       )}
-    </Stack>
+    </div>
+  );
+}
+
+function CallbackUrlText(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-xs rounded-md px-3 py-2 flex-1 bg-gray-100 dark:bg-gray-700 break-all font-mono dark:text-gray-200"
+      {...props}
+    />
   );
 }

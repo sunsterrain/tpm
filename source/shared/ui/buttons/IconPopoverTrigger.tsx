@@ -1,17 +1,14 @@
-import { PopoverTrigger } from "../PopoverTrigger.tsx";
-import type { PopoverTriggerProps } from "../PopoverTrigger.tsx";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
+import { PopoverTrigger, type PopoverTriggerProps } from "../PopoverTrigger.tsx";
 
 export function IconPopoverTrigger(props: PopoverTriggerProps) {
   return (
     <PopoverTrigger
-      layout="inlineCenter"
-      rounded="lg"
-      transition="colors"
-      padding="iconMd"
-      box="square"
-      cursor="default"
-      outlineColor="blue"
       {...props}
+      className={joinClassNames(
+        "inline-flex items-center justify-center rounded-lg transition-colors p-2 aspect-square cursor-default focus-visible:outline-blue-600",
+        props.className,
+      )}
     />
   );
 }

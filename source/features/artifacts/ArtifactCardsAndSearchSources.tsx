@@ -1,3 +1,19 @@
+import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
+
+import {
+  type ComponentProps,
+  type Key,
+  type MouseEventHandler,
+  type ReactNode,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import { IconButton } from "../../shared/ui/IconButton.tsx";
+
 import { DisclosureChevron } from "../../shared/ui/DisclosureChevron.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { ClipboardIcon } from "../../shared/icons/ClipboardIcon.tsx";
@@ -8,7 +24,6 @@ import { ModularGridIcon } from "../../shared/icons/ModularGridIcon.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginIcon } from "../plugins/PluginIcon.tsx";
 import * as React from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
 import { IsHttpUrl } from "../../shared/utils/IsHttpUrl.ts";
 import {
   AttachmentAndImageViewer,
@@ -21,35 +36,18 @@ import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.tsx"
 import { toast } from "react-hot-toast";
 import { PROVIDER_TOOL_CALL_RESULT_TYPE } from "../providers/ProviderToolConstants.ts";
 import { WebSearchSourcesList } from "../chat/conversation/WebSearchSourcesList.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { IconTile } from "../../shared/ui/common/IconTile.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Box } from "../../shared/ui/Box.tsx";
-import { CodeText } from "../../shared/ui/CodeText.tsx";
+
 import { AttachmentChevron } from "../../shared/ui/icons/AttachmentChevron.tsx";
 import { CardTitle } from "../../shared/ui/text/CardTitle.tsx";
 import { InlineAlertIcon } from "../../shared/ui/icons/InlineAlertIcon.tsx";
 import { ToolCallSummaryRow } from "../../shared/ui/layout/ToolCallSummaryRow.tsx";
 import { ToolResultText } from "./ui/ToolResultText.tsx";
 import { TruncatedCaption } from "../../shared/ui/text/TruncatedCaption.tsx";
-import {
-  ArtifactAreaError,
-  ArtifactCard,
-  ArtifactCardsHeading,
-  ArtifactCardsRow,
-  ArtifactIconTile,
-  PluginsResponseCard,
-  PluginsResponseCardItem,
-  PossibleWorkaroundsSection,
-  ProviderToolCallCopyButton,
-  ProviderToolCallToggle,
-  SourcePopoverCard,
-  ToolCodeText,
-} from "./ArtifactCardsAndSearchSourcesElements.tsx";
+
 import type { Attachment, AttachmentMetadata, ContentPart, Plugin } from "../../shared/types";
-import type { Key, MouseEventHandler, ReactNode, RefObject } from "react";
 
 interface ArtifactCardsAndSearchSourcesProps {
   plugin: Plugin;
@@ -62,13 +60,9 @@ export function ArtifactCardsAndSearchSources({
   version,
   onClick,
 }: ArtifactCardsAndSearchSourcesProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const showsPluginName = !plugin?.hideUsageInUserConversation;
-  const title =
-    (showsPluginName && plugin?.title) ||
-    _({
-      id: "xdkqLV" /* Artifact */,
-    });
+  const title = (showsPluginName && plugin?.title) || translate("Artifact");
   const { versionNumber, versionCount } = version || {};
   return (
     <ArtifactCard data-element-id="artifact-card-button" type="button" onClick={onClick}>
@@ -76,26 +70,26 @@ export function ArtifactCardsAndSearchSources({
         {showsPluginName ? (
           <PluginIcon plugin={plugin} size="regular" />
         ) : (
-          <ModularGridIcon size="6" />
+          <ModularGridIcon className="w-6 h-6" />
         )}
       </ArtifactIconTile>
-      <Text minZero grow>
-        <CardTitle block title={title}>
+      <span className="min-w-0 flex-1">
+        <CardTitle className="block" title={title}>
           {title}
         </CardTitle>
-        <TruncatedCaption mt="0.5" leading="5">
+        <TruncatedCaption className="mt-0.5 leading-5">
           {versionCount > 1 ? (
             <Trans
-              id="_cGBKt"
-              /* Version {versionNumber} · View in Artifacts */ values={{
+              id="Version {versionNumber} · View in Artifacts"
+              values={{
                 versionNumber,
               }}
             />
           ) : (
-            <Trans id="xKObok" /* View in Artifacts */ />
+            <Trans id="View in Artifacts" />
           )}
         </TruncatedCaption>
-      </Text>
+      </span>
       <AttachmentChevron />
     </ArtifactCard>
   );
@@ -113,129 +107,99 @@ export function ResponseTruncatedNotice({
   let items;
   const raiseMaxTokensTip = (
     <li key="raise-max-tokens">
-      <Trans
-        id="cCnpv8" /* If you set Max tokens in the model settings, raise it or reset it to default. */
-      />
+      <Trans id="If you set Max tokens in the model settings, raise it or reset it to default." />
     </li>
   );
   const splitTaskTip = (
     <li key="split-task">
-      <Trans id="u2ZV2Q" /* Ask for a shorter answer, or split the task into smaller steps. */ />
+      <Trans id="Ask for a shorter answer, or split the task into smaller steps." />
     </li>
   );
   const lowerThinkingEffortTip = (
     <li key="lower-thinking-effort">
-      <Trans
-        id="F1aTJW" /* Choose a lower thinking effort, so the model thinks less before it answers. */
-      />
+      <Trans id="Choose a lower thinking effort, so the model thinks less before it answers." />
     </li>
   );
   const shortenChatTip = (
     <li key="shorten-chat">
-      <Trans
-        id="y7CPvF" /* Delete some old messages from this chat, or continue in a new chat. */
-      />
+      <Trans id="Delete some old messages from this chat, or continue in a new chat." />
     </li>
   );
   const checkCustomModelTip = (
     <li key="check-custom-model">
       <Trans
-        id="mYZR41" /* If you are using a custom model, make sure to set a correct Context Length and set the "ma... */
+        id={
+          'If you are using a custom model, make sure to set a correct Context Length and set the "max_tokens" body parameter to the recommended value by the provider. Contact your model provider for more information.'
+        }
       />
     </li>
   );
   if (reason === "thinking") {
     headline = (
-      <Trans
-        id="g-iCag" /* The model used up its output limit while thinking, before it wrote an answer. */
-      />
+      <Trans id="The model used up its output limit while thinking, before it wrote an answer." />
     );
     explanation = (
-      <Trans
-        id="XhadCl" /* Thinking counts toward the max tokens limit of a response. If the model went on to write a... */
-      />
+      <Trans id="Thinking counts toward the max tokens limit of a response. If the model went on to write a long tool call, such as a whole program for a plugin to run, that call was cut off too and can't be shown." />
     );
     items = [lowerThinkingEffortTip, splitTaskTip, raiseMaxTokensTip];
   } else if (reason === "no-answer") {
     headline = (
-      <Trans
-        id="zmpPL5" /* The model reached its maximum output length before it wrote any answer. */
-      />
+      <Trans id="The model reached its maximum output length before it wrote any answer." />
     );
     explanation = (
-      <Trans
-        id="9UdA2t" /* It was cut off while writing a long tool call, such as a whole program for a plugin to run... */
-      />
+      <Trans id="It was cut off while writing a long tool call, such as a whole program for a plugin to run, or while thinking, so there is nothing to show." />
     );
     items = [
       <li key="smaller-parts">
-        <Trans
-          id="rTxxHg" /* Ask the model to do the task in smaller steps, for example to write a long program in seve... */
-        />
+        <Trans id="Ask the model to do the task in smaller steps, for example to write a long program in several parts." />
       </li>,
       raiseMaxTokensTip,
       lowerThinkingEffortTip,
     ];
   } else if (reason === "context-window") {
     headline = (
-      <Trans
-        id="G7m68n" /* This response was cut off: the chat filled the model's context window. */
-      />
+      <Trans id="This response was cut off: the chat filled the model's context window." />
     );
     explanation = (
-      <Trans
-        id="THWO8g" /* The context window holds the whole chat and the response being written. */
-      />
+      <Trans id="The context window holds the whole chat and the response being written." />
     );
     items = [shortenChatTip, checkCustomModelTip];
   } else {
     headline = (
-      <Trans
-        id="N0L0Vs" /* This response was cut off: it reached the model's maximum output length. */
-      />
+      <Trans id="This response was cut off: it reached the model's maximum output length." />
     );
     explanation = (
-      <Trans
-        id="4vYsz2" /* The model stopped at the max tokens limit for a single response. The limit is the model's... */
-      />
+      <Trans id="The model stopped at the max tokens limit for a single response. The limit is the model's maximum, or the Max tokens value in the model settings when you set one." />
     );
     items = [
       <li key="continue">
         <Trans
-          id="AfZ3Pv" /* Ask the model to continue where it stopped, for example by sending "Continue". */
+          id={'Ask the model to continue where it stopped, for example by sending "Continue".'}
         />
       </li>,
       raiseMaxTokensTip,
       splitTaskTip,
       <li key="long-chat">
-        <Trans
-          id="lLfLic" /* If this chat is very long, it may have filled the model's context window: delete some old... */
-        />
+        <Trans id="If this chat is very long, it may have filled the model's context window: delete some old messages, or continue in a new chat." />
       </li>,
       checkCustomModelTip,
     ];
   }
   return (
-    <PossibleWorkaroundsSection>
-      {message ? (
-        <Box my="2" tone="error">
-          {message}
-        </Box>
-      ) : null}
-      <Stack weight="semibold" my="2">
+    <div className="text-yellow-600 text-xs my-4 text-start">
+      {message ? <div className="my-2 text-red-500">{message}</div> : null}
+      <div className="font-semibold my-2">
         <InlineAlertIcon />
         {headline}
-      </Stack>
+      </div>
       <div>{explanation}</div>
       <div>
-        <Stack weight="semibold" my="2">
-          <Trans id="PfQA36" /* Possible workarounds */ />:
-        </Stack>
-        <Box as="ul" ps="4" marker="decimal">
-          {items}
-        </Box>
+        <div className="font-semibold my-2">
+          <Trans id="Possible workarounds" />:
+        </div>
+        <ul className="ps-4 list-decimal">{items}</ul>
       </div>
-    </PossibleWorkaroundsSection>
+    </div>
   );
 }
 
@@ -257,7 +221,7 @@ export class ArtifactErrorBoundary extends React.Component<any, any> {
   render() {
     return this.state.hasError ? (
       <ArtifactAreaError>
-        <Trans id="8fAjC9" /* Failed to display this area. Please contact support. */ />
+        <Trans id="Failed to display this area. Please contact support." />
       </ArtifactAreaError>
     ) : (
       this.props.children
@@ -409,11 +373,9 @@ export function SearchSourcesPopover({
       (popoverState.popupType === "file" && popoverState.file))
   ) {
     return (
-      <Stack
+      <div
         id="annotation-popup"
-        layout="column"
-        position="fixed"
-        layer="50"
+        className="flex flex-col fixed z-50"
         style={{
           left: popoverState.x,
           ...(popoverState.openAbove
@@ -427,7 +389,7 @@ export function SearchSourcesPopover({
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        {popoverState.openAbove ? null : <Box h="2" />}
+        {popoverState.openAbove ? null : <div className="h-2" />}
         <SourcePopoverCard>
           {popoverState.popupType === "webSearch" ? (
             <WebSearchSourcesList sources={popoverState.sources} compact={true} />
@@ -448,8 +410,8 @@ export function SearchSourcesPopover({
             />
           ) : null}
         </SourcePopoverCard>
-        {popoverState.openAbove ? <Box h="2" /> : null}
-      </Stack>
+        {popoverState.openAbove ? <div className="h-2" /> : null}
+      </div>
     );
   }
   return null;
@@ -487,7 +449,7 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
     });
   return (
     <div>
-      {title && <ArtifactCardsHeading>{title}</ArtifactCardsHeading>}
+      {title && <div className="text-sm text-gray-500 font-semibold mb-2">{title}</div>}
       <ArtifactCardsRow>
         {resolvedCards.map((card: Attachment, index: Key) => {
           const imgElement =
@@ -502,7 +464,7 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
                 }) as any)}
               />
             ) : card.type === "tm_image_file" ? (
-              <Box h="100px">
+              <div className="h-[100px]">
                 <AttachmentBlobUrlHook attachment={card}>
                   {({ blobURL }: { blobURL: any }) => (
                     <img
@@ -516,20 +478,14 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
                     />
                   )}
                 </AttachmentBlobUrlHook>
-              </Box>
+              </div>
             ) : (
               <>
-                {card.icon ? (
-                  <Box as="img" src={card.icon} box="8" rounded="md" flushMargin />
-                ) : null}
-                <Stack truncate>
-                  <Stack weight="semibold" truncate>
-                    {card.title}
-                  </Stack>
-                  <Stack tone="captionGray" textSize="xs" truncate>
-                    {card.description}
-                  </Stack>
-                </Stack>
+                {card.icon ? <img src={card.icon} className="h-8 w-8 rounded-md m-0" /> : null}
+                <div className="truncate">
+                  <div className="font-semibold truncate">{card.title}</div>
+                  <div className="text-gray-500 text-xs truncate">{card.description}</div>
+                </div>
               </>
             );
           const text =
@@ -540,10 +496,7 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
             <PluginsResponseCard
               data-element-id="plugins-response-card-link"
               data-element-key={card.id || card.link}
-              maxWidth="300px"
-              shadow="base"
-              hoverShadow="md"
-              className={joinClassNames("hover:bg-gray-50 dark:hover:bg-gray-600", text)}
+              className={`max-w-[300px] shadow hover:shadow-md ${joinClassNames("hover:bg-gray-50 dark:hover:bg-gray-600", text) ?? ""}`}
               href={card.link}
               target="_blank"
               rel="noreferrer noopener"
@@ -552,16 +505,14 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
               {imgElement}
             </PluginsResponseCard>
           ) : (
-            <PluginsResponseCardItem
+            <div
+              className={`bg-white dark:bg-gray-700 flex items-center justify-start gap-2 rounded-md shadow max-w-[450px] ${text ?? ""}`}
               data-element-id="plugins-response-card-item"
               data-element-key={card.id || card.image?.url || card.metadata?.name}
-              shadow="base"
-              maxWidth="450px"
-              className={text}
               key={card.id || index}
             >
               {imgElement}
-            </PluginsResponseCardItem>
+            </div>
           );
         })}
       </ArtifactCardsRow>
@@ -575,15 +526,21 @@ function ArtifactStatusIcon({ status }: { status: "error" | "finished" | "runnin
     return <LoadingSpinner className="w-3 h-3 text-blue-500" />;
   }
   if (status === "finished") {
-    return <CheckCircleFilledIcon size="3" tone="green-500" />;
+    return <CheckCircleFilledIcon className="w-3 h-3 text-green-500" />;
   }
   if (status === "error") {
-    return <AlertCircleIcon size="3" tone="red-500" />;
+    return <AlertCircleIcon className="w-3 h-3 text-red-500" />;
   }
   return null;
 }
 
-function getStatus({ content, callID }: { content: string | ContentPart[] | null | undefined; callID: string }) {
+function getStatus({
+  content,
+  callID,
+}: {
+  content: string | ContentPart[] | null | undefined;
+  callID: string;
+}) {
   if (!Array.isArray(content) || !callID) return RUNNING_STATUS;
   const callOutput = content.find(
     (item) => item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && item?.callID === callID,
@@ -599,7 +556,7 @@ interface ToolCodeBlockProps {
 }
 
 export function ToolCodeBlock({ block, content }: ToolCodeBlockProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
   const code = block?.input?.code || "";
   const codePreview = code.length > 100 ? `${code.slice(0, 100)}...` : code;
@@ -617,82 +574,155 @@ export function ToolCodeBlock({ block, content }: ToolCodeBlockProps) {
       (providerTool) => providerTool.providerToolID === "PROVIDER_CODE_EXECUTION",
     ) || null;
   return (
-    <Stack data-element-id="provider-tool-call-block" fullWidth mb="2" key={block?.id}>
+    <div data-element-id="provider-tool-call-block" className="w-full mb-2" key={block?.id}>
       <ProviderToolCallToggle
         data-element-id="provider-tool-call-toggle-button"
         type="button"
         onClick={() => setIsExpanded(!isExpanded)}
       >
-        <DisclosureChevron size="3" tone="gray-400" expanded={isExpanded} />
+        <DisclosureChevron className="w-3 h-3 text-gray-400" expanded={isExpanded} />
         <IconTile>
           <PluginIcon size="extra-small" plugin={codeExecutionTool} />
         </IconTile>
         <ToolCallSummaryRow>
-          <InlineRow weight="semibold" gap="1">
-            {codeExecutionTool?.title || <Trans id="tyxkc0" /* Code Execution */ />}
+          <span className="flex items-center font-semibold gap-1">
+            {codeExecutionTool?.title || <Trans id="Code Execution" />}
             <ArtifactStatusIcon status={status} />
-          </InlineRow>
+          </span>
           {isExpanded ? null : (
-            <CodeText
+            <code
               style={{
                 fontFeatureSettings: "tnum",
                 fontVariantNumeric: "tabular-nums",
               }}
-              truncate
-              italic
+              className="truncate italic"
             >
               {codePreview}
-            </CodeText>
+            </code>
           )}
         </ToolCallSummaryRow>
       </ProviderToolCallToggle>
       {isExpanded ? (
-        <Stack mt="2" ms="5" position="relative">
+        <div className="mt-2 ms-5 relative">
           <ProviderToolCallCopyButton
             data-element-id="provider-tool-call-copy-button"
             type="button"
             onClick={(event) => {
               event.stopPropagation();
               navigator.clipboard.writeText(code);
-              toast.success(
-                _({
-                  id: "PiH3UR" /* Copied! */,
-                }),
-              );
+              toast.success(translate("Copied!"));
             }}
-            {...tooltip(
-              _({
-                id: "NmPNJJ" /* Copy code */,
-              }),
-            )}
+            {...tooltip(translate("Copy code"))}
           >
-            <ClipboardIcon size="4" tone="gray-600 | gray-300" />
+            <ClipboardIcon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
           </ProviderToolCallCopyButton>
           <ToolCodeText>
             <code>{code}</code>
           </ToolCodeText>
           {toolCallResult?.output?.stdout ? (
-            <Stack mt="2">
-              <Box tone="grayMuted" textSize="xs" mb="1">
-                <Trans id="xmmt-l" /* Output: */ />
-              </Box>
-              <ToolResultText tone="grayLabel" fill="codeGray">
+            <div className="mt-2">
+              <div className="text-gray-500 dark:text-gray-400 text-xs mb-1">
+                <Trans id="Output:" />
+              </div>
+              <ToolResultText className="text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-900">
                 {toolCallResult.output.stdout}
               </ToolResultText>
-            </Stack>
+            </div>
           ) : null}
           {toolCallResult?.output?.stderr ? (
-            <Stack mt="2">
-              <Stack textSize="xs" tone="error" mb="1">
-                <Trans id="4BITzH" /* Error: */ />
-              </Stack>
-              <ToolResultText tone="dangerSoft" fill="redSoft">
+            <div className="mt-2">
+              <div className="text-xs text-red-500 mb-1">
+                <Trans id="Error:" />
+              </div>
+              <ToolResultText className="text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/20">
                 {toolCallResult.output.stderr}
               </ToolResultText>
-            </Stack>
+            </div>
           ) : null}
-        </Stack>
+        </div>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function ArtifactCard(props: ButtonProps) {
+  return (
+    <Button
+      className="flex items-center text-slate-900 dark:text-white bg-white dark:bg-white/5 rounded-xl gap-3 transition-colors p-2 text-start border focus-visible:outline-offset-2 focus-visible:outline border-slate-200 max-w-full focus-visible:outline-blue-500 focus-visible:outline-2 w-72 hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:hover:border-white/25 dark:hover:bg-white/10"
+      {...props}
+    />
+  );
+}
+
+function ArtifactIconTile(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="text-slate-500 dark:text-slate-400 flex items-center bg-slate-100 dark:bg-white/10 shrink-0 rounded-lg overflow-hidden h-11 w-11 justify-center"
+      {...props}
+    />
+  );
+}
+
+function ArtifactAreaError(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="p-4 rounded-md text-sm font-semibold text-red-500 border-red-200 bg-red-50"
+      {...props}
+    />
+  );
+}
+
+function SourcePopoverCard(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 p-2 rounded-2xl overflow-y-auto border shadow-lg max-w-sm w-80 max-h-64"
+      {...props}
+    />
+  );
+}
+
+function ArtifactCardsRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-start justify-start gap-2 w-full py-2 overflow-auto max-w-full no-scrollbar fade-right-edge ps-[2px]"
+      {...props}
+    />
+  );
+}
+
+function PluginsResponseCard({ className, ...props }: ComponentProps<"a">) {
+  return (
+    <a
+      className={`flex items-center justify-start bg-white dark:bg-gray-700 font-normal gap-2 rounded-md transition-all no-underline ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function ProviderToolCallToggle(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      className="flex items-center justify-start gap-2 w-full text-start hover:bg-gray-100 dark:hover:bg-gray-800 rounded-md -ms-1 transition-colors"
+      padding="icon"
+      {...props}
+    />
+  );
+}
+
+function ProviderToolCallCopyButton(props: ButtonProps) {
+  return (
+    <Button
+      className="bg-gray-200 dark:bg-gray-600 rounded-md transition-colors p-1.5 absolute top-2 end-2 hover:bg-gray-300 dark:hover:bg-gray-500"
+      {...props}
+    />
+  );
+}
+
+function ToolCodeText(props: ComponentProps<"pre">) {
+  return (
+    <pre
+      className="bg-gray-100 dark:bg-gray-800 whitespace-pre-wrap break-words text-xs rounded-md p-3 pe-10 overflow-x-auto"
+      {...props}
+    />
   );
 }

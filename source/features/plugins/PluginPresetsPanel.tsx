@@ -1,13 +1,12 @@
-import type { ReactNode } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
+import type { ReactNode, Dispatch, SetStateAction } from "react";
+
 import { Disclosure, DisclosurePanel } from "@headlessui/react";
 import { PluginSectionToggle } from "./ui/PluginSectionToggle.tsx";
 import { Trans } from "@lingui/react";
 import { PluginPresetMenuItem } from "./PluginPresetMenuItem.tsx";
 import { PluginMenuSection } from "./PluginMenuSection.tsx";
-import { MenuEmptyNote } from "../../shared/ui/layout/MenuEmptyNote.tsx";
+
 import type { Plugin } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 interface PluginPresetsPanelProps {
   pluginPresets: any[];
@@ -43,7 +42,7 @@ export function PluginPresetsPanel({
   plugins,
 }: PluginPresetsPanelProps) {
   return (
-    <Stack overflow="yAuto" scrollbar grow>
+    <div className="overflow-y-auto custom-scrollbar flex-1">
       {pluginPresets.length > 0 ? (
         <Disclosure defaultOpen={true}>
           {({ open }) => (
@@ -51,7 +50,7 @@ export function PluginPresetsPanel({
               <PluginSectionToggle
                 variant="menu"
                 data-element-id="plugins-nav-presets-section-button"
-                title={<Trans id="_TEOcd" /* Presets */ />}
+                title={<Trans id="Presets" />}
                 count={matchingPluginPresets.length}
                 open={open}
               />
@@ -79,7 +78,7 @@ export function PluginPresetsPanel({
       {enabledPlugins.length > 0 ? (
         <PluginMenuSection
           elementId="plugins-nav-enabled-section-button"
-          title={<Trans id="RxzN1M" /* Enabled */ />}
+          title={<Trans id="Enabled" />}
           plugins={enabledPlugins}
           renderPlugin={renderPluginsNavPluginMenuItem}
         />
@@ -87,7 +86,7 @@ export function PluginPresetsPanel({
       {otherPlugins.length > 0 ? (
         <PluginMenuSection
           elementId="plugins-nav-plugins-section-button"
-          title={<Trans id="ohUJJM" /* Plugins */ />}
+          title={<Trans id="Plugins" />}
           plugins={otherPlugins}
           renderPlugin={renderPluginsNavPluginMenuItem}
         />
@@ -95,7 +94,7 @@ export function PluginPresetsPanel({
       {mcpPlugins.length > 0 ? (
         <PluginMenuSection
           elementId="plugins-nav-mcp-section-button"
-          title={<Trans id="nA8kxD" /* MCP */ />}
+          title={<Trans id="MCP" />}
           plugins={mcpPlugins}
           renderPlugin={renderPluginsNavPluginMenuItem}
         />
@@ -103,7 +102,7 @@ export function PluginPresetsPanel({
       {skillPlugins.length > 0 ? (
         <PluginMenuSection
           elementId="plugins-nav-skills-section-button"
-          title={<Trans id="PCSkw2" /* Skills */ />}
+          title={<Trans id="Skills" />}
           plugins={skillPlugins}
           renderPlugin={renderPluginsNavPluginMenuItem}
         />
@@ -111,21 +110,21 @@ export function PluginPresetsPanel({
       {providerPlugins.length > 0 ? (
         <PluginMenuSection
           elementId="plugins-nav-model-tools-section-button"
-          title={<Trans id="7vG7kF" /* Model tools */ />}
+          title={<Trans id="Model tools" />}
           plugins={providerPlugins}
           renderPlugin={renderPluginsNavPluginMenuItem}
         />
       ) : null}
       {searchKeyword && plugins.length === 0 && matchingPluginPresets.length === 0 ? (
-        <MenuEmptyNote py="4">
+        <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
           <Trans
-            id="a7C1a-"
-            /* No plugins found for "{searchKeyword}" */ values={{
+            id={'No plugins found for "{searchKeyword}"'}
+            values={{
               searchKeyword,
             }}
           />
-        </MenuEmptyNote>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

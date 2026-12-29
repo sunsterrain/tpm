@@ -1,10 +1,15 @@
 import type { ChatRuntime } from "../../chat/ChatRuntimeContext.tsx";
-import type { AgentVersion } from "../../../shared/types";
-import type { Plugin, Model } from "../../../shared/types";
+import type {
+  AgentVersion,
+  Plugin,
+  Model,
+  Agent,
+  MemorySettings,
+  SyncStats,
+} from "../../../shared/types";
 import { AgentEditor } from "../AgentEditor.tsx";
 import { defaultExportSelections } from "../../backup/dataTypes.ts";
 import { isChatFeatureEnabled } from "../../chat/chatFeatures.ts";
-import type { Agent, MemorySettings, SyncStats } from "../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
 interface LibraryAgentEditorProps {

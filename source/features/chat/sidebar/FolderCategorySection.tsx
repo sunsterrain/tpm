@@ -1,18 +1,18 @@
+import { Menu } from "@headlessui/react";
 import type { Folder } from "../../../shared/types";
 import { SidebarSectionTitle } from "./SidebarSectionTitle.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import type { ComponentProps } from "react";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChevronDownIcon } from "../../../shared/icons/ChevronDownIcon.tsx";
 import { ChevronRightIcon } from "../../../shared/icons/ChevronRightIcon.tsx";
 import { Trans } from "@lingui/react";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.tsx";
 import { v4 as uuidv4 } from "uuid";
 import { i18n } from "@lingui/core";
 import { FolderPlusIcon } from "./FolderPlusIcon.tsx";
-import { Dropdown } from "../../../shared/ui/Dropdown.tsx";
 import { FolderMenuTrigger } from "../ui/FolderMenuTrigger.tsx";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.tsx";
 import { PopTransition } from "../../../shared/ui/PopTransition.tsx";
@@ -22,21 +22,18 @@ import { asArray } from "../../../shared/utils/data.ts";
 import { ExpandVerticalIcon } from "../../../shared/icons/ExpandVerticalIcon.tsx";
 import { CollapseVerticalIcon } from "../../../shared/icons/CollapseVerticalIcon.tsx";
 
-type FolderCategoryHeaderProps = Omit<ComponentProps<typeof Row>, "alwaysDark"> & {
+type FolderCategoryHeaderProps = Omit<ComponentProps<"div">, "alwaysDark"> & {
   alwaysDark: boolean;
 };
 
 function FolderCategoryHeader({ alwaysDark, ...props }: FolderCategoryHeaderProps) {
   return (
-    <Row
-      justify="between"
-      rounded="lg"
-      pe="0.5"
-      className={
+    <div
+      className={`flex items-center justify-between rounded-lg pe-0.5 ${
         alwaysDark
           ? "sm:hover:bg-white/10 sm:active:bg-white/15"
           : "sm:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:sm:hover:bg-white/10 dark:sm:active:bg-white/15"
-      }
+      }`}
       {...props}
     />
   );
@@ -85,32 +82,24 @@ export function FolderCategorySection({
       alwaysDark={resolvedSidebarTheme === "always-dark"}
     >
       <SidebarSectionTitle
-        layout="rowStart"
-        scale="sm"
-        gap="2"
-        py="2.5"
-        cursor="default"
+        className="flex items-center justify-start text-sm gap-2 py-2.5 cursor-default"
         alwaysDark={resolvedSidebarTheme === "always-dark"}
       >
-        {folderCategoryExpanded ? <ChevronDownIcon size="3" /> : <ChevronRightIcon size="3" />}
+        {folderCategoryExpanded ? (
+          <ChevronDownIcon className="w-3 h-3" />
+        ) : (
+          <ChevronRightIcon className="w-3 h-3" />
+        )}
         <span>
-          <Trans id="HSh8u_" /* Folders */ />
+          <Trans id="Folders" />
         </span>
-        <Text
-          layout="row"
-          scale="xs"
-          nowrap
-          rounded="full"
-          px="1"
-          h="4"
-          justify="center"
-          tone={resolvedSidebarTheme === "always-dark" ? "white/70" : "slate-900/70 | white/70"}
-          fill={resolvedSidebarTheme === "always-dark" ? "whiteGlass" : "slateGlass"}
+        <span
+          className={`flex items-center text-xs whitespace-nowrap rounded-full px-1 h-4 justify-center ${resolvedSidebarTheme === "always-dark" ? "text-white/70" : "text-slate-900/70 dark:text-white/70"} ${resolvedSidebarTheme === "always-dark" ? "bg-white/10" : "bg-slate-900/10 dark:bg-white/10"}`}
         >
           {visibleFolders.filter((folder) => !folder.parentID).length}
-        </Text>
+        </span>
       </SidebarSectionTitle>
-      <CenteredRow px="2" gap="2">
+      <div className="flex items-center justify-center px-2 gap-2">
         <SidebarThemedIconButton
           onClick={(event) => {
             event.stopPropagation();
@@ -123,9 +112,7 @@ export function FolderCategorySection({
               return [
                 {
                   id: folderID,
-                  title: i18n._({
-                    id: "-VXUp8" /* New Project */,
-                  }),
+                  title: i18n._("New Project"),
                   createdAt: new Date(),
                   updatedAt: new Date(),
                   syncedAt: null,
@@ -140,29 +127,20 @@ export function FolderCategorySection({
             setNewFolderIDs((previousNewFolderIDs) => new Set([...previousNewFolderIDs, folderID]));
           }}
           data-element-id="create-new-folder"
-          {...tooltip(
-            i18n._({
-              id: "LVG0PJ" /* Create new folder */,
-            }),
-          )}
+          {...tooltip(i18n._("Create new folder"))}
           icon={FolderPlusIcon}
           size="small"
-          aria-label={i18n._({
-            id: "LVG0PJ" /* Create new folder */,
-          })}
+          aria-label={i18n._("Create new folder")}
         />
-        <Dropdown position="relative" layout="inline" align="start">
+        <Menu as="div" className="relative inline-block text-start">
           <FolderMenuTrigger
             data-element-id="sidebar-folders-menu-button"
-            aria-label={i18n._({
-              id: "oQ_KtC" /* Folder actions */,
-            })}
+            aria-label={i18n._("Folder actions")}
             variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-            mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
-            className="group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto"
+            className={`group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto ${resolvedSidebarTheme === "always-dark" ? "disabled:text-neutral-400" : "disabled:text-neutral-50 dark:disabled:text-neutral-400"}`}
             onClick={(event: any) => event.stopPropagation()}
           >
-            <MoreVerticalIcon size="4" />
+            <MoreVerticalIcon className="w-4 h-4" />
           </FolderMenuTrigger>
           <PopTransition>
             <FolderMenuPanel
@@ -176,19 +154,19 @@ export function FolderCategorySection({
                 data-element-id="sidebar-folders-expand-all-menu-item"
                 onSelect={() => setAllFoldersOpen(true)}
               >
-                <Trans id="OlAl5i" /* Expand all */ />
+                <Trans id="Expand all" />
               </FolderMenuItem>
               <FolderMenuItem
                 icon={CollapseVerticalIcon}
                 data-element-id="sidebar-folders-collapse-all-menu-item"
                 onSelect={() => setAllFoldersOpen(false)}
               >
-                <Trans id="qvWGzP" /* Collapse all */ />
+                <Trans id="Collapse all" />
               </FolderMenuItem>
             </FolderMenuPanel>
           </PopTransition>
-        </Dropdown>
-      </CenteredRow>
+        </Menu>
+      </div>
     </FolderCategoryHeader>
   );
 }

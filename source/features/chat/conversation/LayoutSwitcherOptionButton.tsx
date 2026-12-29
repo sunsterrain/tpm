@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { CHAT_LAYOUT_OPTIONS } from "./CHAT_LAYOUT_OPTIONS.ts";
 import { LayoutSwitcherOption } from "./LayoutSwitcherOption.tsx";
 
@@ -16,7 +16,7 @@ export function LayoutSwitcherOptionButton({
 }: LayoutSwitcherOptionButtonProps) {
   const [selectedLayoutID, setSelectedLayoutID] = useState(defaultLayout);
   return (
-    <Row gap="1" fitWidth transition="colors" justifySm="center" className={className} align="none">
+    <div className={`flex gap-1 w-fit transition-colors sm:justify-center ${className ?? ""}`}>
       {CHAT_LAYOUT_OPTIONS.map((item) => (
         <LayoutSwitcherOption
           data-element-id="layout-switcher-option-button"
@@ -32,6 +32,6 @@ export function LayoutSwitcherOptionButton({
           <item.icon className="h-4 w-4 shrink-0" />
         </LayoutSwitcherOption>
       ))}
-    </Row>
+    </div>
   );
 }

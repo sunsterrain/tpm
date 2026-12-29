@@ -9,7 +9,17 @@ import { ImageViewerDialogView } from "./ImageViewerDialog.tsx";
 import { AttachmentItem } from "./AttachmentItem.tsx";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEventHandler,
+  type ReactNode,
+} from "react";
 import { AttachmentBlobUrlHook, useAttachmentBlobUrl } from "./AttachmentBlobUrlHook.tsx";
 import { estimatePromptCostUSD } from "../models/modelPricing.ts";
 import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.ts";
@@ -18,7 +28,6 @@ import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilitie
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useImageViewerGestures } from "./useImageViewerGestures.ts";
 import type { Attachment, ContentPart, Model } from "../../shared/types";
-import type { KeyboardEvent, MouseEventHandler, ReactNode } from "react";
 
 const AttachmentRegistryContext = createContext({
   attachmentRegistry: {},
@@ -54,8 +63,8 @@ export function AttachmentViewerProvider({
 }
 
 const VIEWABLE_IMAGE_CLASS = "!cursor-zoom-in";
-export const VIEWER_ICON_SIZE_CLASS = "h-[18px] w-[18px]";
-export const VIEWER_BUTTON_CLASS =
+const VIEWER_ICON_SIZE_CLASS = "h-[18px] w-[18px]";
+const VIEWER_BUTTON_CLASS =
   "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 active:bg-white/25 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
 
 async function downloadImage({ src, name }: { src?: string; name?: string }) {
@@ -78,7 +87,7 @@ interface LocalInput {
 }
 
 export function useViewableImageProps() {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const { onViewImage }: any = useAttachmentViewer();
   const hasOnViewImage = !!onViewImage;
   return {
@@ -92,15 +101,10 @@ export function useViewableImageProps() {
         role: "button",
         tabIndex: 0,
         "aria-label": altText
-          ? _({
-              id: "W3w_Rf" /* View {label} */,
-              values: {
-                label: altText,
-              },
+          ? translate("View {label}", {
+              label: altText,
             })
-          : _({
-              id: "H-aVcy" /* View image */,
-            }),
+          : translate("View image"),
         "aria-haspopup": "dialog",
         className: joinClassNames(className, VIEWABLE_IMAGE_CLASS),
         onClick: (event: any) => {
@@ -264,13 +268,7 @@ export function AttachmentAndImageViewer({
   const isImage = isImageAttachment(attachmentFile);
   const attachmentName =
     attachmentFile.metadata?.name ||
-    (isImage
-      ? translate({
-          id: "kH-aRv" /* Image attachment */,
-        })
-      : translate({
-          id: "UY1vmE" /* Attachment */,
-        }));
+    (isImage ? translate("Image attachment") : translate("Attachment"));
   const metadata = attachmentFile.metadata || {};
   const hasProgress = Number.isFinite(uploadProgress);
   useEffect(() => {
@@ -314,11 +312,7 @@ export function AttachmentAndImageViewer({
       downloadBlob({ blob, fileName: name });
     } catch (error) {
       console.error("Download failed:", error);
-      toast.error(
-        translate({
-          id: "Vf3hej" /* Failed to download the attachment. */,
-        }),
-      );
+      toast.error(translate("Failed to download the attachment."));
     }
   };
   const estimatedCost = useMemo(
@@ -355,12 +349,8 @@ export function AttachmentAndImageViewer({
     const isViewable = allowPreview && !!onViewAttachment && !loading && !isLoading && !isRenaming;
     const errorContent =
       attachmentFile.type === ATTACHMENT_REF_TYPE
-        ? translate({
-            id: "3GIdrp" /* This attachment was deleted. */,
-          })
-        : translate({
-            id: "LF5Gc3" /* Attachment not found on this device. */,
-          });
+        ? translate("This attachment was deleted.")
+        : translate("Attachment not found on this device.");
     return (
       <AttachmentItem
         attachmentFile={attachmentFile}
@@ -372,7 +362,7 @@ export function AttachmentAndImageViewer({
         ProgressNameView={UploadProgressTile}
         uploadProgress={uploadProgress}
         attachmentName={attachmentName}
-        _={translate}
+        translate={translate}
         onViewAttachment={onViewAttachment}
         error={error}
         thumbnailSrc={thumbnailSrc}

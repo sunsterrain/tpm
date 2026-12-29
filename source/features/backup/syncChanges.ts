@@ -1,11 +1,10 @@
-import type { Agent, DateValue, Plugin, UserSettings } from "../../shared/types";
+import type { Agent, DateValue, Plugin, Folder, Prompt } from "../../shared/types";
 import { tryParseJson, jsonByteLength } from "../../shared/utils/data.ts";
 import { getAppStorage, getLocalStorage } from "../../services/storage/Storage.ts";
 import { Toolbox } from "../plugins/Toolbox.ts";
 import { chatStorage } from "../../services/storage/ChatStorage.ts";
 import { examplesFolderId } from "../chat/history/chatList.ts";
 import { SYNC_SECTIONS } from "./dataTypes.ts";
-import type { Folder, Prompt } from "../../shared/types";
 
 /** What changed on this device since the last sync, in the shape the server takes. */
 interface SyncChanges {

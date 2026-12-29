@@ -1,6 +1,8 @@
-import { Button } from "../../../shared/ui/Button.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from "react";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
+import { PillButton } from "../../../shared/ui/PillButton.tsx";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ExpandDiagonalIcon } from "../../../shared/icons/ExpandDiagonalIcon.tsx";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
@@ -8,20 +10,8 @@ import { OpenInSquareIcon } from "../../../shared/icons/OpenInSquareIcon.tsx";
 import { OverlappingSquaresIcon } from "../../../shared/icons/OverlappingSquaresIcon.tsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { useEffect, useRef, useState } from "react";
 import { ImageViewerDialog } from "../../attachments/AttachmentAndImageViewer.tsx";
 import { useTheme } from "../../../application/useTheme.ts";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import {
-  DiagramErrorMessage,
-  DiagramSource,
-  ResponseCodeBlockCodepenButton,
-  ResponseCodeBlockCopyButton,
-  RetryCard,
-  RetrySection,
-} from "../ui/CodeBlockElements.tsx";
-import type { ReactNode } from "react";
 
 const FILE_EXTENSIONS: Record<string, any> = {
   js: "js",
@@ -40,25 +30,16 @@ interface CodeBlockProps {
 }
 
 export function CodeBlock({ code, children, language, showOpenInCodePen = true }: CodeBlockProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [showCheckIcon, setShowCheckIcon] = useState(false);
-  const divRef = useRef<HTMLElement | null>(null);
+  const divRef = useRef<HTMLDivElement | null>(null);
   return (
-    <Stack data-element-id="response-code-block-panel" position="relative" dir="ltr">
-      <Row
+    <div data-element-id="response-code-block-panel" className="relative" dir="ltr">
+      <div
         ref={divRef}
-        position="sticky"
-        ps="12px"
-        pe="1"
-        insetTo="top"
-        justify={language ? "between" : "end"}
-        className="bg-gray-200 dark:bg-gray-900"
+        className={`flex items-center sticky ps-[12px] pe-1 top-0 bg-gray-200 dark:bg-gray-900 ${language ? "justify-between" : "justify-end"}`}
       >
-        {language ? (
-          <Text scale="xs" weight="light">
-            {language}
-          </Text>
-        ) : null}
+        {language ? <span className="text-xs font-light">{language}</span> : null}
         <ResponseCodeBlockCopyButton
           data-element-id="response-code-block-copy-button"
           onClick={() => {
@@ -69,25 +50,28 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
             }, 2000);
           }}
         >
-          {showCheckIcon ? <CheckIcon size="3" /> : <OverlappingSquaresIcon size="3" />}
-          {_(
+          {showCheckIcon ? (
+            <CheckIcon className="w-3 h-3" />
+          ) : (
+            <OverlappingSquaresIcon className="w-3 h-3" />
+          )}
+          {translate(
             showCheckIcon
               ? {
-                  id: "PiH3UR" /* Copied! */,
+                  id: "Copied!",
                 }
               : {
-                  id: "NmPNJJ" /* Copy code */,
+                  id: "Copy code",
                 },
           )}
         </ResponseCodeBlockCopyButton>
-      </Row>
+      </div>
       <div>{children}</div>
-      <Stack textAlign="center" spaceX="2">
+      <div className="text-center space-x-2">
         {showOpenInCodePen && language && FILE_EXTENSIONS.hasOwnProperty(language) ? (
-          <Box
-            as="form"
+          <form
             data-element-id="response-code-block-codepen-form"
-            layout="inlineBlock"
+            className="inline-block"
             action="https://codepen.io/pen/define"
             method="POST"
             target="_blank"
@@ -100,16 +84,18 @@ export function CodeBlock({ code, children, language, showOpenInCodePen = true }
                 [FILE_EXTENSIONS[language]]: code,
               })}
             />
-            <ResponseCodeBlockCodepenButton
+            <PillButton
+              variant="menu"
+              className="flex items-center justify-center transition-all mb-2 sm:mb-0 ring-1 ring-inset ring-slate-400 dark:ring-slate-600 font-sans"
               data-element-id="response-code-block-codepen-button"
               type="submit"
             >
-              <Trans id="jZlMgr" /* Open in CodePen */ /> <OpenInSquareIcon size="3" inlineBlock />
-            </ResponseCodeBlockCodepenButton>
-          </Box>
+              <Trans id="Open in CodePen" /> <OpenInSquareIcon className="w-3 h-3 inline-block" />
+            </PillButton>
+          </form>
         ) : null}
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 }
 
@@ -183,7 +169,7 @@ function queueMermaidRender({ source, isDarkMode, signal }: QueueMermaidRenderIn
 }
 
 export function MermaidDiagram({ code }: { code: string }) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const { isDarkMode } = useTheme();
   const [highlighted, setHighlighted] = useState<any>(null);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
@@ -231,31 +217,19 @@ export function MermaidDiagram({ code }: { code: string }) {
     };
   }, [code, isDarkMode, retryCount]);
   return (
-    <RetryCard dir="ltr">
+    <div className="relative my-4 not-prose group/mermaid font-sans" dir="ltr">
       <RetrySection>
         {hasDiagramError ? (
           <Button
             data-element-id="mermaid-block-retry-button"
             type="button"
-            layout="inlineCenter"
-            padding="listRow"
-            tone="bodyLight"
-            hoverTone="strong"
-            rounded="md"
-            weight="medium"
-            gap="1.5"
-            transition="colors"
-            scale="xs"
-            ring
-            outlineColor="blueBright"
-            outlineWidth="2"
-            className="hover:bg-slate-200 dark:hover:bg-slate-700"
+            className="inline-flex items-center justify-center px-2 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-md font-medium gap-1.5 transition-colors text-xs focus-visible:outline focus-visible:outline-blue-500 focus-visible:outline-2 hover:bg-slate-200 dark:hover:bg-slate-700"
             onClick={() => {
               setHighlighted(null);
               setRetryCount((previousCount) => previousCount + 1);
             }}
           >
-            <Trans id="6gRgw8" /* Retry */ />
+            <Trans id="Retry" />
           </Button>
         ) : null}
         {currentDiagram?.url ? (
@@ -264,41 +238,29 @@ export function MermaidDiagram({ code }: { code: string }) {
             type="button"
             onClick={() => setIsViewerOpen(true)}
             className={buttonClassName}
-            aria-label={_({
-              id: "OwIqiD" /* Full screen */,
-            })}
+            aria-label={translate("Full screen")}
             aria-haspopup="dialog"
-            {...tooltip(
-              _({
-                id: "OwIqiD" /* Full screen */,
-              }),
-            )}
+            {...tooltip(translate("Full screen"))}
           >
-            <ExpandDiagonalIcon size="3.5" />
+            <ExpandDiagonalIcon className="w-3.5 h-3.5" />
           </button>
         ) : null}
       </RetrySection>
       {hasDiagramError ? (
-        <DiagramErrorMessage role="status">
-          <Trans id="wZpq0v" /* Unable to render this diagram. You can view its source below. */ />
-        </DiagramErrorMessage>
+        <div className="px-3 pt-10 text-sm text-amber-700 dark:text-amber-300" role="status">
+          <Trans id="Unable to render this diagram. You can view its source below." />
+        </div>
       ) : null}
       {hasDiagramError ? (
         <DiagramSource>
           <code>{code}</code>
         </DiagramSource>
       ) : currentDiagram?.url ? (
-        <Stack overflow="auto" py="2" className="[@media(hover:none)]:pt-10">
-          <Box
-            as="img"
+        <div className="overflow-auto py-2 [@media(hover:none)]:pt-10">
+          <img
             src={currentDiagram.url}
-            alt={_({
-              id: "8PifYj" /* Mermaid diagram */,
-            })}
-            layout="block"
-            mx="auto"
-            maxWidth="full"
-            h="auto"
+            alt={translate("Mermaid diagram")}
+            className="block mx-auto max-w-full h-auto"
             onError={() =>
               setHighlighted({
                 code,
@@ -307,34 +269,53 @@ export function MermaidDiagram({ code }: { code: string }) {
               })
             }
           />
-        </Stack>
+        </div>
       ) : (
-        <Stack
+        <div
           role="status"
-          aria-label={_({
-            id: "Q7XuGe" /* Rendering diagram */,
-          })}
-          layout="row"
-          minHeight="32"
-          align="center"
-          justify="center"
-          extraClassName="text-slate-400"
+          aria-label={translate("Rendering diagram")}
+          className="flex min-h-32 items-center justify-center text-slate-400"
         >
           <LoadingSpinner />
-        </Stack>
+        </div>
       )}
       {isViewerOpen && currentDiagram?.url ? (
         <ImageViewerDialog
           src={currentDiagram.url}
-          alt={_({
-            id: "8PifYj" /* Mermaid diagram */,
-          })}
+          alt={translate("Mermaid diagram")}
           name="diagram.svg"
           imageClassName={isDarkMode ? "bg-slate-900" : "bg-white"}
           onClose={() => setIsViewerOpen(false)}
           key={currentDiagram.url}
         />
       ) : null}
-    </RetryCard>
+    </div>
+  );
+}
+
+function ResponseCodeBlockCopyButton(props: ButtonProps) {
+  return (
+    <Button
+      className="rounded-full flex items-center gap-1 text-xs px-2.5 py-1 text-gray-900 dark:text-white dark:bg-gray-900 font-light font-sans select-none"
+      {...props}
+    />
+  );
+}
+
+function RetrySection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="top-0 end-0 flex items-center gap-1 absolute p-1 rounded-lg z-10 shadow-sm transition-opacity pointer-events-none opacity-0 bg-white/95 empty:hidden group-hover/mermaid:pointer-events-auto group-hover/mermaid:opacity-100 group-focus-within/mermaid:pointer-events-auto group-focus-within/mermaid:opacity-100 dark:bg-slate-800/95 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
+      {...props}
+    />
+  );
+}
+
+function DiagramSource(props: ComponentProps<"pre">) {
+  return (
+    <pre
+      className="text-slate-800 dark:text-slate-200 text-xs rounded-lg p-4 bg-slate-50 leading-relaxed overflow-auto whitespace-pre max-h-96 m-0 pt-12 dark:bg-slate-900/50"
+      {...props}
+    />
   );
 }

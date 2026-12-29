@@ -1,6 +1,8 @@
-import type { Model } from "../../../shared/types";
-import { SidebarTopArea } from "./SidebarBeginningPartElements.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+import type { ComponentProps, Dispatch, MouseEventHandler, SetStateAction } from "react";
+import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
+
+import type { Model, Chat, HostConfig } from "../../../shared/types";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { SelectedChatsActionBar } from "./SelectedChatsActionBar.tsx";
 import { SidebarNewChatRow } from "./SidebarNewChatRow.tsx";
@@ -18,19 +20,8 @@ import { nameToHexColor } from "../../../shared/utils/colors.ts";
 import { i18n } from "@lingui/core";
 
 import { ChatFilterSort } from "./ChatFilterSort.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-
-import { Row } from "../../../shared/ui/Row.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
 
 import { CheckboxField } from "../../../shared/ui/fields/CheckboxField.tsx";
-import {
-  SearchChatsSection,
-  SidebarModelFilterButton,
-  SidebarTagFilterButton,
-} from "./SidebarBeginningPartElements.tsx";
-import type { Chat, HostConfig } from "../../../shared/types";
-import type { Dispatch, MouseEventHandler, SetStateAction } from "react";
 
 interface SidebarBeginningPartProps {
   resolvedSidebarTheme: string;
@@ -106,7 +97,7 @@ export function SidebarBeginningPart({
   setIsConfirmingBulkDelete,
 }: SidebarBeginningPartProps) {
   return (
-    <Box shrinkNone>
+    <div className="flex-shrink-0">
       <SidebarTopArea
         data-element-id="sidebar-beginning-part"
         alwaysDark={resolvedSidebarTheme === "always-dark"}
@@ -120,22 +111,20 @@ export function SidebarBeginningPart({
           isWorkspaceBarHidden={isWorkspaceBarHidden}
           setSidebarOpen={setSidebarOpen}
         />
-        <SearchChatsSection>
+        <div className="h-11 justify-start items-center gap-2 inline-flex w-full">
           <SidebarSearchBar
             searchText={searchText}
             setSearchText={setSearchText}
             resolvedSidebarTheme={resolvedSidebarTheme}
           />
-          <Row noShrink transition="all" opacity="full" w="auto">
+          <div className="flex items-center shrink-0 transition-all opacity-100 w-auto">
             {isSelecting ? (
               <SidebarThemedIconButton
                 onClick={stopSelecting}
                 data-element-id="select-chats-symbol"
                 icon={CloseIcon}
                 size="medium"
-                aria-label={i18n._({
-                  id: "dEgA5A" /* Cancel */,
-                })}
+                aria-label={i18n._("Cancel")}
               />
             ) : (
               <SidebarThemedIconButton
@@ -146,16 +135,10 @@ export function SidebarBeginningPart({
                   setIsSelecting(true);
                 }}
                 data-element-id="select-chats-symbol"
-                {...tooltip(
-                  i18n._({
-                    id: "hJGyn0" /* Select multiple chats */,
-                  }),
-                )}
+                {...tooltip(i18n._("Select multiple chats"))}
                 icon={ListLayoutIcon}
                 size="medium"
-                aria-label={i18n._({
-                  id: "hJGyn0" /* Select multiple chats */,
-                })}
+                aria-label={i18n._("Select multiple chats")}
               />
             )}
             <ChatFilterSort
@@ -167,10 +150,10 @@ export function SidebarBeginningPart({
               selectedOption={selectedChatSortOption}
               setSelectedOption={setSelectedChatSortOption}
             />
-          </Row>
-        </SearchChatsSection>
+          </div>
+        </div>
         {tags.length > 0 || selectedModelIDs.length > 0 ? (
-          <WrappingRow gap="2" align="center">
+          <div className="flex flex-wrap gap-2 items-center">
             {tags.map((tag, index) => (
               <SidebarTagFilterButton
                 data-element-id="sidebar-tag-filter-button"
@@ -205,15 +188,15 @@ export function SidebarBeginningPart({
                   }}
                   key={selectedModelID}
                 >
-                  <Text truncate>{matchingModel?.title || selectedModelID}</Text>
-                  <CloseIcon size="3" noShrink />
+                  <span className="truncate">{matchingModel?.title || selectedModelID}</span>
+                  <CloseIcon className="w-3 h-3 shrink-0" />
                 </SidebarModelFilterButton>
               );
             })}
-          </WrappingRow>
+          </div>
         ) : null}
         {isSelecting && (
-          <Row fullWidth gapX="2">
+          <div className="flex items-center w-full gap-x-2">
             <CheckboxField
               data-element-id="sidebar-select-all-checkbox"
               type="checkbox"
@@ -242,9 +225,39 @@ export function SidebarBeginningPart({
               onDeleteChats={onDeleteChats}
               setIsConfirmingBulkDelete={setIsConfirmingBulkDelete}
             />
-          </Row>
+          </div>
         )}
       </SidebarTopArea>
-    </Box>
+    </div>
+  );
+}
+
+function SidebarTagFilterButton(props: ButtonProps) {
+  return (
+    <Button
+      className="flex items-center space-x-1 text-xs cursor-default whitespace-nowrap text-white px-1 py-[2px] rounded-sm hover:opacity-70"
+      {...props}
+    />
+  );
+}
+
+function SidebarModelFilterButton(props: ButtonProps) {
+  return (
+    <Button
+      className="flex items-center space-x-1 text-xs cursor-default whitespace-nowrap text-white max-w-full px-1 bg-slate-500 py-[2px] rounded-sm hover:opacity-70"
+      {...props}
+    />
+  );
+}
+
+function SidebarTopArea({
+  alwaysDark,
+  ...props
+}: Omit<ComponentProps<"div">, "alwaysDark"> & { alwaysDark: boolean }) {
+  return (
+    <div
+      className={`space-y-3 p-2 ${alwaysDark ? "bg-[--workspace-color]" : "bg-slate-100 dark:bg-[--workspace-color]"}`}
+      {...props}
+    />
   );
 }

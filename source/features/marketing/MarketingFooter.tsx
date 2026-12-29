@@ -2,7 +2,7 @@ import { FooterLinkColumns } from "./FooterLinkColumns.tsx";
 
 import { FooterSignUpPanel } from "./FooterSignUpPanel.tsx";
 
-import { useState } from "react";
+import { useState, type MouseEvent, type SubmitEvent } from "react";
 import { LandingSpacer } from "./LandingSpacer.tsx";
 
 import { useSiteLocale } from "../../i18n/SiteLocaleHook.tsx";
@@ -11,7 +11,6 @@ import { TeamPromotionPanel } from "./TeamPromotionPanel.tsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import type { MouseEvent, SubmitEvent } from "react";
 
 interface MarketingFooterProps {
   handleBuyLicenseKey: () => void;
@@ -31,7 +30,7 @@ export function MarketingFooter({
   const [cfToken, setCfToken] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [showOnVerifyRefreshKey, setShowOnVerifyRefreshKey] = useState(false);
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const { localizeHref, rememberPageLocale } = useSiteLocale();
   const handleSubmit = async (event: SubmitEvent<any>) => {
     event.preventDefault();
@@ -55,10 +54,7 @@ export function MarketingFooter({
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
-            }) ||
-              _({
-                id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
-              }),
+            }) || translate("Failed to subscribe to the newsletter. Please try again."),
             {
               duration: 5000,
             },
@@ -67,25 +63,15 @@ export function MarketingFooter({
         }
         setIsSubmitting(false);
         setEmail("");
-        toast.success(
-          _({
-            id: "hIaynT" /* Successfully subscribed to the newsletter! */,
-          }),
-          {
-            duration: 5000,
-          },
-        );
+        toast.success(translate("Successfully subscribed to the newsletter!"), {
+          duration: 5000,
+        });
       } catch (error) {
         console.error("Error subscribing to newsletter:", error);
         setIsSubmitting(false);
-        toast.error(
-          _({
-            id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
-          }),
-          {
-            duration: 5000,
-          },
-        );
+        toast.error(translate("Failed to subscribe to the newsletter. Please try again."), {
+          duration: 5000,
+        });
       } finally {
         setCfToken("");
         setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);

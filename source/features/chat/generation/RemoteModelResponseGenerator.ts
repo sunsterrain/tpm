@@ -139,11 +139,7 @@ export class RemoteModelResponseGenerator extends EventEmitter {
           pendingSaves.push(
             Promise.resolve(this.saveChatAttachments?.(decodedEvent.data)).catch((error) => {
               console.error("Failed to save chat attachments", error);
-              toast.error(
-                i18n._({
-                  id: "wHEEup" /* Unable to save the files from this response. */,
-                }),
-              );
+              toast.error(i18n._("Unable to save the files from this response."));
             }),
           );
           return;

@@ -1,5 +1,5 @@
-import type { AssignedLimit } from "../../../shared/types";
-import { Column } from "../../../shared/ui/Column.tsx";
+import type { AssignedLimit, Agent, Translate } from "../../../shared/types";
+
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { AssignedLimits } from "../AssignedLimits.tsx";
@@ -7,25 +7,11 @@ import { LIMIT_BY } from "../../account/UsageLimitUtilities.ts";
 import { AgentEmbedOptions } from "../AgentEmbedOptions.tsx";
 import { AgentVisibilityFields } from "./AgentVisibilityFields.tsx";
 import { FormGroupCaption } from "../ui/FormGroupCaption.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
-import type { Agent, Translate } from "../../../shared/types";
+
 import type { Dispatch, SetStateAction } from "react";
 
-function VisibilityLoadingText(props: TextProps) {
-  return (
-    <Text
-      tone="grayMuted"
-      layout="inlineRow"
-      ms="1"
-      className="group-open:hidden sm:ms-2"
-      {...props}
-    />
-  );
-}
-
 interface AgentEditorVisibilitySectionProps {
-  _: Translate;
+  translate: Translate;
   renderBadgeLabel: (label: string | number) => any;
   agentEditorRenderers: (value: any) => any;
   character: Agent;
@@ -54,7 +40,7 @@ interface AgentEditorVisibilitySectionProps {
 }
 
 export function AgentEditorVisibilitySection({
-  _,
+  translate,
   renderBadgeLabel,
   agentEditorRenderers,
   character,
@@ -77,34 +63,26 @@ export function AgentEditorVisibilitySection({
   tags,
 }: AgentEditorVisibilitySectionProps) {
   return (
-    <Column gap="1">
+    <div className="flex flex-col gap-1">
       <FormGroupCaption>
-        <Trans id="7FaY4u" /* Usage */ />
+        <Trans id="Usage" />
       </FormGroupCaption>
       {showUserTags
         ? agentEditorRenderers({
             sectionCode: "visibility",
-            title: _({
-              id: "2q_Q7x" /* Visibility */,
-            }),
+            title: translate("Visibility"),
             dataElementId: "ai-characters-visibility",
             indicator: () =>
               renderBadgeLabel(
                 isLimitedToTags
                   ? isExcludedForUserTags
-                    ? _({
-                        id: "6q8gY6" /* Except users from specific groups */,
-                      })
-                    : _({
-                        id: "ci8hdq" /* Only users in specific groups */,
-                      })
-                  : _({
-                      id: "UBpkWM" /* All users */,
-                    }),
+                    ? translate("Except users from specific groups")
+                    : translate("Only users in specific groups")
+                  : translate("All users"),
               ),
             children: (
               <AgentVisibilityFields
-                _={_}
+                translate={translate}
                 orgUserGroups={orgUserGroups}
                 setIsExcludedForUserTags={setIsExcludedForUserTags}
                 setIsLimitedToTags={setIsLimitedToTags}
@@ -119,16 +97,14 @@ export function AgentEditorVisibilitySection({
       {showUsageLimits
         ? agentEditorRenderers({
             sectionCode: "usage-limits",
-            title: _({
-              id: "uFPO5Q" /* Usage limits */,
-            }),
+            title: translate("Usage limits"),
             dataElementId: "ai-characters-usage-limits",
             indicator: () => (
               <>
                 {isLoadingLimits ? (
-                  <VisibilityLoadingText>
+                  <span className="text-gray-500 dark:text-gray-400 inline-flex items-center ms-1 group-open:hidden sm:ms-2">
                     <LoadingSpinner className="h-4 w-4" />
-                  </VisibilityLoadingText>
+                  </span>
                 ) : null}
                 {limits?.length > 0 ? renderBadgeLabel(limits.length) : null}
               </>
@@ -158,9 +134,7 @@ export function AgentEditorVisibilitySection({
       {character?.id && instanceBaseURL
         ? agentEditorRenderers({
             sectionCode: "chat-with-agent",
-            title: _({
-              id: "c4de2N" /* Chat with this AI agent */,
-            }),
+            title: translate("Chat with this AI agent"),
             dataElementId: "ai-characters-open-chat-with-this-ai-agent",
             children: (
               <AgentEmbedOptions
@@ -171,6 +145,6 @@ export function AgentEditorVisibilitySection({
             ),
           })
         : null}
-    </Column>
+    </div>
   );
 }

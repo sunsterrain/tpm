@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { $isParagraphNode, $isTextNode } from "lexical";
+import { $isParagraphNode, $isTextNode, type LexicalNode, type TextNode } from "lexical";
 import {
   $createTableCellNode,
   $createTableNode,
@@ -35,7 +35,6 @@ import {
   HorizontalRuleNode,
 } from "@lexical/react/LexicalHorizontalRuleNode";
 import { $createImageNode, ImageNode } from "./ImageNode.tsx";
-import type { LexicalNode, TextNode } from "lexical";
 
 const TABLE_ROW_REGEX = /^(?:\|)(.+)(?:\|)\s?$/;
 const TABLE_DIVIDER_REGEX = /^\|(?:[: ]*-+[: ]*\|)+\s?$/;

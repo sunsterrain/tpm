@@ -1,8 +1,14 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AttachmentViewerPanel } from "./preview/AttachmentViewerPanel.tsx";
 import { i18n } from "@lingui/core";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEventHandler,
+  type ReactEventHandler,
+} from "react";
 import { useAttachmentBlobUrl } from "./AttachmentBlobUrlHook.tsx";
 import {
   FILE_FORMAT,
@@ -13,7 +19,6 @@ import {
 } from "./FileFormatAndMimeUtilities.ts";
 import { DocumentPreviewView } from "./preview/DocumentPreviewView.tsx";
 import type { Attachment } from "../../shared/types";
-import type { MouseEventHandler, ReactEventHandler } from "react";
 
 interface HtmlBlobPreviewFrameProps {
   blob?: BlobPart;
@@ -34,22 +39,14 @@ function HtmlBlobPreviewFrame({ blob, name, onLoad }: HtmlBlobPreviewFrameProps)
   }, [blob]);
   if (previewURL) {
     return (
-      <Box
-        as="iframe"
+      <iframe
         src={previewURL}
-        title={i18n._({
-          id: "KmmyNb" /* {name} preview */,
-          values: {
-            name,
-          },
+        title={i18n._("{name} preview", {
+          name,
         })}
         sandbox="allow-scripts allow-modals"
         onLoad={onLoad}
-        fullWidth
-        grow
-        minHeightZero
-        fill="white"
-        borderWidth="0"
+        className="w-full flex-1 min-h-0 bg-white border-0"
       />
     );
   }
@@ -168,14 +165,7 @@ function DocumentPreview({ attachment, onClose }: DocumentPreviewProps) {
   const isImage = isImageAttachment(attachment!);
   const fileTypeLabel = getFileTypeLabel(attachment!);
   const documentTitle =
-    attachment!.metadata?.name ||
-    (isImage
-      ? i18n._({
-          id: "kH-aRv" /* Image attachment */,
-        })
-      : i18n._({
-          id: "UY1vmE" /* Attachment */,
-        }));
+    attachment!.metadata?.name || (isImage ? i18n._("Image attachment") : i18n._("Attachment"));
   const metadata = attachment!.metadata || {};
   const totalPages = pageCount || metadata.numPages;
   const isFileLoaded = !loading && !error && !!url;

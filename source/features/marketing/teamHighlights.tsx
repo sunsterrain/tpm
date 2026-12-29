@@ -12,7 +12,7 @@ export const teamHighlights = [
     icon: UserGroupIcon,
     name: "Admin panel",
     label: {
-      id: "SsHJsm" /* Admin panel */,
+      id: "Admin panel",
     },
     image: "admin-panel.webp",
   },
@@ -20,7 +20,7 @@ export const teamHighlights = [
     icon: DatabaseIcon,
     name: "Knowledge base",
     label: {
-      id: "x6IJvs" /* Knowledge base */,
+      id: "Knowledge base",
     },
     image: "knowledge-base.webp",
   },
@@ -28,7 +28,7 @@ export const teamHighlights = [
     icon: PieChartIcon,
     name: "Analytics & reports",
     label: {
-      id: "QgcyGp" /* Analytics & reports */,
+      id: "Analytics & reports",
     },
     image: "analytics-reports.webp",
   },
@@ -36,7 +36,7 @@ export const teamHighlights = [
     icon: SidebarLayoutIcon,
     name: "Custom branding",
     label: {
-      id: "A42Dqn" /* Custom branding */,
+      id: "Custom branding",
     },
     image: "custom-branding.webp",
   },
@@ -44,7 +44,7 @@ export const teamHighlights = [
     icon: UserGroupSettingsIcon,
     name: "Roles & permissions",
     label: {
-      id: "RzxgOE" /* Roles & permissions */,
+      id: "Roles & permissions",
     },
     image: "roles-permissions.webp",
   },
@@ -52,7 +52,7 @@ export const teamHighlights = [
     icon: ShieldIcon,
     name: "Advanced auth",
     label: {
-      id: "6Be51n" /* Advanced auth */,
+      id: "Advanced auth",
     },
     image: "advanced-auth.webp",
   },
@@ -60,7 +60,7 @@ export const teamHighlights = [
     icon: SunIcon,
     name: "Usage limits",
     label: {
-      id: "uFPO5Q" /* Usage limits */,
+      id: "Usage limits",
     },
     image: "usage-limits.webp",
   },
@@ -68,7 +68,7 @@ export const teamHighlights = [
     icon: ConnectedSquaresIcon,
     name: "Integrations",
     label: {
-      id: "nbfdhU" /* Integrations */,
+      id: "Integrations",
     },
     image: "integrations.webp",
   },

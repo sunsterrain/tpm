@@ -1,16 +1,7 @@
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function CenteredEmptyState(props: StackProps) {
+export function CenteredEmptyState(props: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="column"
-      align="center"
-      justify="center"
-      gap="2"
-      py="8"
-      textAlign="center"
-      {...props}
-    />
+    <div className="flex flex-col items-center justify-center gap-2 py-8 text-center" {...props} />
   );
 }

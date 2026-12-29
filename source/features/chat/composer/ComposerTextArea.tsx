@@ -1,4 +1,6 @@
-import { ComposerTextAreaFrame } from "./ComposerTextAreaElements.tsx";
+import type { ComponentProps } from "react";
+import { type GrowingTextAreaProps, GrowingTextArea } from "../../../shared/ui/GrowingTextArea.tsx";
+
 import {
   useWorkspaceOptions,
   useChatPageActions,
@@ -14,9 +16,9 @@ import { isWideViewport } from "../../../shared/utils/browser.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { i18n } from "@lingui/core";
 import { PromptCombobox } from "./PromptCombobox.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { ComboboxPopup } from "../ui/ComboboxPopup.tsx";
-import { ChatInputTextboxText } from "./ComposerTextAreaElements.tsx";
+
 import { InlineAgentLabel } from "./InlineAgentLabel.tsx";
 import { OutputSettingsPopup } from "./OutputSettingsPopup.tsx";
 import { AgentListPopup } from "./AgentListPopup.tsx";
@@ -94,8 +96,19 @@ export function ComposerTextArea() {
   const { startEditingMessage } = useMessageActions();
   const { dialogs } = useChatPanels();
 
+  const getPlaceholder = () => {
+    if (!isTextInputFocused && isWideViewport()) return i18n._('Press "/" to focus input');
+    if (!isTextInputFocused || !isChatFeatureEnabled("commandK", chatFeatures))
+      return i18n._("Enter your message...");
+    return canPickCharacters
+      ? i18n._('Type "@" to mention an AI agent')
+      : i18n._('Type "/" for menu');
+  };
   return (
-    <Stack fullWidth opacity={inert ? "half" : undefined} grayscale={inert} inert={inert}>
+    <div
+      className={`w-full ${inert ? "opacity-50" : ""} ${inert ? "grayscale" : ""}`}
+      inert={inert}
+    >
       {character ? <InlineAgentLabel character={character} setCharacter={setCharacter} /> : null}
       <div>
         <ComposerTextAreaFrame
@@ -237,34 +250,10 @@ export function ComposerTextArea() {
               }
               handleMessageContentUpdate(inputValue);
             }}
-            placeholder={
-              isTextInputFocused
-                ? isChatFeatureEnabled("commandK", chatFeatures)
-                  ? canPickCharacters
-                    ? i18n._({
-                        id: "GxaPa_" /* Type "@" to mention an AI agent */,
-                      })
-                    : i18n._({
-                        id: "Kfz6IH" /* Type "/" for menu */,
-                      })
-                  : i18n._({
-                      id: "CVVC-5" /* Enter your message... */,
-                    })
-                : isWideViewport()
-                  ? i18n._({
-                      id: "gBJdgA" /* Press "/" to focus input */,
-                    })
-                  : i18n._({
-                      id: "CVVC-5" /* Enter your message... */,
-                    })
-            }
+            placeholder={getPlaceholder()}
             data-element-id="chat-input-textbox"
-            focusRing="0"
-            position="relative"
-            minHeight="36px"
-            maxHeight="500px"
             className={joinClassNames(
-              "main-chat-input unicode-plaintext",
+              "focus:ring-0 relative min-h-[36px] max-h-[500px] main-chat-input unicode-plaintext",
               fontSizes[fontSize] || "",
             )}
             maxLength={maxLength}
@@ -272,6 +261,25 @@ export function ComposerTextArea() {
           />
         </ComposerTextAreaFrame>
       </div>
-    </Stack>
+    </div>
   );
+}
+
+function ChatInputTextboxText(props: GrowingTextAreaProps) {
+  return (
+    <GrowingTextArea
+      {...props}
+      className={joinClassNames(
+        "text-gray-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 rounded-md w-full font-normal resize-none bg-transparent block border-0 p-3",
+        props.className,
+      )}
+    />
+  );
+}
+
+function ComposerTextAreaFrame({
+  editing,
+  ...props
+}: Omit<ComponentProps<"div">, "editing"> & { editing: boolean }) {
+  return <div className={`w-full relative ${editing ? "editing" : ""}`} {...props} />;
 }

@@ -2,20 +2,11 @@ import { ResetSpeechSettingButton } from "./ResetSpeechSettingButton.tsx";
 import { SpeechSlider } from "./SpeechSlider.tsx";
 import { Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
+
 import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.tsx";
 import { SliderFieldLabel } from "./ui/SliderFieldLabel.tsx";
-import { Box } from "../../shared/ui/Box.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.ts";
 
-function SpeechUnsupportedNotice(props: StackProps) {
-  return (
-    <Box padding="4" textAlign="center" tone="captionGray" className="text-red-500" {...props} />
-  );
-}
+import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.ts";
 
 interface BrowserSpeechSettingsProps {
   speechSettings?: Record<string, any>;
@@ -55,12 +46,12 @@ export function BrowserSpeechSettings({
     );
   };
   return isSpeechSupported ? (
-    <Stack space="4">
-      <Stack space="2">
-        <CenteredRow gap="2">
-          <FieldLabel weight="semibold" fixed>
-            <Trans id="cKuv8v" /* Voice: */ />
-          </FieldLabel>
+    <div className="space-y-4">
+      <div className="space-y-2">
+        <div className="flex items-center justify-center gap-2">
+          <label className="font-semibold shrink-0">
+            <Trans id="Voice:" />
+          </label>
           <CompactSelectField
             data-element-id="settings-browser-speech-voice-select"
             id="model"
@@ -82,17 +73,17 @@ export function BrowserSpeechSettings({
               </option>
             ))}
           </CompactSelectField>
-        </CenteredRow>
-        <Stack textSize="xs">
-          <Trans id="CvvaRA" /* Note: some voices have different character limits. */ />
-        </Stack>
-      </Stack>
-      <Stack space="2">
+        </div>
+        <div className="text-xs">
+          <Trans id="Note: some voices have different character limits." />
+        </div>
+      </div>
+      <div className="space-y-2">
         <SliderFieldLabel>
           <div>
             <Trans
-              id="TAocpQ"
-              /* Rate: {0} */ values={{
+              id="Rate: {0}"
+              values={{
                 0: speechSettings?.browserVoiceRate ?? browserVoiceRate,
               }}
             />
@@ -113,15 +104,15 @@ export function BrowserSpeechSettings({
           handleChangeSpeechSetting={handleChangeSpeechSetting}
           savedValue={browserVoiceRate}
           onSaveValue={setBrowserVoiceRate}
-          startLabel={<Trans id="w625t8" /* Slower */ />}
-          endLabel={<Trans id="qmIOJX" /* Faster */ />}
+          startLabel={<Trans id="Slower" />}
+          endLabel={<Trans id="Faster" />}
         />
-      </Stack>
-      <Stack space="2">
+      </div>
+      <div className="space-y-2">
         <SliderFieldLabel>
           <Trans
-            id="PBh8Vb"
-            /* Pitch: {0} */ values={{
+            id="Pitch: {0}"
+            values={{
               0: speechSettings?.browserVoicePitch ?? browserVoicePitch,
             }}
           />
@@ -141,14 +132,14 @@ export function BrowserSpeechSettings({
           handleChangeSpeechSetting={handleChangeSpeechSetting}
           savedValue={browserVoicePitch}
           onSaveValue={setBrowserVoicePitch}
-          startLabel={<Trans id="pdO539" /* Lower */ />}
-          endLabel={<Trans id="bgYTxy" /* Higher */ />}
+          startLabel={<Trans id="Lower" />}
+          endLabel={<Trans id="Higher" />}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   ) : (
-    <SpeechUnsupportedNotice>
-      <Trans id="Wzyks2" /* Your browser does not support speech synthesis. */ />
-    </SpeechUnsupportedNotice>
+    <div className="p-4 text-center text-gray-500 text-red-500">
+      <Trans id="Your browser does not support speech synthesis." />
+    </div>
   );
 }

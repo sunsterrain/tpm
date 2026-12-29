@@ -1,7 +1,7 @@
-import type { MouseEventHandler } from "react";
-import { TimestampText } from "./ResponseTimestampMenuElements.tsx";
+import type { ComponentProps, MouseEventHandler } from "react";
+
 import { Tooltip } from "react-tooltip";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
+
 import { Trans } from "@lingui/react";
 import { Button } from "../../../../shared/ui/Button.tsx";
 import { ChatEditIcon } from "../../../../shared/icons/ChatEditIcon.tsx";
@@ -30,12 +30,12 @@ export function ResponseTimestampDetails({
           zIndex: 1000,
         }}
       >
-        <Stack textSize="xs" textAlign="start">
+        <div className="text-xs text-start">
           {message.createdAt && (
             <div>
               <Trans
-                id="SgsNps"
-                /* Sent at {sentAt} */ values={{
+                id="Sent at {sentAt}"
+                values={{
                   sentAt: createdAtLabel,
                 }}
               />
@@ -44,25 +44,24 @@ export function ResponseTimestampDetails({
           {message.updatedAt && (
             <div>
               <Trans
-                id="F0M4Lo"
-                /* Edited at {editedAt} */ values={{
+                id="Edited at {editedAt}"
+                values={{
                   editedAt,
                 }}
               />
             </div>
           )}
-        </Stack>
+        </div>
       </Tooltip>
       <Button
         data-element-id="response-timestamp-button"
         id={`message-timestamp-${message.uuid}`}
-        layout="row"
-        fullHeight
+        className="flex items-center h-full"
         onClick={pinMessageToUrl}
       >
         {message.updatedAt ? (
           <>
-            <ChatEditIcon size="3" me="0.5" />
+            <ChatEditIcon className="w-3 h-3 me-0.5" />
             {formatLocalizedDate(new Date(message.updatedAt), "HH:mm")}
           </>
         ) : (
@@ -70,5 +69,14 @@ export function ResponseTimestampDetails({
         )}
       </Button>
     </TimestampText>
+  );
+}
+
+function TimestampText(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="text-slate-600 dark:text-slate-400 flex items-center text-xs text-center font-normal h-full leading-none ps-2.5 me-1.5"
+      {...props}
+    />
   );
 }

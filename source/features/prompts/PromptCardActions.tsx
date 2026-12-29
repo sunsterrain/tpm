@@ -20,11 +20,7 @@ export function FavoritePromptButton({
   return (
     <PromptActionButton
       elementId="prompt-library-favorite-button"
-      tooltipContent={
-        isFavorite
-          ? CoreI18n._({ id: "oGlwk-" /* Unfavorite */ })
-          : CoreI18n._({ id: "6Ki4Pv" /* Favorite */ })
-      }
+      tooltipContent={isFavorite ? CoreI18n._("Unfavorite") : CoreI18n._("Favorite")}
       iconClassName={isFavorite ? "!text-yellow-500 dark:group-hover:!text-yellow-500" : ""}
       icon={isFavorite ? StarFilledIcon : StarOutlineIcon}
       onClick={() => toggleFavorite(prompt)}
@@ -51,20 +47,20 @@ export function OwnPromptActions({
       <PromptActionButton
         elementId="prompt-library-clone-button"
         icon={CopyIcon}
-        tooltipContent={CoreI18n._({ id: "9UQ730" /* Clone */ })}
+        tooltipContent={CoreI18n._("Clone")}
         onClick={() => duplicatePrompt(prompt)}
       />
       <PromptActionButton
         elementId="prompt-library-edit-button"
         icon={EditPencilIcon}
-        tooltipContent={CoreI18n._({ id: "ePK91l" /* Edit */ })}
+        tooltipContent={CoreI18n._("Edit")}
         onClick={() => editPrompt(prompt)}
       />
       <ConfirmDeleteIconButton
         data-element-id="prompt-library-delete-button"
         data-element-key={prompt.id}
         onConfirmed={() => deletePrompt(prompt)}
-        tooltipText={CoreI18n._({ id: "cnGeoo" /* Delete */ })}
+        tooltipText={CoreI18n._("Delete")}
       />
     </>
   );

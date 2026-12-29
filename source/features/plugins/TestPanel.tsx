@@ -1,13 +1,12 @@
 import { EmbeddedChat } from "../chat/sharing/EmbeddedChat.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
 
 function TestPanel({}: {}) {
   return (
-    <Stack h="screen" overflow="yAuto" padding="6">
-      <Stack maxWidth="xl" mx="auto" fullHeight>
+    <div className="h-screen overflow-y-auto p-6">
+      <div className="max-w-xl mx-auto h-full">
         <EmbeddedChat />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 }
 

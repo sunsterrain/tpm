@@ -1,12 +1,10 @@
-import type { ContentPart } from "../../shared/types";
+import type { ContentPart, Message } from "../../shared/types";
 import Cookies from "js-cookie";
 import { fetchSyncEndpoint } from "../plugins/Toolbox.ts";
-import { cloneValue } from "../../shared/utils/data.ts";
 import { v4 as uuidv4 } from "uuid";
 import { dataUrlToFile } from "./AttachmentContentBuilders.ts";
 import { saveBlob, getBlob } from "../../services/storage/ChatStorage.ts";
 import { fetchPresignedBlob } from "./PresignedResourceFetch.ts";
-import type { Message } from "../../shared/types";
 
 export async function uploadChatFile({
   file,
@@ -173,13 +171,10 @@ export async function uploadChatFile({
 
 export const uploadAttachment = async (
   trainingFile: ContentPart,
-  {
-    shouldUpload,
-    uploadEndpoint,
-  }: { shouldUpload?: boolean; uploadEndpoint?: () => any } = {},
+  { shouldUpload, uploadEndpoint }: { shouldUpload?: boolean; uploadEndpoint?: () => any } = {},
 ) => {
   if (!trainingFile) return null;
-  const clonedValue = cloneValue(trainingFile);
+  const clonedValue = structuredClone(trainingFile);
   clonedValue.id = uuidv4();
   try {
     if (trainingFile?.metadata?.base64) {

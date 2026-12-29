@@ -1,16 +1,13 @@
-import type { LicensePayload } from "../../shared/types"; import { sharedLinkTypes, useSharedLinks } from "../chat/sharing/useSharedLinks.tsx";
+import type { ComponentProps } from "react";
+
+import type { LicensePayload } from "../../shared/types";
+import { sharedLinkTypes, useSharedLinks } from "../chat/sharing/useSharedLinks.tsx";
 import { SharedLinksSelectionBar } from "./SharedLinksSelectionBar.tsx";
 import { SharedLinksTableHeader } from "./SharedLinksTableHeader.tsx";
 import { SharedLinkRow } from "./SharedLinkRow.tsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-
-import { Text } from "../../shared/ui/Text.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
 
 import { DividedTable } from "../../shared/ui/common/DividedTable.tsx";
 
@@ -18,7 +15,6 @@ import { BackButton } from "./ui/BackButton.tsx";
 import { CenteredErrorNote } from "../../shared/ui/layout/CenteredErrorNote.tsx";
 
 import { UnderlinedTabButton } from "../../shared/ui/buttons/UnderlinedTabButton.tsx";
-import { SharedLinksTypeList } from "./SharedLinksElements.tsx";
 
 export function SharedLinks({
   onBackButtonClicked,
@@ -44,46 +40,43 @@ export function SharedLinks({
     deleteSharedLinks,
   } = useSharedLinks();
   return (
-    <Column gapY="4" minHeight="450px">
-      <Column gapY="4">
+    <div className="flex flex-col gap-y-4 min-h-[450px]">
+      <div className="flex flex-col gap-y-4">
         <BackButton
           data-element-id="shared-links-back-button"
           onClick={() => {
             onBackButtonClicked();
           }}
         >
-          <Trans id="h4ON-K" /* Back to Cloud Sync & Backup */ />
+          <Trans id={"Back to Cloud Sync & Backup"} />
         </BackButton>
-        <Heading level={3} scale="xl" weight="bold">
-          <Trans id="4-XAJf" /* Shared Links */ />
-        </Heading>
-      </Column>
+        <h3 className="text-xl font-bold">
+          <Trans id="Shared Links" />
+        </h3>
+      </div>
       <SharedLinksTypeList
         data-element-id="shared-links-type-list"
         role="tablist"
-        opacity={isUpdating ? "muted" : undefined}
+        className={isUpdating ? "opacity-70" : ""}
       >
         {sharedLinkTypes.map((item) => (
-          <Row as="li" justify="end" key={item.value} align="none">
+          <li className="flex justify-end" key={item.value}>
             <UnderlinedTabButton
               data-element-id="shared-links-type-tab"
               data-element-key={item.value}
-              py="4"
-              borderBottom="2"
+              className="py-4 border-b-2"
               selected={shareType === item.value}
               onClick={() => setShareType(item.value)}
               disabled={isLoading}
             >
-              <Text scale="sm" weight="semibold">
-                {item.label}
-              </Text>
+              <span className="text-sm font-semibold">{item.label}</span>
             </UnderlinedTabButton>
-          </Row>
+          </li>
         ))}
       </SharedLinksTypeList>
       {errorMessage ? <CenteredErrorNote>{errorMessage}</CenteredErrorNote> : null}
       {links.length > 0 ? (
-        <Stack layout="column" gapY="4" opacity={isUpdating ? "muted" : undefined}>
+        <div className={`flex flex-col gap-y-4 ${isUpdating ? "opacity-70" : ""}`}>
           <SharedLinksSelectionBar
             selectedCount={selectedCount}
             isLoading={isLoading}
@@ -93,7 +86,7 @@ export function SharedLinks({
             isUpdating={isUpdating}
             deletingItemID={deletingItemID}
           />
-          <Stack overflow="auto">
+          <div className="overflow-auto">
             <DividedTable data-element-id="shared-links-list">
               <SharedLinksTableHeader
                 selectedCount={selectedCount}
@@ -112,19 +105,26 @@ export function SharedLinks({
                 deleteSharedLinks={deleteSharedLinks}
               />
             </DividedTable>
-          </Stack>
-        </Stack>
-      ) : isLoading || errorMessage ? (
-        errorMessage ? null : (
-          <Stack pt="8" pb="8" layout="row" align="center" justify="center">
-            <LoadingSpinner />
-          </Stack>
-        )
+          </div>
+        </div>
+      ) : errorMessage ? null : isLoading ? (
+        <div className="pt-8 pb-8 flex items-center justify-center">
+          <LoadingSpinner />
+        </div>
       ) : (
-        <Stack tone="bodyLight" pb="8" pt="8" textAlign="center">
-          <Trans id="Ev2r9A" /* No results */ />
-        </Stack>
+        <div className="text-slate-600 dark:text-slate-300 pb-8 pt-8 text-center">
+          <Trans id="No results" />
+        </div>
       )}
-    </Column>
+    </div>
+  );
+}
+
+function SharedLinksTypeList({ className, ...props }: ComponentProps<"ul">) {
+  return (
+    <ul
+      className={`border-slate-200 dark:border-white/20 flex gap-2 w-full border-b antialiased -mt-4 ${className ?? ""}`}
+      {...props}
+    />
   );
 }

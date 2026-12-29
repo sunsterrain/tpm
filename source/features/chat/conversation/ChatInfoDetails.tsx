@@ -1,13 +1,9 @@
-import { Column } from "../../../shared/ui/Column.tsx";
 import { ChatTitleRegeneration } from "../history/ChatTitleRegeneration.tsx";
 import { ChatInfoRow } from "../ui/ChatInfoRow.tsx";
 import { Trans } from "@lingui/react";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { InfoCountBullet } from "./ChatInfoPanelElements.tsx";
+
 import type { Folder, Message } from "../../../shared/types";
 
 interface ChatInfoDetailsProps {
@@ -36,7 +32,7 @@ export function ChatInfoDetails({
   currentContextLengthPercent,
 }: ChatInfoDetailsProps) {
   return (
-    <Column gap="2" textSize="sm">
+    <div className="flex flex-col gap-2 text-sm">
       <ChatTitleRegeneration
         chatTitle={chatTitle}
         onRegenerateTitleClicked={onRegenerateTitleClicked}
@@ -45,40 +41,41 @@ export function ChatInfoDetails({
       {currentFolder ? (
         <ChatInfoRow>
           <span>
-            <Trans id="kNqMMd" /* Folder */ />:
+            <Trans id="Folder" />:
           </span>
-          <Paragraph weight="medium" tone="strong">
+          <p className="font-medium text-slate-900 dark:text-white">
             {localizeExamplesFolderTitle(currentFolder)}
-          </Paragraph>
+          </p>
         </ChatInfoRow>
       ) : null}
       {createdAt ? (
-        <WrappingRow tone="soft" align="center" gap="2">
+        <div className="flex flex-wrap text-slate-500 dark:text-slate-400 items-center gap-2">
           <span>
-            <Trans id="YeUQpx" /* Created at */ />:
+            <Trans id="Created at" />:
           </span>
-          <Text weight="medium" tone="strong">
+          <span className="font-medium text-slate-900 dark:text-white">
             {new Date(createdAt).toLocaleString()}
-          </Text>
-        </WrappingRow>
+          </span>
+        </div>
       ) : null}
       {lastAssistantMessage?.createdAt ? (
-        <WrappingRow tone="soft" align="center" gap="2">
-          <Text minWidth="71px">
-            <Trans id="JGvwnU" /* Last used */ />:
-          </Text>
-          <Text weight="medium" tone="strong">
+        <div className="flex flex-wrap text-slate-500 dark:text-slate-400 items-center gap-2">
+          <span className="min-w-[71px]">
+            <Trans id="Last used" />:
+          </span>
+          <span className="font-medium text-slate-900 dark:text-white">
             {new Date(lastAssistantMessage?.createdAt).toLocaleString()}
-          </Text>
-        </WrappingRow>
+          </span>
+        </div>
       ) : null}
       {selectedMultimodelIDs!.length > 1 ? null : (
         <ChatInfoRow>
           <p>
-            <Trans id="Xi_nPV" /* Current context length */ />:
+            <Trans id="Current context length" />:
           </p>
-          <Row tone="strong" gap="1" weight="medium">
-            <InfoCountBullet
+          <div className="flex items-center text-slate-900 dark:text-white gap-1 font-medium">
+            <div
+              className="flex items-center justify-center rounded-full p-1 h-4 w-4 bg-slate-300"
               style={
                 showContextLengthIndicator
                   ? {
@@ -88,17 +85,17 @@ export function ChatInfoDetails({
               }
             />
             <Trans
-              id="BnhXW8"
-              /* {currentContextLength} tokens */ values={{
+              id="{currentContextLength, plural, one {# token} other {# tokens}}"
+              values={{
                 currentContextLength,
               }}
             />
-            <Text scale="xs" weight="normal" tone="soft">
+            <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
               ({currentContextLengthPercent}%)
-            </Text>
-          </Row>
+            </span>
+          </div>
         </ChatInfoRow>
       )}
-    </Column>
+    </div>
   );
 }

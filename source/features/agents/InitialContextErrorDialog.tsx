@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import {
   DATA_URL_PATTERN,
   TEXT_MIME_PATTERN,
@@ -9,12 +9,10 @@ import {
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
+
 import { CenteredTitle } from "../../shared/ui/blocks/CenteredTitle.tsx";
 import { PrimaryDialogButton } from "../../shared/ui/buttons/PrimaryDialogButton.tsx";
 import type { Agent } from "../../shared/types";
-import type { Dispatch, SetStateAction } from "react";
 
 function getPayloadBytes(encodedText: string) {
   const textEncoder = new TextEncoder();
@@ -88,9 +86,7 @@ export function InitialContextErrorDialog({
         clonedChat: {
           chatTitle,
           messages: [],
-          preview: i18n._({
-            id: "hIQkLb" /* New chat */,
-          }),
+          preview: i18n._("New chat"),
           createdAt: new Date(),
           updatedAt: new Date(),
           syncedAt: null,
@@ -119,23 +115,21 @@ export function InitialContextErrorDialog({
         size="lg"
       >
         <CenteredTitle>
-          <Trans id="O7Pt9v" /* Unable to Load Context */ />
+          <Trans id="Unable to Load Context" />
         </CenteredTitle>
-        <Stack my="2" textAlign="center" textSize="sm">
-          <Trans
-            id="W4JNTJ" /* We encountered an error loading the initial context. You can continue using the applicatio... */
-          />
-        </Stack>
-        <CenteredActions mt="6" gap="2">
+        <div className="my-2 text-center text-sm">
+          <Trans id="We encountered an error loading the initial context. You can continue using the application, but some information may be missing." />
+        </div>
+        <div className="text-center flex items-center justify-center mt-6 gap-2">
           <PrimaryDialogButton
             data-element-id="initial-context-error-close-button"
             onClick={() => setIsOpen(false)}
           >
             <span>
-              <Trans id="76gPWk" /* Got it */ />
+              <Trans id="Got it" />
             </span>
           </PrimaryDialogButton>
-        </CenteredActions>
+        </div>
       </AppDialog>
     </>
   );

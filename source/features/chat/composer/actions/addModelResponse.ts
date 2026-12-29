@@ -1,7 +1,6 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Agent, Message, Plugin } from "../../../../shared/types";
+import type { Agent, Message, Plugin, Folder } from "../../../../shared/types";
 import { v4 as uuidv4 } from "uuid";
-import type { Folder } from "../../../../shared/types";
 
 export function addModelResponse(
   {

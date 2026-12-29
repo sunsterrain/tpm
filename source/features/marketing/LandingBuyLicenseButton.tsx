@@ -1,7 +1,7 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { useLingui } from "@lingui/react";
-import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
+import { ThemedButton, type ThemedButtonProps } from "../../shared/ui/ThemedButton.tsx";
 import { SlidingArrowRight } from "./ui/SlidingArrowRight.tsx";
-import type { ThemedButtonProps } from "../../shared/ui/ThemedButton.tsx";
 
 type LandingBuyLicenseButtonProps = Omit<
   ThemedButtonProps,
@@ -21,16 +21,15 @@ export function LandingBuyLicenseButton({
   fitWidth = true,
   ...buttonProps
 }: LandingBuyLicenseButtonProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
     <ThemedButton
       data-element-id="landing-buy-license-button"
       data-element-key={placement}
-      group
-      fitWidth={fitWidth}
       {...buttonProps}
+      className={joinClassNames("group", buttonProps.className, fitWidth ? "w-fit" : "")}
     >
-      {ctaText || defaultLabel || _({ id: "6arQoE" /* Get a lifetime license now */ })}
+      {ctaText || defaultLabel || translate("Get a lifetime license now")}
       <SlidingArrowRight />
     </ThemedButton>
   );

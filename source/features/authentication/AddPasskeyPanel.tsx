@@ -1,10 +1,8 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
 import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.tsx";
 import { Trans, useLingui } from "@lingui/react";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
 
 import { MfaProofFields } from "../account/MfaProofFields.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -23,20 +21,16 @@ function MfaProofStepTitle({ proofStep, isFirstFactor, domain }: MfaProofStepTit
   if (proofStep === "name" && isFirstFactor && domain)
     return (
       <Trans
-        id="MYXSnN"
-        /* Name this passkey to turn on 2FA. It works only at {domain}. To log in in the desktop app... */ values={{
+        id="Name this passkey to turn on 2FA. It works only at {domain}. To log in in the desktop app or at another address, add an authenticator app too, in Security."
+        values={{
           domain,
         }}
       />
     );
-  if (proofStep === "name")
-    return <Trans id="HLyVK-" /* Name this passkey to finish adding it. */ />;
-  if (proofStep === "code")
-    return <Trans id="O_6Ru0" /* Confirm it's you before you add a passkey. */ />;
+  if (proofStep === "name") return <Trans id="Name this passkey to finish adding it." />;
+  if (proofStep === "code") return <Trans id="Confirm it's you before you add a passkey." />;
   return (
-    <Trans
-      id="T0RvWL" /* Your browser will ask for your fingerprint, face, screen lock or a security key. */
-    />
+    <Trans id="Your browser will ask for your fingerprint, face, screen lock or a security key." />
   );
 }
 
@@ -67,29 +61,27 @@ export function AddPasskeyPanel({
   error,
   savePasskeyName,
 }: AddPasskeyPanelProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
     <div data-element-id="user-security-add-passkey-panel">
-      <Stack space="0.5" mb="5">
+      <div className="space-y-0.5 mb-5">
         <DialogSectionHeading inDialog={inDialog}>
           {proofStep === "name" ? (
-            <Trans id="uc0BGW" /* Name your passkey */ />
+            <Trans id="Name your passkey" />
           ) : isFirstFactor ? (
-            <Trans id="ATqnD6" /* Set up a passkey */ />
+            <Trans id="Set up a passkey" />
           ) : (
-            <Trans id="Oa4IM-" /* Add a passkey */ />
+            <Trans id="Add a passkey" />
           )}
         </DialogSectionHeading>
-        <MutedText as="p">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           <MfaProofStepTitle proofStep={proofStep} isFirstFactor={isFirstFactor} domain={domain} />
-        </MutedText>
-      </Stack>
+        </p>
+      </div>
       {proofStep === "code" ? (
         <MfaProofFields
           data-element-id="user-security-add-passkey-code-form"
-          submitLabel={_({
-            id: "xGVfLh" /* Continue */,
-          })}
+          submitLabel={translate("Continue")}
           hasAuthenticator={hasAuthenticator}
           canUsePasskey={canUsePasskeyProof}
           onSubmit={handleSubmit}
@@ -99,12 +91,10 @@ export function AddPasskeyPanel({
         />
       ) : null}
       {proofStep === "intro" || proofStep === "prompt" ? (
-        <Column gap="3">
+        <div className="flex flex-col gap-3">
           {error ? (
             <WarningAlert tone="error">
-              <Stack minZero grow>
-                {error}
-              </Stack>
+              <div className="min-w-0 flex-1">{error}</div>
             </WarningAlert>
           ) : null}
           <DialogButtonRow>
@@ -114,7 +104,7 @@ export function AddPasskeyPanel({
               disabled={loading}
               onClick={onCancel}
             >
-              <Trans id="dEgA5A" /* Cancel */ />
+              <Trans id="Cancel" />
             </ThemedButton>
             <ThemedButton
               data-element-id="user-security-add-passkey-continue-button"
@@ -122,26 +112,16 @@ export function AddPasskeyPanel({
               onClick={() => handleSubmit()}
             >
               {loading ? <LoadingSpinner /> : null}
-              {error ? <Trans id="KDw4GX" /* Try again */ /> : <Trans id="xGVfLh" /* Continue */ />}
+              {error ? <Trans id="Try again" /> : <Trans id="Continue" />}
             </ThemedButton>
           </DialogButtonRow>
-        </Column>
+        </div>
       ) : null}
       {proofStep === "name" ? (
         <UserSecurityPasskeyNameForm
           initialName={detectBrowserName()}
-          submitLabel={
-            isFirstFactor
-              ? _({
-                  id: "Mdgmj2" /* Turn on 2FA */,
-                })
-              : _({
-                  id: "lI4Rqk" /* Save passkey */,
-                })
-          }
-          cancelLabel={_({
-            id: "dEgA5A" /* Cancel */,
-          })}
+          submitLabel={isFirstFactor ? translate("Turn on 2FA") : translate("Save passkey")}
+          cancelLabel={translate("Cancel")}
           onCancel={onCancel}
           readOnly={loading}
           error={error}

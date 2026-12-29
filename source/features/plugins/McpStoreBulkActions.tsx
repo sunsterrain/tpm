@@ -1,6 +1,5 @@
-import { Row } from "../../shared/ui/Row.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import McpIntegrationCatalog from "./catalog/McpIntegrationCatalog.ts";
 import { Trans, useLingui } from "@lingui/react";
@@ -30,7 +29,7 @@ export function McpStoreBulkActions({
 }: McpStoreBulkActionsProps) {
   const { _: translate } = useLingui();
   return (
-    <Row gap="8">
+    <div className="flex items-center gap-8">
       <LabeledCheckbox
         data-element-id="mcps-store-select-all-checkbox"
         checked={isChecked}
@@ -42,11 +41,9 @@ export function McpStoreBulkActions({
             return isChecked ? remainingItems : [...remainingItems, ...visibleServerURLs];
           });
         }}
-        label={translate({
-          id: "wgNoIs" /* Select all */,
-        })}
+        label={translate("Select all")}
       />
-      <CenteredRow gap="2" nowrap>
+      <div className="flex items-center justify-center gap-2 whitespace-nowrap">
         <ThemedButton
           data-element-id="mcps-store-install-selected-button"
           onClick={() => {
@@ -61,8 +58,8 @@ export function McpStoreBulkActions({
         >
           <span>
             <Trans
-              id="KRpGbc"
-              /* Install ({selectedCount}) */ values={{
+              id="Install ({selectedCount})"
+              values={{
                 selectedCount: selectedToolCount,
               }}
             />
@@ -77,10 +74,10 @@ export function McpStoreBulkActions({
           theme="white"
         >
           <span>
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </span>
         </ThemedButton>
-      </CenteredRow>
-    </Row>
+      </div>
+    </div>
   );
 }

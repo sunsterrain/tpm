@@ -1,10 +1,10 @@
-import { Column } from "../../shared/ui/Column.tsx";
+import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
+import { PencilSparkleIcon } from "../../shared/icons/PencilSparkleIcon.tsx";
+
 import { PromptGroupCaption } from "./ui/PromptGroupCaption.tsx";
-import { PromptEditIcon } from "./PromptEditorElements.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { AddNewPromptTitle } from "./PromptFormElements.tsx";
+
 import { CaptionedHeading } from "../../shared/ui/common/CaptionedHeading.tsx";
 import { PromptTextArea } from "./ui/PromptTextArea.tsx";
 import { InlineCode } from "./ui/InlineCode.tsx";
@@ -41,64 +41,56 @@ export function PromptDetailsFields({
 }: PromptDetailsFieldsProps) {
   const { _: translate } = useLingui();
   return (
-    <Column gap="4">
+    <div className="flex flex-col gap-4">
       <PromptGroupCaption>
-        <PromptEditIcon />
-        <Trans id="YChMiU" /* Prompt Details */ />
+        <PencilSparkleIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
+        <Trans id="Prompt Details" />
       </PromptGroupCaption>
-      <Stack space="2">
-        <Stack data-element-id="add-new-prompt-title" weight="medium">
-          <Trans id="MHrjPM" /* Title */ />
-          <Text tone="error" scale="sm">
-            *
-          </Text>
-        </Stack>
+      <div className="space-y-2">
+        <div data-element-id="add-new-prompt-title" className="font-medium">
+          <Trans id="Title" />
+          <span className="text-red-500 text-sm">*</span>
+        </div>
         <AddNewPromptTitle
           data-element-id="add-new-prompt-title-input"
           ref={inputRef}
           type="text"
-          placeholder={translate({
-            id: "3jrgtI" /* Prompt Title (e.g., 'Domain Names Inspirations') */,
-          })}
+          placeholder={translate("Prompt Title (e.g., 'Domain Names Inspirations')")}
           value={title}
           onChange={(event) => setTitle(event.target.value)}
           onKeyDown={handleKeyDown}
           disabled={loading}
         />
-      </Stack>
-      <Stack space="2">
+      </div>
+      <div className="space-y-2">
         <CaptionedHeading
           data-element-id="add-new-prompt-description"
-          title={<Trans id="Nu4oKW" /* Description */ />}
-          caption={<Trans id="CfuxA4" /* Describe what the prompt does for the user. */ />}
+          title={<Trans id="Description" />}
+          caption={<Trans id="Describe what the prompt does for the user." />}
         />
         <PromptTextArea
           data-element-id="add-new-prompt-description-input"
           type="text"
-          placeholder={translate({
-            id: "xVkdoR" /* E.g., A list of domain names based on topics */,
-          })}
+          placeholder={translate("E.g., A list of domain names based on topics")}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
           onKeyDown={handleKeyDown}
           disabled={loading}
         />
-      </Stack>
-      <Stack space="2">
+      </div>
+      <div className="space-y-2">
         <CaptionedHeading
           data-element-id="add-new-prompt-description"
           title={
             <>
-              <Trans id="W9uQXX" /* Prompt */ />
-              <Text tone="error" scale="sm">
-                *
-              </Text>
+              <Trans id="Prompt" />
+              <span className="text-red-500 text-sm">*</span>
             </>
           }
           caption={
             <Trans
-              id="nskWen"
-              /* Use <0>{field1Variable}</0> <1>{field2Variable}</1> <2>{otherVariable}</2> to indicate the... */ values={{
+              id="Use <0>{field1Variable}</0> <1>{field2Variable}</1> <2>{otherVariable}</2> to indicate the fill in the blank part."
+              values={{
                 field1Variable: firstExampleVariable,
                 field2Variable: secondExampleVariable,
                 otherVariable: customExampleVariable,
@@ -118,11 +110,20 @@ export function PromptDetailsFields({
           onChange={(event) => setPrompt(event.target.value)}
           onKeyDown={handleKeyDown}
           disabled={loading}
-          placeholder={translate({
-            id: "ZMHXQC" /* Enter your prompt here... */,
-          })}
+          placeholder={translate("Enter your prompt here...")}
         />
-      </Stack>
-    </Column>
+      </div>
+    </div>
+  );
+}
+
+function AddNewPromptTitle(props: FieldProps) {
+  return (
+    <Field
+      scale="roomy"
+      layout="animated"
+      className="rounded-md border border-gray-300 dark:border-gray-500 focus:border-blue-600 dark:focus:border-blue-600 dark:bg-zinc-700 block focus:ring-blue-600 disabled:opacity-50"
+      {...props}
+    />
   );
 }

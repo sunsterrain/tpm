@@ -4,10 +4,9 @@ import { providerToolDefinitions } from "../providers/providerTools.ts";
 import { modelPricing } from "./catalog/modelPricingTable.ts";
 import { describeModelCapabilities } from "./modelCapabilities.ts";
 import { useLingui } from "@lingui/react";
-import { useState } from "react";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+import { useState, type MouseEvent, type MouseEventHandler } from "react";
+
 import type { Model } from "../../shared/types";
-import type { MouseEvent, MouseEventHandler } from "react";
 
 interface ModelDetailsProps {
   onEdit: MouseEventHandler<HTMLButtonElement>;
@@ -47,13 +46,11 @@ export function ModelDetails({
   multiModelsSelected,
   showAddMultipleModelsAsDefault = true,
 }: ModelDetailsProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const tabList = [
     {
       id: "overview",
-      label: _({
-        id: "6_dCYd" /* Overview */,
-      }),
+      label: translate("Overview"),
     },
     ...extraTabs!.map(({ id, label, hasIndicator }: LocalInput) => ({
       id,
@@ -71,7 +68,7 @@ export function ModelDetails({
     setIsDuplicating(false);
   };
   const modelPricingEntry = modelPricing[modelInfo?.id] || {};
-  const capabilities = describeModelCapabilities(modelInfo, _);
+  const capabilities = describeModelCapabilities(modelInfo, translate);
   const providerToolDetails = (modelInfo?.providerTools || [])
     .map((providerTool) =>
       providerToolDefinitions.find(
@@ -81,9 +78,9 @@ export function ModelDetails({
     .filter(Boolean);
   if (isDuplicating)
     return (
-      <CenteredRow fullWidth fullHeight>
+      <div className="flex items-center justify-center w-full h-full">
         <LoadingSpinner />
-      </CenteredRow>
+      </div>
     );
   const canSetAsDefault = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
   return (
@@ -91,7 +88,7 @@ export function ModelDetails({
       modelInfo={modelInfo}
       isDefault={isDefault}
       onEdit={onEdit}
-      translate={_}
+      translate={translate}
       isDuplicating={isDuplicating}
       updateModelSettingLoading={updateModelSettingLoading}
       duplicateModel={duplicateModel}

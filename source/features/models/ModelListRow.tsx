@@ -1,13 +1,20 @@
+import type { ComponentProps, Dispatch, HTMLAttributes, Key, SetStateAction } from "react";
 import { LazyRenderContainer } from "../../shared/ui/LazyRenderContainer.tsx";
-import { ModelsListModelItem } from "./ModelListElements.tsx";
+
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { SelectableModelItem } from "./SelectableModelItem.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { Handle } from "../../shared/ui/Dragging.tsx";
 import { ConfigurableToggleSwitch } from "../../shared/ui/ConfigurableToggleSwitch.tsx";
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import type { Model, Translate } from "../../shared/types";
-import type { Dispatch, HTMLAttributes, Key, SetStateAction } from "react";
+
+const MODEL_ROW_STATE_CLASSES = {
+  selected: "bg-slate-900/20 dark:bg-white/20",
+  selectable: "text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-zinc-900",
+  draggable: "border border-slate-200 dark:border-slate-700 shadow-sm cursor-grab",
+  idle: "hover:bg-slate-900/10 dark:hover:bg-white/20",
+};
 
 interface GetRowStateInput {
   isSelectingMultiple: boolean;
@@ -73,11 +80,7 @@ function ModelInstalledToggle({
         onToggleModelInstalled({ modelID: modelInfo.id, enabled: !modelInfo.installed })
       }
       locked={disabled || isLockedDefault}
-      {...tooltip(
-        isLockedDefault
-          ? translate({ id: "t620--" /* You can't disable the default model */ })
-          : null,
-      )}
+      {...tooltip(isLockedDefault ? translate("You can't disable the default model") : null)}
     />
   );
 }
@@ -165,7 +168,9 @@ export function ModelListRow({
             showCustomParamsIndicator={showCustomParamsIndicator}
             showLimitsIndicator={showLimitsIndicator}
           />
-          <Row position="relative" spaceX="2" ms="auto" clickThrough={isSelectingMultiple}>
+          <div
+            className={`flex items-center relative space-x-2 ms-auto ${isSelectingMultiple ? "pointer-events-none" : ""}`}
+          >
             {showHandle ? (
               <Handle className="w-5 h-5" />
             ) : showToggleInstalled ? (
@@ -177,9 +182,22 @@ export function ModelListRow({
                 translate={translate}
               />
             ) : null}
-          </Row>
+          </div>
         </ModelsListModelItem>
       </LazyRenderContainer>
     </div>
+  );
+}
+
+type ModelsListModelItemProps = ComponentProps<"div"> & {
+  state?: keyof typeof MODEL_ROW_STATE_CLASSES;
+};
+
+function ModelsListModelItem({ state = "idle", ...props }: ModelsListModelItemProps) {
+  return (
+    <div
+      className={`flex items-center gap-4 relative rounded-xl px-2 py-1 transition-all ${MODEL_ROW_STATE_CLASSES[state]}`}
+      {...props}
+    />
   );
 }

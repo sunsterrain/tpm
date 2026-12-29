@@ -1,6 +1,11 @@
-import { FieldLabel } from "../FieldLabel.tsx";
-import type { FieldLabelProps } from "../FieldLabel.tsx";
+import type { ComponentProps } from "react";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 
-export function BlockFieldLabel(props: FieldLabelProps) {
-  return <FieldLabel layout="block" scale="sm" weight="medium" leading="6" {...props} />;
+export function BlockFieldLabel(props: ComponentProps<"label">) {
+  return (
+    <label
+      {...props}
+      className={joinClassNames("block text-sm font-medium leading-6", props.className)}
+    />
+  );
 }

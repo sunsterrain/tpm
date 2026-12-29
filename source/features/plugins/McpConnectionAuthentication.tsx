@@ -5,21 +5,14 @@ import { McpConnectedAccount } from "./McpConnectedAccount.tsx";
 import { McpConnectionActions } from "./McpConnectionActions.tsx";
 
 import { useLingui } from "@lingui/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type MouseEvent, type MouseEventHandler } from "react";
 import { toast } from "react-hot-toast";
 
 import { authorizeInPopup } from "../chat/generation/authorizeInPopup.ts";
 
-import { Row } from "../../shared/ui/Row.tsx";
-
-import { ConnectionStatusRow } from "./ui/ConnectionStatusRow.tsx";
-
-import { McpAccountPicture } from "./McpConnectionAuthenticationElements.tsx";
-import type { MouseEvent, MouseEventHandler } from "react";
-
 interface FormatTimeUntilExpiryInput {
   diffDays: number;
-  _: Translate;
+  translate: Translate;
   diffHours: number;
   diffMinutes: number;
   diffSeconds: number;
@@ -27,37 +20,25 @@ interface FormatTimeUntilExpiryInput {
 
 function formatTimeUntilExpiry({
   diffDays,
-  _,
+  translate,
   diffHours,
   diffMinutes,
   diffSeconds,
 }: FormatTimeUntilExpiryInput) {
   if (diffDays > 0)
-    return _({
-      id: "-wcF9q" /* {diffDays} days */,
-      values: {
-        diffDays,
-      },
+    return translate("{diffDays, plural, one {# day} other {# days}}", {
+      diffDays,
     });
   if (diffHours > 0)
-    return _({
-      id: "JWtoDd" /* {diffHours} hours */,
-      values: {
-        diffHours,
-      },
+    return translate("{diffHours, plural, one {# hour} other {# hours}}", {
+      diffHours,
     });
   if (diffMinutes > 0)
-    return _({
-      id: "OVa5p3" /* {diffMinutes} minutes */,
-      values: {
-        diffMinutes,
-      },
+    return translate("{diffMinutes, plural, one {# minute} other {# minutes}}", {
+      diffMinutes,
     });
-  return _({
-    id: "YwrWkS" /* {diffSeconds} seconds */,
-    values: {
-      diffSeconds,
-    },
+  return translate("{diffSeconds, plural, one {# second} other {# seconds}}", {
+    diffSeconds,
   });
 }
 
@@ -86,7 +67,7 @@ export function McpConnectionAuthentication({
   connectorName,
   onSelectConnector,
 }: McpConnectionAuthenticationProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [isAuthorizing, setIsAuthorizing] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
   const [isDisconnecting, setIsDisconnecting] = useState(false);
@@ -102,26 +83,26 @@ export function McpConnectionAuthentication({
     if (!connection.accessExpiredAt) return null;
     const millisecondsLeft = new Date(connection.accessExpiredAt).getTime() - date.getTime();
     const isExpired = millisecondsLeft <= 0;
-    let remainingTime = _({
-      id: "M1RnFv" /* Expired */,
-    });
+    let remainingTime = translate("Expired");
     if (!isExpired) {
       const diffSeconds = Math.floor(millisecondsLeft / 1000);
       const diffMinutes = Math.floor(diffSeconds / 60);
       const diffHours = Math.floor(diffMinutes / 60);
       const diffDays = Math.floor(diffHours / 24);
-      remainingTime = formatTimeUntilExpiry({ diffDays, _, diffHours, diffMinutes, diffSeconds });
+      remainingTime = formatTimeUntilExpiry({
+        diffDays,
+        translate,
+        diffHours,
+        diffMinutes,
+        diffSeconds,
+      });
     }
     return {
       isExpired,
       remainingTime,
     };
-  }, [connection.accessExpiredAt, date, _]);
-  const connectorLabel =
-    connectorName ||
-    _({
-      id: "ojBKr2" /* Select Connector */,
-    });
+  }, [connection.accessExpiredAt, date, translate]);
+  const connectorLabel = connectorName || translate("Select Connector");
   const { connectedAccountName } = connection;
   const { name, email, preferred_username, sub } = connection.openID || {};
   const authorize = async () => {
@@ -133,9 +114,7 @@ export function McpConnectionAuthentication({
           const error_description =
             authorizationResult.error_description ||
             authorizationResult.error ||
-            _({
-              id: "8rlI7E" /* OAuth authentication failed */,
-            });
+            translate("OAuth authentication failed");
           console.error("MCP OAuth Error:", error_description);
           toast.error(error_description);
           return;
@@ -143,9 +122,7 @@ export function McpConnectionAuthentication({
         if (authorizationResult.code && authorizationResult.state)
           onAuthenticated(authorizationResult);
         else {
-          const missingParametersMessage = _({
-            id: "xpeG98" /* Missing OAuth parameters */,
-          });
+          const missingParametersMessage = translate("Missing OAuth parameters");
           console.error("MCP OAuth Error:", missingParametersMessage);
           toast.error(missingParametersMessage);
         }
@@ -199,17 +176,13 @@ export function McpConnectionAuthentication({
         />
       ) : null}
       {isConnected ? (
-        <ConnectionStatusRow>
-          <Row grow align="start" gap="3">
+        <div className="flex justify-between items-center gap-4 bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
+          <div className="flex items-start flex-1 gap-3">
             {connection.openID?.picture ? (
-              <McpAccountPicture
+              <img
+                className="w-12 h-12 rounded-full object-cover border-2 border-green-200 dark:border-green-800"
                 src={connection.openID.picture}
-                alt={
-                  connection.openID.name ||
-                  _({
-                    id: "vERlcd" /* Profile */,
-                  })
-                }
+                alt={connection.openID.name || translate("Profile")}
                 onError={(event: any) => {
                   event.target.style.display = "none";
                 }}
@@ -226,7 +199,7 @@ export function McpConnectionAuthentication({
               expirationInfo={expirationInfo}
               connectedAccountName={connectedAccountName}
             />
-          </Row>
+          </div>
           <McpConnectionActions
             connect={connect}
             isConnecting={isConnecting}
@@ -234,7 +207,7 @@ export function McpConnectionAuthentication({
             disconnect={disconnect}
             isDisconnecting={isDisconnecting}
           />
-        </ConnectionStatusRow>
+        </div>
       ) : null}
     </>
   );

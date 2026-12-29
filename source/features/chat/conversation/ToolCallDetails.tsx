@@ -1,4 +1,5 @@
-import { Box } from "../../../shared/ui/Box.tsx";
+import type { ComponentProps, Key } from "react";
+
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { CopyContentButton } from "../../../shared/ui/CopyContentButton.tsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.tsx";
@@ -15,27 +16,12 @@ import { tryParseJson } from "../../../shared/utils/data.ts";
 import { getPluginFunctions } from "../../../services/storage/ChatStorage.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { ToolboxInputDetails } from "../../plugins/ToolboxInputDetails.tsx";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
-import { Heading } from "../../../shared/ui/Heading.tsx";
-import { InlineRow } from "../../../shared/ui/InlineRow.tsx";
-import { Paragraph } from "../../../shared/ui/Paragraph.tsx";
+
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.tsx";
 import { TOOLBOX_PLUGIN } from "../../plugins/Toolbox.ts";
 import { ToolResultScrollArea } from "../ui/ToolResultScrollArea.tsx";
-import {
-  ErrorHeading,
-  ErrorRow,
-  ErrorSection,
-  FailedText,
-  ToolCallFunctionName,
-  ToolCallMessage,
-  ToolCallTitle,
-} from "./ToolCallDetailsElements.tsx";
-import type { ContentPart, Message, ToolCall } from "../../../shared/types";
-import type { Key } from "react";
+
+import type { ContentPart, Message } from "../../../shared/types";
 
 interface ToolCallResultContentProps {
   hasError: boolean;
@@ -58,13 +44,13 @@ function ToolCallResultContent({
 }: ToolCallResultContentProps) {
   if (hasError || !toolResultMessage)
     return (
-      <ToolCallMessage>
+      <p className="px-4 py-4 text-xs text-gray-500 dark:text-gray-400">
         {hasError ? (
-          <Trans id="bj7dDK" /* No output. See error details below. */ />
+          <Trans id="No output. See error details below." />
         ) : (
-          <Trans id="Du-Agp" /* Waiting for tool output… */ />
+          <Trans id="Waiting for tool output…" />
         )}
-      </ToolCallMessage>
+      </p>
     );
   if (hasFiles)
     return (
@@ -84,9 +70,9 @@ function ToolCallResultContent({
     );
   if (messageText) return <pre className={codeClassName}>{getJson(messageText)}</pre>;
   return (
-    <Paragraph padding="4" scale="xs" tone="captionGray">
-      <Trans id="3wtgHN" /* No output returned. */ />
-    </Paragraph>
+    <p className="p-4 text-xs text-gray-500">
+      <Trans id="No output returned." />
+    </p>
   );
 }
 
@@ -149,9 +135,7 @@ export function ToolCallDetails({
   const resultText = hasError
     ? messageText ||
       JSON.stringify(toolResultMessage.content, null, 2) ||
-      translate({
-        id: "OvFVjH" /* Tool execution failed */,
-      })
+      translate("Tool execution failed")
     : "";
   const hasTextOutput = !hasError && !isPluginOutput && !!messageText;
   const title = toolCall.annotations?.title || pluginFunction?.name || toolCall.function?.name;
@@ -161,119 +145,91 @@ export function ToolCallDetails({
   const codeClassName =
     "p-4 text-xs leading-relaxed font-mono whitespace-pre-wrap break-words max-h-64 overflow-auto bg-gray-50 dark:bg-gray-900/50";
   return (
-    <Stack space="5" minZero>
-      <WrappingRow as="header" align="center" gapX="4" gapY="2">
-        <Row minZero grow gap="3">
-          <InlineRow tone="soft" noShrink>
+    <div className="space-y-5 min-w-0">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex items-center min-w-0 flex-1 gap-3">
+          <span className="flex items-center text-slate-500 dark:text-slate-400 shrink-0">
             <PluginIcon size="medium" plugin={plugin} />
-          </InlineRow>
-          <Stack minZero>
-            <ToolCallTitle>
-              {plugin?.title ||
-                title ||
-                translate({
-                  id: "rao7kk" /* Unknown tool */,
-                })}
-            </ToolCallTitle>
+          </span>
+          <div className="min-w-0">
+            <h3 className="break-words text-base leading-5 font-medium text-gray-900 dark:text-white">
+              {plugin?.title || title || translate("Unknown tool")}
+            </h3>
             {toolCall.function?.name ? (
-              <ToolCallFunctionName>{toolCall.function.name}</ToolCallFunctionName>
+              <code className="text-slate-500 dark:text-slate-400 text-xs block mt-0.5 break-all leading-4">
+                {toolCall.function.name}
+              </code>
             ) : null}
-          </Stack>
-        </Row>
-        <FailedText ms="auto" h="6" alignItems="center" tone={hasError ? "danger" : "soft"}>
+          </div>
+        </div>
+        <span
+          className={`text-xs inline-flex gap-1 shrink-0 ms-auto h-6 items-center ${hasError ? "text-red-600 dark:text-red-400" : "text-slate-500 dark:text-slate-400"}`}
+        >
           {hasError ? (
-            <AlertCircleIcon size="3.5" aria-hidden="true" />
+            <AlertCircleIcon className="w-3.5 h-3.5" aria-hidden="true" />
           ) : toolResultMessage ? (
-            <CheckIcon size="3.5" aria-hidden="true" />
+            <CheckIcon className="w-3.5 h-3.5" aria-hidden="true" />
           ) : null}
           {hasError ? (
-            <Trans id="7Bj3x9" /* Failed */ />
+            <Trans id="Failed" />
           ) : toolResultMessage ? (
-            <Trans id="qqWcBV" /* Completed */ />
+            <Trans id="Completed" />
           ) : (
-            <Trans id="UbRKMZ" /* Pending */ />
+            <Trans id="Pending" />
           )}
           {hasDuration ? (
             <>
-              <Text aria-hidden="true" tone="faint">
+              <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">
                 ·
-              </Text>
-              <Text
-                tabular
-                tone="soft"
-                {...tooltip(
-                  translate({
-                    id: "ZBRgS8" /* Execution time */,
-                  }),
-                )}
+              </span>
+              <span
+                className="tabular-nums text-slate-500 dark:text-slate-400"
+                {...tooltip(translate("Execution time"))}
               >
                 <ScreenReaderText>
-                  <Trans id="ZBRgS8" /* Execution time */ />
+                  <Trans id="Execution time" />
                   {":"}{" "}
                 </ScreenReaderText>
                 {durationSeconds}s
-              </Text>
+              </span>
             </>
           ) : null}
-        </FailedText>
-      </WrappingRow>
-      <Box
-        as="section"
-        line="gray"
-        rounded="xl"
-        overflow="hidden"
-        bordered
-        aria-label={translate({
-          id: "XU5AOg" /* Input */,
-        })}
+        </span>
+      </header>
+      <section
+        className="border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden border"
+        aria-label={translate("Input")}
       >
-        <Row line="gray" justify="between" gap="3" px="4" py="2" borderBottom>
-          <Heading level={4} scale="sm" weight="medium">
-            <Trans id="XU5AOg" /* Input */ />
-          </Heading>
+        <div className="flex items-center border-gray-200 dark:border-gray-700 justify-between gap-3 px-4 py-2 border-b">
+          <h4 className="text-sm font-medium">
+            <Trans id="Input" />
+          </h4>
           <CopyContentButton data-element-id="tool-call-input-copy-button" content={json} />
-        </Row>
+        </div>
         {language && typeof input?.code == "string" ? (
           <ToolboxInputDetails input={input} language={language} />
         ) : (
-          <Text
-            as="pre"
-            wrapText="keepAndWrap"
-            scale="xs"
-            padding="4"
-            fill="grayFaint"
-            leading="relaxed"
-            mono
-            scroll="auto"
-            maxHeight="64"
-            className="dark:bg-gray-900/50"
-          >
+          <pre className="whitespace-pre-wrap break-words text-xs p-4 bg-gray-50 leading-relaxed font-mono overflow-auto max-h-64 dark:bg-gray-900/50">
             {json}
-          </Text>
+          </pre>
         )}
-      </Box>
+      </section>
       {!isPluginOutput || hasFiles ? (
-        <Box
-          as="section"
-          line="gray"
-          rounded="xl"
-          overflow="hidden"
-          bordered
-          aria-label={translate({
-            id: "gh06VD" /* Output */,
-          })}
+        <section
+          className="border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden border"
+          aria-label={translate("Output")}
         >
-          <Row line="gray" justify="between" gap="3" px="4" py="2" borderBottom>
-            <Heading level={4} scale="sm" weight="medium">
-              <Trans id="gh06VD" /* Output */ />
-            </Heading>
+          <div className="flex items-center border-gray-200 dark:border-gray-700 justify-between gap-3 px-4 py-2 border-b">
+            <h4 className="text-sm font-medium">
+              <Trans id="Output" />
+            </h4>
             {hasTextOutput ? (
               <CopyContentButton
                 data-element-id="tool-call-output-copy-button"
                 content={messageText}
               />
             ) : null}
-          </Row>
+          </div>
           <ToolCallResultContent
             hasError={hasError}
             toolResultMessage={toolResultMessage}
@@ -283,39 +239,34 @@ export function ToolCallDetails({
             codeClassName={codeClassName}
             getJson={getJson}
           />
-        </Box>
+        </section>
       ) : null}
       {hasError && !isPluginOutput ? (
-        <ErrorSection
-          as="section"
-          aria-label={translate({
-            id: "SlfejT" /* Error */,
-          })}
+        <section
+          className="overflow-hidden rounded-xl border border-red-200 dark:border-red-900"
+          aria-label={translate("Error")}
         >
           <ErrorRow>
-            <ErrorHeading>
-              <AlertCircleIcon size="4" />
-              <Trans id="SlfejT" /* Error */ />
-            </ErrorHeading>
+            <h4 className="flex items-center gap-2 text-sm font-medium text-red-600 dark:text-red-400">
+              <AlertCircleIcon className="w-4 h-4" />
+              <Trans id="Error" />
+            </h4>
             <CopyContentButton data-element-id="tool-call-error-copy-button" content={resultText} />
           </ErrorRow>
-          <Text
-            as="pre"
-            tone="dangerSoft"
-            wrapText="keepAndWrap"
-            scale="xs"
-            padding="4"
-            fill="grayFaint"
-            leading="relaxed"
-            mono
-            scroll="auto"
-            maxHeight="64"
-            className="dark:bg-gray-900/50"
-          >
+          <pre className="text-red-700 dark:text-red-300 whitespace-pre-wrap break-words text-xs p-4 bg-gray-50 leading-relaxed font-mono overflow-auto max-h-64 dark:bg-gray-900/50">
             {resultText}
-          </Text>
-        </ErrorSection>
+          </pre>
+        </section>
       ) : null}
-    </Stack>
+    </div>
+  );
+}
+
+function ErrorRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex justify-between items-center gap-3 px-4 py-2 border-b border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/30"
+      {...props}
+    />
   );
 }

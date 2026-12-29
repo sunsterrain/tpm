@@ -1,28 +1,14 @@
+import { type ComponentProps, type MouseEvent, memo, useEffect, useRef, useState } from "react";
 import { ChatItemSelectPanel } from "./ChatItemSelectPanel.tsx";
-import { memo, useEffect, useRef, useState } from "react";
 import { FolderDepthLines } from "./FolderDepthLines.tsx";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
 import { useResolvedSidebarTheme } from "../../settings/useResolvedSidebarTheme.ts";
 import { i18n } from "@lingui/core";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { MouseEvent } from "react";
 
-function SidebarChatItemFrame(props: StackProps) {
+function SidebarChatItemFrame({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack
-      layout="inline"
-      align="start"
-      justify="start"
-      fullWidth
-      position="relative"
-      textSize="sm"
-      weight="medium"
-      gapX="2"
-      group
-      transition="colors"
-      unselectable
-      className="min-h-full"
+    <div
+      className={`inline-flex items-start justify-start w-full relative text-sm font-medium gap-x-2 group transition-colors select-none min-h-full ${className ?? ""}`}
       {...props}
     />
   );
@@ -84,20 +70,10 @@ export const SidebarChatItem = memo(function SidebarChatItem({
   depth = 0,
 }: SidebarChatItemProps) {
   const [isRenaming, setIsRenaming] = useState(false);
-  const [chatTitle, setChatTitle] = useState(
-    chat.title ||
-      i18n._({
-        id: "q2-WzE" /* New Chat */,
-      }),
-  );
+  const [chatTitle, setChatTitle] = useState(chat.title || i18n._("New Chat"));
   const titleInputRef = useRef<HTMLInputElement>(null!);
   useEffect(() => {
-    setChatTitle(
-      chat.title ||
-        i18n._({
-          id: "q2-WzE" /* New Chat */,
-        }),
-    );
+    setChatTitle(chat.title || i18n._("New Chat"));
   }, [chat.title]);
   const toggleFavorite = (event: MouseEvent<HTMLButtonElement>) => {
     onToggleFavorite?.(chat);
@@ -124,18 +100,16 @@ export const SidebarChatItem = memo(function SidebarChatItem({
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const getSyncFailureLabel = () =>
     syncFailureReason === "too_large"
-      ? i18n._({
-          id: "JaOTT3" /* This chat exceeds the sync size limit and could not be synced. Your local copy is still av... */,
-        })
-      : i18n._({
-          id: "PagRX_" /* This chat could not be synced. Your local copy is still available. */,
-        });
+      ? i18n._(
+          "This chat exceeds the sync size limit and could not be synced. Your local copy is still available.",
+        )
+      : i18n._("This chat could not be synced. Your local copy is still available.");
   return (
     <>
       <SidebarChatItemFrame
         data-element-id="sidebar-chat-item"
         data-element-key={chat.id}
-        rounded={thin ? "lg" : "xl"}
+        className={thin ? "rounded-lg" : "rounded-xl"}
         style={{
           paddingInlineStart: `calc(${16 * depth}px)`,
         }}

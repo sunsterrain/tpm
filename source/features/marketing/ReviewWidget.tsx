@@ -1,4 +1,10 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { type ComponentProps, useState } from "react";
+
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
+import { Button } from "../../shared/ui/Button.tsx";
+import { IconButton } from "../../shared/ui/IconButton.tsx";
+
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
 import { ClockIcon } from "../../shared/icons/ClockIcon.tsx";
 import { useReviewMetrics } from "../account/accountPreferences.ts";
@@ -10,26 +16,8 @@ import { useServerHostConfig } from "../../services/api/serverHostConfig.ts";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { ExperienceRatingButton } from "./ui/ExperienceRatingButton.tsx";
-import {
-  GoodRow,
-  HowsTypingMindWorkingForYouHeading,
-  ReviewDivider,
-  ReviewWidgetCloseButton,
-  ReviewWidgetIdeasLink,
-  ReviewWidgetPanel,
-  ReviewWidgetSnoozeButton,
-  ShareYourExperienceCard,
-  ShareYourExperienceHeading,
-} from "./ReviewWidgetElements.tsx";
 
 function canAskForReview(reviewState: Record<string, any>) {
   if (reviewState.reviewLinkCreatedCount >= 10) return false;
@@ -112,37 +100,33 @@ export const ReviewWidget = ({
     <Transition show={!!reviewLinkURL}>
       <ReviewWidgetPanel
         data-element-id="review-widget-panel"
-        peSm="6"
-        pbSm="6"
-        w={showHeading ? "550px" : "400px"}
+        className={`sm:pe-6 sm:pb-6 ${showHeading ? "w-[550px]" : "w-[400px]"}`}
         concealed={!isFrameLoaded && reviewLinkURL}
       >
-        <ShareYourExperienceCard>
-          <SplitRow>
+        <div className="relative p-4 rounded-xl text-white shadow-xl bg-[#4380FF]">
+          <div className="flex justify-between items-center">
             {showHeading ? (
-              <ShareYourExperienceHeading>
-                <Trans id="I5kQvS" /* Share your experience 👇 */ />
-              </ShareYourExperienceHeading>
+              <h3 className="text-lg w-full text-center">
+                <Trans id="Share your experience 👇" />
+              </h3>
             ) : (
-              <Row>
-                <Box
-                  as="img"
+              <div className="flex items-center">
+                <img
                   src="/assets/testimonials/tonydinh.png"
                   width={40}
                   height={40}
-                  rounded="full"
+                  className="rounded-full"
                 />
-                <Box ms="2">
-                  <Stack textSize="sm" weight="medium">
-                    Tony Dinh
-                  </Stack>
-                  <Box textSize="xs" className="text-gray-100">
-                    <Trans id="7A7bWo" /* Founder @TypingMind */ />
-                  </Box>
-                </Box>
-              </Row>
+                <div className="ms-2">
+                  <div className="text-sm font-medium">Tony Dinh</div>
+                  <div className="text-xs text-gray-100">
+                    <Trans id="Founder @TypingMind" />
+                  </div>
+                </div>
+              </div>
             )}
-            <ReviewWidgetCloseButton
+            <Button
+              className={`rounded-full p-1 text-white hover:bg-white hover:text-black duration-200 ${showHeading ? "absolute" : ""} ${showHeading ? "end-4" : ""}`}
               data-element-id="review-widget-close-button"
               onClick={() => {
                 setReviewLinkURL(null);
@@ -150,36 +134,29 @@ export const ReviewWidget = ({
                   trackVercelEvent("close-review-widget");
                 }
               }}
-              duration="200"
-              position={showHeading ? "absolute" : undefined}
-              end={showHeading ? "4" : undefined}
             >
               <CloseThinIcon size={20} />
-            </ReviewWidgetCloseButton>
-          </SplitRow>
-          <Row justify="center" align="none">
-            <ReviewDivider />
-          </Row>
-          <Stack
-            rounded="lg"
-            overflow="hidden"
-            box={!showHeading ? "1px" : undefined}
-            opacity={!showHeading ? "none" : undefined}
+            </Button>
+          </div>
+          <div className="flex justify-center">
+            <div className="my-4 border-t border-gray-300 opacity-50 w-1/4" />
+          </div>
+          <div
+            className={`rounded-lg overflow-hidden ${!showHeading ? "w-[1px] h-[1px]" : ""} ${!showHeading ? "opacity-0" : ""}`}
           >
-            <Box
-              as="iframe"
+            <iframe
               src={reviewLinkURL}
               width="100%"
               height={400}
-              h="950px"
-              maxHeight="calc(100vh-200px)"
+              className="h-[950px] max-h-[calc(100vh-200px)]"
               onLoad={() => {
                 setIsFrameLoaded(true);
               }}
             />
             {showHeading && (
-              <Row justify="center" mt="2" align="none">
-                <ReviewWidgetSnoozeButton
+              <div className="flex justify-center mt-2">
+                <IconButton
+                  className="text-white/80 hover:text-white flex items-center gap-1"
                   icon={<ClockIcon />}
                   data-element-id="review-widget-snooze-button"
                   onClick={async () => {
@@ -192,21 +169,21 @@ export const ReviewWidget = ({
                   }}
                   type="button"
                 >
-                  <Trans id="y_AqEB" /* Remind me later */ />
-                </ReviewWidgetSnoozeButton>
-              </Row>
+                  <Trans id="Remind me later" />
+                </IconButton>
+              </div>
             )}
-          </Stack>
+          </div>
           {showHeading || hasBadExperience ? null : (
-            <Stack textAlign="center">
-              <Paragraph scale="sm" opacity="dim">
-                <Trans id="kIKiOK" /* Your sastifaction is our top priority! */ />
-              </Paragraph>
-              <HowsTypingMindWorkingForYouHeading>
-                <Trans id="N3Bw7K" /* How's TypingMind working for you? */ />
-              </HowsTypingMindWorkingForYouHeading>
-              <GoodRow>
-                <Column align="center" gap="1">
+            <div className="text-center">
+              <p className="text-sm opacity-75">
+                <Trans id="Your sastifaction is our top priority!" />
+              </p>
+              <h3 className="mt-1 text-lg font-medium">
+                <Trans id="How's TypingMind working for you?" />
+              </h3>
+              <div className="flex justify-center gap-4 mt-4">
+                <div className="flex flex-col items-center gap-1">
                   <ExperienceRatingButton
                     data-element-id="review-widget-good-experience-button"
                     onClick={() => {
@@ -216,11 +193,11 @@ export const ReviewWidget = ({
                   >
                     <SmileIcon size={32} />
                   </ExperienceRatingButton>
-                  <Text scale="sm">
-                    <Trans id="OEEQKT" /* Good */ />
-                  </Text>
-                </Column>
-                <Column align="center" gap="1">
+                  <span className="text-sm">
+                    <Trans id="Good" />
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
                   <ExperienceRatingButton
                     data-element-id="review-widget-bad-experience-button"
                     onClick={() => {
@@ -230,21 +207,21 @@ export const ReviewWidget = ({
                   >
                     <FrownIcon size={32} />
                   </ExperienceRatingButton>
-                  <Text scale="sm">
-                    <Trans id="-f5Tkb" /* Bad */ />
-                  </Text>
-                </Column>
-              </GoodRow>
-            </Stack>
+                  <span className="text-sm">
+                    <Trans id="Bad" />
+                  </span>
+                </div>
+              </div>
+            </div>
           )}
           {hasBadExperience ? (
-            <Column textAlign="center" align="center">
-              <Heading level={3} scale="lg" weight="medium">
-                <Trans id="n8BVEC" /* Thanks for sharing! */ />
-              </Heading>
-              <Paragraph mt="1" scale="sm" opacity="dim">
-                <Trans id="J59eBU" /* Let us know how we can make your experience better. */ />
-              </Paragraph>
+            <div className="flex flex-col text-center items-center">
+              <h3 className="text-lg font-medium">
+                <Trans id="Thanks for sharing!" />
+              </h3>
+              <p className="mt-1 text-sm opacity-75">
+                <Trans id="Let us know how we can make your experience better." />
+              </p>
               <ReviewWidgetIdeasLink
                 data-element-id="review-widget-ideas-link"
                 onClick={() => {
@@ -253,12 +230,39 @@ export const ReviewWidget = ({
                 href="https://typingmind.com/ideas"
                 target="_blank"
               >
-                <Trans id="LDzfVJ" /* Send Feedback */ />
+                <Trans id="Send Feedback" />
               </ReviewWidgetIdeasLink>
-            </Column>
+            </div>
           ) : null}
-        </ShareYourExperienceCard>
+        </div>
       </ReviewWidgetPanel>
     </Transition>
   );
 };
+
+function ReviewWidgetPanel({
+  concealed,
+  className,
+  ...props
+}: Omit<ComponentProps<"div">, "concealed"> & { concealed: boolean }) {
+  return (
+    <div
+      className={`transition data-[closed]:opacity-0 data-[enter]:data-[closed]:translate-y-[calc(100%+100px)] bottom-0 end-0 fixed p-4 sm:p-0 z-[100] max-w-full duration-300 ${
+        joinClassNames(
+          "data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
+          concealed && "!duration-0 opacity-0 pointer-events-none",
+        ) || ""
+      } ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function ReviewWidgetIdeasLink(props: ComponentProps<"a">) {
+  return (
+    <a
+      className="flex items-center text-white text-sm font-medium gap-2 truncate rounded-md mt-4 px-3 py-2 w-full transition-colors justify-center sm:justify-normal sm:w-fit bg-black/80 hover:bg-black focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:bg-gray-400"
+      {...props}
+    />
+  );
+}

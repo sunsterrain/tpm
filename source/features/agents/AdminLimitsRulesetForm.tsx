@@ -1,44 +1,39 @@
+import {
+  type ComponentProps,
+  type ElementType,
+  type MouseEvent,
+  type ReactNode,
+  useState,
+} from "react";
+
 import type { UsageLimitRule } from "../../shared/types";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
-import { UsedByLimitsNote } from "./AgentsPageElements.tsx";
+
 import { FormTitle } from "../../shared/ui/FormTitle.tsx";
-import { MutedText } from "../../shared/ui/MutedText.tsx";
+
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
 import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import { useState } from "react";
 import { AdminLimitRules } from "./AdminLimitRules.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
-import { FieldLabel } from "../../shared/ui/FieldLabel.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { LIMIT_RULE_TYPE, normalizeRuleNumbers } from "../account/UsageLimitUtilities.ts";
-import { DialogTitleText } from "../../shared/ui/DialogTitleText.tsx";
-import type { DialogTitleTextProps } from "../../shared/ui/DialogTitleText.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { MouseEvent, ReactNode } from "react";
 
-function AdminLimitsRulesetFormSection(props: StackProps) {
+import { LIMIT_RULE_TYPE, normalizeRuleNumbers } from "../account/UsageLimitUtilities.ts";
+import { DialogTitle } from "@headlessui/react";
+
+function AdminLimitsRulesetFormSection({
+  as: Tag = "div",
+  className,
+  ...props
+}: ComponentProps<"div"> & { as?: ElementType }) {
   return (
-    <Stack
-      space="6"
-      padding="4"
-      rounded="xl"
-      bordered
-      antialiased
-      line="slateLight"
-      fill="white"
+    <Tag
+      className={`space-y-6 p-4 rounded-xl border antialiased border-slate-200 bg-white ${className ?? ""}`}
       {...props}
     />
   );
-}
-
-function RulesetFormTitle(props: DialogTitleTextProps) {
-  return <DialogTitleText tone="strong" scale="xl2" weight="semibold" layout="center" {...props} />;
 }
 
 interface AdminLimitsRulesetFormProps {
@@ -67,7 +62,7 @@ export const AdminLimitsRulesetForm = ({
     LIMIT_RULE_TYPE.TOKENS_BY_TIME,
   ],
 }: AdminLimitsRulesetFormProps) => {
-  const { i18n, _ }: any = useLingui();
+  const { i18n, _: translate }: any = useLingui();
   const [groupName, setGroupName] = useState(group.name);
   const [rules, setRules] = useState(group.rules || []);
   const [errorMessage, setErrorMessage] = useState("");
@@ -81,11 +76,7 @@ export const AdminLimitsRulesetForm = ({
       setErrorMessage("");
       if (!groupName.trim()) return;
       if (rules.length === 0) {
-        setErrorMessage(
-          _({
-            id: "K94kXQ" /* Add at least one rule. */,
-          }),
-        );
+        setErrorMessage(translate("Add at least one rule."));
         return;
       }
       const savedGroup = {
@@ -115,11 +106,7 @@ export const AdminLimitsRulesetForm = ({
         setErrorMessage(i18n._(somethingWentWrongMessage));
         return;
       }
-      toast.success(
-        _({
-          id: "AKZN8U" /* Saved! */,
-        }),
-      );
+      toast.success(translate("Saved!"));
       onSaved?.(savedGroup);
     } catch (error) {
       setErrorMessage(i18n._(somethingWentWrongMessage));
@@ -138,30 +125,35 @@ export const AdminLimitsRulesetForm = ({
       }}
       className={className}
     >
-      {title ? <RulesetFormTitle as="h3">{title}</RulesetFormTitle> : null}
-      <FieldLabel layout="column" gap="2">
+      {title ? (
+        <DialogTitle
+          className="text-slate-900 dark:text-white text-2xl font-semibold text-center"
+          as="h3"
+        >
+          {title}
+        </DialogTitle>
+      ) : null}
+      <label className="flex flex-col gap-2">
         <FormTitle as="span">
-          <Trans id="nUY_TW" /* Ruleset name */ />
+          <Trans id="Ruleset name" />
         </FormTitle>
         <StyledTextInput
           data-element-id="admin-limits-ruleset-form-name-input"
-          placeholder={_({
-            id: "nUY_TW" /* Ruleset name */,
-          })}
+          placeholder={translate("Ruleset name")}
           value={groupName}
           onChange={(event) => setGroupName(event.target.value)}
           required={true}
         />
-      </FieldLabel>
+      </label>
       {usedByLimits.length > 0 ? (
-        <Stack space="2">
-          <MutedText as="p">
-            {_({
-              id: "yG8LKz" /* Used by {usedByLimitsCount} limits. Changes apply to all of them. */,
-              values: {
+        <div className="space-y-2">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {translate(
+              "{usedByLimitsCount, plural, one {Used by # limit. Changes apply to it.} other {Used by # limits. Changes apply to all of them.}}",
+              {
                 usedByLimitsCount: length,
               },
-            })}{" "}
+            )}{" "}
             <TextLinkButton
               data-element-id="admin-limits-ruleset-used-by-toggle-button"
               type="button"
@@ -170,21 +162,15 @@ export const AdminLimitsRulesetForm = ({
                 setShowUsedByLimits((previousShowUsedByLimits) => !previousShowUsedByLimits)
               }
             >
-              {showUsedByLimits
-                ? _({
-                    id: "VwziL4" /* Hide limits */,
-                  })
-                : _({
-                    id: "EAlyBt" /* Show limits */,
-                  })}
+              {showUsedByLimits ? translate("Hide limits") : translate("Show limits")}
             </TextLinkButton>
-          </MutedText>
+          </p>
           {showUsedByLimits ? <UsedByLimitsNote usedByLimits={usedByLimits} /> : null}
-        </Stack>
+        </div>
       ) : null}
-      <Stack space="2">
+      <div className="space-y-2">
         <FormTitle as="div">
-          <Trans id="4EZrJN" /* Rules */ />
+          <Trans id="Rules" />
         </FormTitle>
         <AdminLimitRules
           rules={rules}
@@ -192,12 +178,12 @@ export const AdminLimitsRulesetForm = ({
           supportedLimitTypes={supportedLimitTypes}
           disabled={!!isSaving}
         />
-      </Stack>
-      <WrappingRow align="center" justify="end" gap="2">
+      </div>
+      <div className="flex flex-wrap items-center justify-end gap-2">
         {errorMessage ? (
-          <Paragraph role="alert" fullWidth scale="sm" tone="danger">
+          <p role="alert" className="w-full text-sm text-red-600 dark:text-red-400">
             {errorMessage}
-          </Paragraph>
+          </p>
         ) : null}
         <ThemedButton
           data-element-id="admin-limits-ruleset-form-cancel-button"
@@ -206,7 +192,7 @@ export const AdminLimitsRulesetForm = ({
           theme="light-slate"
         >
           <span>
-            <Trans id="dEgA5A" /* Cancel */ />
+            <Trans id="Cancel" />
           </span>
         </ThemedButton>
         <ThemedButton
@@ -217,15 +203,37 @@ export const AdminLimitsRulesetForm = ({
           {isSaving === "save" ? <LoadingSpinner /> : null}
           {group.id ? (
             <span>
-              <Trans id="EkH9pt" /* Update */ />
+              <Trans id="Update" />
             </span>
           ) : (
             <span>
-              <Trans id="tfDRzk" /* Save */ />
+              <Trans id="Save" />
             </span>
           )}
         </ThemedButton>
-      </WrappingRow>
+      </div>
     </AdminLimitsRulesetFormSection>
   );
 };
+
+function UsedByLimitsList(props: ComponentProps<"ul">) {
+  return (
+    <ul
+      className="space-y-2 text-sm overflow-auto custom-scrollbar text-slate-600 border-slate-200 ps-4 ms-1.5 border-s max-h-60"
+      {...props}
+    />
+  );
+}
+
+function UsedByLimitsNote({ usedByLimits }: { usedByLimits: any[] }) {
+  return (
+    <UsedByLimitsList>
+      {usedByLimits.map((usedByLimit) => (
+        <li className="min-w-0" key={usedByLimit.id}>
+          <span className="font-semibold text-slate-900 dark:text-white">{usedByLimit.title}</span>
+          {usedByLimit.appliesToText ? ` \xb7 ${usedByLimit.appliesToText}` : null}
+        </li>
+      ))}
+    </UsedByLimitsList>
+  );
+}

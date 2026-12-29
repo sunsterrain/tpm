@@ -1,5 +1,3 @@
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { WrappingRow } from "../../shared/ui/WrappingRow.tsx";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { Trans } from "@lingui/react";
 import { JsonTextField } from "../../shared/ui/fields/JsonTextField.tsx";
@@ -21,8 +19,8 @@ export function EndpointCacheAndHeaderOptions({
   renderMutedText,
 }: EndpointCacheAndHeaderOptionsProps) {
   return (
-    <Stack space="4">
-      <WrappingRow align="center" gapX="6" gapY="2">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <LabeledCheckbox
           data-element-id="dynamic-context-endpoint-cache-checkbox"
           checked={!!endpoint.enableCache}
@@ -31,7 +29,7 @@ export function EndpointCacheAndHeaderOptions({
           }}
           disabled={isTesting || disabled}
           labelClassName="text-sm"
-          label={<Trans id="7PDSeD" /* Enable Cache */ />}
+          label={<Trans id="Enable Cache" />}
         />
         <LabeledCheckbox
           data-element-id="dynamic-context-endpoint-headers-checkbox"
@@ -41,7 +39,7 @@ export function EndpointCacheAndHeaderOptions({
           }}
           disabled={isTesting || disabled}
           labelClassName="text-sm"
-          label={<Trans id="Ghn0ZA" /* Add Request Headers */ />}
+          label={<Trans id="Add Request Headers" />}
         />
         {endpoint.method === "POST" ? (
           <LabeledCheckbox
@@ -52,14 +50,14 @@ export function EndpointCacheAndHeaderOptions({
             }}
             disabled={isTesting || disabled}
             labelClassName="text-sm"
-            label={<Trans id="KVJGUP" /* Add Request Body */ />}
+            label={<Trans id="Add Request Body" />}
           />
         ) : null}
-      </WrappingRow>
+      </div>
       {endpoint.method === "POST" && endpoint.hasBody ? (
         <JsonTextField
           elementId="dynamic-context-endpoint-body-textarea"
-          label={<Trans id="yWOswz" /* Request Body (JSON) */ />}
+          label={<Trans id="Request Body (JSON)" />}
           hint={renderMutedText()}
           placeholder={`{
   "userID": "{userID}"
@@ -72,7 +70,7 @@ export function EndpointCacheAndHeaderOptions({
       {endpoint.hasHeaders ? (
         <JsonTextField
           elementId="dynamic-context-endpoint-headers-textarea"
-          label={<Trans id="ArNNAV" /* Request Headers (JSON) */ />}
+          label={<Trans id="Request Headers (JSON)" />}
           hint={renderMutedText()}
           placeholder={`{
   "Content-Type": "application/json"
@@ -82,6 +80,6 @@ export function EndpointCacheAndHeaderOptions({
           disabled={isTesting || disabled}
         />
       ) : null}
-    </Stack>
+    </div>
   );
 }

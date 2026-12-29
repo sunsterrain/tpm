@@ -1,20 +1,13 @@
 import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
 import type { Plugin } from "../../shared/types";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { Trans } from "@lingui/react";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { getApiOrigin } from "../../services/api/appUrls.ts";
-import { Text } from "../../shared/ui/Text.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-import { CenteredActions } from "../../shared/ui/CenteredActions.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { v4 as uuidv4 } from "uuid";
 import type { Dispatch, SetStateAction } from "react";
-
-function PluginAlreadyInstalledWarning(props: TextProps) {
-  return <Text block mt="2" tone="warning" scale="sm" {...props} />;
-}
 
 interface PluginImportConfirmationProps {
   importedPlugin: any;
@@ -38,22 +31,22 @@ export function PluginImportConfirmation({
   isDisabled,
 }: PluginImportConfirmationProps) {
   return (
-    <Stack textSize="lg" textAlign="center">
-      <Stack my="4" textSize="lg" textAlign="center">
+    <div className="text-lg text-center">
+      <div className="my-4 text-lg text-center">
         <Trans
-          id="zjeHGx"
-          /* Import Plugin <0>{0}</0>? */ values={{
+          id="Import Plugin <0>{0}</0>?"
+          values={{
             0: importedPlugin?.data?.title,
           }}
           components={{
             0: <b />,
           }}
         />
-      </Stack>
-      <Stack mt="4" textSize="lg" textAlign="center">
-        <TextLink
+      </div>
+      <div className="mt-4 text-lg text-center">
+        <a
           data-element-id="plugins-import-source-link"
-          variant="link"
+          className="hover:underline text-blue-500"
           href={
             PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(sharedPluginID!)
               ? importedPlugin.data?.githubURL
@@ -62,14 +55,14 @@ export function PluginImportConfirmation({
           }
           target="_blank"
         >
-          <Trans id="SZw9tS" /* View Details */ />
-        </TextLink>
-      </Stack>
+          <Trans id="View Details" />
+        </a>
+      </div>
       {isAlreadyInstalled && (
-        <PluginAlreadyInstalledWarning>
+        <span className="block mt-2 text-orange-500 text-sm">
           <Trans
-            id="q1Iujb"
-            /* <0>⚠️ Important: </0>You already have this plugin. <1/> (ID: {0}).<2/><3/>Do you want to r... */ values={{
+            id="<0>⚠️ Important: </0>You already have this plugin. <1/> (ID: {0}).<2/><3/>Do you want to replace the old plugin with this new one?"
+            values={{
               0: importedPlugin.data.id,
             }}
             components={{
@@ -79,9 +72,9 @@ export function PluginImportConfirmation({
               3: <br />,
             }}
           />
-        </PluginAlreadyInstalledWarning>
+        </span>
       )}
-      <CenteredActions mt="6" wrapItems gap="2">
+      <div className="text-center flex items-center justify-center mt-6 flex-wrap gap-2">
         <ActionButton
           data-element-id="plugins-import-confirm-button"
           onClick={() => {
@@ -107,27 +100,23 @@ export function PluginImportConfirmation({
             }
             setOpen(false);
           }}
-          gap="2"
+          className="gap-2"
           scale="base"
           disabled={isDisabled}
         >
-          {isAlreadyInstalled ? (
-            <Trans id="2iY5s_" /* Import & Replace */ />
-          ) : (
-            <Trans id="T_YuOx" /* Import Plugin */ />
-          )}
+          {isAlreadyInstalled ? <Trans id={"Import & Replace"} /> : <Trans id="Import Plugin" />}
         </ActionButton>
         <ActionButton
           data-element-id="plugins-import-cancel-button"
           onClick={() => setOpen(false)}
           variant="danger"
-          gap="2"
+          className="gap-2"
           scale="base"
           disabled={isDisabled}
         >
-          <Trans id="dEgA5A" /* Cancel */ />
+          <Trans id="Cancel" />
         </ActionButton>
-      </CenteredActions>
-    </Stack>
+      </div>
+    </div>
   );
 }

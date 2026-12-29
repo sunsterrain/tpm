@@ -1,6 +1,7 @@
 import type { ModelResponseGenerator } from "../ModelResponseGenerator.ts";
 import type { Model, Plugin } from "../../../../shared/types";
 import { annotateAttachmentParameters } from "../../../plugins/AttachmentParameterUtilities.ts";
+import { extractFunctionsFromPlugin } from "./extractFunctionsFromPlugin.ts";
 
 /** Turns the plugins into the function list sent to the model, plus the map that leads from a function name back to its plugin. */
 export async function buildToolDefinitions(
@@ -38,7 +39,7 @@ export async function buildToolDefinitions(
     await Promise.all(
       plugins.map(async (plugin: Plugin) => ({
         uuid: plugin.uuid,
-        extractedPluginFunctions: await generator._extractFunctionsFromPlugin({
+        extractedPluginFunctions: await extractFunctionsFromPlugin(generator, {
           plugin,
           contextVariables,
         }),

@@ -1,14 +1,9 @@
-import { Row } from "../Row.tsx";
 import type { ComponentProps } from "react";
 
-export function DialogButtonRow(props: ComponentProps<typeof Row>) {
+export function DialogButtonRow({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Row
-      className="flex-col-reverse"
-      responsiveRow
-      extraClassName="sm:justify-end"
-      gap="2"
-      align="none"
+    <div
+      className={`flex flex-col-reverse sm:flex-row sm:justify-end gap-2 ${className ?? ""}`}
       {...props}
     />
   );

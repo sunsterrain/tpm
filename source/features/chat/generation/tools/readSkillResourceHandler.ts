@@ -4,13 +4,13 @@ import { SKILL_RESOURCE_TYPE } from "../../../../shared/constants/ApplicationCon
 import { READ_SKILL_RESOURCE_FUNCTION, SKILL_PLUGIN_UUID } from "../../../agents/skills.ts";
 
 export async function readSkillResourceHandler(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   { callID, params }: { callID: string; params: string },
 ) {
   let skill;
   let path;
   const returnToolError = (message: string) =>
-    this._toolErrorMessage({
+    generator._toolErrorMessage({
       name: READ_SKILL_RESOURCE_FUNCTION,
       callID,
       message,
@@ -26,17 +26,17 @@ export async function readSkillResourceHandler(
     return returnToolError("read_skill_resource requires a `skill` argument.");
   if (typeof path != "string" || path.length === 0)
     return returnToolError("read_skill_resource requires a `path` argument.");
-  const skillPlugin = this._advertisedSkillsByName?.get(skill) || null;
+  const skillPlugin = generator._advertisedSkillsByName?.get(skill) || null;
   if (!skillPlugin)
     return returnToolError(`Skill "${skill}" is not available in this conversation.`);
-  if (!this.activatedSkillNames.has(skill))
+  if (!generator.activatedSkillNames.has(skill))
     return returnToolError(
       `Skill "${skill}" has not been activated yet. Call load_skill first, then read its resources.`,
     );
-  if (!this.loadSkillResource)
+  if (!generator.loadSkillResource)
     return returnToolError("Skill resource loading is not configured for this context.");
   try {
-    await this.loadSkillResource({
+    await generator.loadSkillResource({
       skillPlugin,
       path,
     });
@@ -46,7 +46,7 @@ export async function readSkillResourceHandler(
       `Failed to read "${path}" from skill "${skill}": ` + (error?.message || String(error)),
     );
   }
-  return this._toolMessage({
+  return generator._toolMessage({
     name: READ_SKILL_RESOURCE_FUNCTION,
     callID,
     content: [

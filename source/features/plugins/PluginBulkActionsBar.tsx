@@ -1,18 +1,20 @@
-import type { Plugin } from "../../shared/types"; import { Dropdown } from "../../shared/ui/Dropdown.tsx";
+import { Menu } from "@headlessui/react";
+import type { ComponentProps, MouseEvent } from "react";
+
+import type { Plugin } from "../../shared/types";
 import { BulkActionsTrigger } from "../../shared/ui/buttons/BulkActionsTrigger.tsx";
-import { InlineRow } from "../../shared/ui/InlineRow.tsx";
+
 import { Trans } from "@lingui/react";
 import { SelectionCountBadge } from "../../shared/ui/text/SelectionCountBadge.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { ScrollingMenuPanel } from "../../shared/ui/menus/ScrollingMenuPanel.tsx";
 import { ListMenuItem } from "../../shared/ui/ListMenuItem.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { ProhibitedIcon } from "../../shared/icons/ProhibitedIcon.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
-import { SureRow, UninstallRow } from "./PluginsManagerStoreTabElements.tsx";
+
 import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
-import type { MouseEvent } from "react";
 
 interface PluginBulkActionsBarProps {
   selectedPluginIDs: Set<string>;
@@ -52,35 +54,35 @@ export function PluginBulkActionsBar({
     scheduleSync();
   };
   return (
-    <Dropdown position="relative" grow="fill" fullWidth key="bulk-action-menu">
+    <Menu as="div" className="relative grow w-full" key="bulk-action-menu">
       <BulkActionsTrigger
         data-element-id="plugins-manager-bulk-actions-menu-button"
         disabled={!selectedPluginIDs.size}
       >
-        <InlineRow gap="2" px="2">
-          <Trans id="knMzjB" /* Bulk action */ />
+        <span className="flex items-center gap-2 px-2">
+          <Trans id="Bulk action" />
           <SelectionCountBadge>
             <span>{selectedPluginIDs.size}</span>
           </SelectionCountBadge>
-        </InlineRow>
-        <Text padding="0.5">
-          <ChevronDownIcon size="5" />
-        </Text>
+        </span>
+        <span className="p-0.5">
+          <ChevronDownIcon className="w-5 h-5" />
+        </span>
       </BulkActionsTrigger>
-      <ScrollingMenuPanel data-element-id="plugins-manager-bulk-actions-menu" gap="1">
+      <ScrollingMenuPanel data-element-id="plugins-manager-bulk-actions-menu" className="gap-1">
         <ListMenuItem
-          icon={<CheckIcon size="4" />}
+          icon={<CheckIcon className="w-4 h-4" />}
           data-element-id="plugins-manager-bulk-enable-menu-item"
           onClick={() => setSelectedPluginsEnabled(true)}
         >
-          <Trans id="PaQ3df" /* Enable */ />
+          <Trans id="Enable" />
         </ListMenuItem>
         <ListMenuItem
-          icon={<ProhibitedIcon size="4" />}
+          icon={<ProhibitedIcon className="w-4 h-4" />}
           data-element-id="plugins-manager-bulk-disable-menu-item"
           onClick={() => setSelectedPluginsEnabled(false)}
         >
-          <Trans id="cO9-2L" /* Disable */ />
+          <Trans id="Disable" />
         </ListMenuItem>
         {managed ||
         isBulkUpdating ||
@@ -94,21 +96,39 @@ export function PluginBulkActionsBar({
             data-element-id="plugins-manager-bulk-uninstall-menu-item"
             as="div"
             onConfirmed={handleConfirmed}
-            fullWidth
+            className="w-full"
             confirmText={() => (
               <SureRow>
-                <TrashIcon size="4" />
-                <Trans id="Aqw8Kb" /* Sure? */ />
+                <TrashIcon className="w-4 h-4" />
+                <Trans id="Sure?" />
               </SureRow>
             )}
           >
             <UninstallRow>
-              <TrashIcon size="4" />
-              <Trans id="fo0VXg" /* Uninstall */ />
+              <TrashIcon className="w-4 h-4" />
+              <Trans id="Uninstall" />
             </UninstallRow>
           </ConfirmationButton>
         )}
       </ScrollingMenuPanel>
-    </Dropdown>
+    </Menu>
+  );
+}
+
+function SureRow(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="flex items-center gap-2 px-4 py-2 w-full text-white rounded-lg bg-red-600 text-start cursor-pointer"
+      {...props}
+    />
+  );
+}
+
+function UninstallRow(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="flex items-center text-red-600 dark:text-red-400 gap-2 px-4 py-2 w-full hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 rounded-lg transition-colors text-start cursor-pointer"
+      {...props}
+    />
   );
 }

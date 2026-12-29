@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import { Column } from "../../../shared/ui/Column.tsx";
+
 import { DarkSelectField } from "../ui/DarkSelectField.tsx";
 import { OutputSettingLabel } from "./OutputSettingLabel.tsx";
 import type { ReactNode } from "react";
@@ -21,7 +21,7 @@ export function OutputSettingSelect({
   options,
 }: OutputSettingSelectProps) {
   return (
-    <Column data-element-id={`${elementIdPrefix}-container`} gapY="1">
+    <div data-element-id={`${elementIdPrefix}-container`} className="flex flex-col gap-y-1">
       <OutputSettingLabel
         elementIdPrefix={elementIdPrefix}
         label={label}
@@ -34,7 +34,7 @@ export function OutputSettingSelect({
         onChange={(event) => onChange(event.target.value)}
       >
         <option value="">
-          <Trans id="ovBPCi" /* Default */ />
+          <Trans id="Default" />
         </option>
         {options.map((option) => (
           <option key={option.label.id} value={option.value}>
@@ -42,6 +42,6 @@ export function OutputSettingSelect({
           </option>
         ))}
       </DarkSelectField>
-    </Column>
+    </div>
   );
 }

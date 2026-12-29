@@ -1,6 +1,10 @@
-import { Row } from "../Row.tsx";
 import type { ComponentProps } from "react";
 
-export function SearchBarFrame(props: ComponentProps<typeof Row>) {
-  return <Row antialiased rounded="xl" position="relative" h="11" {...props} />;
+export function SearchBarFrame({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={`flex items-center antialiased rounded-xl relative h-11 ${className ?? ""}`}
+      {...props}
+    />
+  );
 }

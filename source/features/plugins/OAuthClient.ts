@@ -30,20 +30,14 @@ export function useMcpClients() {
       {
         id: "MCP_CONNECTOR_TM_CLOUD",
         name: "TypingMind Cloud",
-        description: i18n._({
-          id: "TIC0rO" /* Built-in free cloud connector provided by TypingMind */,
-        }),
+        description: i18n._("Built-in free cloud connector provided by TypingMind"),
         fetchFn: mcpConnectFetch,
         getReadyStatus: async () => cloudTokenPayload?.user,
       },
       {
         id: "MCP_CONNECTOR_PRIVATE",
-        name: i18n._({
-          id: "DXN96h" /* Private MCP Connector */,
-        }),
-        description: i18n._({
-          id: "gfp0Pp" /* Your private MCP connector instance */,
-        }),
+        name: i18n._("Private MCP Connector"),
+        description: i18n._("Your private MCP connector instance"),
         fetchFn: mcpConnectFetch,
         getReadyStatus: async () => await getReadyStatus(),
       },
@@ -64,9 +58,7 @@ export function useMcpClients() {
       const connectorByID = getConnectorByID(mcpConnection.connectorID || userPreferredConnectorID);
       if (!connectorByID)
         throw new NoMCPConnectorError(
-          i18n._({
-            id: "5hyMKr" /* No MCP connector found. Please check your MCP connection settings. */,
-          }),
+          i18n._("No MCP connector found. Please check your MCP connection settings."),
         );
       return connectorByID.fetchFn;
     },

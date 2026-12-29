@@ -1,8 +1,6 @@
 import type { ModelResponseGenerator } from "../generation/ModelResponseGenerator.ts";
-import type { Dispatch, SetStateAction } from "react";
-import type { Message } from "../../../shared/types";
-import { useRef, useEffect } from "react";
-import type { ModelBranch } from "../../../shared/types";
+import { type Dispatch, type SetStateAction, useRef, useEffect } from "react";
+import type { Message, ModelBranch } from "../../../shared/types";
 
 /** Keeps the chosen answer of a multi-model reply in view, and follows the user when they scroll sideways. */
 export function useResponseScrolling({

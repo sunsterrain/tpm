@@ -1,10 +1,10 @@
-import type { Model, Translate } from "../../../shared/types"; import { Column } from "../../../shared/ui/Column.tsx";
+import type { Model, Translate } from "../../../shared/types";
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import { CompactSelectField } from "../../../shared/ui/fields/CompactSelectField.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 interface AgentModelAssignmentProps {
-  _: Translate;
+  translate: Translate;
   isEnforceDefaultModel: boolean;
   availableModels: Model[];
   setIsEnforceDefaultModel: Dispatch<SetStateAction<boolean>>;
@@ -14,7 +14,7 @@ interface AgentModelAssignmentProps {
 }
 
 export function AgentModelAssignment({
-  _,
+  translate,
   isEnforceDefaultModel,
   availableModels,
   setIsEnforceDefaultModel,
@@ -23,17 +23,13 @@ export function AgentModelAssignment({
   defaultModel,
 }: AgentModelAssignmentProps) {
   return (
-    <Column gap="2">
+    <div className="flex flex-col gap-2">
       <div>
         <LabeledToggleSwitch
           data-element-id="agents-editor-assign-model-checkbox"
           className="text-gray-200"
-          label={_({
-            id: "0CRwo2" /* Assign a specific model to this AI agent */,
-          })}
-          description={_({
-            id: "4aBfTf" /* Users can't change the model when using this AI agent. */,
-          })}
+          label={translate("Assign a specific model to this AI agent")}
+          description={translate("Users can't change the model when using this AI agent.")}
           enabled={isEnforceDefaultModel}
           setEnabled={(enabled) => {
             setIsEnforceDefaultModel(enabled);
@@ -49,8 +45,7 @@ export function AgentModelAssignment({
         <CompactSelectField
           data-element-id="agents-editor-model-select"
           variant="ringGrayPlain"
-          focusRing="dark blue-500"
-          className="dark:ring-gray-500"
+          className="dark:focus:ring-blue-500 dark:ring-gray-500"
           value={defaultModel || ""}
           onChange={(event) => {
             const inputValue = event.target.value || null;
@@ -68,17 +63,13 @@ export function AgentModelAssignment({
                     id: defaultModel,
                     title:
                       "⚠️ " +
-                      _({
-                        id: "UUd8gD" /* The selected model is unavailable. Please select another option */,
-                      }),
+                      translate("The selected model is unavailable. Please select another option"),
                   },
                 ]
               : []),
             {
               id: "",
-              title: _({
-                id: "EdQY6l" /* None */,
-              }),
+              title: translate("None"),
             },
             ...availableModels,
           ].map((item) => (
@@ -88,6 +79,6 @@ export function AgentModelAssignment({
           ))}
         </CompactSelectField>
       ) : null}
-    </Column>
+    </div>
   );
 }

@@ -14,57 +14,19 @@ import {
 } from "./accountHelpers.ts";
 import { resolveApiOrigin } from "../../services/api/appUrls.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
+import { useState, type Key, type ComponentProps } from "react";
+
 import { MediumSlateParagraph } from "./ui/MediumSlateParagraph.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { PlanStatusTag } from "./ui/PlanStatusTag.tsx";
 import { SubscriptionCard } from "./ui/SubscriptionCard.tsx";
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { Key, ComponentProps } from "react";
-
-function TypingMindCloudSection(props: StackProps) {
-  return (
-    <Stack
-      textSize="sm"
-      weight="medium"
-      layout="inline"
-      align="center"
-      wrapItems
-      gap="2"
-      {...props}
-    />
-  );
-}
 
 function CloudSyncStripeSubscriptionManageBillingButton(props: ComponentProps<typeof LinkButton>) {
   return (
     <LinkButton
       variant="linkSoft"
-      weight="medium"
-      layout="inlineRow"
-      gap="1.5"
-      transition="colors"
-      scale="xs"
-      noShrink
-      className="focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
-      {...props}
-    />
-  );
-}
-
-function StripeTotalRow(props: ComponentProps<typeof SplitRow>) {
-  return (
-    <SplitRow
-      gap="2"
-      pt="1"
-      borderTop
-      line="slateGlass"
-      weight="medium"
-      extraClassName="text-slate-800 dark:text-slate-100"
+      className="font-medium inline-flex items-center gap-1.5 transition-colors text-xs shrink-0 focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
       {...props}
     />
   );
@@ -140,31 +102,29 @@ export function StripeSubscriptionCard({ subscription }: { subscription: StripeS
     <SubscriptionCard
       data-element-id="cloud-sync-stripe-subscription-item"
       data-element-key={subscription.id}
-      gap="1"
+      className="gap-1"
     >
-      <SplitRow direction="row" align="start" gap="3">
-        <TypingMindCloudSection>
-          <span>
-            {hasSeveralItems ? <Trans id="Ie5XDH" /* TypingMind Cloud */ /> : cloudStoragePlanName}
-          </span>
+      <div className="flex justify-between items-start flex-row gap-3">
+        <div className="text-sm font-medium inline-flex items-center flex-wrap gap-2">
+          <span>{hasSeveralItems ? <Trans id="TypingMind Cloud" /> : cloudStoragePlanName}</span>
           {!hasSeveralItems && quantity > 1 ? ` x ${quantity}` : null}
           {isCancelled ? (
-            <PlanStatusTag fill="dot">
-              <Trans id="vv7kpg" /* Cancelled */ />
+            <PlanStatusTag className="bg-red-500">
+              <Trans id="Cancelled" />
             </PlanStatusTag>
           ) : isRenewing ? (
-            <PlanStatusTag fill="green">
-              <Trans id="F6pfE9" /* Active */ />
+            <PlanStatusTag className="bg-green-500">
+              <Trans id="Active" />
             </PlanStatusTag>
           ) : (
-            <PlanStatusTag fill="gray-500">
+            <PlanStatusTag className="bg-gray-500">
               {translateSubscriptionStatus({
                 i18n,
                 status,
               })}
             </PlanStatusTag>
           )}
-        </TypingMindCloudSection>
+        </div>
         <CloudSyncStripeSubscriptionManageBillingButton
           loading={isOpeningSubscription}
           data-element-id="cloud-sync-stripe-subscription-manage-billing-button"
@@ -172,12 +132,12 @@ export function StripeSubscriptionCard({ subscription }: { subscription: StripeS
           onClick={openSubscriptionPage}
           disabled={isOpeningSubscription}
         >
-          <Trans id="2Eoi_a" /* View details */ />
+          <Trans id="View details" />
         </CloudSyncStripeSubscriptionManageBillingButton>
-      </SplitRow>
+      </div>
       {!hasSeveralItems && dataEntry ? (
-        <Text as="div" scale="xs" tone="bodyLight">
-          <Trans id="a7u1N9" /* Price */ />
+        <div className="text-xs text-slate-600 dark:text-slate-300">
+          <Trans id="Price" />
           {":"}{" "}
           {formatStripeAmount(
             getSubscriptionItemAmount(dataEntry),
@@ -185,55 +145,54 @@ export function StripeSubscriptionCard({ subscription }: { subscription: StripeS
           )}
           {quantity > 1 ? ` x ${quantity}` : null}
           {intervalLabel}
-        </Text>
+        </div>
       ) : null}
       {hasSeveralItems ? (
-        <Column textSize="xs" tone="bodyLight" gap="1">
+        <div className="flex flex-col text-xs text-slate-600 dark:text-slate-300 gap-1">
           <MediumSlateParagraph>
-            <Trans id="GuBBqJ" /* Plans: */ />
+            <Trans id="Plans:" />
           </MediumSlateParagraph>
           {subscriptionItems.map((dataEntry: any, index: Key) => (
-            <SplitRow align="start" gap="2" ps="2" key={dataEntry.id || index}>
-              <Text minZero breakWords>
+            <div
+              className="flex justify-between items-start gap-2 ps-2"
+              key={dataEntry.id || index}
+            >
+              <span className="min-w-0 break-words">
                 {getCloudStoragePlanName(getSubscriptionItemProduct(dataEntry))}
                 {dataEntry.quantity > 1 ? ` x ${dataEntry.quantity}` : null}
-              </Text>
-              <Text noShrink tabular>
+              </span>
+              <span className="shrink-0 tabular-nums">
                 {formatStripeAmount(
                   getSubscriptionItemAmount(dataEntry) * (dataEntry.quantity || 1),
                   getSubscriptionItemCurrency(dataEntry) || subscriptionItemCurrency,
                 )}
-              </Text>
-            </SplitRow>
+              </span>
+            </div>
           ))}
-          <StripeTotalRow>
+          <div className="flex justify-between items-center gap-2 pt-1 border-t border-slate-200 dark:border-white/10 font-medium text-slate-800 dark:text-slate-100">
             <span>
-              <Trans id="72c5Qo" /* Total */ />
+              <Trans id="Total" />
             </span>
-            <Text tabular>
+            <span className="tabular-nums">
               {formatStripeAmount(total, subscriptionItemCurrency)}
               {intervalLabel}
-            </Text>
-          </StripeTotalRow>
-        </Column>
+            </span>
+          </div>
+        </div>
       ) : null}
       {isCancelled && currentPeriodEnd ? (
-        <Text as="div" scale="xs" tone="bodyLight">
-          <Trans id="FP9FYD" /* Subscription ends at */ />
+        <div className="text-xs text-slate-600 dark:text-slate-300">
+          <Trans id="Subscription ends at" />
           {":"} {new Date(1000 * currentPeriodEnd).toLocaleString(i18nLocale)}
-        </Text>
+        </div>
       ) : null}
       {!isCancelled && currentPeriodEnd ? (
-        <Text as="div" scale="xs" tone="bodyLight">
-          <Trans id="nusEoP" /* Next billing date */ />
+        <div className="text-xs text-slate-600 dark:text-slate-300">
+          <Trans id="Next billing date" />
           {":"} {new Date(1000 * currentPeriodEnd).toLocaleString(i18nLocale)}
-        </Text>
+        </div>
       ) : null}
-      {errorMessage ? (
-        <Stack textSize="sm" tone="error" textAlign="center">
-          {errorMessage}
-        </Stack>
-      ) : null}
+      {errorMessage ? <div className="text-sm text-red-500 text-center">{errorMessage}</div> : null}
     </SubscriptionCard>
   );
 }

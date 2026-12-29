@@ -1,3 +1,12 @@
+import {
+  type ComponentProps,
+  type PointerEvent,
+  type ReactNode,
+  type CSSProperties,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useChatRightPanelWidth } from "../../settings/appearancePreferences.ts";
 import {
   RightToLeftLayoutUtilities,
@@ -5,57 +14,33 @@ import {
 } from "../../../i18n/RightToLeftLayoutUtilities.ts";
 import { Transition } from "@headlessui/react";
 import { i18n } from "@lingui/core";
-import { useEffect, useRef, useState } from "react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
-import type { PointerEvent, ReactNode, CSSProperties } from "react";
 
-type ChatRightPanelFrameProps = Omit<StackProps, "resizing" | "style"> & {
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+
+type ChatRightPanelFrameProps = Omit<ComponentProps<"div">, "resizing" | "style"> & {
   resizing: boolean;
   style?: CSSProperties;
 };
 
-function ChatRightPanelFrame({ resizing, ...props }: ChatRightPanelFrameProps) {
+function ChatRightPanelFrame({ resizing, className, ...props }: ChatRightPanelFrameProps) {
   return (
-    <Box
-      fill="page"
-      edges="topEnd"
-      noShrink
-      minZero
-      position="fixed"
-      overflow="hidden"
-      fullHeight
-      layer="70"
-      shadow="lg"
-      duration="300"
-      className={joinClassNames(
+    <div
+      className={`bg-white dark:bg-zinc-900 top-0 end-0 shrink-0 min-w-0 fixed overflow-hidden h-full z-[70] shadow-lg duration-300 ${joinClassNames(
         "motion-reduce:duration-0 data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0",
         resizing ? "!transition-none select-none" : "",
-      )}
+      )} ${className ?? ""}`}
       {...props}
     />
   );
 }
 
-function ChatRightPanelResizeButton(props: StackProps) {
+function ChatRightPanelResizeButton(props: ComponentProps<"div">) {
   return (
-    <Box
-      position="absolute"
-      hidden
-      cursor="resize"
-      layer="20"
-      edges="row"
-      insetTo="start"
-      className="w-1.5 touch-none lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
+    <div
+      className="absolute hidden cursor-col-resize z-20 inset-y-0 start-0 w-1.5 touch-none lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
       {...props}
     />
   );
-}
-
-function PanelResizeHandle(props: StackProps) {
-  return <Box position="fixed" cursor="resize" layer="10" edges="all" {...props} />;
 }
 
 interface ChatRightPanelProps {
@@ -142,22 +127,13 @@ export function ChatRightPanel({ open, children, maxWidth }: ChatRightPanelProps
             ? `${clampedWidth}px`
             : "min(50cqw,var(--panel-max-width))",
         }}
-        transition="width,flex-basis,opacity,transform"
-        w="min(100%,var(--panel-max-width))"
-        ease="in-out"
-        positionLg="relative"
-        layerLg="20"
-        displayLg="block"
-        wLg="0"
-        basisLg="var(--panel-width)"
+        className="transition-[width,flex-basis,opacity,transform] w-[min(100%,var(--panel-max-width))] ease-in-out lg:relative lg:z-20 lg:block lg:w-0 lg:basis-[var(--panel-width)]"
         resizing={width !== null}
       >
         <ChatRightPanelResizeButton
           data-element-id="chat-right-panel-resize-button"
           role="separator"
-          aria-label={i18n._({
-            id: "EOU1hb" /* Resize right panel */,
-          })}
+          aria-label={i18n._("Resize right panel")}
           aria-orientation="vertical"
           aria-valuemin={minWidth}
           aria-valuemax={Math.round(maxPanelWidth)}
@@ -213,10 +189,10 @@ export function ChatRightPanel({ open, children, maxWidth }: ChatRightPanelProps
             setChatRightPanelWidth(clampWidth(width));
           }}
         />
-        {width !== null ? <PanelResizeHandle aria-hidden="true" /> : null}
-        <Stack fullHeight fullWidth wLg="var(--panel-width)">
-          {panelContent?.children}
-        </Stack>
+        {width !== null ? (
+          <div className="fixed cursor-col-resize z-10 inset-0" aria-hidden="true" />
+        ) : null}
+        <div className="h-full w-full lg:w-[var(--panel-width)]">{panelContent?.children}</div>
       </ChatRightPanelFrame>
     </Transition>
   );

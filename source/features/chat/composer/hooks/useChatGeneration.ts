@@ -1,7 +1,6 @@
 import type { ComposerPage, ComposerSettings } from "../composerTypes.ts";
-import type { Dispatch, SetStateAction } from "react";
+import { type Dispatch, type SetStateAction, useCallback } from "react";
 import { i18n } from "@lingui/core";
-import { useCallback } from "react";
 import { replaceFirstTextPart } from "../../generation/replaceFirstTextPart.ts";
 import { defaultSystemPrompt } from "../../generation/prompts.ts";
 import { defaultModelParameters } from "../../../models/modelDefaults.ts";
@@ -184,12 +183,12 @@ export function useChatGeneration({
     (error: any) =>
       error.code === "model_not_found"
         ? usesManagedKeysOnly
-          ? i18n._({
-              id: "U3Uwvd" /* This model is no longer available for your workspace. It may have been disabled by the adm... */,
-            })
-          : i18n._({
-              id: "wzJYHg" /* This model is no longer available. It may have been disabled or removed from your model se... */,
-            })
+          ? i18n._(
+              "This model is no longer available for your workspace. It may have been disabled by the admin. Please choose another model or contact your admin.",
+            )
+          : i18n._(
+              "This model is no longer available. It may have been disabled or removed from your model settings. Please choose another model or re-enable it in Models.",
+            )
         : error.message,
     [usesManagedKeysOnly],
   );

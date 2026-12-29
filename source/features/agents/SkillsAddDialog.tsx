@@ -12,9 +12,7 @@ import { useSkillImport } from "./useSkillImport.ts";
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { SkillFileUpload } from "./SkillFileUpload.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { TextLink } from "../../shared/ui/TextLink.tsx";
+
 import { BlueNoticeRow } from "../../shared/ui/layout/BlueNoticeRow.tsx";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
@@ -37,7 +35,7 @@ export function SkillsAddDialog({
   signInSessionKey,
   onSignIn,
 }: SkillsAddDialogProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const {
     selectedSourceID,
     selectSource,
@@ -71,15 +69,11 @@ export function SkillsAddDialog({
   const tabList = [
     {
       id: SOURCE_GITHUB,
-      label: _({
-        id: "n2u5gi" /* From GitHub URL */,
-      }),
+      label: translate("From GitHub URL"),
     },
     {
       id: "zip",
-      label: _({
-        id: "mAfZit" /* From .skill, .zip, or SKILL.md */,
-      }),
+      label: translate("From .skill, .zip, or SKILL.md"),
     },
   ];
   const selectedTab = tabList.find((tab) => tab.id === selectedSourceID) || tabList[0];
@@ -94,37 +88,31 @@ export function SkillsAddDialog({
           setOpen(false);
         }
       }}
-      title={_({
-        id: "StFqiS" /* Add skills */,
-      })}
+      title={translate("Add skills")}
       showCloseButton={false}
     >
-      <Column
-        as="form"
+      <form
         data-element-id="skills-add-source-form"
         onSubmit={loadPreviews}
-        gap="5"
-        mt="2"
-        aria-label={_({
-          id: "7sJZG3" /* Skill source */,
-        })}
+        className="flex flex-col gap-5 mt-2"
+        aria-label={translate("Skill source")}
       >
-        <Paragraph scale="sm" tone="body">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           <Trans
-            id="F_LM96"
-            /* Import one or more skills from a public GitHub folder or a local .skill or .zip archive, o... */ components={{
+            id="Import one or more skills from a public GitHub folder or a local .skill or .zip archive, or SKILL.md file. Skills are bundled procedural knowledge for specific tasks — see <0>agentskills.io</0> for the format."
+            components={{
               0: (
-                <TextLink
+                <a
                   data-element-id="skills-add-format-docs-link"
                   href="https://agentskills.io"
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant="linkSoft"
+                  className="dark:text-blue-400 hover:underline text-blue-600"
                 />
               ),
             }}
           />
-        </Paragraph>
+        </p>
         <TabBar
           data-element-id="skills-add-source-tab"
           tabList={tabList}
@@ -140,14 +128,11 @@ export function SkillsAddDialog({
         {needsSignIn ? (
           <BlueNoticeRow
             data-element-id="skills-add-sign-in-notice"
-            rounded="lg"
-            extraClassName="text-blue-700 dark:text-blue-400"
+            className="rounded-lg text-blue-700 dark:text-blue-400"
           >
-            <InfoCircleIcon size="4" noShrink mt="0.5" />
+            <InfoCircleIcon className="w-4 h-4 shrink-0 mt-0.5" />
             <p>
-              <Trans
-                id="EMlHLP" /* Sign in to TypingMind Cloud to add skills from GitHub. Creating an account is free. */
-              />
+              <Trans id="Sign in to TypingMind Cloud to add skills from GitHub. Creating an account is free." />
             </p>
           </BlueNoticeRow>
         ) : null}
@@ -179,7 +164,7 @@ export function SkillsAddDialog({
           onInstall={installSelected}
           onSignIn={needsSignIn ? onSignIn : null}
         />
-      </Column>
+      </form>
     </AppDialog>
   );
 }

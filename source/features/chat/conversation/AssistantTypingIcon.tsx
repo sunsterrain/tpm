@@ -1,8 +1,6 @@
-import { SvgIcon } from "../../../shared/ui/SvgIcon.tsx";
-
 export function AssistantTypingIcon() {
   return (
-    <SvgIcon size="5" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24">
       <rect
         className="opacity-animation"
         x="6"
@@ -22,6 +20,6 @@ export function AssistantTypingIcon() {
             animation: blink 1s linear infinite;
           }
         `}</style>
-    </SvgIcon>
+    </svg>
   );
 }

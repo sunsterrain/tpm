@@ -1,7 +1,7 @@
-import type { Folder } from "../../../shared/types";
-import type { Message, Model } from "../../../shared/types";
+import { type ComponentProps, memo, useState } from "react";
+
+import type { Folder, Message, Model } from "../../../shared/types";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { memo, useState } from "react";
 import { EMPTY_PINNED_MESSAGES } from "./EMPTY_PINNED_MESSAGES.ts";
 import { emptyEstimatedCost } from "../generation/emptyEstimatedCost.ts";
 import { PinIcon } from "../../../shared/icons/PinIcon.tsx";
@@ -19,13 +19,9 @@ import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { HostedUserMenu } from "../../authentication/HostedUserMenu.tsx";
 import { ChatMinimap } from "./ChatMinimap.tsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { PinnedMessageButton } from "../ui/PinnedMessageButton.tsx";
-import {
-  ChatSpaceBeginningPartColumn,
-  CurrentChatTitle,
-  PinnedMessageCount,
-} from "./ConversationStartElements.tsx";
+
 import { TemporaryChatToggle } from "./TemporaryChatToggle.tsx";
 import { ChatInfoButton } from "./ChatInfoButton.tsx";
 import { PinnedHeaderAction } from "./PinnedHeaderAction.tsx";
@@ -42,7 +38,7 @@ const conversationStartActions = messageActions
   });
 
 interface ConversationStartProps {
-  modelInfo: Model & { isUsingFallbackModel?: boolean | undefined; };
+  modelInfo: Model & { isUsingFallbackModel?: boolean | undefined };
   showCostEstimation: boolean;
   messages: any;
   pinnedMessages?: Message[];
@@ -138,12 +134,10 @@ export const ConversationStart = memo(function ConversationStart({
     <ChatSpaceBeginningPartColumn data-element-id="chat-space-beginning-part">
       <CurrentChatTitle
         data-element-id="current-chat-title"
-        ps="52px"
-        pe={showBuyButton && hasSaleBuyButton ? "40" : undefined}
-        peSm={showBuyButton && hasSaleBuyButton ? "52" : undefined}
+        className={`ps-[52px] ${showBuyButton && hasSaleBuyButton ? "pe-40" : ""} ${showBuyButton && hasSaleBuyButton ? "sm:pe-52" : ""}`}
         leavesRoomForBuyButton={showBuyButton && !hasSaleBuyButton}
       >
-        <CenteredRow gap="2" gapAt400="2">
+        <div className="flex items-center justify-center gap-2 @[400px]:gap-2">
           {showTemporaryChatToggle && (canStartTemporaryChat || isTemporaryChat) ? (
             <TemporaryChatToggle
               canStartTemporaryChat={canStartTemporaryChat}
@@ -155,16 +149,11 @@ export const ConversationStart = memo(function ConversationStart({
           {pinnedMessages.length > 0 && (
             <PinnedMessageButton
               data-element-id="chat-header-pinned-messages-button"
-              {...tooltip(
-                CoreI18n._({
-                  id: "6dGmJN" /* Pin messages */,
-                }),
-              )}
+              {...tooltip(CoreI18n._("Pin messages"))}
               onClick={onOpenPinnedMessages}
-              position="relative"
-              squareAspect
+              className="relative aspect-square"
             >
-              <PinIcon size="18px" noShrink />
+              <PinIcon className="w-[18px] h-[18px] shrink-0" />
               <PinnedMessageCount>{pinnedMessages.length}</PinnedMessageCount>
             </PinnedMessageButton>
           )}
@@ -213,7 +202,7 @@ export const ConversationStart = memo(function ConversationStart({
           chatRuntimeContext.serverHostConfig?.publicModeAllowLogin ? (
             <HostedUserMenu small={true} hostConfig={chatRuntimeContext.serverHostConfig} />
           ) : null}
-        </CenteredRow>
+        </div>
       </CurrentChatTitle>
       {showChatMinimap ? (
         <ChatMinimap
@@ -229,3 +218,34 @@ export const ConversationStart = memo(function ConversationStart({
     </ChatSpaceBeginningPartColumn>
   );
 });
+
+function ChatSpaceBeginningPartColumn(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-col items-center justify-center w-full min-w-0 p-2 border-gray-200 min-h-[54px] border-bottom-2 backdrop-blur-md"
+      {...props}
+    />
+  );
+}
+
+type CurrentChatTitleProps = Omit<ComponentProps<"div">, "leavesRoomForBuyButton"> & {
+  leavesRoomForBuyButton: boolean | undefined;
+};
+
+function CurrentChatTitle({ leavesRoomForBuyButton, className, ...props }: CurrentChatTitleProps) {
+  return (
+    <div
+      className={`flex items-center justify-end w-full font-semibold gap-x-2 text-black dark:text-white ms-auto ${leavesRoomForBuyButton ? "pe-32 sm:pe-48" : ""} ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function PinnedMessageCount(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="h-4 w-4 text-white text-xs font-normal rounded-full absolute bg-slate-500 -bottom-0.5 -end-0.5"
+      {...props}
+    />
+  );
+}

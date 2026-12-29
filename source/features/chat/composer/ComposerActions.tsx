@@ -1,4 +1,7 @@
-import { ComposerActionsRow } from "./ComposerActionsElements.tsx";
+import type { ComponentProps } from "react";
+
+import { GrowingLabelRow } from "../../../shared/ui/layout/GrowingLabelRow.tsx";
+
 import { ComposerActionButton } from "./ComposerActionButton.tsx";
 import { OpenEditorButton } from "./OpenEditorButton.tsx";
 import {
@@ -22,9 +25,8 @@ import { Trans } from "@lingui/react";
 import { ToggleKbButton } from "./ToggleKbButton.tsx";
 import { ThinkingEffortButton } from "../../models/ThinkingEffortButton.tsx";
 import { BackgroundModeButton } from "../../models/BackgroundModeButton.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.tsx";
-import { ComposerAlertDot, OpenAiAgentsSection } from "./ComposerActionsElements.tsx";
 import { ComposerSearchMenuButton } from "./actions/ComposerSearchMenuButton.tsx";
 import { ComposerVoiceInput } from "./actions/ComposerVoiceInput.tsx";
 
@@ -76,17 +78,15 @@ export function ComposerActions() {
           <ComposerActionButton
             elementID="chat-input-agents-button"
             ref={characterListButtonRef}
-            label={i18n._({
-              id: "5QB-9J" /* Open AI agents */,
-            })}
+            label={i18n._("Open AI agents")}
             onClick={() => {
               trackPinnedAction("ai-characters");
               dialogs.agentList.setOpen((wasOpen: boolean) => !wasOpen);
             }}
           >
-            <ChatbotIcon size="5" />
+            <ChatbotIcon className="w-5 h-5" />
             <ScreenReaderText>
-              <Trans id="uHkL3b" /* AI Agents */ />
+              <Trans id="AI Agents" />
             </ScreenReaderText>
           </ComposerActionButton>
         ) : null}
@@ -96,17 +96,15 @@ export function ComposerActions() {
           <ComposerActionButton
             elementID="chat-input-prompt-library-button"
             ref={promptLibraryButtonRef}
-            label={i18n._({
-              id: "YlMBWw" /* Open prompt library */,
-            })}
+            label={i18n._("Open prompt library")}
             onClick={() => {
               dialogs.promptLibrary.setOpen((wasOpen: boolean) => !wasOpen);
               trackPinnedAction("prompt-library");
             }}
           >
-            <BookmarkBookIcon size="5" />
+            <BookmarkBookIcon className="w-5 h-5" />
             <ScreenReaderText>
-              <Trans id="MqJtNb" /* Prompt Library */ />
+              <Trans id="Prompt Library" />
             </ScreenReaderText>
           </ComposerActionButton>
         ) : null}
@@ -115,21 +113,21 @@ export function ComposerActions() {
         !hiddenInputActions.includes("open-output-settings") ? (
           <ComposerActionButton
             elementID="chat-input-output-settings-button"
-            label={i18n._({
-              id: "C1eqRN" /* Open style & instructions */,
-            })}
+            label={i18n._("Open style & instructions")}
             onClick={() => {
               dialogs.outputSettings.setOpen(true);
               trackPinnedAction("output-settings");
             }}
           >
-            <Text position="relative">
-              <MagicWandIcon size="5" />
+            <span className="relative">
+              <MagicWandIcon className="w-5 h-5" />
               <ScreenReaderText>
-                <Trans id="WKm6XW" /* Style & Instructions */ />
+                <Trans id={"Style & Instructions"} />
               </ScreenReaderText>
-              {hasOutputSettings ? <ComposerAlertDot /> : null}
-            </Text>
+              {hasOutputSettings ? (
+                <span className="h-2 w-2 rounded-full absolute inline-block bg-orange-500 bottom-[0.9px] -end-[0.8px]" />
+              ) : null}
+            </span>
           </ComposerActionButton>
         ) : null}
         {isChatFeatureEnabled("uploadDocument", chatFeatures) ? (
@@ -214,5 +212,27 @@ export function ComposerActions() {
         />
       ) : null}
     </ComposerActionsRow>
+  );
+}
+
+function OpenAiAgentsSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-start gap-1 w-full overflow-x-auto pe-6 md:w-fit flex-nowrap no-scrollbar sm:pe-0"
+      {...props}
+    />
+  );
+}
+
+function ComposerActionsRow({
+  inert,
+  ...props
+}: Omit<ComponentProps<"div">, "inert"> & { inert: boolean }) {
+  return (
+    <GrowingLabelRow
+      inert={inert}
+      className={inert ? "opacity-50 grayscale" : "scroll-indicator-gradient"}
+      {...props}
+    />
   );
 }

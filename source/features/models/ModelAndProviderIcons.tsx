@@ -1,34 +1,16 @@
-import { Box } from "../../shared/ui/Box.tsx";
 import { ChipIcon } from "../providers/ChipIcon.tsx";
 import { OpenAIModelIcon } from "../providers/OpenAIModelIcon.tsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-
-function ProviderLogoTile(props: StackProps) {
-  return (
-    <Stack
-      layout="row"
-      align="center"
-      justify="center"
-      noShrink
-      overflow="hidden"
-      fill="white"
-      {...props}
-    />
-  );
-}
 
 function AnthropicModelIcon({ className }: { className: string }) {
   return (
     <div className={className || "bg-[#c49d7f] w-8 h-8 flex items-center justify-center"}>
-      <SvgIcon w="6" viewBox="0 0 46 32" fill="none">
+      <svg xmlns="http://www.w3.org/2000/svg" className="w-6" viewBox="0 0 46 32" fill="none">
         <path
           d="M32.73 0h-6.945L38.45 32h6.945L32.73 0ZM12.665 0 0 32h7.082l2.59-6.72h13.25l2.59 6.72h7.082L19.929 0h-7.264Zm-.702 19.337 4.334-11.246 4.334 11.246h-8.668Z"
           fill="#000000"
         />
-      </SvgIcon>
+      </svg>
     </div>
   );
 }
@@ -116,14 +98,14 @@ export function ModelAndProviderIcons({ model, size, defaultURL }: ModelAndProvi
   }
   if (model?.startsWith("gemini") || model?.startsWith("gemma-")) {
     return (
-      <ProviderLogoTile
-        className={joinClassNames(
+      <div
+        className={`flex items-center justify-center shrink-0 overflow-hidden bg-white ${joinClassNames(
           "dark:bg-zinc-600",
           PROVIDER_ICON_SIZE_CLASS_NAMES[size!] ?? "w-6 h-6 rounded-sm",
-        )}
+        )}`}
       >
-        <Box as="img" src="/assets/gemini.webp" fullWidth fullHeight fit="contain" />
-      </ProviderLogoTile>
+        <img src="/assets/gemini.webp" className="w-full h-full object-contain" />
+      </div>
     );
   }
   if (
@@ -173,22 +155,18 @@ export function ModelAndProviderIcons({ model, size, defaultURL }: ModelAndProvi
   }
   if (defaultURL) {
     return (
-      <Box
-        as="img"
+      <img
         src={defaultURL}
-        shrinkNone
-        fill="white"
-        fixedSize
-        className={PROVIDER_ICON_SIZE_CLASS_NAMES[size!] ?? "w-6 h-6 rounded-sm"}
+        className={`flex-shrink-0 bg-white flex-none ${PROVIDER_ICON_SIZE_CLASS_NAMES[size!] ?? "w-6 h-6 rounded-sm"}`}
       />
     );
   }
   return (
     <ChipIcon
-      shrinkNone
-      tone="slate-500"
-      backdrop="slate-200"
-      className={TILE_ICON_SIZE_CLASS_NAMES[size!] ?? "p-0.5 w-6 h-6 rounded-sm"}
+      className={joinClassNames(
+        "flex-shrink-0 text-slate-500 bg-slate-200",
+        TILE_ICON_SIZE_CLASS_NAMES[size!] ?? "p-0.5 w-6 h-6 rounded-sm",
+      )}
     />
   );
 }

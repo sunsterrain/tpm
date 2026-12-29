@@ -1,30 +1,26 @@
+import type { ComponentProps, Dispatch, MouseEvent, SetStateAction } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Box } from "../../shared/ui/Box.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import {
-  NavigationResizeHandle,
-  NavContainer,
-  NavSidebarContainer,
-  NavigationToggleDock,
-} from "./NavigationElements.tsx";
-import { isRtlDocument, getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.ts";
-import type { Dispatch, MouseEvent, SetStateAction } from "react";
 
-type WorkspaceContentAreaProps = Omit<StackProps, "isResizing" | "isChatTab"> & {
+import { isRtlDocument, getDirectionalClientX } from "../../i18n/RightToLeftLayoutUtilities.ts";
+
+type WorkspaceContentAreaProps = Omit<ComponentProps<"div">, "isResizing" | "isChatTab"> & {
   isResizing: boolean;
   isChatTab: boolean;
 };
 
-function WorkspaceContentArea({ isResizing, isChatTab, ...props }: WorkspaceContentAreaProps) {
+function WorkspaceContentArea({
+  isResizing,
+  isChatTab,
+  className,
+  ...props
+}: WorkspaceContentAreaProps) {
   return (
-    <Box
-      grow
-      ps="0"
-      className={joinClassNames(
+    <div
+      className={`flex-1 ps-0 ${joinClassNames(
         "flex-col md:pb-0 md:ps-[--current-sidebar-width]",
         isResizing ? "" : "transition-[padding] duration-300",
         isChatTab ? "" : "pb-[--workspace-height]",
-      )}
+      )} ${className ?? ""}`}
       {...props}
     />
   );
@@ -156,17 +152,11 @@ export function NavigationSidebarLayout({
       }}
       className={getWorkspaceSizeClass({ hasWorkspaceBar: !!renderWorkspace, isSidebarOpen })}
     >
-      {isResizing ? <NavigationResizeHandle /> : null}
-      <NavContainer
+      {isResizing ? <div className="fixed cursor-col-resize z-[100] inset-0" /> : null}
+      <div
+        className={`bottom-0 start-0 w-full fixed z-[60] pb-[--workspace-height] md:pb-0 ${isSidebarReady ? "" : "opacity-0"} ${isResizing ? "" : "transition"} ${isResizing ? "" : "duration-300"} ${isResizing ? "" : "sm:delay-150"} ${getNavContainerClass({ hasNav: !!renderNav, isSidebarOpen }) ?? ""}`}
         data-element-id="nav-container"
         style={isSidebarOpen || isResizing ? undefined : SLIDE_TRANSITION}
-        opacity={isSidebarReady ? undefined : "none"}
-        pb="--workspace-height"
-        pbMd="0"
-        transition={isResizing ? undefined : "some"}
-        duration={isResizing ? undefined : "300"}
-        delaySm={isResizing ? undefined : "150"}
-        className={getNavContainerClass({ hasNav: !!renderNav, isSidebarOpen })}
       >
         {renderWorkspace
           ? renderWorkspace({
@@ -176,11 +166,7 @@ export function NavigationSidebarLayout({
           : null}
         <NavSidebarContainer
           data-element-id="nav-sidebar-container"
-          transition={isResizing ? undefined : "some"}
-          duration={isResizing ? undefined : "300"}
-          hidden={!isChatTab}
-          positionMd="static"
-          wMd="auto"
+          className={`md:static md:w-auto ${isResizing ? "" : "transition"} ${isResizing ? "" : "duration-300"} ${!isChatTab ? "hidden" : ""}`}
           isSidebarOpen={isSidebarOpen}
         >
           {renderNav
@@ -199,11 +185,10 @@ export function NavigationSidebarLayout({
             }}
           />
         ) : null}
-      </NavContainer>
+      </div>
       <WorkspaceContentArea
         data-element-id="main-content-area"
-        from={isShowingSidebar ? "medium" : undefined}
-        layout={isShowingSidebar ? undefined : "row"}
+        className={`${isShowingSidebar ? "hidden md:flex" : ""} ${isShowingSidebar ? "" : "flex"}`}
         isResizing={isResizing}
         isChatTab={isChatTab}
         {...createSwipeToOpenHandlers({
@@ -220,5 +205,31 @@ export function NavigationSidebarLayout({
         })}
       </WorkspaceContentArea>
     </div>
+  );
+}
+
+function NavSidebarContainer({
+  isSidebarOpen,
+  className,
+  ...props
+}: Omit<ComponentProps<"div">, "isSidebarOpen"> & { isSidebarOpen: boolean }) {
+  return (
+    <div
+      className={`w-full fixed overflow-hidden inset-0 ${
+        isSidebarOpen
+          ? "translate-x-0 opacity-100"
+          : "translate-x-[-100%] rtl:translate-x-full opacity-0"
+      } ${className ?? ""}`}
+      {...props}
+    />
+  );
+}
+
+function NavigationToggleDock(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="hidden md:flex items-center justify-center absolute cursor-col-resize z-[70] transition-colors top-0 bottom-0 w-2 hover:bg-blue-500/50 active:bg-blue-500/70"
+      {...props}
+    />
   );
 }

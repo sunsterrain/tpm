@@ -1,4 +1,5 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import { type ComponentProps, type MouseEvent, useEffect, useState } from "react";
+
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AuthenticatorSetupStep } from "./AuthenticatorSetupStep.tsx";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.ts";
@@ -9,7 +10,6 @@ import { DialogSectionHeading } from "../../shared/ui/DialogSectionHeading.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 
-import { MutedText } from "../../shared/ui/MutedText.tsx";
 import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.ts";
 import {
   formatRecoveryCodesText,
@@ -17,15 +17,9 @@ import {
   MfaCodeForm,
 } from "../authentication/MfaVerificationForm.tsx";
 import { MfaProofFields } from "./MfaProofFields.tsx";
-import { useEffect, useState } from "react";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
 
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
 import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.tsx";
-import { DownloadColumn, MfaRecoveryCodesList } from "./MfaRecoveryCodesPanelElements.tsx";
-import type { MouseEvent } from "react";
 
 interface MfaRecoveryCodesPanelProps {
   codes: any[];
@@ -42,7 +36,7 @@ export function MfaRecoveryCodesPanel({
   finishing = false,
   inDialog = false,
 }: MfaRecoveryCodesPanelProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const formattedRecoveryCodesText = formatRecoveryCodesText({
     entryName,
     codes,
@@ -50,57 +44,43 @@ export function MfaRecoveryCodesPanel({
   const copyRecoveryCodes = async () => {
     try {
       await navigator.clipboard.writeText(formattedRecoveryCodesText);
-      toast.success(
-        _({
-          id: "4bDV-F" /* Recovery codes copied. */,
-        }),
-      );
+      toast.success(translate("Recovery codes copied."));
     } catch (error) {
       console.error(error);
-      toast.error(
-        _({
-          id: "O7fbjc" /* Couldn't copy the codes. Download them instead. */,
-        }),
-      );
+      toast.error(translate("Couldn't copy the codes. Download them instead."));
     }
   };
   return (
-    <Column data-element-id="mfa-recovery-codes-panel">
-      <Stack space="0.5" mb="5">
+    <div className="flex flex-col" data-element-id="mfa-recovery-codes-panel">
+      <div className="space-y-0.5 mb-5">
         <DialogSectionHeading inDialog={inDialog}>
-          <Trans id="LFV6Vh" /* Save your recovery codes */ />
+          <Trans id="Save your recovery codes" />
         </DialogSectionHeading>
-        <MutedText as="p">
-          <Trans
-            id="Atj50G" /* If you can't use your passkey or authenticator app, each code lets you log in once. Keep t... */
-          />
-        </MutedText>
-      </Stack>
+        <p className="text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="If you can't use your passkey or authenticator app, each code lets you log in once. Keep them somewhere safe, such as a password manager. You won't see them again." />
+        </p>
+      </div>
       <MfaRecoveryCodesList
         data-element-id="mfa-recovery-codes-list"
-        aria-label={_({
-          id: "x5rgeJ" /* Recovery codes */,
-        })}
+        aria-label={translate("Recovery codes")}
       >
         {codes.map((code) => (
-          <Box
-            as="li"
+          <li
             data-element-id="mfa-recovery-code-item"
             data-element-key={code}
-            breakAll
+            className="break-all"
             key={code}
           >
             {code}
-          </Box>
+          </li>
         ))}
       </MfaRecoveryCodesList>
-      <DownloadColumn>
-        <Row gap="2" align="none">
+      <div className="flex flex-col mt-5 gap-2 sm:flex-row sm:items-center">
+        <div className="flex gap-2">
           <ThemedButton
             data-element-id="mfa-recovery-codes-download-button"
             theme="light-slate"
-            grow="fill"
-            className="sm:grow-0"
+            className="grow sm:grow-0"
             onClick={() => {
               const blob = new Blob([formattedRecoveryCodesText], {
                 type: "text/plain",
@@ -118,20 +98,19 @@ export function MfaRecoveryCodesPanel({
               });
             }}
           >
-            <DownloadIcon size="4" noShrink />
-            <Trans id="mzI_c-" /* Download */ />
+            <DownloadIcon className="w-4 h-4 shrink-0" />
+            <Trans id="Download" />
           </ThemedButton>
           <ThemedButton
             data-element-id="mfa-recovery-codes-copy-button"
             theme="light-slate"
-            grow="fill"
-            className="sm:grow-0"
+            className="grow sm:grow-0"
             onClick={copyRecoveryCodes}
           >
             <SmallClipboardIcon />
-            <Trans id="he3ygx" /* Copy */ />
+            <Trans id="Copy" />
           </ThemedButton>
-        </Row>
+        </div>
         <ThemedButton
           data-element-id="mfa-recovery-codes-done-button"
           className="sm:ms-auto"
@@ -139,10 +118,10 @@ export function MfaRecoveryCodesPanel({
           onClick={onDone}
         >
           {finishing ? <LoadingSpinner /> : null}
-          <Trans id="fPORJ6" /* I saved them */ />
+          <Trans id="I saved them" />
         </ThemedButton>
-      </DownloadColumn>
-    </Column>
+      </div>
+    </div>
   );
 }
 
@@ -177,7 +156,7 @@ export function MfaRecoveryCodesSetupPanel({
   needsProof = false,
   canUsePasskeyProof = false,
 }: MfaRecoveryCodesSetupPanelProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const [setupStep, setSetupStep] = useState(needsProof ? "proof" : "scan");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -299,46 +278,34 @@ export function MfaRecoveryCodesSetupPanel({
   const copySetupSecret = async () => {
     try {
       await navigator.clipboard.writeText(setupDetails.secret);
-      toast.success(
-        _({
-          id: "D7ndAq" /* Setup key copied. */,
-        }),
-      );
+      toast.success(translate("Setup key copied."));
     } catch (error) {
       console.error(error);
-      toast.error(
-        _({
-          id: "jmfGSu" /* Couldn't copy the key. Select it and copy it yourself. */,
-        }),
-      );
+      toast.error(translate("Couldn't copy the key. Select it and copy it yourself."));
     }
   };
   return (
-    <Column data-element-id="mfa-setup-panel">
-      <Stack space="0.5" mb="5">
+    <div className="flex flex-col" data-element-id="mfa-setup-panel">
+      <div className="space-y-0.5 mb-5">
         <DialogSectionHeading inDialog={inDialog}>
           {isSecondFactor ? (
-            <Trans id="ULm7Fz" /* Add an authenticator app */ />
+            <Trans id="Add an authenticator app" />
           ) : (
-            <Trans id="gHXLSB" /* Set up an authenticator app */ />
+            <Trans id="Set up an authenticator app" />
           )}
         </DialogSectionHeading>
-        <MutedText as="p">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           {setupStep === "proof" ? (
-            <Trans id="bQXkWP" /* Confirm it's you before you add an authenticator app. */ />
+            <Trans id="Confirm it's you before you add an authenticator app." />
           ) : (
-            <Trans
-              id="T2RepC" /* Scan this QR code with an authenticator app on your phone, such as Google Authenticator, M... */
-            />
+            <Trans id="Scan this QR code with an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or 1Password." />
           )}
-        </MutedText>
-      </Stack>
+        </p>
+      </div>
       {setupStep === "proof" ? (
         <MfaProofFields
           data-element-id="mfa-setup-proof-form"
-          submitLabel={_({
-            id: "xGVfLh" /* Continue */,
-          })}
+          submitLabel={translate("Continue")}
           hasAuthenticator={false}
           canUsePasskey={canUsePasskeyProof}
           onSubmit={handleSubmit}
@@ -349,16 +316,16 @@ export function MfaRecoveryCodesSetupPanel({
       ) : null}
       {setupStep === "proof" ? null : mfaErrorMessage ? (
         <WarningAlert tone="error">
-          <Stack minZero grow>
+          <div className="min-w-0 flex-1">
             <div>{mfaErrorMessage}</div>
-            <Row mt="2" gap="2" align="none">
+            <div className="flex mt-2 gap-2">
               <ThemedButton
                 data-element-id="mfa-setup-retry-button"
                 size="compact"
                 theme="light-slate"
                 onClick={() => requestNewCodes()}
               >
-                <Trans id="KDw4GX" /* Try again */ />
+                <Trans id="Try again" />
               </ThemedButton>
               <ThemedButton
                 data-element-id="mfa-setup-cancel-button"
@@ -366,10 +333,10 @@ export function MfaRecoveryCodesSetupPanel({
                 theme="transparent"
                 onClick={onCancel}
               >
-                <Trans id="dEgA5A" /* Cancel */ />
+                <Trans id="Cancel" />
               </ThemedButton>
-            </Row>
-          </Stack>
+            </div>
+          </div>
         </WarningAlert>
       ) : (
         <>
@@ -380,18 +347,12 @@ export function MfaRecoveryCodesSetupPanel({
             setupDetails={setupDetails}
             copySetupSecret={copySetupSecret}
           />
-          <Stack mt="5">
+          <div className="mt-5">
             <MfaCodeForm
               data-element-id="mfa-setup-form"
               allowRecoveryCode={false}
               submitLabel={
-                isSecondFactor
-                  ? _({
-                      id: "axoxGF" /* Add authenticator app */,
-                    })
-                  : _({
-                      id: "Mdgmj2" /* Turn on 2FA */,
-                    })
+                isSecondFactor ? translate("Add authenticator app") : translate("Turn on 2FA")
               }
               onSubmit={confirmAuthenticatorCode}
               onCancel={onCancel}
@@ -405,15 +366,24 @@ export function MfaRecoveryCodesSetupPanel({
                     theme="light-slate"
                     onClick={() => requestNewCodes()}
                   >
-                    <Trans id="i88wdJ" /* Start over */ />
+                    <Trans id="Start over" />
                   </ThemedButton>
                 ) : null
               }
               key={setupDetails?.secret || "loading"}
             />
-          </Stack>
+          </div>
         </>
       )}
-    </Column>
+    </div>
+  );
+}
+
+function MfaRecoveryCodesList(props: ComponentProps<"ol">) {
+  return (
+    <ol
+      className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 rounded-xl bg-slate-50 dark:bg-white/5 p-4 font-mono text-sm text-slate-900 dark:text-white"
+      {...props}
+    />
   );
 }

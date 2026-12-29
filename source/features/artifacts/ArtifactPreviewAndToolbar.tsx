@@ -1,3 +1,4 @@
+import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import type { ContentPart } from "../../shared/types";
 import { ArtifactPreviewFrame } from "./ArtifactPreviewFrame.tsx";
 
@@ -12,7 +13,7 @@ import { CodeFileIcon } from "../../shared/icons/CodeFileIcon.tsx";
 import { useLingui } from "@lingui/react";
 
 import { useAttachmentViewer } from "../attachments/AttachmentAndImageViewer.tsx";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { getBlobPresignTokens } from "../attachments/getBlobPresignTokens.ts";
 import {
   extractAttachmentRefIds,
@@ -24,8 +25,6 @@ import { toast } from "react-hot-toast";
 import { IS_TYPINGMIND_MAC_APP } from "../../shared/utils/browser.ts";
 
 import { SmallEyeIcon } from "../../shared/ui/icons/SmallEyeIcon.tsx";
-import { ArtifactCopiedIcon } from "./ArtifactPreviewAndToolbarElements.tsx";
-import type { MouseEvent, ReactNode } from "react";
 
 const presignSyncedAttachments = async (items: ContentPart[]) => {
   const unsignedItems = items.filter(
@@ -191,7 +190,7 @@ export function ArtifactPreviewAndToolbar({
   onShareArtifact,
   fillViewport,
 }: ArtifactPreviewAndToolbarProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   const frameHeight = contentHeight || Math.min(data!.inputParams?.canvasHeight || 400, 1000);
   const [isCopied, setIsCopied] = useState(false);
   const [isShowingCode, setIsShowingCode] = useState(false);
@@ -206,19 +205,15 @@ export function ArtifactPreviewAndToolbar({
   const viewOptions = [
     {
       key: "preview",
-      label: _({
-        id: "rdUucN" /* Preview */,
-      }),
+      label: translate("Preview"),
       icon: <SmallEyeIcon />,
       selected: !isShowingCode,
       onClick: () => setIsShowingCode(false),
     },
     {
       key: "code",
-      label: _({
-        id: "EWPtMO" /* Code */,
-      }),
-      icon: <CodeFileIcon size="4" noShrink />,
+      label: translate("Code"),
+      icon: <CodeFileIcon className="w-4 h-4 shrink-0" />,
       selected: isShowingCode,
       onClick: () => setIsShowingCode(true),
     },
@@ -226,24 +221,18 @@ export function ArtifactPreviewAndToolbar({
   const toolbarActions = [
     {
       key: "copy",
-      label: isCopied
-        ? _({
-            id: "PiH3UR" /* Copied! */,
-          })
-        : _({
-            id: "NmPNJJ" /* Copy code */,
-          }),
-      icon: isCopied ? <ArtifactCopiedIcon /> : <OverlappingSquaresIcon size="4" noShrink />,
+      label: isCopied ? translate("Copied!") : translate("Copy code"),
+      icon: isCopied ? (
+        <CheckIcon className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
+      ) : (
+        <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
+      ),
       onClick: () => {
         if (html !== null) {
           setIsCopied(true);
           setTimeout(() => setIsCopied(false), 2000);
           navigator.clipboard.writeText(html);
-          toast.success(
-            _({
-              id: "PiH3UR" /* Copied! */,
-            }),
-          );
+          toast.success(translate("Copied!"));
         }
       },
       disabled: html === null,
@@ -251,17 +240,11 @@ export function ArtifactPreviewAndToolbar({
     isHostedBuild
       ? {
           key: "open-in-window",
-          label: _({
-            id: "N5skTB" /* Open in separate window */,
-          }),
-          icon: <ExternalLinkIcon size="4" noShrink />,
+          label: translate("Open in separate window"),
+          icon: <ExternalLinkIcon className="w-4 h-4 shrink-0" />,
           onClick: () => {
             if (IS_TYPINGMIND_MAC_APP) {
-              window.alert(
-                _({
-                  id: "ZHXbHM" /* Sorry, this feature is not available in the Mac app. */,
-                }),
-              );
+              window.alert(translate("Sorry, this feature is not available in the Mac app."));
             } else {
               openArtifactInNewWindow({
                 source: html ?? data!.source,
@@ -273,10 +256,8 @@ export function ArtifactPreviewAndToolbar({
     onShareArtifact
       ? {
           key: "share",
-          label: _({
-            id: "P11XmC" /* Share artifact */,
-          }),
-          icon: <LinkIcon size="4" noShrink />,
+          label: translate("Share artifact"),
+          icon: <LinkIcon className="w-4 h-4 shrink-0" />,
           onClick: () =>
             onShareArtifact({
               source: data!.source,
@@ -287,20 +268,16 @@ export function ArtifactPreviewAndToolbar({
     onPinArtifact
       ? {
           key: "pin",
-          label: _({
-            id: "xgss0e" /* Show in artifacts panel */,
-          }),
-          icon: <SidePanelIcon size="4" noShrink />,
+          label: translate("Show in artifacts panel"),
+          icon: <SidePanelIcon className="w-4 h-4 shrink-0" />,
           onClick: onPinArtifact,
         }
       : null,
     onUnpinArtifacts
       ? {
           key: "unpin",
-          label: _({
-            id: "enkk1U" /* View inline in chat */,
-          }),
-          icon: <InlineViewIcon size="4" noShrink aria-hidden="true" />,
+          label: translate("View inline in chat"),
+          icon: <InlineViewIcon className="w-4 h-4 shrink-0" aria-hidden="true" />,
           onClick: onUnpinArtifacts,
         }
       : null,

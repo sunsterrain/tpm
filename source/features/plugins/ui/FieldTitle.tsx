@@ -1,4 +1,3 @@
-import { Text } from "../../../shared/ui/Text.tsx";
 import { BlockFieldLabel } from "../../../shared/ui/fields/BlockFieldLabel.tsx";
 import type { ReactNode } from "react";
 
@@ -6,9 +5,7 @@ export function FieldTitle({ label, children }: { label: ReactNode; children: Re
   return (
     <div>
       <BlockFieldLabel>{label}</BlockFieldLabel>
-      <Text as="div" scale="xs" tone="soft">
-        {children}
-      </Text>
+      <div className="text-xs text-slate-500 dark:text-slate-400">{children}</div>
     </div>
   );
 }

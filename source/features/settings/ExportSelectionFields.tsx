@@ -1,12 +1,12 @@
+import { Field } from "../../shared/ui/Field.tsx";
 import type { ChatRuntime } from "../chat/ChatRuntimeContext.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
+
 import { Trans } from "@lingui/react";
-import { ExportOptionGrid, SettingsDataExportOption } from "./DataManagementPanelElements.tsx";
+
 import { exportSectionOptions } from "./exportSectionOptions.tsx";
-import { Label } from "../../shared/ui/Label.tsx";
+
 import { ExportSelectionPanel } from "./ExportSelectionPanel.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
+
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import stableStringify from "fast-json-stable-stringify";
 import type { I18n } from "@lingui/core";
@@ -50,19 +50,15 @@ export function ExportSelectionFields({
   isCopied,
 }: ExportSelectionFieldsProps) {
   return (
-    <Stack my="4">
-      <Heading level={3} weight="bold">
-        <Trans id="iTDzyV" /* Export Selections */ />
-      </Heading>
-      <ExportOptionGrid
-        columns={{
-          base: 1,
-          xs: 2,
-        }}
-      >
+    <div className="my-4">
+      <h3 className="font-bold">
+        <Trans id="Export Selections" />
+      </h3>
+      <div className="grid grid-cols-1 xs:grid-cols-2 gap-x-6 gap-y-2 mt-2 w-full">
         {exportSectionOptions.map((exportSectionOption) => (
-          <Label layout="row" align="center" spaceX="2" key={exportSectionOption.id}>
-            <SettingsDataExportOption
+          <label className="flex items-center space-x-2" key={exportSectionOption.id}>
+            <Field
+              className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600 disabled:cursor-default disabled:bg-gray-400 disabled:hover:bg-gray-400"
               data-element-id="settings-data-export-option-checkbox"
               data-element-key={exportSectionOption.id}
               type="checkbox"
@@ -77,9 +73,9 @@ export function ExportSelectionFields({
               disabled={isProcessing}
             />
             <span>{exportSectionOption.label}</span>
-          </Label>
+          </label>
         ))}
-      </ExportOptionGrid>
+      </div>
       <ExportSelectionPanel
         setIsProcessing={setIsProcessing}
         setItems={setItems}
@@ -93,18 +89,15 @@ export function ExportSelectionFields({
         isProcessing={isProcessing}
       />
       {exportedData ? (
-        <Stack mt="4">
-          <Text as="div" tone="error">
-            <Trans
-              id="oyye2v" /* Click the button below to copy the exported data, then save it to a .json file. */
-            />
-          </Text>
-          <Stack mt="1">
+        <div className="mt-4">
+          <div className="text-red-500">
+            <Trans id="Click the button below to copy the exported data, then save it to a .json file." />
+          </div>
+          <div className="mt-1">
             <ActionButton
               data-element-id="settings-data-copy-button"
-              transition="colors"
+              className="transition-colors disabled:cursor-default"
               padding="mini"
-              disabledCursor
               onClick={() => {
                 navigator.clipboard.writeText(
                   (stableStringify as any)(exportedData, {
@@ -116,17 +109,17 @@ export function ExportSelectionFields({
             >
               {isCopied ? (
                 <span>
-                  <Trans id="PiH3UR" /* Copied! */ />
+                  <Trans id="Copied!" />
                 </span>
               ) : (
                 <span>
-                  <Trans id="CI0KMI" /* Copy export data to clipboard (JSON) */ />
+                  <Trans id="Copy export data to clipboard (JSON)" />
                 </span>
               )}
             </ActionButton>
-          </Stack>
-        </Stack>
+          </div>
+        </div>
       ) : null}
-    </Stack>
+    </div>
   );
 }

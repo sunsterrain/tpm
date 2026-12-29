@@ -1,3 +1,5 @@
+import { type ComponentProps, useState } from "react";
+
 import type { Plugin, PluginSettingDefinition } from "../../shared/types";
 import { PluginCallDebugInfo } from "./PluginCallDebugInfo.tsx";
 
@@ -10,22 +12,16 @@ import { PluginUserSettingsForm } from "./PluginUserSettingsForm.tsx";
 import { resolveVariableDefaults } from "./Toolbox.ts";
 import { hasRequiredPluginSettings } from "./pluginDefinitions.ts";
 import { useLingui, Trans } from "@lingui/react";
-import { useState } from "react";
 
-import { Column } from "../../shared/ui/Column.tsx";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-
-import { Box } from "../../shared/ui/Box.tsx";
 import { CollapsedChevron } from "../../shared/ui/icons/CollapsedChevron.tsx";
 import { ExpandedChevron } from "./ui/ExpandedChevron.tsx";
 import { IndentedFormSection } from "./ui/IndentedFormSection.tsx";
 import { OutlinedPanelSection } from "./ui/OutlinedPanelSection.tsx";
 import { PreviewSectionButton } from "./ui/PreviewSectionButton.tsx";
 import { SettingCountBadge } from "./ui/SettingCountBadge.tsx";
-import { PreviewSettingsSection, SettingsRequiredText } from "./PluginPreviewElements.tsx";
 
 export function PluginPreview({ plugin }: { plugin: Plugin }) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [cachedPluginPreviewSettings, setCachedPluginPreviewSettings] =
     useCachedPluginPreviewSettings({});
   const [calledFunction, setCalledFunction] = useState<{
@@ -45,40 +41,38 @@ export function PluginPreview({ plugin }: { plugin: Plugin }) {
   );
   const length = (plugin.userSettings || []).length;
   return (
-    <Column fullHeight gap="4">
+    <div className="flex flex-col h-full gap-4">
       <OutlinedPanelSection>
-        <SplitRow gap="2">
+        <div className="flex justify-between items-center gap-2">
           <PreviewSectionButton
             data-element-id="plugins-preview-settings-button"
             onClick={() => setAreSettingsOpen((previousState) => !previousState)}
-            minWidthNone
+            className="min-w-0"
           >
             {areSettingsOpen ? <ExpandedChevron /> : <CollapsedChevron />}
             <span>
-              <Trans id="xWsR91" /* Plugin settings */ />
+              <Trans id="Plugin settings" />
             </span>
             <SettingCountBadge theme="default-light">
               {length ? (
                 <Trans
-                  id="490KMR"
-                  /* {settingValueCount} settings */ values={{
+                  id="{settingValueCount, plural, one {# setting} other {# settings}}"
+                  values={{
                     settingValueCount: length,
                   }}
                 />
               ) : (
-                _({
-                  id: "EdQY6l" /* None */,
-                })
+                translate("None")
               )}
             </SettingCountBadge>
-            {isConfigured ? null : <Box box="2" rounded="full" fill="dot" />}
+            {isConfigured ? null : <div className="h-2 w-2 rounded-full bg-red-500" />}
           </PreviewSectionButton>
           {isConfigured ? null : (
-            <SettingsRequiredText>
-              <Trans id="lbiCCY" /* Settings required */ />
-            </SettingsRequiredText>
+            <span className="shrink-0 pe-2 text-sm font-semibold text-red-600 dark:text-red-400">
+              <Trans id="Settings required" />
+            </span>
           )}
-        </SplitRow>
+        </div>
         {areSettingsOpen ? (
           <IndentedFormSection>
             <PluginUserSettingsForm
@@ -147,12 +141,12 @@ export function PluginPreview({ plugin }: { plugin: Plugin }) {
           calledFunction={calledFunction}
         />
       ) : null}
-      <Box position="relative" growToFill>
+      <div className="relative grow">
         {isConfigured ? null : (
           <PreviewSettingsSection>
-            <Box weight="semibold" tone="captionGray">
-              <Trans id="Nyr9NK" /* Enter all required settings to start preview. */ />
-            </Box>
+            <div className="font-semibold text-gray-500">
+              <Trans id="Enter all required settings to start preview." />
+            </div>
           </PreviewSettingsSection>
         )}
         <EmbeddedChat
@@ -165,7 +159,16 @@ export function PluginPreview({ plugin }: { plugin: Plugin }) {
             setIsDebugInfoOpen(true);
           }}
         />
-      </Box>
-    </Column>
+      </div>
+    </div>
+  );
+}
+
+function PreviewSettingsSection(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex items-center justify-center absolute rounded-lg overflow-hidden z-10 inset-0 shadow-sm bg-white/90 dark:bg-black/90"
+      {...props}
+    />
   );
 }

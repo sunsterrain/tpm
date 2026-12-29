@@ -1,6 +1,10 @@
-import { WrappingRow } from "../../../shared/ui/WrappingRow.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function ChatInfoRow(props: StackProps) {
-  return <WrappingRow textSize="sm" align="center" gap="2" tone="soft" {...props} />;
+export function ChatInfoRow(props: ComponentProps<"div">) {
+  return (
+    <div
+      className="flex flex-wrap text-sm items-center gap-2 text-slate-500 dark:text-slate-400"
+      {...props}
+    />
+  );
 }

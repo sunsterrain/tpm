@@ -1,15 +1,9 @@
-import { Stack } from "../Stack.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function LicenseKeyDisplay(props: StackProps) {
+export function LicenseKeyDisplay({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Stack
-      textAlign="center"
-      textSize="lg"
-      weight="bold"
-      padding="2"
-      rounded="md"
-      extraClassName="dark:bg-gray-700"
+    <div
+      className={`text-center text-lg font-bold p-2 rounded-md dark:bg-gray-700 ${className ?? ""}`}
       {...props}
     />
   );

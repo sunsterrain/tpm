@@ -1,16 +1,15 @@
-import type { UserGroup } from "../../../shared/types";
-import type { Translate } from "../../../shared/types";
+import type { UserGroup, Translate } from "../../../shared/types";
 import { Trans } from "@lingui/react";
-import { Stack } from "../../../shared/ui/Stack.tsx";
+
 import { PromptTagsInput } from "../PromptTagsInput.tsx";
 import { nameUserGroupTags } from "../agentsPageHelpers.ts";
 import { ErrorMessage } from "../../../shared/ui/ErrorMessage.tsx";
-import { Box } from "../../../shared/ui/Box.tsx";
+
 import { AssignmentSelect } from "../ui/AssignmentSelect.tsx";
 import type { Dispatch, SetStateAction } from "react";
 
 interface AgentVisibilityFieldsProps {
-  _: Translate;
+  translate: Translate;
   orgUserGroups: UserGroup[];
   setIsExcludedForUserTags: Dispatch<SetStateAction<boolean>>;
   setIsLimitedToTags: Dispatch<SetStateAction<boolean>>;
@@ -26,7 +25,7 @@ interface AgentVisibilityFieldsProps {
 }
 
 export function AgentVisibilityFields({
-  _,
+  translate,
   orgUserGroups,
   setIsExcludedForUserTags,
   setIsLimitedToTags,
@@ -54,21 +53,21 @@ export function AgentVisibilityFields({
         }}
       >
         <option value="all">
-          <Trans id="tIbOVw" /* Visible to all users */ />
+          <Trans id="Visible to all users" />
         </option>
         <option value="onlyTags">
-          <Trans id="29GlL_" /* Visible only to users in specific groups */ />
+          <Trans id="Visible only to users in specific groups" />
         </option>
         <option value="exceptTags">
-          <Trans id="wZORIX" /* Visible to all users except users from specific groups */ />
+          <Trans id="Visible to all users except users from specific groups" />
         </option>
       </AssignmentSelect>
       {isLimitedToTags ? (
-        <Stack space="3">
-          <Stack weight="semibold">
-            <Trans id="FLoqsu" /* User Groups */ />
-          </Stack>
-          <Box position="relative" layer="10">
+        <div className="space-y-3">
+          <div className="font-semibold">
+            <Trans id="User Groups" />
+          </div>
+          <div className="relative z-10">
             <PromptTagsInput
               data-element-id="agents-editor-user-groups-input"
               tags={nameUserGroupTags({
@@ -81,19 +80,15 @@ export function AgentVisibilityFields({
                 id: orgUserGroup.id,
                 name: orgUserGroup.title,
               }))}
-              placeholder={_({
-                id: "H7uKqh" /* Select groups */,
-              })}
+              placeholder={translate("Select groups")}
             />
-          </Box>
+          </div>
           {orgUserGroups?.length ? null : (
-            <ErrorMessage mt="1">
-              <Trans
-                id="lhVh7O" /* No groups found. Please go to Users & Groups page to set up groups */
-              />
+            <ErrorMessage className="mt-1">
+              <Trans id={"No groups found. Please go to Users & Groups page to set up groups"} />
             </ErrorMessage>
           )}
-        </Stack>
+        </div>
       ) : null}
     </>
   );

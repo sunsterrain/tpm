@@ -9,14 +9,6 @@ export function roundToBillions(amount: number) {
   return amount ? Math.round((amount / 1_000_000_000) * 100) / 100 : 0;
 }
 
-function maskEmail(text: string) {
-  if (typeof text != "string" || !text.includes("@")) return text;
-  const [localPart, domain] = text.split("@");
-  return localPart.length <= 2
-    ? `${localPart[0] || "*"}***@${domain}`
-    : `${localPart.slice(0, 2)}***@${domain}`;
-}
-
 export const LIMIT_RULE_TYPE = {
   MESSAGES_BY_TIME: "messagesByTime",
   CHARACTERS_BY_MESSAGE: "charactersByMessage",
@@ -99,11 +91,7 @@ export const buildLimitGroupOptions = ({
     )
     .map((limitGroup) => ({
       value: limitGroup.id,
-      label:
-        limitGroup.name ||
-        i18n._({
-          id: "PDJ-fA" /* Custom rules */,
-        }),
+      label: limitGroup.name || i18n._("Custom rules"),
     }));
 
 export const getNextRulesetName = (items: any[]) => {

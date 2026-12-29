@@ -1,6 +1,5 @@
-import { Box } from "../../../shared/ui/Box.tsx";
-import type { StackProps } from "../../../shared/ui/Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function AccentIconBadge(props: StackProps) {
-  return <Box padding="1.5" rounded="full" tone="white" fill="accent" fitHeight {...props} />;
+export function AccentIconBadge(props: ComponentProps<"div">) {
+  return <div className="p-1.5 rounded-full text-white bg-blue-600 h-fit" {...props} />;
 }

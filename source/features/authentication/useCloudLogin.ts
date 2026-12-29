@@ -1,4 +1,4 @@
-import type { I18n } from "@lingui/core";
+import { type I18n, i18n as CoreI18n } from "@lingui/core";
 import { getResponseError } from "../../services/api/responseError.ts";
 import { useCloudToken } from "../account/useCloudToken.ts";
 import { useState, useRef, useCallback, useEffectEvent, useEffect } from "react";
@@ -8,7 +8,6 @@ import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.ts";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.ts";
 import { useQueuedSend } from "../account/useQueuedSend.ts";
 import { toast } from "react-hot-toast";
-import { i18n as CoreI18n } from "@lingui/core";
 import { registerPasskey } from "../account/registerPasskey.ts";
 import { createCloudCodeVerifier } from "./createCloudCodeVerifier.ts";
 import { createCloudPasskeySignIn } from "./createCloudPasskeySignIn.ts";
@@ -155,11 +154,7 @@ export function useCloudLogin({
       setIsSubmitting(true);
       await registerPasskey();
       setIsSubmitting(false);
-      toast.success(
-        CoreI18n._({
-          id: "6S1Z-G" /* Passkey created successfully. */,
-        }),
-      );
+      toast.success(CoreI18n._("Passkey created successfully."));
       finishPendingSubmit();
     } catch (error: any) {
       console.log("error", error);
@@ -167,10 +162,7 @@ export function useCloudLogin({
         handleI18nMessage({
           i18n,
           message: error.message,
-        }) ||
-          CoreI18n._({
-            id: "a5ufwY" /* Failed to create passkey. */,
-          }),
+        }) || CoreI18n._("Failed to create passkey."),
       );
       setIsSubmitting(false);
     }

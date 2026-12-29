@@ -1,17 +1,15 @@
-import { MenuPanel } from "../../../shared/ui/MenuPanel.tsx";
-import type { MenuPanelProps } from "../../../shared/ui/MenuPanel.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { MenuPanel, type MenuPanelProps } from "../../../shared/ui/MenuPanel.tsx";
 
 export function AnchoredMenuPanel(props: MenuPanelProps) {
   return (
     <MenuPanel
       surface="popup"
-      placement="below"
-      rounded="panel"
-      padding="2"
-      anchorGap="4"
-      offset="1"
-      layer="50"
       {...props}
+      className={joinClassNames(
+        "absolute top-full rounded-[16px] p-2 [--anchor-gap:4px] mt-1 z-50",
+        props.className,
+      )}
     />
   );
 }

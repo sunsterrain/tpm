@@ -1,3 +1,7 @@
+import type { ComponentProps, ReactNode, RefObject } from "react";
+
+import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
+import { PinFilledIcon } from "../../../../shared/icons/PinFilledIcon.tsx";
 import { LabeledCheckbox } from "../../../../shared/ui/LabeledCheckbox.tsx";
 import { IncompleteResponseNotice } from "../MessageContent.tsx";
 import {
@@ -5,15 +9,8 @@ import {
   ResponseTruncatedNotice,
   ArtifactErrorBoundary,
 } from "../../../artifacts/ArtifactCardsAndSearchSources.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
-import { Box } from "../../../../shared/ui/Box.tsx";
-import {
-  PushPinSymbolPinFilledIcon,
-  ResponseBlockCard,
-  ResponseSelectPanel,
-} from "./ResponseBlockElements.tsx";
+
 import type { Message, Attachment } from "../../../../shared/types";
-import type { ReactNode, RefObject } from "react";
 
 interface ResponseBlockProps {
   message: Message;
@@ -65,10 +62,7 @@ export function ResponseBlock({
         data-element-id="response-block"
         data-element-key={message.uuid}
         data-message-role={message.role}
-        ps={(showAvatar && !selectMode) || selectMode ? "12" : "2"}
-        opacity={message.contextClearedAt && !selectMode ? "half" : undefined}
-        cursor={selectMode ? "pointer" : undefined}
-        rounded={selectMode ? undefined : "2xl"}
+        className={`${(showAvatar && !selectMode) || selectMode ? "ps-12" : "ps-2"} ${message.contextClearedAt && !selectMode ? "opacity-50" : ""} ${selectMode ? "cursor-pointer" : ""} ${selectMode ? "" : "rounded-2xl"}`}
         selectMode={selectMode}
         selected={selected}
         isPinned={isPinned}
@@ -79,7 +73,8 @@ export function ResponseBlock({
         onClick={selectMode ? toggleSelected : undefined}
       >
         {selectMode ? (
-          <ResponseSelectPanel
+          <div
+            className="absolute z-10 top-2 start-2"
             data-element-id="response-select-panel"
             onClick={(event) => event.stopPropagation()}
           >
@@ -89,18 +84,23 @@ export function ResponseBlock({
               onChange={toggleSelected}
               containerClassName="relative z-10"
             />
-          </ResponseSelectPanel>
+          </div>
         ) : null}
-        {isPinned && <PushPinSymbolPinFilledIcon data-element-id="push-pin-symbol" />}
+        {isPinned && (
+          <PinFilledIcon
+            className="w-5 h-5 me-2 text-yellow-500 absolute end-1 -top-2.5 rotate-45"
+            data-element-id="push-pin-symbol"
+          />
+        )}
         {!showAvatar || invisibleAvatar || selectMode ? null : (
-          <Box data-element-id="chat-avatar-container" position="absolute" edge="top2" start="2">
+          <div data-element-id="chat-avatar-container" className="absolute top-2 start-2">
             {avatar}
-          </Box>
+          </div>
         )}
         {actions}
-        <Stack ref={contentRef} fullWidth>
+        <div ref={contentRef} className="w-full">
           {children}
-        </Stack>
+        </div>
         {truncationReason ? <ResponseTruncatedNotice reason={truncationReason} /> : null}
         {isTruncated && message.finish === "incomplete" ? <IncompleteResponseNotice /> : null}
       </ResponseBlockCard>
@@ -112,5 +112,42 @@ export function ResponseBlock({
         />
       ) : null}
     </ArtifactErrorBoundary>
+  );
+}
+
+type ResponseBlockCardProps = Omit<
+  ComponentProps<"div">,
+  "selectMode" | "selected" | "isPinned" | "highlightOnHover" | "style"
+> & {
+  selectMode: boolean;
+  selected: boolean;
+  isPinned: boolean;
+  highlightOnHover: boolean;
+  style?: { maxWidth: string | number };
+};
+
+function ResponseBlockCard({
+  selectMode,
+  selected,
+  isPinned,
+  highlightOnHover,
+  className,
+  ...props
+}: ResponseBlockCardProps) {
+  return (
+    <div
+      className={`relative mx-auto py-2 group transition-all pe-2 ${joinClassNames(
+        "response-block scroll-mt-32",
+        selectMode && selected
+          ? "bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+          : "",
+        isPinned
+          ? "bg-yellow-50 hover:bg-yellow-50 dark:bg-opacity-10 dark:bg-yellow-300 is-pinned my-6"
+          : highlightOnHover
+            ? "hover:bg-[rgba(0,0,0,0.02)] dark:hover:bg-white/5"
+            : "",
+      )} ${className ?? ""}`}
+      {...props}
+    />
   );
 }

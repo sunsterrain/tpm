@@ -1,15 +1,15 @@
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import type { IconButton } from "../../../shared/ui/IconButton.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
-import { SplitRow } from "../../../shared/ui/SplitRow.tsx";
-import { MultiResponseTitle, DeleteText } from "./ResponseItemElements.tsx";
-import { Text } from "../../../shared/ui/Text.tsx";
+
+import { MultiResponseTitle } from "./ResponseItemElements.tsx";
+
 import { ResponseIconBadge } from "../ui/ResponseIconBadge.tsx";
 import { ArrowRightFromFrameIcon } from "../../../shared/icons/ArrowRightFromFrameIcon.tsx";
 import { CornerModelIcon } from "../ui/CornerModelIcon.tsx";
 import { ModelAndProviderIcons } from "../../models/ModelAndProviderIcons.tsx";
 import { RedCornerDot } from "../ui/RedCornerDot.tsx";
-import { Row } from "../../../shared/ui/Row.tsx";
+
 import { ResponseToolButton } from "../ui/ResponseToolButton.tsx";
 import { NarrowResponseIcon } from "./NarrowResponseIcon.tsx";
 import { WidenResponseIcon } from "./WidenResponseIcon.tsx";
@@ -67,11 +67,11 @@ export function ResponseHeader({
   showMultiResponseInfo,
   onShowResponseInfo,
 }: ResponseHeaderProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   return (
-    <SplitRow mb="2">
+    <div className="flex justify-between items-center mb-2">
       <MultiResponseTitle data-element-id="multi-response-title-button" onClick={onTitleClick}>
-        <Text position="relative">
+        <span className="relative">
           {response.combined ? (
             <ResponseIconBadge>
               <ArrowRightFromFrameIcon />
@@ -91,28 +91,23 @@ export function ResponseHeader({
             />
           )}
           {response.error ? <RedCornerDot /> : null}
-        </Text>
-        <Text tone="captionGray" weight="semibold" scale="xs">
-          {response.combined
-            ? _({
-                id: "C5ATQG" /* Finalized response */,
-              })
-            : modelInfo?.title}
-        </Text>
+        </span>
+        <span className="text-gray-500 font-semibold text-xs">
+          {response.combined ? translate("Finalized response") : modelInfo?.title}
+        </span>
       </MultiResponseTitle>
-      <Row justify="end" gap="1">
+      <div className="flex items-center justify-end gap-1">
         <ResponseToolButton
           data-element-id="multi-response-width-button"
           onClick={() => setWidenResponse(!widenResponse)}
-          tone="grayFaint"
-          className="dark:hover:text-white/80 hover:text-gray-500"
-          {...tooltip(
-            _({
-              id: "GIuupZ" /* Adjust width */,
-            }),
-          )}
+          className="text-gray-400 dark:hover:text-white/80 hover:text-gray-500"
+          {...tooltip(translate("Adjust width"))}
         >
-          {widenResponse ? <NarrowResponseIcon size="5" /> : <WidenResponseIcon size="5" />}
+          {widenResponse ? (
+            <NarrowResponseIcon className="w-5 h-5" />
+          ) : (
+            <WidenResponseIcon className="w-5 h-5" />
+          )}
         </ResponseToolButton>
         {readOnly || finalized ? null : (
           <PrimaryResponseButton
@@ -120,18 +115,22 @@ export function ResponseHeader({
             onClick={onClickSetPrimary}
             isPrimary={isPrimary}
             {...tooltip(
-              _(
+              translate(
                 isPrimary
                   ? {
-                      id: "Td1yRL" /* Current primary response */,
+                      id: "Current primary response",
                     }
                   : {
-                      id: "IihslU" /* Set as primary response */,
+                      id: "Set as primary response",
                     },
               ),
             )}
           >
-            {isPrimary ? <SidebarIconButton size="5" /> : <CheckIcon size="5" />}
+            {isPrimary ? (
+              <SidebarIconButton className="w-5 h-5" />
+            ) : (
+              <CheckIcon className="w-5 h-5" />
+            )}
           </PrimaryResponseButton>
         )}
         {readOnly ? null : (
@@ -139,46 +138,28 @@ export function ResponseHeader({
             data-element-id="multi-response-delete-button"
             onConfirmed={() => onDelete(response.id)}
             confirmText={() => (
-              <DeleteText>
-                <Trans id="go7MC4" /* Delete? */ />
-              </DeleteText>
+              <span className="text-red-500 hover:underline font-semibold text-sm">
+                <Trans id="Delete?" />
+              </span>
             )}
-            layout="rowCenter"
-            hoverFill="blackGlass"
-            rounded="md"
-            transition="colors"
-            padding="chip"
-            tone="grayFaint"
-            h="9"
-            className="hover:text-gray-500 dark:hover:text-white/80"
-            {...tooltip(
-              _({
-                id: "BMEj6I" /* Delete this response */,
-              }),
-            )}
+            className="flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/20 rounded-md transition-colors px-2 text-gray-400 h-9 hover:text-gray-500 dark:hover:text-white/80"
+            {...tooltip(translate("Delete this response"))}
           >
-            <TrashIcon size="5" />
+            <TrashIcon className="w-5 h-5" />
           </ConfirmationButton>
         )}
         {!readOnly && showMultiResponseInfo ? (
           <ResponseToolButton
             data-element-id="multi-response-info-button"
             onClick={onShowResponseInfo}
-            className="dark:hover:text-white/80"
-            extraClassName="text-gray-400 hover:text-gray-500"
-            {...tooltip(
-              _({
-                id: "ZCKc3z" /* About this response */,
-              }),
-            )}
-            aria-label={_({
-              id: "ZCKc3z" /* About this response */,
-            })}
+            className="dark:hover:text-white/80 text-gray-400 hover:text-gray-500"
+            {...tooltip(translate("About this response"))}
+            aria-label={translate("About this response")}
           >
-            <InfoCircleIcon size="5" />
+            <InfoCircleIcon className="w-5 h-5" />
           </ResponseToolButton>
         ) : null}
-      </Row>
-    </SplitRow>
+      </div>
+    </div>
   );
 }

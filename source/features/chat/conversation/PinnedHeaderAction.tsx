@@ -31,16 +31,7 @@ export function PinnedHeaderAction({
       data-element-key={item.id}
       data-element-id={item.dataElementID || item.id}
       variant="menu"
-      mutedWhenDisabled
-      slateOutline
-      rounded="lg"
-      weight="semibold"
-      layout="inlineCenter"
-      transition="all"
-      scale="xs"
-      box="9"
-      outlineOffset
-      group
+      className="dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-slate-500 rounded-lg font-semibold inline-flex items-center justify-center transition-all text-xs h-9 w-9 focus-visible:outline-offset-2 group"
       {...tooltip(
         i18n._(messageActionLabels[item.label]) +
           (options[shortcutNames[item.id]] ? ` (${renderShortcut(shortcutNames[item.id])})` : ""),

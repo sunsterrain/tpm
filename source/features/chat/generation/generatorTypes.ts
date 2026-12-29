@@ -1,4 +1,4 @@
-import type { Agent, Attachment, Message, Model, Plugin, Provider } from "../../../shared/types";
+import type { Agent, Attachment, Message, Plugin, Provider } from "../../../shared/types";
 import type { getOrCreateCachedValue } from "../../../services/api/ClientCache.ts";
 import type { loadSkillResourceFromLocalBlob } from "./ModelResponse.ts";
 import type { runPlugin } from "./runPlugin.ts";
@@ -13,12 +13,6 @@ export interface BlobStorageController {
 
 /** Remembers uploaded files and other slow results between requests. */
 export type CacheController = typeof getOrCreateCachedValue;
-
-/** Whose memories an answer may read and write. */
-export interface MemoryScope {
-  entityType: string;
-  entityID: string;
-}
 
 export interface ContextSummarySettings {
   enabled: boolean;

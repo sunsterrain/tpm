@@ -18,9 +18,6 @@ export function FolderMenuItem({
   children,
   ...props
 }: FolderMenuItemProps) {
-  const appearance: any = isDestructive
-    ? { tone: "red", className: "data-[focus]:bg-red-600 data-[focus]:text-white" }
-    : { tone: "strong", menuFocus: true };
   return (
     <MenuItem>
       <CompactMenuButton
@@ -28,7 +25,11 @@ export function FolderMenuItem({
           event.stopPropagation();
           onSelect();
         }}
-        {...appearance}
+        className={
+          isDestructive
+            ? "text-red-600 data-[focus]:bg-red-600 data-[focus]:text-white"
+            : "text-slate-900 dark:text-white data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20"
+        }
         {...props}
       >
         <Icon className="me-2 h-4 w-4" aria-hidden="true" />

@@ -1,17 +1,19 @@
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { type ComponentProps, type MouseEventHandler, Fragment } from "react";
+import { IconButton } from "../../../shared/ui/IconButton.tsx";
+import { StarFilledIcon } from "../../../shared/icons/StarFilledIcon.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { ChatItemMenuActions } from "./ChatItemMenuActions.tsx";
 import { Menu } from "@headlessui/react";
-import { Fragment } from "react";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.tsx";
+
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
 import { i18n } from "@lingui/core";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
-import { ChatItemFavoriteButton, StarredChatIcon } from "./ChatItemSelectPanelElements.tsx";
+
 import { StarOutlineIcon } from "../../../shared/icons/StarOutlineIcon.tsx";
 import { FolderMenuTrigger } from "../ui/FolderMenuTrigger.tsx";
 import { MoreVerticalIcon } from "../../../shared/icons/MoreVerticalIcon.tsx";
 import type { Chat } from "../../../shared/types";
-import type { MouseEventHandler } from "react";
 
 interface ChatItemActionsPanelProps {
   onDelete: (id: string) => void;
@@ -48,70 +50,40 @@ export function ChatItemActionsPanel({
     <div data-element-id="chat-item-actions-panel" onClick={(event) => event.stopPropagation()}>
       <Menu as={Fragment}>
         {({ open }) => (
-          <CenteredRow data-open={open} group>
+          <div data-open={open} className="flex items-center justify-center group">
             <ConfirmationButton
               data-element-id="chat-item-delete-button"
               onConfirmed={() => onDelete(chat.id)}
-              revealOnHover
-              layout="rowCenter"
-              rounded="md"
-              transition="all"
-              scale="sm"
-              padding="icon"
-              cursor="default"
-              leading="none"
+              className={`pointer-fine:opacity-0 pointer-fine:w-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto flex items-center justify-center rounded-md transition-all text-sm p-1 cursor-default leading-none ${resolvedSidebarTheme === "always-dark" ? "disabled:text-neutral-400" : "disabled:text-neutral-50 dark:disabled:text-neutral-400"}`}
               variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-              mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
-              aria-label={i18n._({
-                id: "pKnsVf" /* Delete Chat */,
-              })}
-              {...tooltip(
-                i18n._({
-                  id: "pKnsVf" /* Delete Chat */,
-                }),
-              )}
+              aria-label={i18n._("Delete Chat")}
+              {...tooltip(i18n._("Delete Chat"))}
             >
-              <TrashIcon size="5" sizeMd="4" />
+              <TrashIcon className="w-5 h-5 md:w-4 md:h-4" />
             </ConfirmationButton>
             {chat.archivedAt ? null : (
               <ChatItemFavoriteButton
                 data-element-id="chat-item-favorite-button"
-                aria-label={
-                  chat.favoritedAt
-                    ? i18n._({
-                        id: "MlM6IH" /* Unfavorite Chat */,
-                      })
-                    : i18n._({
-                        id: "Uh3UT-" /* Favorite Chat */,
-                      })
-                }
-                {...tooltip(
-                  chat.favoritedAt
-                    ? i18n._({
-                        id: "MlM6IH" /* Unfavorite Chat */,
-                      })
-                    : i18n._({
-                        id: "Uh3UT-" /* Favorite Chat */,
-                      }),
-                )}
+                aria-label={chat.favoritedAt ? i18n._("Unfavorite Chat") : i18n._("Favorite Chat")}
+                {...tooltip(chat.favoritedAt ? i18n._("Unfavorite Chat") : i18n._("Favorite Chat"))}
                 onClick={toggleFavorite}
                 variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-                mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
-                revealOnHover={!chat.favoritedAt}
+                className={`${resolvedSidebarTheme === "always-dark" ? "disabled:text-neutral-400" : "disabled:text-neutral-50 dark:disabled:text-neutral-400"} ${!chat.favoritedAt ? "pointer-fine:opacity-0 pointer-fine:w-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto" : ""}`}
               >
-                {chat.favoritedAt ? <StarredChatIcon /> : <StarOutlineIcon size="5" sizeMd="4" />}
+                {chat.favoritedAt ? (
+                  <StarFilledIcon className="text-amber-400 w-5 h-5 md:w-4 md:h-4" />
+                ) : (
+                  <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4" />
+                )}
               </ChatItemFavoriteButton>
             )}
             <FolderMenuTrigger
               data-element-id="chat-item-menu-button"
-              aria-label={i18n._({
-                id: "t-yDOf" /* Chat settings */,
-              })}
-              revealOnHover
+              aria-label={i18n._("Chat settings")}
+              className={`pointer-fine:opacity-0 pointer-fine:w-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto ${resolvedSidebarTheme === "always-dark" ? "disabled:text-neutral-400" : "disabled:text-neutral-50 dark:disabled:text-neutral-400"}`}
               variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
-              mutedText={resolvedSidebarTheme === "always-dark" ? "light" : "sidebar"}
             >
-              <MoreVerticalIcon size="5" sizeMd="4" />
+              <MoreVerticalIcon className="w-5 h-5 md:w-4 md:h-4" />
             </FolderMenuTrigger>
             <ChatItemMenuActions
               chat={chat}
@@ -125,9 +97,22 @@ export function ChatItemActionsPanel({
               showShareMenu={showShareMenu}
               onOpenShareChatPopup={onOpenShareChatPopup}
             />
-          </CenteredRow>
+          </div>
         )}
       </Menu>
     </div>
+  );
+}
+
+function ChatItemFavoriteButton(props: ComponentProps<typeof IconButton>) {
+  return (
+    <IconButton
+      padding="icon"
+      {...props}
+      className={joinClassNames(
+        "rounded-md flex items-center justify-center aspect-square cursor-default hover:bg-white/20 flex-shrink-0",
+        props.className,
+      )}
+    />
   );
 }

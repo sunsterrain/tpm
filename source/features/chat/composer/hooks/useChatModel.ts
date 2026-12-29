@@ -1,4 +1,4 @@
-import type { Agent, CustomModel, Model } from "../../../../shared/types";
+import type { Agent, CustomModel, Model, Folder } from "../../../../shared/types";
 import {
   useDefaultModel,
   useStreaming,
@@ -18,7 +18,6 @@ import { useInstalledModels } from "../../../models/useInstalledModels.ts";
 import { useProviders } from "../../../providers/useProviders.ts";
 import { useDefaultModelParameterSettings } from "../../../models/useDefaultModelParameterSettings.ts";
 import { getEnforcedModelParameters } from "../../../providers/openai/OpenAIChatCompletionsAdapter.ts";
-import type { Folder } from "../../../../shared/types";
 
 export function useChatModel({
   allowChangeModel,
@@ -90,28 +89,21 @@ export function useChatModel({
     }
     return defaultSelectedCharacter || null;
   });
-  const getEnforcedModel = () =>
-    fallbackCharacter?.isEnforceDefaultModel && fallbackCharacter?.defaultModel
-      ? {
-          model: fallbackCharacter.defaultModel,
-        }
-      : allowChangeModel
-        ? preloadChatData?.model
-          ? {
-              model: preloadChatData.model,
-              multiModels: preloadChatData?.selectedMultimodelIDs,
-            }
-          : model
-            ? {
-                model,
-              }
-            : {
-                model: getAvailableDefaultModel(),
-                multiModels: Array.isArray(defaultModel) ? defaultModel : null,
-              }
-        : {
-            model: orgDefaultModel,
-          };
+  const getEnforcedModel = (): { model: any; multiModels?: any } => {
+    if (fallbackCharacter?.isEnforceDefaultModel && fallbackCharacter?.defaultModel)
+      return { model: fallbackCharacter.defaultModel };
+    if (!allowChangeModel) return { model: orgDefaultModel };
+    if (preloadChatData?.model)
+      return {
+        model: preloadChatData.model,
+        multiModels: preloadChatData?.selectedMultimodelIDs,
+      };
+    if (model) return { model };
+    return {
+      model: getAvailableDefaultModel(),
+      multiModels: Array.isArray(defaultModel) ? defaultModel : null,
+    };
+  };
   const [fallbackModel, setFallbackModel] = useState(() => getEnforcedModel().model);
   const activeCustomModel = useMemo(
     () => customModels.find((customModel: CustomModel) => customModel.id === fallbackModel),

@@ -1,9 +1,14 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Dispatch, SetStateAction } from "react";
-import type { Attachment, Chat } from "../../../../shared/types";
-import type { Agent, Message, Model, ModelParameters } from "../../../../shared/types";
+import { type Dispatch, type SetStateAction, useCallback, useEffect, useEffectEvent } from "react";
+import type {
+  Attachment,
+  Chat,
+  Agent,
+  Message,
+  Model,
+  ModelParameters,
+} from "../../../../shared/types";
 import { submitMessage } from "../actions/submitMessage.ts";
-import { useCallback, useEffect, useEffectEvent } from "react";
 import { persistChatAfterReply } from "../actions/persistChatAfterReply.ts";
 import { resolveStoredLocale } from "../../../../i18n/LocaleCookie.ts";
 import SupportedLocaleCatalog from "../../../../i18n/SupportedLocaleCatalog.ts";

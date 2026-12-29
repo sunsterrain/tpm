@@ -1,8 +1,8 @@
 import { Trans } from "@lingui/react";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import type { Dispatch, SetStateAction } from "react";
 
 interface ClearDataDialogProps {
@@ -20,15 +20,13 @@ export function ClearDataDialog({ open, setOpen, clearAllLocalData }: ClearDataD
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <Stack textSize="xl" weight="bold" mb="4">
-        <Trans id="KTs2EY" /* Clear All Data? */ />
-      </Stack>
-      <Stack my="4">
-        <Trans
-          id="LjgHYd" /* You have logged out of Cloud Sync. Do you want to clear all your data in the current devic... */
-        />
-      </Stack>
-      <CenteredRow gap="2" wrapItems>
+      <div className="text-xl font-bold mb-4">
+        <Trans id="Clear All Data?" />
+      </div>
+      <div className="my-4">
+        <Trans id="You have logged out of Cloud Sync. Do you want to clear all your data in the current device?" />
+      </div>
+      <div className="flex items-center justify-center gap-2 flex-wrap">
         <ActionButton
           data-element-id="user-panel-clear-data-confirm-button"
           onClick={async () => {
@@ -37,11 +35,11 @@ export function ClearDataDialog({ open, setOpen, clearAllLocalData }: ClearDataD
           }}
           type="submit"
           variant="danger"
-          gap="2"
+          className="gap-2"
           padding="compact"
         >
           <span>
-            <Trans id="DmiLNr" /* Delete all data on this device */ />
+            <Trans id="Delete all data on this device" />
           </span>
         </ActionButton>
         <ActionButton
@@ -50,14 +48,14 @@ export function ClearDataDialog({ open, setOpen, clearAllLocalData }: ClearDataD
             setOpen(false);
           }}
           type="submit"
-          gap="2"
+          className="gap-2"
           padding="compact"
         >
           <span>
-            <Trans id="15ZLRx" /* Keep the data */ />
+            <Trans id="Keep the data" />
           </span>
         </ActionButton>
-      </CenteredRow>
+      </div>
     </AppDialog>
   );
 }

@@ -1,13 +1,10 @@
 import type { ComponentProps } from "react";
 import { MenuItems } from "@headlessui/react";
-import { ordered, type WithLooks } from "./ordered.ts";
-import { PANEL_LOOKS } from "./panelLooks.ts";
+import { panelClassNames, type PanelLooks } from "./panelLooks.ts";
 
-export type MenuPanelProps = WithLooks<typeof PANEL_LOOKS, ComponentProps<typeof MenuItems>>;
+export type MenuPanelProps = PanelLooks & Omit<ComponentProps<typeof MenuItems>, keyof PanelLooks>;
 
-// The panel of a menu.
-// Every other prop goes to MenuItems.
-export function MenuPanel(props: MenuPanelProps) {
-  const { className, rest } = ordered(props, PANEL_LOOKS);
-  return <MenuItems className={className} {...rest} />;
+/** The panel of a menu. */
+export function MenuPanel({ surface, className, ...props }: MenuPanelProps) {
+  return <MenuItems className={panelClassNames({ surface, className })} {...props} />;
 }

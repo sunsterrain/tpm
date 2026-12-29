@@ -1,46 +1,41 @@
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { WarningTriangleIcon } from "../../shared/icons/WarningTriangleIcon.tsx";
 import { useLingui, Trans } from "@lingui/react";
-import { Text } from "../../shared/ui/Text.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
-
-function ExpiredText(props: TextProps) {
-  return <Text ms="2" layout="inlineFlex" extraClassName="items-center" gap="1" {...props} />;
-}
 
 interface TokenExpirationStatusProps {
   expirationInfo: { isExpired: boolean; remainingTime: string } | null;
 }
 
 export function TokenExpirationStatus({ expirationInfo }: TokenExpirationStatusProps) {
-  const { _ } = useLingui();
+  const { _: translate } = useLingui();
   if (!expirationInfo) return null;
   const { remainingTime } = expirationInfo;
   return (
-    <ExpiredText
+    <span
+      className="ms-2 inline-flex items-center gap-1"
       {...tooltip(
-        _({
-          id: "2YNPhJ" /* This MCP server does not support OAuth token refresh. You will need to manually re-authent... */,
-        }),
+        translate(
+          "This MCP server does not support OAuth token refresh. You will need to manually re-authenticate once the access expires.",
+        ),
       )}
     >
       {expirationInfo.isExpired ? (
         <>
-          <WarningTriangleIcon size="3" tone="yellow-500" />
+          <WarningTriangleIcon className="w-3 h-3 text-yellow-500" />
           <span className="text-yellow-600 dark:text-yellow-400">
-            <Trans id="M1RnFv" /* Expired */ />
+            <Trans id="Expired" />
           </span>
         </>
       ) : (
-        <Text tone="gray">
+        <span className="text-gray-600 dark:text-gray-400">
           <Trans
-            id="N4l-VD"
-            /* (expires in {remainingTime}) */ values={{
+            id="(expires in {remainingTime})"
+            values={{
               remainingTime,
             }}
           />
-        </Text>
+        </span>
       )}
-    </ExpiredText>
+    </span>
   );
 }

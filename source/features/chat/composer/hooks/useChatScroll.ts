@@ -1,7 +1,6 @@
-import type { Dispatch } from "react";
+import { type Dispatch, useCallback, useMemo } from "react";
 import type { Agent } from "../../../../shared/types";
-import { useCallback, useMemo } from "react";
-import * as Lodash from "lodash";
+import lodash from "lodash";
 
 function isInsideIframe() {
   try {
@@ -67,7 +66,7 @@ export function useChatScroll({
     [scrollChatTo],
   );
   const scrollChatThrottled = useMemo(
-    () => Lodash.default.throttle(() => scrollChatInstantly(undefined, "throttle_scroll"), 100),
+    () => lodash.throttle(() => scrollChatInstantly(undefined, "throttle_scroll"), 100),
     [scrollChatInstantly],
   );
   const applyModelDefaults = useCallback(

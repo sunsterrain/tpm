@@ -8,15 +8,7 @@ export function McpSubmitLabel({
   isEditing: boolean;
 }) {
   if (isSending) {
-    return isEditing ? (
-      <Trans id="RXbEvi" /* Updating... */ />
-    ) : (
-      <Trans id="HM56Bx" /* Creating... */ />
-    );
+    return isEditing ? <Trans id="Updating..." /> : <Trans id="Creating..." />;
   }
-  return isEditing ? (
-    <Trans id="O42pv9" /* Update connection */ />
-  ) : (
-    <Trans id="O7sXbf" /* Create connection */ />
-  );
+  return isEditing ? <Trans id="Update connection" /> : <Trans id="Create connection" />;
 }

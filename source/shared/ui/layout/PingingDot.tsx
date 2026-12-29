@@ -1,6 +1,5 @@
-import { Box } from "../Box.tsx";
-import type { StackProps } from "../Stack.tsx";
+import type { ComponentProps } from "react";
 
-export function PingingDot(props: StackProps) {
-  return <Box box="2" rounded="full" fill="dot" className="animate-ping" {...props} />;
+export function PingingDot(props: ComponentProps<"div">) {
+  return <div className="h-2 w-2 rounded-full bg-red-500 animate-ping" {...props} />;
 }

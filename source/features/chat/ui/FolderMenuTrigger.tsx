@@ -1,16 +1,14 @@
-import { MenuTrigger } from "../../../shared/ui/MenuTrigger.tsx";
-import type { MenuTriggerProps } from "../../../shared/ui/MenuTrigger.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
+import { MenuTrigger, type MenuTriggerProps } from "../../../shared/ui/MenuTrigger.tsx";
 
 export function FolderMenuTrigger(props: MenuTriggerProps) {
   return (
     <MenuTrigger
-      layout="rowCenter"
-      rounded="md"
-      transition="all"
-      padding="icon"
-      box="square"
-      cursor="default"
       {...props}
+      className={joinClassNames(
+        "flex items-center justify-center rounded-md transition-all p-1 aspect-square cursor-default",
+        props.className,
+      )}
     />
   );
 }

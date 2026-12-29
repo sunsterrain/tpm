@@ -1,47 +1,11 @@
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+import type { ComponentProps } from "react";
+
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import { Text } from "../../shared/ui/Text.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
 
-function TestimonialColumn(props: StackProps) {
+function TestimonialColumn({ className, ...props }: ComponentProps<"div">) {
   return (
-    <Column
-      align="center"
-      gap="6"
-      position="relative"
-      rounded="3xl"
-      mx="auto"
-      overflow="hidden"
-      cursor="default"
-      maxWidth="4xl"
-      {...props}
-    />
-  );
-}
-
-function BackdropLogo(props: StackProps) {
-  return (
-    <Stack
-      w="9"
-      className="sm:w-12"
-      rounded="full"
-      overflow="hidden"
-      shrinkNone
-      squareAspect
-      {...props}
-    />
-  );
-}
-
-function TestimonialAuthor(props: StackProps) {
-  return (
-    <Column
-      textSize="sm"
-      className="sm:text-base"
-      textAlign="start"
-      extraClassName="text-slate-900"
+    <div
+      className={`flex flex-col items-center gap-6 relative rounded-3xl mx-auto overflow-hidden cursor-default max-w-4xl ${className ?? ""}`}
       {...props}
     />
   );
@@ -55,25 +19,22 @@ export function GradientBackdrop({ className }: { className?: string }) {
         backgroundImage:
           "linear-gradient(239deg,rgba(50,197,255,.08),rgba(224,32,32,.07) 50%,rgba(247,181,0,.07))",
       }}
-      padding="7"
-      className={joinClassNames("@[1000px]:px-20 @[1000px]:py-16", className)}
+      className={`p-7 ${joinClassNames("@[1000px]:px-20 @[1000px]:py-16", className) ?? ""}`}
     >
-      <Text as="blockquote" tone="slateStrong" scale="lg" textSizeSm="2xl">
+      <blockquote className="text-slate-900 text-lg sm:text-2xl">
         {"❝This is the best ChatGPT client and "}
         <b>I tested so many!</b>
         {" So much better than the OpenAI user interface.❞"}
-      </Text>
-      <CenteredRow gap="3">
-        <BackdropLogo>
+      </blockquote>
+      <div className="flex items-center justify-center gap-3">
+        <div className="w-9 sm:w-12 rounded-full overflow-hidden flex-shrink-0 aspect-square">
           <img decoding="async" src="/assets/landing-page/mirel-vasile.webp" alt={alt} />
-        </BackdropLogo>
-        <TestimonialAuthor>
+        </div>
+        <div className="flex flex-col text-sm sm:text-base text-start text-slate-900">
           <b>{alt}</b>
-          <Text scale="xs" textSizeSm="base">
-            Co-founder Nextasee and Anticipal
-          </Text>
-        </TestimonialAuthor>
-      </CenteredRow>
+          <span className="text-xs sm:text-base">Co-founder Nextasee and Anticipal</span>
+        </div>
+      </div>
     </TestimonialColumn>
   );
 }

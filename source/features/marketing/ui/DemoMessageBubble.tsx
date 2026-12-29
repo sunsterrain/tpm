@@ -1,16 +1,9 @@
-import { Text } from "../../../shared/ui/Text.tsx";
-import type { TextProps } from "../../../shared/ui/Text.tsx";
+import type { ComponentProps } from "react";
 
-export function DemoMessageBubble(props: TextProps) {
+export function DemoMessageBubble({ className, ...props }: ComponentProps<"span">) {
   return (
-    <Text
-      padding="3"
-      fullWidth
-      flex
-      alignItems="start"
-      gap="2"
-      grow
-      extraClassName="flex-grow h-full bg-slate-900/5 rounded-xl"
+    <span
+      className={`p-3 w-full flex items-start gap-2 flex-1 flex-grow h-full bg-slate-900/5 rounded-xl ${className ?? ""}`}
       {...props}
     />
   );

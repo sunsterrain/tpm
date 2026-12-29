@@ -2,8 +2,7 @@ import { PluginsEditorSectionItem } from "../PluginsEditorSectionItem.tsx";
 import { SettingsSectionSummary } from "../../ui/SettingsSectionSummary.tsx";
 import { Trans } from "@lingui/react";
 import { IndentedFormSection } from "../../ui/IndentedFormSection.tsx";
-import { MutedText } from "../../../../shared/ui/MutedText.tsx";
-import { Stack } from "../../../../shared/ui/Stack.tsx";
+
 import { PluginFunctions } from "../../PluginFunctions.tsx";
 import { Button } from "../../../../shared/ui/Button.tsx";
 import { createNewFunction } from "../../pluginDefinitions.ts";
@@ -42,21 +41,19 @@ export function PluginFunctionsSection({
 }: PluginFunctionsSectionProps) {
   return (
     <PluginsEditorSectionItem data-element-key="functions">
-      <SettingsSectionSummary title={<Trans id="xbRJgw" /* Plugin functions */ />}>
+      <SettingsSectionSummary title={<Trans id="Plugin functions" />}>
         <Trans
-          id="EXq5NQ"
-          /* {0} functions */ values={{
+          id="{0, plural, one {# function} other {# functions}}"
+          values={{
             0: getPluginFunctions.length,
           }}
         />
       </SettingsSectionSummary>
       <IndentedFormSection>
-        <MutedText>
-          <Trans
-            id="2xo_Qy" /* Define the functions of this plugin. This can be a JavaScript code, HTTP request, or an MC... */
-          />
-        </MutedText>
-        <Stack space="4">
+        <div className="text-sm text-slate-600 dark:text-slate-400">
+          <Trans id="Define the functions of this plugin. This can be a JavaScript code, HTTP request, or an MCP server. You can create multiple functions for a single plugin." />
+        </div>
+        <div className="space-y-4">
           {getPluginFunctions.map((pluginFunction) => (
             <PluginFunctions
               pluginFunction={pluginFunction}
@@ -95,9 +92,9 @@ export function PluginFunctionsSection({
               key={pluginFunction.id}
             />
           ))}
-        </Stack>
+        </div>
         <Button
-          icon={<PlusIcon size="4" />}
+          icon={<PlusIcon className="w-4 h-4" />}
           data-element-id="plugins-editor-add-function-button"
           type="button"
           onClick={() => {
@@ -108,12 +105,11 @@ export function PluginFunctionsSection({
               newFunction,
             ]);
           }}
-          layout="inlineRow"
-          gap="1.5"
+          className="inline-flex items-center gap-1.5"
           variant="textLink"
           disabled={loading || readOnly}
         >
-          <Trans id="BNsYjM" /* Add new function */ />
+          <Trans id="Add new function" />
         </Button>
       </IndentedFormSection>
     </PluginsEditorSectionItem>

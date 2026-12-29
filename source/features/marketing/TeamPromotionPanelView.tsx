@@ -1,58 +1,13 @@
-import { Box } from "../../shared/ui/Box.tsx";
+import type { ComponentProps } from "react";
 import { trustedBrandLogos } from "./teamPromotionPanelConstants.ts";
 import { Trans } from "@lingui/react";
-import { CenteredRow } from "../../shared/ui/CenteredRow.tsx";
+
 import { PartnerLogoSprite } from "./ui/PartnerLogoSprite.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
 
-function TeamCustomersBand(props: StackProps) {
-  return <Stack position="relative" py="8" pyMd="10" overflow="hidden" {...props} />;
-}
-
-function TeamCustomersColumn(props: StackProps) {
+function TeamCustomersColumn(props: ComponentProps<"div">) {
   return (
-    <Column
-      maxWidth="5xl"
-      mx="auto"
-      extraClassName="md:flex-row"
-      align="center"
-      gap="6"
-      gapMd="10"
-      px="4"
-      pxSm="6"
-      {...props}
-    />
-  );
-}
-
-function TeamCustomersCount(props: StackProps) {
-  return <Box noShrink textAlign="center" tone="white" className="md:text-start" {...props} />;
-}
-
-function TeamCustomersText(props: TextProps) {
-  return (
-    <Paragraph
-      scale="xs"
-      className="sm:text-sm"
-      weight="medium"
-      extraClassName="leading-snug"
-      {...props}
-    />
-  );
-}
-
-function TeamLogoStrip(props: StackProps) {
-  return (
-    <Stack
-      position="relative"
-      grow
-      fullWidth
-      overflow="hidden"
-      className="marquee-mask"
+    <div
+      className="flex flex-col max-w-5xl mx-auto md:flex-row items-center gap-6 md:gap-10 px-4 sm:px-6"
       {...props}
     />
   );
@@ -60,33 +15,39 @@ function TeamLogoStrip(props: StackProps) {
 
 export function TeamPromotionPanelView() {
   return (
-    <TeamCustomersBand as="section">
+    <section className="relative py-8 md:py-10 overflow-hidden">
       <TeamCustomersColumn>
-        <TeamCustomersCount>
-          <TeamCustomersText>
+        <div className="shrink-0 text-center text-white md:text-start">
+          <p className="text-xs sm:text-sm font-medium leading-snug">
             <Trans
-              id="mH7CzF"
-              /* 5,000+ businesses<0/>worldwide have joined us */ components={{
+              id="5,000+ businesses<0/>worldwide have joined us"
+              components={{
                 0: <br />,
               }}
             />
-          </TeamCustomersText>
-        </TeamCustomersCount>
-        <TeamLogoStrip>
-          <Box layout="row" className="marquee-track">
+          </p>
+        </div>
+        <div className="relative flex-1 w-full overflow-hidden marquee-mask">
+          <div className="flex marquee-track">
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
-              <CenteredRow noShrink px="5" pxMd="8" key={`a-${index}`}>
+              <div
+                className="flex items-center justify-center shrink-0 px-5 md:px-8"
+                key={`a-${index}`}
+              >
                 <PartnerLogoSprite src={trustedBrandLogo.src} alt={trustedBrandLogo.name} />
-              </CenteredRow>
+              </div>
             ))}
             {trustedBrandLogos.map((trustedBrandLogo, index) => (
-              <CenteredRow noShrink px="5" pxMd="8" key={`b-${index}`}>
+              <div
+                className="flex items-center justify-center shrink-0 px-5 md:px-8"
+                key={`b-${index}`}
+              >
                 <PartnerLogoSprite src={trustedBrandLogo.src} alt={trustedBrandLogo.name} />
-              </CenteredRow>
+              </div>
             ))}
-          </Box>
-        </TeamLogoStrip>
+          </div>
+        </div>
       </TeamCustomersColumn>
-    </TeamCustomersBand>
+    </section>
   );
 }

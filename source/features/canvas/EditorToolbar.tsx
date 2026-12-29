@@ -9,12 +9,9 @@ import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.ts";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 
-import { useState } from "react";
+import { useState, type MouseEventHandler, type RefObject } from "react";
 import { CanvasSelectionToolbar } from "./CanvasSelectionToolbar.tsx";
 import { CanvasRewriteActions } from "./CanvasRewriteActions.tsx";
-
-import { ToolbarFieldset } from "./EditorToolbarElements.tsx";
-import type { MouseEventHandler, RefObject } from "react";
 
 interface EditorToolbarProps {
   onClose: MouseEventHandler<HTMLButtonElement>;
@@ -71,11 +68,7 @@ export function EditorToolbar({
             });
           }
         } catch (error) {
-          toast.error(
-            i18n._({
-              id: "DIdVXY" /* Failed to rewrite content. Please try again. */,
-            }),
-          );
+          toast.error(i18n._("Failed to rewrite content. Please try again."));
           console.error(error);
         } finally {
           setLoading(false);
@@ -93,32 +86,24 @@ export function EditorToolbar({
   const [rewriteTarget, setRewriteTarget] = useState<{ fullyRewrite: boolean } | null>(null);
   const toolbarActions = [
     {
-      label: i18n._({
-        id: "xTY2A5" /* Make shorter */,
-      }),
+      label: i18n._("Make shorter"),
       prompt: "Make it shorter",
     },
     {
-      label: i18n._({
-        id: "rRLXT4" /* Make longer */,
-      }),
+      label: i18n._("Make longer"),
       prompt: "Make it longer",
     },
     {
-      label: i18n._({
-        id: "mk1nRo" /* Make friendlier */,
-      }),
+      label: i18n._("Make friendlier"),
       prompt: "Make it friendlier",
     },
     {
-      label: i18n._({
-        id: "a0DzB4" /* Make more professional */,
-      }),
+      label: i18n._("Make more professional"),
       prompt: "Make it more professional",
     },
   ];
   return (
-    <ToolbarFieldset disabled={loading}>
+    <fieldset className="sticky top-0 start-0 z-20 min-w-0" disabled={loading}>
       {!onRewrite || isRaw || rewriteTarget ? null : (
         <CanvasSelectionToolbar editorRef={editorRef}>
           {loading ? null : (
@@ -138,27 +123,19 @@ export function EditorToolbar({
               }
               actions={[
                 {
-                  label: i18n._({
-                    id: "ebxFoX" /* Make it shorter */,
-                  }),
+                  label: i18n._("Make it shorter"),
                   prompt: "Make it shorter",
                 },
                 {
-                  label: i18n._({
-                    id: "rt3dUx" /* Make it longer */,
-                  }),
+                  label: i18n._("Make it longer"),
                   prompt: "Make it longer",
                 },
                 {
-                  label: i18n._({
-                    id: "gCwTrH" /* Make it friendlier */,
-                  }),
+                  label: i18n._("Make it friendlier"),
                   prompt: "Make it friendlier",
                 },
                 {
-                  label: i18n._({
-                    id: "XckBJl" /* Make it more professional */,
-                  }),
+                  label: i18n._("Make it more professional"),
                   prompt: "Make it more professional",
                 },
               ]}
@@ -181,6 +158,6 @@ export function EditorToolbar({
         getRawContent={getRawContent}
         onClose={onClose}
       />
-    </ToolbarFieldset>
+    </fieldset>
   );
 }

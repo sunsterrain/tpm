@@ -1,13 +1,9 @@
+import type { ComponentProps } from "react";
+
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import {
-  ModelsListModelSelect,
-  ModelListTitle,
-  NewModelTag,
-  ModelEnabledMark,
-} from "./ModelListElements.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
+
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.tsx";
-import { Column } from "../../shared/ui/Column.tsx";
+
 import { Trans, useLingui } from "@lingui/react";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { ModelCapabilityIndicators } from "./ModelCapabilityIndicators.tsx";
@@ -48,33 +44,27 @@ export function SelectableModelItem({
         }
       }}
     >
-      <Row gap="2">
+      <div className="flex items-center gap-2">
         <ModelAndProviderIcons
           model={modelInfo.id}
           defaultURL={modelInfo.iconUrl}
           size="rounded-small"
         />
-        <Column gap="1" grow minZero>
-          <Row align="start" gap="1">
+        <div className="flex flex-col gap-1 flex-1 min-w-0">
+          <div className="flex items-start gap-1">
             <ModelListTitle title={modelInfo.title}>{modelInfo.title}</ModelListTitle>
             {isRecentlyReleased ? (
-              <NewModelTag>
-                <Trans id="p6NueD" /* NEW */ />
-              </NewModelTag>
+              <span className="shrink-0 leading-5 text-xs font-semibold text-green-500">
+                <Trans id="NEW" />
+              </span>
             ) : null}
             {defaultModelIDs.includes(modelInfo.id) ? (
-              <ModelEnabledMark
-                {...tooltip(
-                  translate({
-                    id: "OtTlfU" /* Default model */,
-                  }),
-                )}
-              >
-                <CheckIcon size="2.5" />
+              <ModelEnabledMark {...tooltip(translate("Default model"))}>
+                <CheckIcon className="w-2.5 h-2.5" />
               </ModelEnabledMark>
             ) : null}
-          </Row>
-          <Row gap="2">
+          </div>
+          <div className="flex items-center gap-2">
             <ModelCapabilityIndicators modelInfo={modelInfo} />
             {showModelSettingIndicators ? (
               <ModelIndicators
@@ -82,9 +72,31 @@ export function SelectableModelItem({
                 showLimitsIndicator={showLimitsIndicator}
               />
             ) : null}
-          </Row>
-        </Column>
-      </Row>
+          </div>
+        </div>
+      </div>
     </ModelsListModelSelect>
+  );
+}
+
+function ModelsListModelSelect(props: ComponentProps<"div">) {
+  return <div className="antialiased py-2 -my-1 relative z-10 min-w-0 w-full" {...props} />;
+}
+
+function ModelListTitle(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="min-w-0 break-words line-clamp-2 text-sm font-semibold text-slate-900 dark:text-white transition-colors"
+      {...props}
+    />
+  );
+}
+
+function ModelEnabledMark(props: ComponentProps<"span">) {
+  return (
+    <span
+      className="flex items-center mt-0.5 shrink-0 p-0.5 text-white bg-green-600 dark:bg-green-500 rounded-full justify-center"
+      {...props}
+    />
   );
 }

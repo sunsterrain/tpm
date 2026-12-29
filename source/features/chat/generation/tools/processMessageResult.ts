@@ -3,9 +3,10 @@ import type { Model } from "../../../../shared/types";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
 import { CUSTOM_PROVIDER } from "../../../providers/ProviderCatalog.ts";
 import { v4 as uuidv4 } from "uuid";
+import { saveOutputAttachments } from "./saveOutputAttachments.ts";
 
 export async function processMessageResult(
-  this: ModelResponseGenerator,
+  generator: ModelResponseGenerator,
   messageResult: any,
   {
     inlineCharacterInfo,
@@ -22,7 +23,7 @@ export async function processMessageResult(
   const response = messageResult.response;
   const usage = response.usage;
   const finish = response.finish;
-  this._sendEvent("tokenUsed", {
+  generator._sendEvent("tokenUsed", {
     model: modelInfo.id,
     characterID,
     usage,
@@ -49,7 +50,7 @@ export async function processMessageResult(
   };
   if (!result.tmMetadata?.incomplete || !result.tool_calls) {
     result.content = (
-      await this._saveOutputAttachments({
+      await saveOutputAttachments(generator, {
         blocks: result.content,
         source: {
           kind: BLOCK_SOURCE.ASSISTANT_OUTPUT,
@@ -58,16 +59,16 @@ export async function processMessageResult(
       })
     ).blocks;
     result.metaBlobs = (
-      await this._saveOutputAttachments({
+      await saveOutputAttachments(generator, {
         blocks: result.metaBlobs,
         source: {
           kind: BLOCK_SOURCE.INTERNAL,
         },
       })
     ).blocks;
-    this._sendEvent("messagesAdded", [result]);
+    generator._sendEvent("messagesAdded", [result]);
     if (["max_tokens", "length", "model_context_window_exceeded"].includes(finish)) {
-      this._sendEvent("maxTokensReached");
+      generator._sendEvent("maxTokensReached");
     }
     return result;
   }

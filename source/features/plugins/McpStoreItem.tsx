@@ -1,36 +1,20 @@
-import type { Plugin } from "../../shared/types";
-import { Box } from "../../shared/ui/Box.tsx";
-import { Heading } from "../../shared/ui/Heading.tsx";
+import type { Plugin, McpStoreServer } from "../../shared/types";
+
 import type { ComponentProps } from "react";
-import { SplitRow } from "../../shared/ui/SplitRow.tsx";
-import { Row } from "../../shared/ui/Row.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
+
 import { getPluginIconUrl } from "./pluginsHelpers.ts";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
+
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { StoreInstallButton } from "./ui/StoreInstallButton.tsx";
 import { Trans } from "@lingui/react";
-import type { McpStoreServer } from "../../shared/types";
 
-function McpsStoreItem(props: ComponentProps<typeof SplitRow>) {
+function McpsStoreItem(props: ComponentProps<"div">) {
   return (
-    <SplitRow
-      fullWidth
-      padding="4"
-      gap="2"
-      rounded="xl"
-      bordered
-      line="slate"
-      highlight="glass"
-      group
-      cursor="pointer"
+    <div
+      className="flex justify-between items-center w-full p-4 gap-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-900/10 dark:hover:bg-white/20 group cursor-pointer"
       {...props}
     />
   );
-}
-
-function McpStoreItemTitle(props: ComponentProps<typeof Heading>) {
-  return <Heading level={3} weight="semibold" scale="sm" lineClamp="2" {...props} />;
 }
 
 interface McpStoreItemProps {
@@ -64,31 +48,28 @@ export function McpStoreItem({
       }}
       key={server.url}
     >
-      <SplitRow overflow="hidden" gap="4">
-        <Row justify="start" gap="4" fullWidth>
-          <Stack shrinkNone>
+      <div className="flex justify-between items-center overflow-hidden gap-4">
+        <div className="flex items-center justify-start gap-4 w-full">
+          <div className="flex-shrink-0">
             {getPluginIconUrl(server) ? (
-              <Box
-                as="img"
+              <img
                 src={getPluginIconUrl(server)}
                 alt={server.name}
-                box="10"
-                rounded="lg"
-                fit="contain"
+                className="h-10 w-10 rounded-lg object-contain"
                 onError={(event: any) => {
                   event.target.style.display = "none";
                 }}
               />
             ) : null}
-          </Stack>
-          <Stack fullWidth space="1">
-            <McpStoreItemTitle>{server.name}</McpStoreItemTitle>
-            <Paragraph scale="xs" tone="soft" lineClamp="2">
+          </div>
+          <div className="w-full space-y-1">
+            <h3 className="font-semibold text-sm line-clamp-2">{server.name}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
               {server.oneLiner}
-            </Paragraph>
-          </Stack>
-        </Row>
-      </SplitRow>
+            </p>
+          </div>
+        </div>
+      </div>
       {isSelectingMultiple ? (
         <div
           data-element-id="mcps-store-item-select-panel"
@@ -116,9 +97,9 @@ export function McpStoreItem({
               addServer(server);
             }}
             disabled={isDisabled}
-            wrap="nowrap"
+            className="whitespace-nowrap"
           >
-            <Trans id="TKQ7K-" /* Install */ />
+            <Trans id="Install" />
           </StoreInstallButton>
         </div>
       )}

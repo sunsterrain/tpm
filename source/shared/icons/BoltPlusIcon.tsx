@@ -1,11 +1,12 @@
-import { useId } from "react";
-import { SvgIcon } from "../ui/SvgIcon.tsx";
+import { type ComponentProps, useId } from "react";
 import { StrokePath } from "../ui/StrokePath.tsx";
-import type { SvgIconProps } from "../ui/SvgIcon.tsx";
 
 const PLUS_MARK_PATH = "M3.15 3.25H5.35V4.65H6.75V6.85H5.35V8.25H3.15V6.85H1.75V4.65H3.15Z";
 
-type BoltPlusIconProps = Omit<SvgIconProps, "fill" | "secondaryfill" | "width" | "height"> & {
+type BoltPlusIconProps = Omit<
+  ComponentProps<"svg">,
+  "fill" | "secondaryfill" | "width" | "height"
+> & {
   fill?: string;
   secondaryfill?: any;
   width?: string;
@@ -21,7 +22,13 @@ export function BoltPlusIcon({
 }: BoltPlusIconProps) {
   const id = useId();
   return (
-    <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      height={height}
+      width={width}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <defs>
         <mask
           id={id}
@@ -55,6 +62,6 @@ export function BoltPlusIcon({
         strokeLinejoin="round"
         strokeWidth="1"
       />
-    </SvgIcon>
+    </svg>
   );
 }

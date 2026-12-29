@@ -1,13 +1,16 @@
+import { SelectField } from "../../shared/ui/SelectField.tsx";
 import { useVoiceLanguage } from "./speechPreferences.ts";
-import { VoiceLanguageSelect } from "./RecordingElements.tsx";
+
 import { speechLocales } from "./speechLocales.ts";
 import { useState, useEffect } from "react";
-import { Paragraph } from "../../shared/ui/Paragraph.tsx";
 
 export const VoiceLanguageSelectView = () => {
   const [voiceLanguage, setVoiceLanguage] = useVoiceLanguage("en-US");
   return (
-    <VoiceLanguageSelect
+    <SelectField
+      variant="ringGrayPlain"
+      scale="selectCompact"
+      className="rounded-md border-0 focus:ring-2"
       data-element-id="voice-language-select"
       value={voiceLanguage}
       onChange={(event) => setVoiceLanguage(event.target.value)}
@@ -17,7 +20,7 @@ export const VoiceLanguageSelectView = () => {
           {speechLocale.label}
         </option>
       ))}
-    </VoiceLanguageSelect>
+    </SelectField>
   );
 };
 
@@ -33,16 +36,16 @@ export const RecordingCountdown = () => {
     };
   }, [secondsLeft]);
   return (
-    <Paragraph
+    <p
       style={{
         fontVariantNumeric: "tabular-nums",
       }}
-      layout="center"
+      className="text-center"
     >
       {parseInt((secondsLeft / 60) as any)
         .toString()
         .padStart(2, "0")}
       :{(secondsLeft % 60).toString().padStart(2, "0")}
-    </Paragraph>
+    </p>
   );
 };

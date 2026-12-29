@@ -1,7 +1,6 @@
 import { joinClassNames } from "../utils/joinClassNames.ts";
 import { Field, Label } from "@headlessui/react";
-import { Text } from "./Text.tsx";
-import { Box } from "./Box.tsx";
+
 import { ToggleSwitchControl } from "./ToggleSwitchControl.tsx";
 import type { ComponentProps, Dispatch, ReactNode, SetStateAction } from "react";
 
@@ -70,13 +69,13 @@ export function ConfigurableToggleSwitch({
           {typeof label == "string" ? <span>{label}</span> : label}
           {description ? (
             typeof description == "string" ? (
-              <Text tone="body" scale="sm" weight="normal">
+              <span className="text-slate-600 dark:text-slate-400 text-sm font-normal">
                 {description}
-              </Text>
+              </span>
             ) : (
-              <Box tone="body" textSize="sm" weight="normal">
+              <div className="text-slate-600 dark:text-slate-400 text-sm font-normal">
                 {description}
-              </Box>
+              </div>
             )
           ) : null}
         </Label>

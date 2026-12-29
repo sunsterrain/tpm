@@ -1,8 +1,7 @@
+import type { ComponentProps } from "react";
 import { StrokePath } from "../../shared/ui/StrokePath.tsx";
-import { SvgIcon } from "../../shared/ui/SvgIcon.tsx";
-import type { SvgIconProps } from "../../shared/ui/SvgIcon.tsx";
 
-type StandardIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type StandardIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -15,7 +14,14 @@ export function StandardIcon({
   ...rest
 }: StandardIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <polygon
           fill="none"
@@ -26,11 +32,11 @@ export function StandardIcon({
           strokeWidth="1.5"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }
 
-type ExtendedIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type ExtendedIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -43,7 +49,14 @@ export function ExtendedIcon({
   ...rest
 }: ExtendedIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <polygon
           fill="none"
@@ -69,11 +82,11 @@ export function ExtendedIcon({
           strokeWidth="0"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }
 
-type PremiumIconProps = Omit<SvgIconProps, "className" | "width" | "height"> & {
+type PremiumIconProps = Omit<ComponentProps<"svg">, "className" | "width" | "height"> & {
   className?: string;
   width?: string;
   height?: string;
@@ -86,7 +99,14 @@ export function PremiumIcon({
   ...rest
 }: PremiumIconProps) {
   return (
-    <SvgIcon className={className} width={width} height={height} viewBox="0 0 18 18" {...rest}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
       <g fill="currentColor">
         <StrokePath d="M15.9985 6.74999C16.011 6.97549 15.946 7.20049 15.801 7.39299L9.80801 15.349C9.40501 15.884 8.59401 15.884 8.19201 15.349L2.19901 7.39299C1.90901 7.00799 1.93901 6.47499 2.26901 6.12299L4.67301 3.56699C4.86401 3.36399 5.131 3.24899 5.411 3.24899H10.12" />
         <StrokePath d="M2.05298 6.75H15.9985" />
@@ -103,6 +123,6 @@ export function PremiumIcon({
           stroke="none"
         />
       </g>
-    </SvgIcon>
+    </svg>
   );
 }

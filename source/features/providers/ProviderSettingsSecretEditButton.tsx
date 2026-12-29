@@ -1,33 +1,19 @@
+import { type ComponentProps, useEffect, useRef } from "react";
 import { SecretEditButton } from "./SecretEditButton.tsx";
 import { maskSecret } from "./ProviderCatalog.ts";
 import { useLingui } from "@lingui/react";
-import { useEffect, useRef } from "react";
 import { translateApiSettingText } from "./translateApiSettingText.ts";
 import { ProviderSettingField } from "./ui/ProviderSettingField.tsx";
-import { Stack } from "../../shared/ui/Stack.tsx";
-import { Text } from "../../shared/ui/Text.tsx";
-import type { StackProps } from "../../shared/ui/Stack.tsx";
-import type { TextProps } from "../../shared/ui/Text.tsx";
+
 import type { Provider, ProviderSettingDefinition } from "../../shared/types";
 
-function SavedSecretRow(props: StackProps) {
+function SavedSecretRow(props: ComponentProps<"div">) {
   return (
-    <Stack
-      fill="gray"
-      layout="row"
-      align="center"
-      gap="2"
-      rounded="xl"
-      px="3"
-      h="11"
-      className="text-neutral-400 dark:text-neutral-500"
+    <div
+      className="bg-gray-200 dark:bg-gray-700 flex items-center gap-2 rounded-xl px-3 h-11 text-neutral-400 dark:text-neutral-500"
       {...props}
     />
   );
-}
-
-function MaskedSecretText(props: TextProps) {
-  return <Text minZero grow truncate scale="sm" tone="strong" {...props} />;
 }
 
 interface ProviderSettingsSecretEditButtonProps {
@@ -51,7 +37,7 @@ export function ProviderSettingsSecretEditButton({
   autoFocus = false,
   onChange,
 }: ProviderSettingsSecretEditButtonProps) {
-  const { i18n, _ } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const inputRef = useRef<HTMLElement | null>(null);
   const hasDraftValue = draftValue !== undefined;
   useEffect(() => {
@@ -61,7 +47,9 @@ export function ProviderSettingsSecretEditButton({
   }, [autoFocus]);
   return savedValue && !hasDraftValue ? (
     <SavedSecretRow>
-      <MaskedSecretText dir="ltr">{maskSecret(savedValue)}</MaskedSecretText>
+      <span className="min-w-0 flex-1 truncate text-sm text-slate-900 dark:text-white" dir="ltr">
+        {maskSecret(savedValue)}
+      </span>
       {showEditButton ? (
         <SecretEditButton
           data-element-id="provider-settings-secret-edit-button"
@@ -69,9 +57,7 @@ export function ProviderSettingsSecretEditButton({
           pullsToEdge
           disabled={disabled}
           onClick={() => onChange("")}
-          label={_({
-            id: "ePK91l" /* Edit */,
-          })}
+          label={translate("Edit")}
         />
       ) : null}
     </SavedSecretRow>
@@ -82,19 +68,16 @@ export function ProviderSettingsSecretEditButton({
       data-element-key={setting.name}
       ref={inputRef}
       id={provider.id + setting.name}
-      minZero
+      className="min-w-0"
       value={draftValue ?? ""}
       onChange={(event) => onChange(event.target.value)}
       type="text"
       autoComplete="off"
-      placeholder={_({
-        id: "tp5ZaW" /* Enter {0} */,
-        values: {
-          0: translateApiSettingText({
-            i18n,
-            text: setting.label,
-          }),
-        },
+      placeholder={translate("Enter {0}", {
+        0: translateApiSettingText({
+          i18n,
+          text: setting.label,
+        }),
       })}
       disabled={disabled}
       autoFocus={hasDraftValue || autoFocus}
