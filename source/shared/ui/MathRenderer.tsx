@@ -62,8 +62,8 @@ function useMarkdownProps({ children, remarkPlugins, rehypePlugins }: UseMarkdow
     if (!mathContent.containsMath || mathPlugins) return;
     let isActive = true;
     if (!mathPluginsPromise) {
-      mathPluginsPromise = Promise.all([import("rehype-katex"), import("./MathStyles.ts")])
-        .then(([parameters]) => parameters.default)
+      mathPluginsPromise = import("rehype-katex")
+        .then((rehypeKatex) => rehypeKatex.default)
         .catch((error) => {
           mathPluginsPromise = undefined;
           throw error;

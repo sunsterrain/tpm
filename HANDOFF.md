@@ -322,7 +322,7 @@ Appearance check (`scripts/parity.mjs`), made steadier. Repeated runs on the alr
 - elements with zero width or height paint nothing; up to 4 of them may differ between the two sides (reported as a warning), more is still a failure. Visible elements are compared strictly, in order, as before.
 - `PARITY_RAW=1` prints the differing style properties and text; `PARITY_CLASS=1` prints sorted class lists, for diagnosis only.
 
-Tailwind: `tailwind/` holds a recovered Tailwind v3.4.19 setup (config, pinned plugins, `npm run check`). 4079 of 4634 rules in `site.css` are reproduced exactly, 3 differ invisibly, 552 are not Tailwind (katex, slick, prism, react-tooltip, animations, other custom) and 5 extra rules come out. The build still ships the original `site.css`, because the order and layer placement of the custom rules can't be proven. Details in `tailwind/README.md`.
+Tailwind: see "Styles" below. At this point the build still shipped the original's compiled CSS.
 
 Component survey, this round (see `docs/COMPONENT-SURVEY.md`, "Repeated shapes left after regeneration au"): 397 files, 4497 elements, 120 shared components, 94 layouts, 44 render helpers turned into components. The remaining repeated shapes are listed there; none was merged in this round.
 
@@ -466,12 +466,32 @@ The owner approved a plan of seven steps. Steps 1 to 6 keep looks and behaviour.
 | Step | State |
 |---|---|
 | 1. Small leftovers, safe library swaps, duplicates | Done |
-| 2. A real Tailwind build in place of the recovered `styles/site.css` | Next. `tailwind/` reproduces 4,079 of 4,634 rules; 552 of the others are not Tailwind (katex, slick, prism, react-tooltip, animations) |
+| 2. A real Tailwind build in place of the recovered `styles/site.css` | Done, see "Styles" below |
 | 3. Fold single-use components back in, remove the second styling system | Done |
 | 4. Readable text in the code | Done |
 | 5. Shared state for chat and workspace, then better types and names | To do |
 | 6. Clean up files, setup and tests | To do |
 | 7. Riskier library swaps and upgrades | To do |
+
+### Styles (update 28)
+
+`npm run build` and `npm run dev` compile the styles from source. Change them here:
+
+| File | What it holds |
+|---|---|
+| `source/tailwind.config.mjs` | Breakpoints, the Inter font, text styles for `prose`, plugins, the folders Tailwind reads class names from |
+| `source/postcss.config.mjs` | Runs Tailwind and autoprefixer. Next.js runs it from `source/`, so it needs no paths |
+| `source/styles/globals.css` | Tailwind's three layers and our own CSS, in sections |
+| `source/styles/markdown-editor.css` | The message editor |
+| `source/styles/fonts.css`, `source/styles/fonts/` | Inter |
+
+The styles of `katex` and `react-tooltip` come from their packages. `source/pages/_app.jsx` imports everything, and the order matters.
+
+- `npm run check-styles` compiles the styles and compares them with the original's stylesheets, one selector at a time: 0 differences on 2,622 styles. It also checks the order of rules that one element can have at the same time. 1,141 styles that no code uses are left out. Intended differences are listed with a reason in `expected` in `scripts/check-styles.mjs`; add to it when you change the design.
+- Tailwind only finds class names that are written out in full. Never build one from pieces (`"w-" + size`).
+- The texts in `source/i18n/messages` are not scanned (11 MB, no class names).
+- The old compiled files (`site.css`, `app.css`), the hashed fonts in `public/media/` and the reference folder `tailwind/` are gone.
+- `scripts/prepare.mjs` still writes a `site.css`. It belongs to `npm run recover`, which rebuilds the first recovery stage in another folder.
 
 - **Styling: write Tailwind classes in `className`.** The props that stood for classes (`gap="2"`, `layout="rowCenter"`) are gone, with `Box`, `Stack`, `Text`, `SvgIcon`, `ordered.ts` and their tables. What is left is a small `variant` on `Button`, `Field` and panels (`buttonLooks.ts`, `fieldLooks.ts`, `panelLooks.ts`). A shared component that sets classes itself merges the caller's with `joinClassNames(own, className)`.
 - **A component used once lives where it is used.** 945 wrappers are written out in place, about 540 moved into the file that uses them. 167 `*Elements.tsx` files became 4.
@@ -581,7 +601,7 @@ The conversion changes types, not behaviour. The running code was compared with 
 |---|---|
 | Buttons and icons | Buttons take `icon` and `loading` instead of an icon wrapped in a `<span>` (`shared/ui/withIconContent.jsx`). `MutedSpinner`, `ListMenuItem` and `ConfirmDeleteIconButton` replace copies |
 | Tooltips | `shared/ui/tooltip.ts` builds the tooltip attributes (it replaced 164 copies in 118 files) |
-| Styles | The `styled-jsx` leftovers are gone. The font and global rules are in `styles/app.css` |
+| Styles | The `styled-jsx` leftovers are gone. The font and global rules are in `styles/fonts.css` and `styles/globals.css` |
 | Requests and downloads | `services/api/fetchAsCloudUser.ts`, `services/api/responseError.ts`, `shared/utils/downloadFile.ts` (replaced 11 copies) |
 | Settings lists | `OutputSettingSelect.jsx` with `outputSettingChoices.js` (format, tone, style), `ChatFilterChecklist.jsx` |
 | Account | User panel, security, two-factor, linked devices, subscription, shared links, storage report: `features/account/` |

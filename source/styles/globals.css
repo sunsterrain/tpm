@@ -1,0 +1,540 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* `space-x-*` and `divide-x-*` put their gap on the other side in right-to-left languages. */
+  [class*="space-x-"]:not([class*="space-x-reverse"]):dir(rtl) > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+  }
+  [class*="divide-x"]:not([class*="divide-x-reverse"]):dir(rtl) > :not([hidden]) ~ :not([hidden]) {
+    --tw-divide-x-reverse: 1;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Fades out the end of a row that can be scrolled sideways. */
+  .scroll-indicator-gradient {
+    position: relative;
+  }
+  .scroll-indicator-gradient::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    z-index: 10;
+    width: 40px;
+    background: linear-gradient(to right, transparent, #f1f5f9);
+    pointer-events: none;
+  }
+  .dark .scroll-indicator-gradient::after {
+    background: linear-gradient(to right, transparent, #020617);
+  }
+  [dir="rtl"] .scroll-indicator-gradient::after {
+    background: linear-gradient(to left, transparent, #f1f5f9);
+  }
+  [dir="rtl"] .dark .scroll-indicator-gradient::after,
+  .dark[dir="rtl"] .scroll-indicator-gradient::after {
+    background: linear-gradient(to left, transparent, #020617);
+  }
+}
+
+/* ---------- Page and form basics ---------- */
+
+html {
+  scroll-padding-top: 70px;
+}
+
+a,
+input,
+button {
+  touch-action: manipulation;
+}
+
+[role="button"] {
+  cursor: default;
+}
+
+/* iOS Safari: keep full-height screens inside the visible part of the page. */
+@supports (-webkit-touch-callout: none) {
+  .h-screen {
+    height: 100vh;
+    max-height: -webkit-fill-available !important;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+
+.dark body {
+  color-scheme: dark;
+}
+
+/* The sidebar is always dark, so its scrollbars and inputs are too. */
+#navbar {
+  color-scheme: dark;
+}
+
+.dark .text-gray-500 {
+  color: #a0a2a7;
+}
+
+:where(.dark .dark\:text-white) {
+  color: #ececec !important;
+}
+
+.dark hr {
+  border-color: #555;
+}
+
+/* ---------- Chat ---------- */
+
+.highlight-darkblue::selection {
+  background: #2b3951;
+}
+
+.main-chat-input::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+}
+
+.org-welcome-message ul {
+  text-align: start;
+}
+
+img.error-fallback-gray::before {
+  content: " ";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ccc;
+}
+
+/* Tables in messages */
+.tm-table table {
+  border: 1px solid var(--tw-prose-th-borders);
+}
+.tm-table table th {
+  padding-top: 0.66666em;
+  padding-inline-start: 1em;
+  border-inline-end: 1px solid var(--tw-prose-th-borders);
+  background: var(--tw-prose-td-borders);
+}
+.tm-table table td {
+  padding-inline-start: 1em;
+  border-inline-end: 1px solid var(--tw-prose-td-borders);
+}
+.prose table td:first-child,
+.prose table th:first-child {
+  padding-inline-start: 1em !important;
+}
+.prose table td:last-child,
+.prose table th:last-child {
+  padding-inline-end: 1em !important;
+}
+
+/* ---------- Shared elements ---------- */
+
+.react-tooltip {
+  z-index: 10;
+  max-width: 300px;
+}
+
+/* <details> without the triangle */
+.no-marker > summary {
+  list-style: none;
+}
+.no-marker > summary::-webkit-details-marker {
+  display: none;
+}
+.no-marker > summary::marker {
+  display: none;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  -ms-overflow-style: thin;
+  scrollbar-color: #e2e8f0 #fff;
+}
+.dark .custom-scrollbar {
+  scrollbar-color: #4b5563 #1a1c1f;
+}
+
+@media (max-width: 500px) {
+  .fade-right-edge {
+    mask-image: linear-gradient(to right, var(--workspace-color) 92%, transparent 100%);
+  }
+  [dir="rtl"] .fade-right-edge {
+    mask-image: linear-gradient(to left, var(--workspace-color) 92%, transparent 100%);
+  }
+}
+
+/* ---------- Animations ---------- */
+
+/* The microphone while it listens */
+.animate-listening {
+  animation: listening 1s linear infinite;
+}
+.dark .animate-listening {
+  animation: listening-dark 1s linear infinite;
+}
+@keyframes listening {
+  0% {
+    color: red;
+  }
+  50% {
+    color: black;
+  }
+  100% {
+    color: red;
+  }
+}
+@keyframes listening-dark {
+  0% {
+    color: red;
+  }
+  50% {
+    color: white;
+  }
+  100% {
+    color: red;
+  }
+}
+
+.animate-wave {
+  animation: wave 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+@keyframes fade-in {
+  0% {
+    transform: translateY(20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.fade-scale {
+  animation: fadeScaleIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.blink-focus {
+  animation: blinker 2s ease-in-out;
+}
+@keyframes blinker {
+  30%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+
+.up-down-animation {
+  animation: hover-up-down 2s ease-in-out infinite;
+}
+@keyframes hover-up-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-circle-motion {
+  animation: moveInCircle 2s linear infinite;
+}
+@keyframes moveInCircle {
+  0% {
+    transform: translateX(5px);
+  }
+  25% {
+    transform: translateY(5px);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateX(5px);
+  }
+}
+
+/* A progress bar for work of unknown length */
+.indeterminate-progress {
+  animation: indeterminate-progress 1.4s ease-in-out infinite;
+}
+@keyframes indeterminate-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .indeterminate-progress {
+    animation: none;
+  }
+}
+
+/* The loading spinner: eight sticks that fade one after the other */
+.loader-spin {
+  animation: spin 2s linear infinite;
+}
+.loader-stick {
+  animation: loaderFade 1.5s ease-in-out infinite;
+}
+.loader-stick-1 {
+  animation-delay: 0s;
+}
+.loader-stick-2 {
+  animation-delay: 0.075s;
+}
+.loader-stick-3 {
+  animation-delay: 0.15s;
+}
+.loader-stick-4 {
+  animation-delay: 0.225s;
+}
+.loader-stick-5 {
+  animation-delay: 0.3s;
+}
+.loader-stick-6 {
+  animation-delay: 0.375s;
+}
+.loader-stick-7 {
+  animation-delay: 0.45s;
+}
+.loader-stick-8 {
+  animation-delay: 0.525s;
+}
+@keyframes loaderFade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* A light band that moves across the "what the assistant is doing" text */
+.animate-activity-text {
+  --activity-text-color: #6b7280;
+}
+.dark .animate-activity-text {
+  --activity-text-color: #9ca3af;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-activity-text {
+    color: transparent;
+    background-image: linear-gradient(
+      110deg,
+      var(--activity-text-color) 44%,
+      #fff 50%,
+      var(--activity-text-color) 56%
+    );
+    background-size: 250% 100%;
+    background-clip: text;
+    animation: activity-text-shimmer 1.5s linear infinite;
+  }
+}
+@keyframes activity-text-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* The same band across grey placeholder blocks */
+.animate-skeleton-shimmer {
+  --skeleton-shimmer-highlight: rgb(255 255 255 / 0.8);
+}
+.dark .animate-skeleton-shimmer {
+  --skeleton-shimmer-highlight: rgb(255 255 255 / 0.08);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-skeleton-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      transparent 35%,
+      var(--skeleton-shimmer-highlight) 50%,
+      transparent 65%
+    );
+    background-size: 250% 100%;
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+}
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- Landing page ---------- */
+
+/* Used by OrbitingCircles */
+@keyframes orbit {
+  0% {
+    transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+  }
+  100% {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--radius))
+      rotate(calc(-1 * (var(--angle) + 360deg)));
+  }
+}
+
+/* Used by Sparkle */
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(75deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(120deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(150deg);
+  }
+}
+
+/* Rows and columns that keep scrolling by themselves */
+.marquee-container {
+  --duration: 80s;
+  --gap: 1rem;
+  gap: var(--gap);
+  width: 100%;
+}
+.marquee-content {
+  gap: var(--gap);
+  min-width: 100%;
+}
+.marquee-horizontal {
+  animation: marquee var(--duration) linear infinite;
+}
+.marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-container:hover .hover-pause {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+/* The strip of brand logos */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+.marquee-track {
+  width: max-content;
+  animation: marquee-brands 40s linear infinite;
+}
+@keyframes marquee-brands {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Right-to-left languages ---------- */
+
+.unicode-plaintext {
+  unicode-bidi: plaintext;
+}
+
+/* Code always reads from left to right. */
+[dir="auto"] pre,
+[dir="auto"] code,
+.unicode-plaintext pre,
+.unicode-plaintext code,
+[dir="auto"].prose :where(pre, code, kbd, samp) {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* An empty field follows the page's direction until something is typed. */
+textarea[dir="auto"]:placeholder-shown,
+input[dir="auto"]:placeholder-shown {
+  direction: inherit;
+  unicode-bidi: normal;
+}
+
+[dir="rtl"] select:not([size]):not([multiple]) {
+  background-position: 0.5rem center;
+}
+
+/* ---------- Printing ---------- */
+
+@media print {
+  .hide-when-print {
+    display: none !important;
+  }
+}

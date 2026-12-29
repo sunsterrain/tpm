@@ -2902,3 +2902,9 @@ The owner's run of update 27 passed 8 of 9 commands. `test-account` differed on 
 It was missed here because the sandbox's `source/out` was older than update 27. Rebuild before trusting a browser comparison.
 
 Every other chain changed the same way (CustomModelEditorStack, WorkspaceMain) compares with fixed values only, so it is safe. `tests/one-view-at-a-time.test.mjs` now fails when this mistake is made anywhere. `test-account` also waits for data screens to open and runs an account once more before reporting a difference.
+
+User: it said everything matched, continue with the tailwind stuff
+
+## Update 28: the styles are built from source
+
+Tailwind 3.4.19 now compiles the styles during the build, with a config and readable CSS files in `source/`. Before, the app shipped the original's compiled CSS. A new check, `npm run check-styles`, compares the result with the original per selector and ends at 0 differences. It found that the forms plugin has to be 0.5.7, not 0.5.6 as recovered earlier (high contrast mode), and two right-to-left rules that were missing. A one-page Next.js build confirmed that Turbopack picks the config up; the whole app was not built here. The compiled CSS, 73 hashed font files and the old `tailwind/` folder are gone. Next: step 5.

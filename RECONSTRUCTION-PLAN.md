@@ -241,6 +241,8 @@ Deviations (full list and the hand-review list in `docs/COMPONENT-SURVEY.md`): e
 
 ## 13. Tailwind setup recovered (2026-12-22, reference only)
 
+**Superseded on 2026-12-29:** the build now compiles Tailwind from `source/`, and `tailwind/` is gone. See "Styles" in `HANDOFF.md`.
+
 Status: recovered as a reference in `tailwind/` (config, pinned versions, and a rule-by-rule check). The build still ships `source/styles/site.css` unchanged, so the appearance can't change. The recovered setup is:
 - tailwindcss 3.4.19 with `darkMode: "class"`
 - @tailwindcss/forms 0.5.6, using the class strategy

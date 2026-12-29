@@ -1,0 +1,242 @@
+/* The message editor: list markers and the text highlight shown while it is not focused. */
+.markdown-editor-content:focus-within ~ div .fake-highlight {
+  display: none;
+}
+
+.markdown-editor-content li:has(> ul)::marker {
+  color: transparent;
+}
+
+/* Code colours in the editor, light theme (Prism's default theme). */
+html:not(.dark) .markdown-editor code[class*="language-"],
+html:not(.dark) .markdown-editor pre[class*="language-"] {
+  color: #000;
+  text-shadow: 0 1px #fff;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  tab-size: 4;
+  -webkit-hyphens: none;
+  hyphens: none;
+  background: 0 0;
+  font-family:
+    Consolas,
+    Monaco,
+    Andale Mono,
+    Ubuntu Mono,
+    monospace;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+html:not(.dark) .markdown-editor pre[class*="language-"]::selection,
+html:not(.dark) .markdown-editor pre[class*="language-"] ::selection,
+html:not(.dark) .markdown-editor code[class*="language-"]::selection,
+html:not(.dark) .markdown-editor code[class*="language-"] ::selection {
+  text-shadow: none;
+  background: #b3d4fc;
+}
+
+@media print {
+  html:not(.dark) .markdown-editor code[class*="language-"],
+  html:not(.dark) .markdown-editor pre[class*="language-"] {
+    text-shadow: none;
+  }
+}
+
+html:not(.dark) .markdown-editor pre[class*="language-"],
+html:not(.dark) .markdown-editor code[class*="language-"] {
+  margin: 0.5em 0;
+  padding: 1em;
+  overflow: auto;
+}
+
+html:not(.dark) .markdown-editor :not(pre) > code[class*="language-"],
+html:not(.dark) .markdown-editor pre[class*="language-"] {
+  background: #f5f2f0;
+}
+
+html:not(.dark) .markdown-editor .token.comment,
+html:not(.dark) .markdown-editor .token.prolog,
+html:not(.dark) .markdown-editor .token.doctype,
+html:not(.dark) .markdown-editor .token.cdata {
+  color: #708090;
+}
+
+html:not(.dark) .markdown-editor .token.punctuation {
+  color: #999;
+}
+
+html:not(.dark) .markdown-editor .token.namespace {
+  opacity: 0.7;
+}
+
+html:not(.dark) .markdown-editor .token.property,
+html:not(.dark) .markdown-editor .token.tag,
+html:not(.dark) .markdown-editor .token.boolean,
+html:not(.dark) .markdown-editor .token.number,
+html:not(.dark) .markdown-editor .token.constant,
+html:not(.dark) .markdown-editor .token.symbol,
+html:not(.dark) .markdown-editor .token.deleted {
+  color: #905;
+}
+
+html:not(.dark) .markdown-editor .token.selector,
+html:not(.dark) .markdown-editor .token.attr-name,
+html:not(.dark) .markdown-editor .token.string,
+html:not(.dark) .markdown-editor .token.char,
+html:not(.dark) .markdown-editor .token.builtin,
+html:not(.dark) .markdown-editor .token.inserted {
+  color: #690;
+}
+
+html:not(.dark) .markdown-editor .token.operator,
+html:not(.dark) .markdown-editor .token.entity,
+html:not(.dark) .markdown-editor .token.url,
+html:not(.dark) .markdown-editor .language-css .token.string,
+html:not(.dark) .markdown-editor .style .token.string {
+  color: #9a6e3a;
+  background: #ffffff80;
+}
+
+html:not(.dark) .markdown-editor .token.atrule,
+html:not(.dark) .markdown-editor .token.attr-value,
+html:not(.dark) .markdown-editor .token.keyword {
+  color: #07a;
+}
+
+html:not(.dark) .markdown-editor .token.function,
+html:not(.dark) .markdown-editor .token.class-name {
+  color: #dd4a68;
+}
+
+html:not(.dark) .markdown-editor .token.regex,
+html:not(.dark) .markdown-editor .token.important,
+html:not(.dark) .markdown-editor .token.variable {
+  color: #e90;
+}
+
+html:not(.dark) .markdown-editor .token.important,
+html:not(.dark) .markdown-editor .token.bold {
+  font-weight: 700;
+}
+
+html:not(.dark) .markdown-editor .token.italic {
+  font-style: italic;
+}
+
+html:not(.dark) .markdown-editor .token.entity {
+  cursor: help;
+}
+
+/* Code colours in the editor, dark theme (Prism's Tomorrow Night theme). */
+.dark .markdown-editor code[class*="language-"],
+.dark .markdown-editor pre[class*="language-"] {
+  color: #ccc;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  tab-size: 4;
+  -webkit-hyphens: none;
+  hyphens: none;
+  background: 0 0;
+  font-family:
+    Consolas,
+    Monaco,
+    Andale Mono,
+    Ubuntu Mono,
+    monospace;
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.dark .markdown-editor pre[class*="language-"],
+.dark .markdown-editor code[class*="language-"] {
+  margin: 0.5em 0;
+  padding: 1em;
+  overflow: auto;
+}
+
+.dark .markdown-editor :not(pre) > code[class*="language-"],
+.dark .markdown-editor pre[class*="language-"] {
+  background: #2d2d2d;
+}
+
+.dark .markdown-editor .token.comment,
+.dark .markdown-editor .token.block-comment,
+.dark .markdown-editor .token.prolog,
+.dark .markdown-editor .token.doctype,
+.dark .markdown-editor .token.cdata {
+  color: #999;
+}
+
+.dark .markdown-editor .token.punctuation {
+  color: #ccc;
+}
+
+.dark .markdown-editor .token.tag,
+.dark .markdown-editor .token.attr-name,
+.dark .markdown-editor .token.namespace,
+.dark .markdown-editor .token.deleted {
+  color: #e2777a;
+}
+
+.dark .markdown-editor .token.function-name {
+  color: #6196cc;
+}
+
+.dark .markdown-editor .token.boolean,
+.dark .markdown-editor .token.number,
+.dark .markdown-editor .token.function {
+  color: #f08d49;
+}
+
+.dark .markdown-editor .token.property,
+.dark .markdown-editor .token.class-name,
+.dark .markdown-editor .token.constant,
+.dark .markdown-editor .token.symbol {
+  color: #f8c555;
+}
+
+.dark .markdown-editor .token.selector,
+.dark .markdown-editor .token.important,
+.dark .markdown-editor .token.atrule,
+.dark .markdown-editor .token.keyword,
+.dark .markdown-editor .token.builtin {
+  color: #cc99cd;
+}
+
+.dark .markdown-editor .token.string,
+.dark .markdown-editor .token.char,
+.dark .markdown-editor .token.attr-value,
+.dark .markdown-editor .token.regex,
+.dark .markdown-editor .token.variable {
+  color: #7ec699;
+}
+
+.dark .markdown-editor .token.operator,
+.dark .markdown-editor .token.entity,
+.dark .markdown-editor .token.url {
+  color: #67cdcc;
+}
+
+.dark .markdown-editor .token.important,
+.dark .markdown-editor .token.bold {
+  font-weight: 700;
+}
+
+.dark .markdown-editor .token.italic {
+  font-style: italic;
+}
+
+.dark .markdown-editor .token.entity {
+  cursor: help;
+}
+
+.dark .markdown-editor .token.inserted {
+  color: green;
+}

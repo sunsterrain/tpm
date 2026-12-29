@@ -6,6 +6,7 @@ import { line } from "./progress.mjs";
 
 const tests = [
   "test-unit",
+  "check-styles",
   "test",
   "test-start",
   "test-send",

@@ -106,4 +106,4 @@ With `npm start` running in another terminal, `npm run test-start` checks startu
 - [worklogchat.md](worklogchat.md): session log.
 - The module ledger, export names, component survey and native analysis in `docs/`, and [the reconstruction plan](RECONSTRUCTION-PLAN.md), describe the recovery and use the old `source/modules` paths.
 
-xlsx comes from `cdn.sheetjs.com`, so installs need that host reachable. The Tailwind setup recovered for reference is in `tailwind/`.
+xlsx comes from `cdn.sheetjs.com`, so installs need that host reachable. Styles: `source/tailwind.config.mjs` and `source/styles/`; `npm run check-styles` compares them with the original.

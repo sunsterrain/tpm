@@ -35,11 +35,14 @@ test("PdfWorker: the exported URL is served from public/", async () => {
   assert.ok(fs.existsSync(path.join("source/public", url)), "worker file must ship with the app");
 });
 
-test("Font: the text styles find the Inter family the app sets", async () => {
-  assert.match(fs.readFileSync("source/styles/site.css", "utf8"), /var\(--font-inter\)/);
-  assert.match(fs.readFileSync("source/styles/app.css", "utf8"), /--font-inter:/);
+test("Fonts: every font file the styles name is there", () => {
+  const names = fs.readFileSync("source/styles/fonts.css", "utf8").matchAll(/url\("?([^")]+)/g);
+  const files = [...names].map(([, name]) => path.join("source/styles", name));
+  assert.equal(files.length, 7);
+  for (const file of files) assert.ok(fs.existsSync(file), file);
 });
 
-test("MathStyles: loads and reports ready", async () => {
-  assert.equal((await mod("shared/ui/MathStyles.ts")).default, true);
+test("Font: the text styles find the Inter family the app sets", async () => {
+  assert.match(fs.readFileSync("source/tailwind.config.mjs", "utf8"), /var\(--font-inter\)/);
+  assert.match(fs.readFileSync("source/styles/fonts.css", "utf8"), /--font-inter:/);
 });

@@ -412,7 +412,8 @@ Where one old name has several new ones, each file got the name of what it does 
 | `features/agents/TrainingExamples.jsx` | `AgentDetails.jsx` |
 | `features/agents/TrainingExampleList.jsx` | `AppliedLimitList.jsx` |
 | `features/agents/renderAgentAction.jsx` | `AgentActionButton.jsx` |
-| `shared/ui/Font.js` | `styles/app.css` |
+| `shared/ui/Font.js` | `styles/fonts.css` |
+| `styles/site.css` | `styles/globals.css`, `styles/markdown-editor.css`, `styles/fonts.css`, and the packages `katex` and `react-tooltip` |
 | `services/sync/sessionProviderMemo.js` | part of the split `SessionProvider` |
 | `isDisabled` (where it meant loading) | `isLoading` |
 | `updateRecord` (select all) | `selectAll` |

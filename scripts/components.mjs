@@ -89,7 +89,7 @@ const runsOf = (taken) => {
 // order. The props come out in axis order and every token no option takes stays in `className`, in the order it was
 // written. The class attribute then holds the same set of tokens in another order. The browser applies the classes
 // by the order of the rules in the stylesheet, never by the order in the attribute, so this looks the same as long
-// as nothing compares or slices the class string (checked for this export: site.css only has token-local attribute
+// as nothing compares or slices the class string (checked for this export: the styles only have token-local attribute
 // selectors, and no module reads className back as a string).
 export function coverSet(primitive, className) {
   const have = tokensOf(className);
