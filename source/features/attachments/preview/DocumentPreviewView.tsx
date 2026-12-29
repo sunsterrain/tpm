@@ -38,7 +38,7 @@ function getViewerMessage(messageData: any) {
 interface DocumentPreviewViewProps {
   src?: string;
   title?: string;
-  blob?: any;
+  blob?: Blob | null;
   onLoad?: (pageCount: number | undefined) => void;
   onPageChange?: (page: number | undefined) => void;
   onError?: () => void;

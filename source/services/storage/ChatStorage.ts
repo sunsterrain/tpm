@@ -436,7 +436,7 @@ export const chatStorage = new (class {
     );
     return lodash.sortBy(visibleChats as any[], (chat: Chat) => -(chat.createdAt as number));
   };
-  addChats = async (items: any[]) =>
+  addChats = async (items: Chat[]) =>
     await Promise.all(
       items.map((item) =>
         getAppStorage().set("CHAT_" + item.id, {

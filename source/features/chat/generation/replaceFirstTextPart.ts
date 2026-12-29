@@ -1,4 +1,5 @@
-export function replaceFirstTextPart(messageContent: any[], content: any) {
+import type { Message } from "../../../shared/types";
+export function replaceFirstTextPart(messageContent: Message["content"], content: any) {
   if (!Array.isArray(messageContent)) return content;
   const index = messageContent.findIndex((item) => item.type === "text");
   return index === -1

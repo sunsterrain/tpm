@@ -11,3 +11,4 @@ export type * from "./settings";
 export type * from "./account";
 export type * from "./billing";
 export type * from "./i18n";
+export type * from "./icon";

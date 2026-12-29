@@ -97,7 +97,7 @@ export function useChatSearch({
     const matchingChats = searchResults.filteredChats.filter((filteredChat) => {
       const matchesTags =
         !selectedTagNames.length ||
-        filteredChat.tags?.find((tag: any) => selectedTagNames.includes(tag.name));
+        filteredChat.tags?.find((tag) => selectedTagNames.includes(tag.name));
       const matchesModels =
         !selectedModelIDs.length ||
         getChatModelIds(filteredChat)!.some((chatModelId) =>

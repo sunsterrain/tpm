@@ -11,11 +11,11 @@ import { Trans } from "@lingui/react";
 import { DownloadIcon } from "../../../shared/icons/DownloadIcon.tsx";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
 import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
-import type { Attachment } from "../../../shared/types";
-import type { ComponentProps, ElementType, ReactNode } from "react";
+import type { IconComponent, Attachment } from "../../../shared/types";
+import type { ComponentProps, ReactNode } from "react";
 
 type ChatFileMenuItemProps = Omit<ComponentProps<"button">, "Icon" | "children"> & {
-  Icon: ElementType<any>;
+  Icon: IconComponent;
   children: ReactNode;
 };
 
@@ -53,8 +53,8 @@ export function ChatFileMenu({
     <Menu
       as="div"
       className="relative"
-      onClick={(event: any) => event.stopPropagation()}
-      onKeyDown={(event: any) => event.stopPropagation()}
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
     >
       {({ close }) => (
         <>

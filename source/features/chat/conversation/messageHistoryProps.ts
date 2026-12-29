@@ -77,7 +77,7 @@ export interface HistoryResponseActions {
 export interface MessageHistoryProps {
   messages: Message[];
   loading: boolean;
-  deltaMessage: any;
+  deltaMessage: Record<string, any>;
   renderAvatar: (message: any) => ReactNode;
   assistantTitle: string;
   editingIndex: number;

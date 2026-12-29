@@ -127,7 +127,7 @@ export function createResponseGenerator(
         pluginExecutionTimeout: 0x3b9ac9ff,
         saveChatAttachments,
         backgroundRequestTimeout: 0x3b9ac9ff,
-        getMCPClientWithLock: async (mcpConnectionID: string, task: any) => {
+        getMCPClientWithLock: async (mcpConnectionID: string, task) => {
           const matchingMcpConnection = mcpConnections.find(
             (mcpConnection) => mcpConnection.id === mcpConnectionID,
           );

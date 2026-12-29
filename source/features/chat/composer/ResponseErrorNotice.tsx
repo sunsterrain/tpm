@@ -15,7 +15,7 @@ interface ResponseErrorNoticeProps {
   usesManagedKeysOnly?: boolean;
   agentError: any;
   modelInfo: Model;
-  agentErrorType: any;
+  agentErrorType: string;
   getMainResponse: (messages: Message[]) => void;
   loading: boolean;
   clearErrors: () => void;

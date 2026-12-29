@@ -53,7 +53,7 @@ export interface ModelResponseGeneratorOptions {
     task: (client: any) => Promise<any>,
   ) => Promise<any>;
   checkPluginUsageLimit?: (pluginUUID: string) => MaybePromise<boolean>;
-  checkTokenUsageLimit?: (options: any) => MaybePromise<any>;
+  checkTokenUsageLimit?: (options: { modelID: string; characterID: string }) => MaybePromise<any>;
   getContextSummarySettings?: () => Promise<ContextSummarySettings>;
   cacheController?: CacheController;
   blobStorageController?: BlobStorageController;

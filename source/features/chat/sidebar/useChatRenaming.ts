@@ -3,7 +3,7 @@ import { i18n } from "@lingui/core";
 import type { Chat } from "../../../shared/types";
 
 /** Editing the title of a chat in place, in the sidebar. */
-export function useChatRenaming(chat: Chat, onEditName: (id: string, title: string) => void) {
+export function useChatRenaming(chat: Chat, onEditName: any) {
   const [isRenaming, setIsRenaming] = useState(false);
   const [chatTitle, setChatTitle] = useState<string>(chat.title || i18n._("New Chat"));
   const titleInputRef = useRef<HTMLTextAreaElement>(null!);

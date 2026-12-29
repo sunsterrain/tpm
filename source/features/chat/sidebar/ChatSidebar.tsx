@@ -32,12 +32,12 @@ import type { Chat } from "../../../shared/types";
 interface ChatSidebarProps {
   chats: Chat[];
   syncFailureReasonByChatID: Map<any, any>;
-  chatsLoaded: any;
+  chatsLoaded: boolean;
   chatID: string;
   setSidebarOpen: Dispatch<SetStateAction<boolean>>;
   hostConfig: any;
-  globalLoading?: any;
-  viewArchivedChats: any;
+  globalLoading?: Record<string, any>;
+  viewArchivedChats: boolean;
   setViewArchivedChats: (value: boolean) => void;
   chatActions: WorkspaceChatActions;
   account: SidebarAccount;

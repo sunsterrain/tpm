@@ -63,7 +63,7 @@ export function ConversationIntro() {
           {fallbackCharacter || !isNewChat ? null : (
             <>
               {customBrandSection ? (
-                customBrandSection(logoAlign)
+                customBrandSection(logoAlign as "top" | undefined)
               ) : (
                 <TypingMindLogoHeading align={logoAlign} />
               )}

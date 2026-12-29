@@ -12,10 +12,10 @@ import { useMemo, useRef, useState } from "react";
 import type { Prompt } from "../../../shared/types";
 
 interface PromptComboboxProps {
-  onApply: (event: Record<string, any>) => void;
+  onApply: (prompt: Prompt) => void;
   orgPrompts: Prompt[];
   onEscape: (value: { reset?: boolean | undefined }) => void;
-  onPreview: (value: string) => void;
+  onPreview: (prompt: Prompt) => void;
 }
 
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }: PromptComboboxProps) {

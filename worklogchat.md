@@ -2925,3 +2925,18 @@ The sweep failure was the test's timing. The button waits half a second before i
 - `ConversationMessages` has real types for its inputs. That showed several wrong ones further down (a font size declared as a number, a yes/no declared as a function), which are corrected. `isEditting` is spelled `isEditing`.
 
 Still wide: `ConversationMessages` (43) and `AttachmentItem` (33). The first is memoised per message, so its groups need care. Then: more types and names, step 6 (files, setup, tests), step 7 (library upgrades), and the service worker on its own.
+
+User: all test passed, so continue
+
+## Update 30: inputs grouped, real types, clean-up (rest of step 5, step 6)
+
+- `ConversationMessages` is called `ChatMessage` now, because it shows one message. It takes 15 inputs instead of 43, and `AttachmentItem` 16 instead of 33. The button row under a message, renaming an attachment and finding the plugin a message called have their own files. No component is given more than 30 inputs, and `check-architecture` fails above that.
+- The chat, sidebar and plugin code has its real types. `any` went from 3,927 to 3,821.
+- The upload tile's label for screen readers was lost in the rebuild. It is back.
+- Removed: 98 scripts and 34 tests that only served the recovery, with their fixtures and `source/recovery.json`. They remain in the git history.
+- `README.md` and `HANDOFF.md` describe the app as it is today. The history moved to `docs/history/`: `RECOVERY.md`, `UPDATES.md` and the older documents.
+- New: `npm run check` runs all checks that need no build, `npm run format -- <files>` formats.
+
+Not built or opened in a browser here; the user runs `build` and `test-all`.
+
+Left: step 7 (library swaps and upgrades, unused packages) and the service worker on its own.

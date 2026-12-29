@@ -29,8 +29,8 @@ export interface SideChat {
   id: string;
   question?: string;
   position?: { x: number; y: number };
-  historyMessages?: Message[];
-  modelID?: string;
+  historyMessages: Message[];
+  modelID: string;
   [key: string]: any;
 }
 

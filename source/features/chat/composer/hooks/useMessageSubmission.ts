@@ -95,7 +95,7 @@ export function useMessageSubmission({
   saveEditedMessage: () => void;
   cancelWaitingSend: () => void;
   clearDraft: () => void;
-  character: Agent;
+  character: Agent | null;
   chatController: ChatController;
   chatID: string;
   chatTitle: string;

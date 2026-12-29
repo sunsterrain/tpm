@@ -103,7 +103,7 @@ export function useWorkspaceData({
     async (items: string[], isArchived = true) => {
       mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
-          items.reduce((accumulator: any, item: any) => {
+          items.reduce((accumulator: any, item) => {
             accumulator[item] = {
               archivedAt: isArchived ? new Date() : null,
               syncedAt: null,

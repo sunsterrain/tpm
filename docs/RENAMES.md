@@ -1004,3 +1004,7 @@ Removed files:
 - `shared/ui/textLooks.ts`
 - `shared/ui/themedButtonLooks.ts`
 - `shared/utils/generateNanoId.ts`
+
+## Update 30
+
+- `chat/conversation/blocks/ConversationMessages.tsx` is now `ChatMessage.tsx`: it shows one message.

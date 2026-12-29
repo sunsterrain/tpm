@@ -77,7 +77,7 @@ export const resolvePluginOutput = ({
   };
 };
 
-export const formatToolArguments = ({ args, toolInfo }: { args: string; toolInfo: Plugin }) => {
+export const formatToolArguments = ({ args, toolInfo }: { args: string; toolInfo?: Plugin | null }) => {
   let parsedArgs;
   if (!args) return "";
   try {

@@ -123,7 +123,7 @@ export function useWorkspaceActions({
     async (items: string[], folderID: string) => {
       mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
-          items.reduce((accumulator: any, item: any) => {
+          items.reduce((accumulator: any, item) => {
             accumulator[item] = {
               folderID,
               updatedAt: new Date(),

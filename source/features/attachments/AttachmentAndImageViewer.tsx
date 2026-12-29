@@ -1,4 +1,4 @@
-import type { ComponentProps, MouseEventHandler, ReactNode, KeyboardEvent } from "react";
+import type { ComponentProps, MouseEventHandler, ReactNode } from "react";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 import { DownloadIcon } from "../../shared/icons/DownloadIcon.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
@@ -14,14 +14,13 @@ import { ViewerDialogTitle } from "../../shared/ui/text/ViewerDialogTitle.tsx";
 import { zoomAtPoint, getDistance, getMidpoint } from "./imageViewerMath.ts";
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { AttachmentPreviewItem } from "./AttachmentPreviewItem.tsx";
-import { UploadProgressTile } from "./UploadProgressTile.tsx";
 import { AttachmentItem } from "./AttachmentItem.tsx";
+import { useAttachmentRenaming } from "./useAttachmentRenaming.ts";
 import { toast } from "react-hot-toast";
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useMemo } from "react";
 import { AttachmentBlobUrlHook } from "./AttachmentBlobUrlHook.tsx";
 import { estimatePromptCostUSD } from "../models/modelPricing.ts";
-import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.ts";
-import { getFileTypeLabel, isImageAttachment } from "./FileFormatAndMimeUtilities.ts";
+import { isImageAttachment } from "./FileFormatAndMimeUtilities.ts";
 import type { Attachment, ContentPart, Model } from "../../shared/types";
 import { useImageViewerDialog, downloadImage } from "./useImageViewerDialog.ts";
 import type { ImageViewerDialogProps } from "./useImageViewerDialog.ts";
@@ -390,42 +389,14 @@ export function AttachmentAndImageViewer({
   const { _: translate } = useLingui();
   const { onViewAttachment }: any = useAttachmentViewer();
   const { getImageProps } = useViewableImageProps();
-  const [isRenaming, setIsRenaming] = useState(false);
-  const [metadataName, setMetadataName] = useState("");
-  const inputRef = useRef<HTMLInputElement | null>(null);
-  const fileTypeLabel = getFileTypeLabel(attachmentFile);
+  const renaming = useAttachmentRenaming({ currentName: attachmentFile.metadata?.name, onRename });
   const isImage = isImageAttachment(attachmentFile);
   const attachmentName =
     attachmentFile.metadata?.name ||
     (isImage ? translate("Image attachment") : translate("Attachment"));
   const metadata = attachmentFile.metadata || {};
   const hasProgress = Number.isFinite(uploadProgress);
-  useEffect(() => {
-    if (isRenaming && inputRef.current) {
-      inputRef.current.focus();
-      inputRef.current.select();
-    }
-  }, [isRenaming]);
-  const startRenaming = () => {
-    setMetadataName(attachmentFile.metadata?.name || "clipboard.txt");
-    setIsRenaming(true);
-  };
-  const finishRenaming = () => {
-    const trimmed = metadataName.trim();
-    if (trimmed && trimmed !== attachmentFile.metadata?.name) {
-      onRename?.(trimmed);
-    }
-    setIsRenaming(false);
-  };
-  const handleKeyDown = (event: KeyboardEvent<any>) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      finishRenaming();
-    } else if (event.key === "Escape") {
-      setIsRenaming(false);
-    }
-  };
-  const handleAppendChild = async ({ blobURL }: { blobURL?: string }) => {
+  const downloadAttachment = async (blobURL?: string) => {
     const url = blobURL || metadata.base64;
     if (!url && !attachmentFile.text) return;
     const name = metadata.name || "download";
@@ -475,45 +446,25 @@ export function AttachmentAndImageViewer({
         />
       );
     const thumbnailSrc = !error && (isImage && previewImage ? src : metadata.thumbnailBase64);
-    const isViewable = allowPreview && !!onViewAttachment && !loading && !isLoading && !isRenaming;
-    const errorContent =
-      attachmentFile.type === ATTACHMENT_REF_TYPE
-        ? translate("This attachment was deleted.")
-        : translate("Attachment not found on this device.");
+    const isViewable =
+      allowPreview && !!onViewAttachment && !loading && !isLoading && !renaming.isRenaming;
     return (
       <AttachmentItem
         attachmentFile={attachmentFile}
-        metadata={metadata}
-        fullWidth={fullWidth}
-        isViewable={isViewable}
-        loading={loading}
-        hasProgress={hasProgress}
-        ProgressNameView={UploadProgressTile}
-        uploadProgress={uploadProgress}
         attachmentName={attachmentName}
-        translate={translate}
-        onViewAttachment={onViewAttachment}
-        error={error}
+        isImage={isImage}
         thumbnailSrc={thumbnailSrc}
-        isImageAttachmentResult={isImage}
-        isRenaming={isRenaming}
-        inputRef={inputRef}
-        metadataName={metadataName}
-        setMetadataName={setMetadataName}
-        handleBlur={finishRenaming}
-        handleKeyDown={handleKeyDown}
-        onRename={onRename}
-        startRenaming={startRenaming}
-        showDownload={showDownload}
-        handleAppendChild={handleAppendChild}
-        blobURL={blobURL}
-        showPasteAsText={showPasteAsText}
-        onPasteAsText={onPasteAsText}
-        errorContent={errorContent}
-        fileTypeLabel={fileTypeLabel}
+        fullWidth={fullWidth}
+        loading={loading}
+        uploadProgress={uploadProgress}
+        error={error}
+        showError={showError}
         showEstimatedCost={showEstimatedCost}
         estimatedCost={estimatedCost}
-        showError={showError}
+        renaming={renaming}
+        onView={isViewable ? () => onViewAttachment({ attachment: attachmentFile }) : undefined}
+        onDownload={showDownload ? () => downloadAttachment(blobURL) : undefined}
+        onPasteAsText={showPasteAsText ? onPasteAsText : undefined}
         onRemove={onRemove}
       />
     );

@@ -26,7 +26,7 @@ function ChatConversationStarterEditButton(props: ComponentProps<typeof IconButt
 }
 
 interface ChatConversationStarterItemProps {
-  appendReplyAndSubmit: (value: any) => void;
+  appendReplyAndSubmit: (value: string) => void;
   focusTextInput: (value: boolean) => void;
   ensureReadyToSend: () => any;
   conversationStarter: ConversationStarter;

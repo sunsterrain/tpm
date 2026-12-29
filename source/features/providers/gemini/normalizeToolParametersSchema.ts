@@ -113,9 +113,9 @@ export const normalizeToolParametersSchema = (
     });
     if (
       Array.isArray(parameters.required) &&
-      parameters.required.every((item: any) => typeof item == "string")
+      parameters.required.every((item) => typeof item == "string")
     ) {
-      schema.required = parameters.required.filter((item: any) => schema.properties[item]);
+      schema.required = parameters.required.filter((item) => schema.properties[item]);
     }
   }
   if (parameters.type === "array") {

@@ -1,5 +1,5 @@
-import type { Dispatch, ReactNode, SetStateAction } from "react";
 import type { Agent, Chat, Folder, Prompt } from "../../../shared/types";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import type { ChatFeatures } from "../chatFeatures.ts";
 import type { ChatController } from "../generation/ChatController.ts";
 
@@ -7,7 +7,7 @@ import type { ChatController } from "../generation/ChatController.ts";
 export interface OpenedChat {
   chatID: string;
   chatController: ChatController;
-  preloadChatData: any;
+  preloadChatData: Chat | null;
   preloadUserData: any;
   searchTarget: { messageIndex: number; matchedResponseID: string | undefined } | null;
   defaultEditingIndex: number;
@@ -43,7 +43,7 @@ export interface ChatListActions {
     defaultEditting?: boolean;
     character?: Agent;
   }) => void;
-  onRestoreToNewChat: (snapshot: any) => void;
+  onRestoreToNewChat: (snapshot: string) => void;
   onTemporaryChatStarted: (id: string) => void;
 }
 
@@ -80,7 +80,7 @@ export interface OrganizationChatSettings {
 
 /** Texts, branding and the sidebar next to the chat. */
 export interface ChatPageDisplay {
-  customBrandSection: ((align?: any) => ReactNode) | null;
+  customBrandSection: ((align?: "top") => ReactNode) | null;
   footerMessage: any;
   onCloseDesktopSidebar: () => void;
   onSidebarMenuClick: (event: any) => void;

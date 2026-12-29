@@ -1,8 +1,10 @@
-import type { Folder } from "../../../shared/types"; import type { ReactNode } from "react";
+import type { Chat } from "../../../shared/types";
+import type { Folder } from "../../../shared/types";
+import type { ReactNode } from "react";
 import { chatStorage } from "../../../services/storage/ChatStorage.ts";
 import ExampleChatData from "./ExampleChatData.ts";
 
-export function haveChatsChanged(items: any[], allChats: any[]) {
+export function haveChatsChanged(items: any[], allChats: Chat[]) {
   if (items.length !== allChats.length) return true;
   if (items.length === 0) return false;
   const map = new Map<any, any>();
@@ -59,9 +61,7 @@ export const buildFolderTree = (
   });
   const flattenFolders = (children: any[], depth = 0) => {
     let flattened: any[] = [];
-    for (const item of children.sort(
-      (left, right) => (left.order || 0) - (right.order || 0),
-    )) {
+    for (const item of children.sort((left, right) => (left.order || 0) - (right.order || 0))) {
       const folderWithDepth = {
         ...item,
         depth,

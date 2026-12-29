@@ -1,6 +1,6 @@
-import type { ComponentProps, ElementType, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
-import type { Prompt } from "../../shared/types";
+import type { IconComponent, Prompt } from "../../shared/types";
 
 import { Trans } from "@lingui/react";
 import { ChatbotIcon } from "../../shared/icons/ChatbotIcon.tsx";
@@ -97,7 +97,7 @@ function PromptPartCounts({ numVars, numAgents, numQueue }: PromptPartCountsProp
 }
 
 interface PromptPartCountProps {
-  icon: ElementType<any>;
+  icon: IconComponent;
   count: ReactNode;
   children: ReactNode;
 }

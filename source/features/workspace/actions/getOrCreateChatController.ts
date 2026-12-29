@@ -8,7 +8,7 @@ import type { ChatWorkspaceView } from "../hooks/useChatWorkspaceView.ts";
  */
 export function getOrCreateChatController(
   workspace: ChatWorkspaceView,
-  { chatID, preloadChatData }: { chatID: string; preloadChatData: Chat },
+  { chatID, preloadChatData }: { chatID: string; preloadChatData: Chat | null },
 ) {
   const {
     createGenerator,

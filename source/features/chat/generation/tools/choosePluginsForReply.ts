@@ -86,7 +86,7 @@ export async function choosePluginsForReply(
   const availableAttachments = Object.values({
     ...(await generator.getChatAttachmentRegistry?.()),
     ...generator._savedAttachments,
-  }).filter((item: any) => item.source?.kind !== BLOCK_SOURCE.INTERNAL);
+  }).filter((item) => item.source?.kind !== BLOCK_SOURCE.INTERNAL);
   const hasToolboxPlugin = availablePlugins.some(
     (availablePlugin) => availablePlugin?.uuid === TOOLBOX_PLUGIN.uuid,
   );

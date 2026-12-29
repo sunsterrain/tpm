@@ -30,7 +30,7 @@ export function createModelResponseStreamEmitter({
       data: changes,
     });
   };
-  return (streamEvent: { event: any; data: any[] }) => {
+  return (streamEvent: { event: string; data: any[] }) => {
     if (streamEvent.event !== "streamTextChunk" || streamEvent.data === null) {
       timeout();
       const encodedFinalMessage = encodeFinalMessage(streamEvent, previous);

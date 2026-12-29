@@ -15,7 +15,9 @@ import type {
   Folder,
   MemorySettings,
   Message,
+  MessagesUpdate,
   Model,
+  ModelBranch,
   ModelParameters,
   Plugin,
 } from "../../../../shared/types";
@@ -25,14 +27,14 @@ import type { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.ts";
 
 interface UseResponseActionsOptions {
   allPlugins: Plugin[];
-  persistMessages: (nextMessages: (items: any[]) => any[]) => void;
+  persistMessages: (nextMessages: MessagesUpdate) => void;
   createResponseGenerator: (...args: any[]) => void;
   getActiveModelParameters: any;
   getErrorMessage: (error: any[]) => void;
   generateMultiResponse: (args: Record<string, any> | any[]) => void;
   chatController: ChatController;
   chatID: string;
-  currentFolder: Folder;
+  currentFolder: Folder | null | undefined;
   enhancedRendering: boolean;
   fallbackCharacter: Agent;
   fallbackModel: string | Model;
@@ -51,8 +53,8 @@ interface UseResponseActionsOptions {
   pluginsInUse: (Plugin | undefined)[];
   messages: Message[];
   onUserProfileClick: MouseEventHandler<HTMLButtonElement> | undefined;
-  setViewedCharacter: Dispatch<SetStateAction<boolean>>;
-  setModelInfoDialogModel: Dispatch<SetStateAction<boolean>>;
+  setViewedCharacter: Dispatch<SetStateAction<Agent | null | false>>;
+  setModelInfoDialogModel: Dispatch<SetStateAction<string | null | false>>;
   finalizeResponsePrompt: any;
   currentUserProfile: Record<string, any> | undefined;
   activeMemorySettings: MemorySettings | null;
@@ -119,16 +121,7 @@ export function useResponseActions({
       handlePluginClick,
     ],
   );
-  const applyPrimaryResponse = (
-    message: Message,
-    response: {
-      id: string;
-      model: string;
-      messages: Message[];
-      combined: boolean;
-      finalizePrompt: any;
-    },
-  ) => ({
+  const applyPrimaryResponse = (message: Message, response: ModelBranch): Message => ({
     ...message,
     role: "assistant",
     primaryResponseID: response.id,
@@ -146,10 +139,10 @@ export function useResponseActions({
                 primaryResponseID: null,
               };
             else {
-              const matchingResponse = item.responses.find(
-                (response: any) => response.id === responseID,
+              const matchingResponse = item.responses!.find(
+                (response) => response.id === responseID,
               );
-              return applyPrimaryResponse(item, matchingResponse);
+              return applyPrimaryResponse(item, matchingResponse!);
             }
           }
           return item;

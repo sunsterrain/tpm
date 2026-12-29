@@ -36,7 +36,7 @@ export function handleComposerKeyDown(
     startEditingMessage: (editingIndex: number) => void;
     messages: Message[];
     cancelEditing: () => void;
-    character: Agent;
+    character: Agent | null;
     setCharacter: Dispatch<any>;
     fallbackCharacter: Agent;
     isNewChat: boolean;

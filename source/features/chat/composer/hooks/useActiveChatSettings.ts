@@ -82,7 +82,7 @@ export function useActiveChatSettings({
   outputStyle: any;
   outputTone: any;
   overrideBotAvatarURL: string;
-  preloadChatData: Chat;
+  preloadChatData: Chat | null;
   chatUploadsRef: { current: any };
   searchTarget: { messageIndex: number; matchedResponseID: string | undefined } | null;
   setDefaultModelParameters: (value: any) => void;

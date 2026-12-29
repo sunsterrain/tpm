@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react";
-import { MessageItem } from "../MessageContent.tsx";
+import { MessageActionBar } from "../MessageActionBar.tsx";
 import type { Message } from "../../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -33,7 +33,7 @@ export function ClearContextDivider({
       <div className="font-semibold">
         <Trans id="Context cleared" />
       </div>
-      <MessageItem
+      <MessageActionBar
         showCopy={false}
         index={index}
         textContent={""}
@@ -47,7 +47,6 @@ export function ClearContextDivider({
         onDelete={onDeleteMessage}
         onEditMessage={() => {}}
         onPlay={() => {}}
-        showPinArtifact={false}
         message={message}
         onlyShowActions={["delete"]}
       />

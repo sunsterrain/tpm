@@ -6,12 +6,13 @@ import {
   useChatPanels,
 } from "./context/composerContexts.ts";
 
-import { ConversationMessages } from "../conversation/blocks/ConversationMessages.tsx";
+import { ChatMessage } from "../conversation/blocks/ChatMessage.tsx";
+import { findCalledPlugin } from "../conversation/findCalledPlugin.ts";
 import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.tsx";
 
 import { CloseCircleIcon } from "../../../shared/icons/libraryIcons.ts";
 
-import type { Message, Plugin } from "../../../shared/types";
+import type { Message } from "../../../shared/types";
 
 function UnpinMessageIcon(props: {}) {
   return (
@@ -31,6 +32,13 @@ export function PinnedMessages() {
   const { lookupPluginByCallParam } = useComposerModel();
   const { togglePinnedMessage, handleWebSearchSourcesClick, renderAvatar } = useMessageActions();
   const { dialogs } = useChatPanels();
+  const appearance = {
+    fontSize,
+    contentWidth,
+    renderAvatar,
+    showTimestamp: false,
+    showOpenInCodePen,
+  };
 
   return (
     <div className="mt-6 mb-8">
@@ -51,25 +59,16 @@ export function PinnedMessages() {
             }}
             key={message.index}
           >
-            <ConversationMessages
-              showActions={false}
+            <ChatMessage
               message={message}
-              onWebSearchSourcesClick={handleWebSearchSourcesClick}
-              lookupPluginByCallParam={lookupPluginByCallParam}
-              functionInfo={
-                message.function_call || message.role === "function"
-                  ? allPlugins.find(
-                      (plugin: Plugin) =>
-                        plugin.id === message.function_call?.name || plugin.id === message.name,
-                    )
-                  : null
-              }
-              fontSize={fontSize}
-              showTimestamp={false}
-              renderAvatar={renderAvatar}
-              contentWidth={contentWidth}
-              showKnowledgeBaseResults={showKnowledgeBaseResults}
-              showOpenInCodePen={showOpenInCodePen}
+              showActions={false}
+              appearance={appearance}
+              tools={{
+                functionInfo: findCalledPlugin(allPlugins, message),
+                lookupPluginByCallParam,
+                showKnowledgeBaseResults,
+                onWebSearchSourcesClick: handleWebSearchSourcesClick,
+              }}
             />
             <ConfirmationButton
               data-element-id="chat-pinned-message-unpin-button"

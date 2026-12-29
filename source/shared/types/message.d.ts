@@ -103,3 +103,6 @@ export interface Message {
   usage?: RequestUsage;
   [key: string]: any;
 }
+
+/** The new list of messages, or a function that makes it from the current list. */
+export type MessagesUpdate = Message[] | ((messages: Message[]) => Message[]);

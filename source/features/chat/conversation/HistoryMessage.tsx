@@ -1,9 +1,11 @@
-import type { Agent, Message, Plugin } from "../../../shared/types";
+import type { Agent, Message } from "../../../shared/types";
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.tsx";
-import { ConversationMessages } from "./blocks/ConversationMessages.tsx";
+import { ChatMessage } from "./blocks/ChatMessage.tsx";
+import { findCalledPlugin } from "./findCalledPlugin.ts";
 import type { MessageHistoryProps } from "./messageHistoryProps.ts";
 import { isHtmlOrMarkdownToolMessage } from "./messages.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
+import { useStableObject } from "../../../shared/hooks/useStableObject.ts";
 
 interface HistoryMessageProps {
   isTmMultiResponses: boolean;
@@ -74,87 +76,89 @@ export function HistoryMessage({
     onToolCallClick,
     getToolResultMessage,
   } = history.messageActions;
+  const isFinished = !isStreaming && !isActivityPart;
+  const appearance = useStableObject({
+    fontSize,
+    contentWidth,
+    showAvatar,
+    invisibleAvatar: suppressAvatar,
+    renderAvatar,
+    showOpenInCodePen,
+    showThinkingBlock,
+    showContextSummary: isChatFeatureEnabled("showContextSummary", chatFeatures),
+  });
+  const speech = useStableObject({
+    audioEnabled,
+    defaultShowAudio:
+      isFinished &&
+      (showPlayButton ||
+        (messageCharacter?.isEnforceSpeechSettings &&
+          messageCharacter?.speechSettings?.autoSpeech)),
+    speechSettings: messageCharacter?.speechSettings,
+    onSpeechSettingClick: messageCharacter?.isEnforceSpeechSettings ? null : onSpeechSettingClick,
+  });
+  const messageArtifacts = useStableObject({
+    artifactsPinned: artifactsPinned && isHtmlOrMarkdownToolMessage(message),
+    artifactVersion: artifactVersions.get(message.uuid),
+    showPinArtifact: !isStreaming,
+    onArtifactSelect: selectArtifact,
+    onPinArtifact: handlePinArtifact,
+    onShareArtifact,
+  });
+  const tools = useStableObject({
+    functionInfo: findCalledPlugin(allPlugins, message),
+    lookupPluginByCallParam,
+    getToolResultMessage,
+    showKnowledgeBaseResults,
+    onToolCallClick,
+    onWebSearchSourcesClick,
+  });
+  const messageSelection = useStableObject({
+    selectMode: !isStreaming && selectMode,
+    responseSelected: selectedMessageUUIDs.has(message.uuid),
+    onResponseSelected: handleResponseSelected,
+    onToggleSelectMode,
+  });
+  const forkFromResponse = (messageIndex: number, scrollOptions: any) =>
+    onForkChat(messageIndex, {
+      ...scrollOptions,
+      responseID,
+      responseMessageIndex: indexInGroup,
+    });
+  const regenerateResponse = responseID
+    ? (response: Message) =>
+        onRegenerateResponseMessage({
+          messageUUID: groupUUID,
+          responseID,
+          responseMessageUUID: response.uuid,
+        })
+    : undefined;
+  const actions = useStableObject({
+    onlyShowActions: isTmMultiResponses ? visibleActions : undefined,
+    onDeleteMessage,
+    onEditMessage,
+    onForkChat: isTmMultiResponses ? forkFromResponse : onForkChat,
+    onPinMessage,
+    onRegenerateMessage: isTmMultiResponses ? regenerateResponse : onRegenerateMessage,
+    changeExcludeContextStatus: onExcludeFromContext,
+    onSetMessageThreadIndex,
+  });
   return (
     <ArtifactErrorBoundary>
-      <ConversationMessages
-        onlyShowActions={isTmMultiResponses ? visibleActions : undefined}
-        showAvatar={showAvatar}
-        renderOnlyPart={renderOnly}
-        showActions={!isStreaming && !isActivityPart && undefined}
-        invisibleAvatar={suppressAvatar}
-        index={index}
-        isEditing={!isStreaming && index === editingIndex}
-        renderAvatar={renderAvatar}
-        lookupPluginByCallParam={lookupPluginByCallParam}
-        functionInfo={
-          message.function_call || message.role === "function"
-            ? allPlugins.find(
-                (plugin: Plugin) =>
-                  plugin.id === message.function_call?.name || plugin.id === message.name,
-              )
-            : null
-        }
+      <ChatMessage
         message={message}
-        onWebSearchSourcesClick={onWebSearchSourcesClick}
-        onDeleteMessage={onDeleteMessage}
-        onEditMessage={onEditMessage}
-        onForkChat={
-          isTmMultiResponses
-            ? (messageIndex: number, scrollOptions: any) =>
-                onForkChat(messageIndex, {
-                  ...scrollOptions,
-                  responseID,
-                  responseMessageIndex: indexInGroup,
-                })
-            : onForkChat
-        }
-        defaultShowAudio={
-          !isStreaming &&
-          !isActivityPart &&
-          (showPlayButton ||
-            (messageCharacter?.isEnforceSpeechSettings &&
-              messageCharacter?.speechSettings?.autoSpeech))
-        }
-        onSpeechSettingClick={
-          messageCharacter?.isEnforceSpeechSettings ? null : onSpeechSettingClick
-        }
-        speechSettings={messageCharacter?.speechSettings}
-        audioEnabled={audioEnabled}
-        fontSize={fontSize}
-        onPinMessage={onPinMessage}
+        index={index}
+        renderOnlyPart={renderOnly}
+        showActions={isFinished}
+        isEditing={!isStreaming && index === editingIndex}
         isPinned={message.isPinned}
-        artifactsPinned={artifactsPinned && isHtmlOrMarkdownToolMessage(message)}
-        onPinArtifact={handlePinArtifact}
-        onArtifactSelect={selectArtifact}
-        artifactVersion={artifactVersions.get(message.uuid)}
-        showPinArtifact={!isStreaming}
-        onShareArtifact={onShareArtifact}
-        onToolCallClick={onToolCallClick}
-        getToolResultMessage={getToolResultMessage}
-        contentWidth={contentWidth}
-        onRegenerateMessage={
-          isTmMultiResponses
-            ? responseID
-              ? (response) =>
-                  onRegenerateResponseMessage({
-                    messageUUID: groupUUID,
-                    responseID,
-                    responseMessageUUID: response.uuid,
-                  })
-              : undefined
-            : onRegenerateMessage
-        }
-        onSetMessageThreadIndex={onSetMessageThreadIndex}
         disabled={!isStreaming && loading}
-        showKnowledgeBaseResults={showKnowledgeBaseResults}
-        showOpenInCodePen={showOpenInCodePen}
-        showThinkingBlock={showThinkingBlock}
-        showContextSummary={isChatFeatureEnabled("showContextSummary", chatFeatures)}
-        changeExcludeContextStatus={onExcludeFromContext}
-        selectMode={!isStreaming && selectMode}
-        responseSelected={selectedMessageUUIDs.has(message.uuid)}
-        onResponseSelected={handleResponseSelected}
-        onToggleSelectMode={onToggleSelectMode}
+        appearance={appearance}
+        speech={speech}
+        artifacts={messageArtifacts}
+        tools={tools}
+        selection={messageSelection}
+        actions={actions}
       />
     </ArtifactErrorBoundary>
   );

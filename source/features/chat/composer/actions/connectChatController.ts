@@ -1,5 +1,5 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Chat, Attachment, CustomModel, Message } from "../../../../shared/types";
+import type { Attachment, Chat, CustomModel, Message, TokenUsage } from "../../../../shared/types";
 import { createSyncExecutor } from "../../../../shared/utils/asyncTasks.ts";
 import { parseChatHash } from "../../history/chatList.ts";
 import { toast } from "react-hot-toast";
@@ -65,18 +65,18 @@ export function connectChatController({
   messages: Message[];
   orgDefaultModel: string;
   orgModelSettings: any;
-  preloadChatData: Chat;
+  preloadChatData: Chat | null;
   isSendWaitingRef: { current: any };
   chatUploadsRef: { current: any };
   textInputRef: { current: any };
   composerInputRef: { current: any };
-  setAttachmentRegistry: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
-  setChatTitle: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
+  setAttachmentRegistry: Dispatch<SetStateAction<Record<string, Attachment>>>;
+  setChatTitle: Dispatch<SetStateAction<string>>;
   setCloudStorageExceedPopupData: (value: { exceededAttachment: Attachment }) => void;
   setDefaultModel: (value: string) => void;
-  setEstimatedCost: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
-  setLoading: (value: any) => void;
-  setMessages: (value: string | boolean | Message[] | Record<string, Attachment>) => void;
+  setEstimatedCost: Dispatch<SetStateAction<TokenUsage | undefined>>;
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  setMessages: Dispatch<SetStateAction<Message[]>>;
   setDraftAttachments: Dispatch<any>;
   setPendingUploads: (value: Set<string>) => void;
   setUploadProgressByFile: Dispatch<SetStateAction<Map<any, any>>>;
@@ -170,26 +170,23 @@ export function connectChatController({
   });
   exec(() => {
     const unsubscribers: any[] = [];
-    const subscribe = (
-      eventName: string,
-      listener: (messages: Message[] | Record<string, Attachment> | boolean | string) => void,
-    ) => {
+    const subscribe = (eventName: string, listener: (value: any) => void) => {
       chatController.on(eventName, listener);
       unsubscribers.push(() => chatController.off(eventName, listener));
     };
-    subscribe("messagesUpdated", (messages) => {
+    subscribe("messagesUpdated", (messages: any) => {
       setMessages(messages);
     });
-    subscribe("attachmentRegistryUpdated", (attachmentRegistry) => {
+    subscribe("attachmentRegistryUpdated", (attachmentRegistry: any) => {
       setAttachmentRegistry(attachmentRegistry);
     });
-    subscribe("loadingStateUpdated", (loading) => {
+    subscribe("loadingStateUpdated", (loading: any) => {
       setLoading(loading);
     });
-    subscribe("titleUpdated", (chatTitle) => {
+    subscribe("titleUpdated", (chatTitle: any) => {
       setChatTitle(chatTitle);
     });
-    subscribe("tokenUsageUpdated", (estimatedCost) => {
+    subscribe("tokenUsageUpdated", (estimatedCost: any) => {
       setEstimatedCost(estimatedCost);
     });
     if (preloadChatData?.savedControllerState) {

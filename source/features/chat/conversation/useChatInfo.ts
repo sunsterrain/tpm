@@ -28,7 +28,7 @@ export interface ChatFilesPanelProps {
   selectedMultimodelIDs?: string[];
   isTemporaryChat?: boolean;
   onRegenerateTitleClicked?: () => void;
-  currentFolder?: Folder;
+  currentFolder?: Folder | null;
   showCostEstimation?: boolean;
   onMessageSelected?: (messageUUID: string) => void;
   onRequestCloudLogin?: () => void;

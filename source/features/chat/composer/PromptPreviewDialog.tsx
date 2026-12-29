@@ -1,3 +1,4 @@
+import type { Prompt } from "../../../shared/types";
 import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
 import { useComposerDraft, useChatPanels } from "./context/composerContexts.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
@@ -27,7 +28,7 @@ export function PromptPreviewDialog() {
             data-element-id="chat-prompt-preview-use-button"
             onClick={() => {
               dialogs.promptLibrary.setOpen(false);
-              selectPrompt(selectedPrompt);
+              selectPrompt(selectedPrompt as Prompt);
               dialogs.promptPreview.setOpen(false);
             }}
           >

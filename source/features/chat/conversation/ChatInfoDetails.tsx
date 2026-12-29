@@ -9,7 +9,7 @@ import type { Folder, Message } from "../../../shared/types";
 interface ChatInfoDetailsProps {
   chatTitle: string | undefined;
   onRegenerateTitleClicked: () => void;
-  currentFolder: Folder | undefined;
+  currentFolder: Folder | null | undefined;
   createdAt: string | number | Date | undefined;
   lastAssistantMessage: Message | undefined;
   selectedMultimodelIDs: string[] | undefined;

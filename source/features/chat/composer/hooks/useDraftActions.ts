@@ -23,7 +23,7 @@ export function useDraftActions({
   chatFeatures: Record<string, any> | null | undefined;
   editingIndex: number;
   fallbackCharacter: Agent;
-  viewedCharacter: Agent;
+  viewedCharacter: any;
   getMemoriesByEntity: (...args: any[]) => any;
   isTemporaryChat: boolean;
   memorySettings: MemorySettings;

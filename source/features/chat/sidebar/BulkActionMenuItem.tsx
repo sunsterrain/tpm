@@ -1,6 +1,7 @@
+import type { IconComponent } from "../../../shared/types";
 import { MenuItem } from "@headlessui/react";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
-import type { ComponentProps, ElementType, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 const toneClasses = {
   default: "data-[focus]:bg-blue-600 data-[focus]:text-white text-gray-900",
@@ -11,7 +12,7 @@ type BulkActionMenuItemProps = Omit<
   ComponentProps<"button">,
   "icon" | "tone" | "isConfirming" | "children"
 > & {
-  icon: ElementType<any>;
+  icon: IconComponent;
   tone?: "danger" | "default";
   isConfirming?: boolean;
   children: ReactNode;

@@ -47,7 +47,7 @@ export function useResponseStreams({
   getErrorMessage: (error: any) => string;
   chatController: ChatController;
   chatID: string;
-  currentFolder: Folder;
+  currentFolder: Folder | null | undefined;
   enableBackgroundMode: boolean;
   enableKB: boolean;
   enhancedRendering: boolean;

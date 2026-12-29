@@ -15,7 +15,7 @@ export async function resolveAttachmentParamsForPlugin(
     inlineContent = false,
     validateInlineContentLength,
   }: {
-    parameters: any;
+    parameters: Record<string, any> | undefined;
     params: Record<string, any>;
     inlineContent?: boolean;
     validateInlineContentLength?: (...args: any[]) => any;

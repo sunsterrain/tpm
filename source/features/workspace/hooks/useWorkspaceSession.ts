@@ -300,7 +300,11 @@ export function useWorkspaceSession({
     }
   };
   const openChat = useCallback(
-    (chat: Chat, historyState?: any, { replaceURL = true }: { replaceURL?: boolean } = {}) => {
+    (
+      chat: Chat,
+      historyState?: { search: string },
+      { replaceURL = true }: { replaceURL?: boolean } = {},
+    ) => {
       if (replaceURL) {
         window.history.replaceState(historyState, undefined as any, "#chat=" + chat.id);
       }

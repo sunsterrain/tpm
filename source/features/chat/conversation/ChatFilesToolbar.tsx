@@ -1,3 +1,4 @@
+import type { IconComponent } from "../../../shared/types";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
 
@@ -6,11 +7,11 @@ import { SearchIcon } from "../../../shared/icons/SearchIcon.tsx";
 import { VIEW_GRID, VIEW_LIST } from "./chatFilesPanelHelpers.ts";
 import { WidgetsIcon } from "../../../shared/icons/WidgetsIcon.tsx";
 import { EqualsIcon } from "../../../shared/icons/EqualsIcon.tsx";
-import type { Dispatch, ElementType, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 type ToolbarToggleButtonProps = Omit<ButtonProps, "pressed" | "icon"> & {
   pressed: boolean;
-  icon: ElementType<any>;
+  icon: IconComponent;
 };
 
 /** Round-cornered icon button that stays filled while `pressed`. */

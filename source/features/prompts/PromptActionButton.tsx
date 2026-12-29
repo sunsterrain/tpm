@@ -1,12 +1,13 @@
+import type { IconComponent } from "../../shared/types";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { tooltip } from "../../shared/ui/tooltip.ts";
-import type { ElementType, MouseEventHandler } from "react";
+import type { MouseEventHandler } from "react";
 
 interface PromptActionButtonProps {
   elementId: string;
   onClick: MouseEventHandler<HTMLButtonElement>;
   tooltipContent: string;
-  icon: ElementType<any>;
+  icon: IconComponent;
   iconClassName?: string;
 }
 

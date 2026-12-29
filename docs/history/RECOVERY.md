@@ -1,0 +1,374 @@
+# How the source was recovered
+
+> A record of finished work. The scripts, tests and paths it names were right at the time; many no longer exist. For the current state see HANDOFF.md.
+
+## How we reconstructed the source
+
+The input is often described as “webpacked” JavaScript. This particular Next.js export uses **Turbopack**, identifiable by the `TURBOPACK` registrations in `../src/_next/static/chunks/`. Formatting the minified JavaScript alone would still leave numeric imports, generated React calls, and application code mixed with library internals. The recovery pipeline works backward from those registrations:
+
+1. **Trace the application from its entry points.** The module mapper parses the chunks into syntax trees and indexes the functions that register modules. The extractor starts at the home page (`110477`) and app providers (`262727`), then follows dependencies, including lazy-loaded features. A chunk is a delivery unit, not an original source file. Several modules may share one function and its local variables.
+2. **Separate the app from its dependencies.** We identify libraries using package paths, version strings, exports, and how the app calls them. Vendor mappings connect those calls to installed packages rather than recreating React, Next.js, or other library internals. For example, [the editor](../../source/features/canvas/Canvas.tsx) uses Lexical packages while retaining TypingMind’s toolbar, Markdown conversion rules, and draft synchronization. [Sandbox payloads](PAYLOADS.md) are a separate case: the toolbox loads them as runtime assets.
+3. **Recover JSX and meaningful names.** The scripts convert compiled `jsx` and `jsxs` calls back into React elements and numeric dependencies into imports. They track variable scope so that two unrelated variables both named `e` can be renamed independently. Surviving prop names, storage keys, translated labels, and call sites provide evidence for names such as `ChatComposer` and `useDraftContent`. The recovery map records the relationship to the compiled modules.
+4. **Rebuild component and module boundaries.** Source restoration and view extraction move identifiable responsibilities into files while keeping shared state and initialization order intact. For example, [ChatComposer](../../source/features/chat/composer/ChatComposer.tsx) owns the composer state and delegates rendering to [ChatHeader](../../source/features/chat/composer/ChatHeader.tsx), [ComposerTextArea](../../source/features/chat/composer/ComposerTextArea.tsx), and [SendControls](../../source/features/chat/composer/SendControls.tsx). Where ownership is uncertain, keeping code together is safer than changing hook order or duplicating state.
+5. **Restore ordinary JavaScript imports and exports.** The dependency, import, and export passes move shared imports out of view arguments, collapse package aliases, and turn generated export tables into named ES exports where the binding is clear.
+6. **Name locals, extract components, split big files.** Locals renames minified local bindings where the code names them (an alpha check proves only names changed). Components merges look-alike styled elements into a few parameterised primitives (`components/ui/Button`, `Stack`, `Text`, `TextLink`, `Field`, `FieldLabel`, driven by ui-spec.json) and keeps a named component, in a folder per app feature such as `components/CloudFiles/`, only when the same element is used two or more times. Split moves self-contained declarations of big files into `<File>Parts/` folders.
+7. **Give things the names and shape a person would write.** Presets, class components and blocks turn repeated markup into reusable components such as `Row`, `Heading`, `BackButton` and `HintedField`. Import tables and bundled packages restore plain npm imports. Idioms, names, names chosen by hand and message comments undo minifier shorthand, name variables, and show the English text beside each translation id.
+8. **Build and compare.** Recovery writes a separate candidate, checks its module graph, builds it with Next.js, and compares selected flows with the reference app in Chromium. A passing candidate is reviewed before it replaces active source. See the [module ledger](MODULE-LEDGER.md) for coverage and the [evidence record](EVIDENCE.md) for what has and has not been verified.
+
+### Example: from a numeric import to a React component
+
+This simplified example shows the kind of transformation the pipeline performs. The original IDs and aliases are specific to this build.
+
+```js
+// Compiled form: resolve two module IDs and call the JSX runtime.
+var t = e.i(268601), s = e.i(446666);
+return (0, t.jsx)(s.N, { open: a, onClose: n, children: r });
+```
+
+```jsx
+// Reconstructed form: import the library component and expose the app's intent.
+import { Dialog } from "@headlessui/react";
+
+return <Dialog open={isOpen} onClose={onClose}>{children}</Dialog>;
+```
+
+For a real application path, start at [the home route](../../source/pages/index.jsx). It selects the suspended-organization screen, the public-chat gate, or [the chat workspace](../../source/features/workspace/ChatWorkspace.tsx) from the host configuration.
+
+## What “as accurately as possible” means
+
+**Observable behavior is the primary measure of fidelity.** For example, the comparison suite types a multiline draft, opens the rich editor, and compares its contents with the original. A matching screenshot alone would not establish that the draft survived the transition.
+
+The distribution did not include source maps or backend source. We can recover shipped client logic, but we cannot prove the author's original filenames, variable names, comments, types, or exact component boundaries. Some names remain abbreviated, some files still combine responsibilities, and selected browser tests do not establish parity for every live service. [Section 9 of the handoff](../../HANDOFF.md) lists the remaining work.
+
+## 2. What was recovered and why
+
+1. Inspected the HTML, manifests, 226 JS and five CSS chunks. The root manifest describes serving the export, not building it. Evidence identified Next 16.4.6, React/React DOM 19.2.3 and Turbopack, not Webpack. Some strings belong to model catalogs, docs or sandbox tools rather than dependencies.
+2. An early hybrid implementation rebuilt three factories and reused the original bootstrap. It is archived in `legacy-wrapper/` because that approach did not produce independently maintainable application code. The active `next build source` no longer uses it. An isolated build without the reference export succeeded before the later splits; repeat after final promotion.
+3. Parsed registrations and traced `/` (110477) and `/_app` (262727). Several IDs can share one lexical factory. Recovery preserves scope, live getters and evaluation order, converts imports and lazy loaders, and recovers JSX. Installed package APIs replace identified framework internals. Examples include React, Headless UI, Lingui, date-fns, Lodash, Paddle, Lexical, react-dropzone and react-confetti-explosion. Fused editor logic was separated from Lexical while keeping custom nodes, draft synchronization, toolbar and Markdown conversion.
+4. Addressed SSR access to browser storage, media queries and lifecycle handlers, circular imports, provider aliases and drag hooks. Import order mattered. A blanket formatting pass exposed a Turbopack parser crash in a bundled date helper; replacing it with the package resolved the build. See the archived record for the incident sequence.
+5. Classified the original 325 numbered files by UI labels, data, callers and behavior. Split large scopes into declaration files and render functions, retaining hook ordering and owner state. A tag check caught lowercase HTML getting renamed and React components becoming intrinsic tags. Directory casing and duplicate basenames also caused false matches on macOS. Checks now compare actual paths. The 15,042 reported rename operations are not proof of exact historical names.
+6. December 20: preserved a snapshot, reconstructed the seven flat adapters, added isolated regeneration and stage-only guards, made source auditing recursive, recorded top-level binding mappings, and added conservative import cleanup. The former temporary baseline was gone. An interrupted first run reached compilation; its module files matched the active files on disk, but it was not a verified candidate. A subsequent `pass1` completed successfully.
+
+## 4. Local evidence and backups
+
+These are local-only paths, not prerequisites for a new machine. Set them in the shell only if they exist:
+
+```sh
+BACKUP="$HOME/Downloads/typingmind-checkpoint.Oi01ka"
+WORK="$HOME/Downloads/typingmind-recovery.xoVv4v"
+```
+
+- BACKUP contains the pre-staging scripts, package files, docs, source modules, manifest, pages, styles, public assets and Next config. Its old recovery command is unsafe. The active modules matched this backup at the checkpoint.
+- WORK/baseline: stopped during compilation; useful for comparison, not a success. WORK/labels: intermediate naming investigation. WORK/expanded.log: expanded tests of the active build.
+- WORK/pass1/next-app: complete earlier candidate including flat/, flat.json and source/. WORK/pass1/verified.sha256 contains **209140ef5090b34fe8f2641dab258a5f336f59dd57aef75d7d34050eee9b039c**. This is not the hash of the latest scripts or live application.
+
+## 5. Recovery pipeline and December 20 changes
+
+*Rebuilds the baseline, not the current `source/`.*
+
+The previous command wrote flat files into the live nested tree. Its cleanup could remove good outputs after a partial conversion. The temporary flat baseline from December 17 was no longer available, so the seven hand-maintained adapter inputs were reconstructed from the active project and preserved under [scripts/adapters](.). `Highlight.jsx` there imports the *flat* theme export, not the later semantic alias. Edit these inputs if a replacement must survive regeneration.
+
+The new driver takes explicit input and output paths. It refuses an output inside the project or original input and requires a **new** destination with an existing parent. Its build-ID check is specific to the supplied export. The stage guard protects first-pass writers against accidental direct invocation. It is an accident-prevention measure, not a sandbox. Do not manually set `RECOVERY_STAGE`.
+
+1. Create a scratch sibling layout: `<destination>/src` is a **symlink to the original export**; `<destination>/next-app` is a copy of package files, scripts, installed dependencies, route files and Next config. Never write through the symlink. Plan for disk space for multiple builds. The driver copies `node_modules` rather than testing a clean install.
+2. prepare copies static assets, fixes media URLs in CSS and supplies the PDF worker. It excludes the reference HTML, `_next` runtime and installers. map, analyze, recover, vendors and canvas identify module groups, route factories and package boundaries, reconstruct JSX and dynamic imports, and preserve embedded data. adjust applies browser guards, cycle fixes and route splits. Prettier formats this first stage. The driver retains it in `flat/` and `flat.json` for inspection.
+3. restore uses names, folders, roles and utility names for scoped renames, feature splits and data extraction. The candidate manifest records top-level bindings by module for tracing generated names back to the original local identifiers.
+4. views extracts render helpers. simplify resolves individual UI aliases. tidy removes unused import specifiers while retaining bare imports for side effects. Verify cycles before removing those imports.
+5. check-tags compares intrinsic JSX counts. [check-tree](../../scripts/check-tree.mjs) inspects local imports and selected missing bindings. The driver then installs the candidate manifest, builds the candidate and runs [parity](../../scripts/parity.mjs). Only after success does it write verified.sha256. No live files are promoted.
+
+## 6. Reproduce safely on any machine
+
+*Use a separate clone with `git checkout recovery-baseline`. Comparing the result with the current `source/` is not meaningful, the folders differ; compare digests with the baseline.*
+
+Run from next-app after installing dependencies and Chromium. Keep the sibling distribution available. The output parent must exist; each destination must not exist. Do not use the project, the reference tree, or another candidate as output. Keep logs of each invocation.
+
+```sh
+RUN=$(mktemp -d "$HOME/Downloads/typingmind-review.XXXXXX")
+echo "$RUN"
+npm run recover -- --input ../src --output "$RUN/a" &&
+npm run recover -- --input ../src --output "$RUN/b" &&
+cmp "$RUN/a/verified.sha256" "$RUN/b/verified.sha256" &&
+diff -qr "$RUN/a/next-app/source/modules" "$RUN/b/next-app/source/modules"
+# Review expected changes separately. A nonzero diff here can mean intentional changes.
+diff -qr source/modules "$RUN/a/next-app/source/modules"
+```
+
+The digest covers sorted relative paths and bytes of modules, pages, public assets, styles, Next config and recovery.json. It excludes the generator scripts, dependency tree, .next and out. Identical digests are evidence of source repeatability, not identical generated bundles. A missing verification marker means the candidate is unverified. Preserve failed logs and retry with a new destination. Never override the stage guard. If the build ID changes, re-map and review boundaries rather than bypassing the check.
+
+## 7. Verification and limitations
+
+- pass1 reported 15,042 rename operations, 1,760 UI alias replacements, 1,408 unused import bindings removed, 9,471 matching intrinsic tags and zero reported structural issues in 862 files. The production build passed. These checks do not prove semantic identity.
+- The earlier browser suite compared 49 landing buttons, 33 trial buttons, 296 characters of trial-screen text, multiline typing and the same four-line rich editor draft. External requests were blocked. Initial differences included rotating promotional content, trial dismissal timing and randomized landing variants. The test fixes the variant and waits for the UI.
+- The latest suite also compared a same-origin reload (four lines restored), a 390 × 844 dark viewport (input visible and fitting), and direct /404.html navigation (matching text, HTTP 200 from the static server). The expanded log is for the **active** build. The explicit file is not a test of unknown-route HTTP status. These are not screenshots, complete accessibility tests, or proof of live integrations.
+- Still uncertain: dependency versions without banners, inferred names, unused or fused vendor code, service worker offline behavior, other platforms, account-specific flows, streaming, sync, billing and optional tools. Never use production credentials in test profiles.
+
+## 8. Promotion and rollback
+
+No automatic promotion exists. Before promotion, stop the local server and preserve a fresh copy of the active source, scripts and package files. Verify both candidate markers and inspect changes including manual edits, pages, public payloads and styles. Reconcile manual changes in the generator inputs or explicitly port them. Test the reviewed tree in isolation before switching. Keep modules and their matching recovery.json together. Do not replace the package directory wholesale or copy the candidate's src symlink over the reference export.
+
+Keep the old source on the same filesystem so it can be restored by rename. After switching, rerun audit-source, build, test, start and test-start. On failure move the rejected tree aside, restore the saved source and matching configuration, rebuild and check localhost again. A failed staging run left active modules unchanged. The rollback was rehearsed on 2026-12-21 (section 11).
+
+## 10. Promotion record, 2026-12-21
+
+**Environment:** Linux sandbox, 2 GB RAM plus 6 GB swap, Node 22.22.0, Playwright Chromium headless shell. Recovery needs about 6.5 GB heap and takes about 10 minutes per candidate. Run it in the background with a log.
+
+**Runs**
+
+| Run | Result |
+|---|---|
+| Candidate `a` (generator as received) | 862 files, 0 issues, build passed, parity passed. |
+| Candidate `b` (same generator) | Digest `fbda767ac1ddf510fe6dfbc574ff41f7fdeff7bbbf0eff9a025ada99614a9655`. `diff -qr` of modules and pages against `a`: identical. The generator is deterministic. |
+| Candidate `c` (after fixes below) | Digest `c9cbd46875b4e63661e549df8378f4b16a49cb592bb76449272e294a3b417bd4`. Build and parity passed. Promoted. |
+
+`pages`, `styles`, `public` and `next.config.mjs` were identical between the old active source and the candidates. Only `modules` and `recovery.json` changed.
+
+**Generator fixes made before promotion**
+
+1. `scripts/vendors.mjs`: module 18350 was mapped to `@babel/runtime/helpers/interopRequireDefault`. In the original bundle it is the `auth-header` package (`parse` and `format`). `OAuthClient` calls `parse` on the `www-authenticate` response header inside a try/catch, so the wrong mapping failed silently. It now maps to `auth-header`, and `package.json` lists `auth-header ^1.0.0`. This is a behaviour correction, not a rename.
+2. `scripts/tidy.mjs`: removes dead top-level statements made only of bare identifiers, then removes unread wrapper constants around library imports, then removes the now-unused `date-fns` and `date-fns/_lib/*` imports. No private date-fns imports remain.
+
+**Naming result.** `ChatPageView#` files went from 16 to 0 (examples: `ReviewRatings`, `LicenseCostComparison`, `LocalizedLink`, `AlternatingArrows`, `BingSearchIcon`, `StorageErrorNotice`, `localeLoaders`). Four examples were spot-checked against their contents. The full role list has not been reviewed against translations. Still generic: 5 `View#` files and 4 `WidthHeightView*` files.
+
+**Post-promotion checks (active source):** `npm run audit-source` gave 862 files and 0 issues. `npm run build` exited 0. `npm test` (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline editor, reload, 390 x 844 dark viewport, 404 text) exited 0. `npm run test-start` and a clean install without `../src` were **not** repeated and remain open.
+
+**Bundler code scan.** No `__turbopack`, `webpackChunk`, `__webpack_require__` or `module.exports` remains in `source/modules` or `source/pages`. Large files that look bundled are data: base64 audio in `NotificationSound.jsx`, `ProviderCatalogParts/builtInModels.jsx`, `catalogs/*.json`, locale translations and the 28 toolbox payload files in `source/public/payloads`. The payloads are sandbox toolbox libraries from `pnpm build:toolbox`. Whether they should be replaced by package imports is an open question for the owner.
+
+**Rollback.** The pre-promotion modules and recovery.json are kept in `/home/user/backup` on the sandbox and in git commit `a761f57`. To restore: `git checkout a761f57 -- source/modules source/recovery.json`, then audit, build and test. The dependency addition (`auth-header`) can stay.
+
+**Still open:** dependency versions versus the original bundle (react-markdown 9.0.3 vs ^7.1.2, xlsx 0.20.3 vs ^0.18.5, react-draggable 4.4.6 vs ^5.0.0, idb-keyval 6.2.1 vs ^6.3.0, react-tooltip and the remark and rehype plugins); remaining generic names; alias chains and the `Api` object bindings; the extended test list in section 9 item 4; `test-start`; clean install without `../src`.
+
+## 11. Plan execution record, 2026-12-21 (evening)
+
+Full evidence, with matched, mismatched and unverified items kept apart, is in `docs/EVIDENCE.md`. Summary:
+
+- **Reproducibility.** A fourth run (`d2`) reproduced `c` byte for byte. After naming the generic views (`scripts/roles.json`) candidate `e` was generated, built, audited (862 files, 0 issues) and parity-tested, then promoted. Digest `3c983228af90969b235465341eb78c40450c743c73ed5981f668a39aa2583b1c`. Against `c` only identifiers and file names differ (normalised line multisets are identical).
+- **Parity test made stable.** `scripts/parity.mjs` waits for the same controls on both sides and checks that dark mode is applied before measuring. `scripts/startup.mjs` accepts `PORT`.
+- **New scripts.** `scripts/digest.mjs <source dir>` (content digest), `scripts/ledger.mjs` (module ledger into `docs/`), `scripts/inventory-payloads.mjs` (payload inventory into `docs/PAYLOADS.md`). `scripts/check-tree.mjs` now checks default and namespace imports, re-exports, dynamic imports, package imports and cycles.
+- **Tests.** (46 at the latest checkpoint, see section 12.) `npm run test-unit` runs `tests/*.test.mjs`: auth-header, xlsx attachment text, regenerate guards, tidy fixtures, auditor fixtures and adapter fixtures (PowerPoint, PdfWorker, Font, MathStyles).
+- **xlsx.** Now `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` (the version in the bundle; 0.18.5 has advisories and 0.20.3 is not on npm). Installs need access to cdn.sheetjs.com. `@xmldom/xmldom` was added as a dev dependency for the PowerPoint fixture.
+- **Rollback rehearsal.** Done: `git checkout a761f57 -- source/modules source/recovery.json` gave digest `5071cf96…`; restoring gave `3c983228…`. The old tree was not rebuilt.
+- **Clean install** without `../src` passed earlier on candidate `c` (build, start, smoke test, dev edit). The committed tree `e` was then cloned fresh and re-checked: install, build, start, 49 landing buttons, audit 0 issues, unit tests 26 passed and 4 skipped (they need `../src`).
+- **Not done at the time (later done, see section 15).** Splitting `ChatPage`, `ChatComposer`, `ChatUtilities`, `ModelResponseGenerator` and `ChatWorkspace` by ownership. Naming of the other generic `WidthHeightView*`, `View#` files and the Account/Models local icons remains. The toolbox payloads are kept as opaque assets (owner decision: they are not webpacked code).
+- **Open dependency checks.** react-draggable and idb-keyval versions, and live-service behaviour, are unverified.
+
+## 12. Native-code passes, 2026-12-21 (night)
+
+Three generator passes now run after `check-tags` and before the final tidy. They turn webpack leftovers into plain ES modules. All are in `scripts/regenerate.mjs`, each with fixtures under `tests/`.
+
+- **unbag** (`scripts/unbag.mjs`): environment bags become direct reads.
+- **native-imports** (`scripts/native-imports.mjs`): `var X = XImport` alias chains and `(0, X.f)(...)` calls become named imports.
+- **named-exports** (`scripts/named-exports.mjs`): export tables named `*Api` and `*SectionN` become real named exports. It follows hub re-exports to the owning module, handles self reads, `import(...).then(m => m.Name)`, JSON/data modules with a `default` key, and `...t.exports` spread keys (read through the default import). Anything passed around whole, namespace-imported or computed keeps its table. Remaining: 52 `Api.member` or `SectionN.member` uses in 31 files. The pass prints reason counts (module re-exported or namespace-imported, bag passed or computed, key not convertible) when run on a copy of `source/modules`.
+- **check-tree** also audits `source/pages` and CSS imports when run as `node scripts/check-tree.mjs source`. `npm run audit-source` still checks `source/modules` only.
+- **Repeatability.** A second full run (`i`) gave the same digest as `h`. Regeneration `h` ran the whole pipeline (including these passes) from `../src` and passed build, audit, orphans and parity. Its tree was copied into `source/modules` and `source/recovery.json`. The previous live tree was an incremental application of the passes and differed (192 files, mostly import order and local names), so it was replaced rather than kept.
+- **Vendors fix.** `@dnd-kit/utilities` `CSS` is now imported as `r:CSS` in `scripts/vendors.mjs` and `SortableItem.jsx`. This was a latent defect in the earlier reconstruction, not in the original export.
+- **Tests.** `npm run test-unit`: 46 pass.
+- **Still open.** Splitting `ChatPage` and the other large files by ownership; row-level dispositions for the 114 not-emitted ledger rows and extra seeds for the 278 unreachable rows; live-service behaviour; the 28 toolbox payloads (owner decided they are not webpacked code, kept as opaque assets).
+
+## 13. Hand-reversed export names, statements and natural JSX (2026-12-21, late)
+
+- **New passes** in `scripts/regenerate.mjs`: `export-names` (after `named-exports`), then `statements` and `jsx-natural` (each with tests in `tests/`), then prettier and check-tree. `check-tags` still runs before all native passes.
+- **Hand naming.** `scripts/export-names.json` holds 828 names in 115 files (478 in the first round, 275 for short-key exports in the second, plus 75 added in between), chosen by reading each definition and call sites. `scripts/icon-names.json` holds 84 icon names in 27 files, chosen by rendering the SVGs. These are behavioural names, not the original author's names. Details, the unnamed list (81 rows) and the full table are in `docs/EXPORT-NAMES.md`.
+- **Regeneration `s`** passed check-tree (862 files, 0 issues), orphans strict, build, parity and the start check. A second run `t` gave the same digest `dddc5b91ccb17da973395acc29f8c91cdc729951d89e0870722f8f67527c9d41` and identical files. `source/modules` and `source/recovery.json` were replaced by it (no overlay). Rollback: the previous committed tree is the parent commit, plus local branch `local-backup-3e17aac`.
+- **Tests.** `npm run test-unit`: 70 pass, 0 skipped.
+- **Deviations.** Function and class exports are now declared, so they are hoisted: an export that was a `const` alias becomes available earlier, never later (faithful in practice, noted). Guarded unwrapping of text and attribute expressions in jsx-natural. Importer aliases `import { New as Old }` stay where `New` was already taken.
+- **Not done.** About 81 exported or module-level generated names that were left on purpose (39 translation descriptors, uncertain ones, key-versus-local aliases; see `docs/EXPORT-NAMES.md`), minified function locals, the 52 `Api` or `SectionN` member uses, `(0, obj.fn)()` indirect callees, the 187-file import cycle, splitting the large files, ledger row dispositions. The 28 toolbox payloads stay opaque assets: the owner decided they do not count as webpacked code. Nothing was pushed to GitHub.
+- **Still unverified.** Live services, Paddle and licence flows against real servers, react-draggable and idb-keyval versions.
+
+## 14. Components, local names and file splits (2026-12-21, night)
+
+Three new generator passes, all in `scripts/regenerate.mjs`, all re-run by `npm run recover`:
+
+- **components** (`scripts/components.mjs`, spec `scripts/ui-spec.json`, names table `scripts/components.json`). Replaces the first design (759 one-to-one wrappers in 8 type folders, superseded). Now: (1) six primitives in `components/ui/` (`Button`, `TextLink`, `Field`, `FieldLabel`, `Stack`, `Text`) take look-alike elements as options (variant, rounded, scale, padding, state and so on). For each element a greedy cover picks, per option group, the largest option whose class tokens are all present; tokens nothing covers stay in `className`. The spec lists the option groups and is the only place to tune them. (2) A shape used 2 or more times with the same tag, class and id, and not already carried whole by a primitive, becomes a named component in `components/<Feature>/` (feature from the longest name prefix in the spec; otherwise `common/`). Named from the author's `data-element-id` or from the hand table. (3) Used once means inline: no one-off component is written. `data-element-id` stays at the call site. Elements with a spread attribute, a non-literal `className` or a name clash in scope are skipped (6 in the current tree).
+  - Result in `x`: 362 files changed, 2806 elements, 2654 became a primitive with options, 152 use 32 shared components, 6 skipped. Module files 1881 to 1238.
+  - **Deviation (documented, not hidden):** the class token SET of every element is unchanged but the token ORDER in the class attribute can differ, because primitives join their option strings. Browsers treat class order as irrelevant. Tests compare class sets and rendered markup with sorted attributes.
+  - Honest outcome for feature folders: because one-offs are inlined, `components/` holds `ui/` (6 primitives and `cx.js`), `common/` (26) and 5 small feature folders (AiCharacters, Attachments, Login, Models, Plugins). Folders like `CloudFiles/` do not exist because no CloudFiles element is used twice.
+- **locals** (`scripts/locals.mjs`). Scope-aware renames of local bindings from evidence (callback and event parameters, `catch` to `error`, state and setter pairs, destructured names, array callback receivers). 16,558 bindings renamed, 891 left alone (exported names, eval-frozen scopes, collisions), 3,153 given a neutral placeholder (`value`, `helper`, `Component`) because the code gave no evidence. Placeholders are not real names. `scripts/alpha-check.mjs` re-reads the tree before and after and proves that only binding names changed: 1,539 files, 0 differ (the `pre-locals` copy is deleted after the check).
+- **split** (`scripts/split.mjs`). Self-contained declarations are moved out of big files (900 lines or more) into `<File>Parts/<category>/<Name>.jsx`. Exported names are re-exported with `export { X as Y } from`, so imports elsewhere still work. A cluster that is at least half of a file is not moved, because that only renames the file. Declarations used early in an import cycle stay where they are. Result in `v`: 4 files split, 404 declarations moved to 337 new files, 4,041 lines.
+
+Verification for `v` and `w` (same machine, Node 22): check-tree 1881 files, 0 issues; orphans strict 0; `next build` compiled; parity (49 landing buttons, 33 trial buttons, 296 characters of trial text, multiline draft, reload restore, mobile viewport, 404) matched; unit tests 104 of 104; `diff -r` of `modules` between `v` and `w` empty, `recovery.json` identical.
+
+Still open: see section 15 (the file-size list that stood here is out of date).
+
+## 15. Splitting the eight largest files (2026-12-21, regenerations `z` and `ac`)
+
+Generator passes run after `split`, all in `scripts/regenerate.mjs`: `extract-big`, `extract` (1000-line threshold), then `objectify` (1000) and a second `extract`, then a second `objectify` (1000) and a third `extract` (the second `extract` returns new hook results to the hubs). A file counts as big by its prettier-formatted line count (`bigFiles` in `scripts/extract.mjs`).
+
+- **extract** (`scripts/extract.mjs`). `splitDeclarations`, `extractSections` (JSX sections of a component become child components), `extractHooks` (a run of hook calls becomes a custom hook), `extractFile` (depth cap 4), `extractDir`. A move is refused when the code uses `this`, `super`, `arguments`, `new.target`, `await`, `yield`, an outer-owned `return`, labels, assigns to an outer binding, or has hooks inside a JSX section. Free locals become props or an object parameter. Module-level bindings are exported from the parent and imported by the part. `relocate()` rewrites relative `import("./x")` strings when code moves folder.
+- **extract-big** (`scripts/extract-big.mjs`). For hub files (1500 formatted lines or more): `extractMembers` (class members), `extractData` (a big object literal returned from a function), `extractFunctions` and `extractTopFunctions`, `extractReExports` (20 or more `export {} from` become an `export *` file), `extractHandlers` (handler bodies in a component).
+- **objectify** (`scripts/objectify.mjs`). In a hub at 1000 formatted lines or more (was 1500 until regeneration `ak`), `const { a, b, ... } = useX({...})` (a hook from a `...Hooks/` folder that returns a plain object literal) becomes `const x = useX({...})` and uses read `x.a`. A name assigned later, or used as a JSX tag, stays in a small destructure. Callee positions use `(0, x.a)(...)` when the hook uses `this` or the value is imported. Groups of 4 or more `k={x.k}` attributes or `k: x.k` properties become `{...x}` only when the receiver has a closed object-pattern parameter (no rest, no `arguments`), no other attribute or key collides with a returned key, and the receiver does not read a returned key it would newly receive. Narrower interfaces let the second `extract` move more. Tested in `tests/objectify.test.mjs`.
+- **Nested hook files.** `extractHooks` with `sameFolder` refuses a split when the new hook would be longer than 70 percent of the function it leaves (parameter lines count). Regeneration `aa` showed why: without this a hook file was split into a chain of four near-identical wrappers (`...RenderAvatarResultRenderAvatarResult...`). Test in `tests/extract.test.mjs`.
+- **native-report** (`scripts/native-report.mjs`). Read-only survey that feeds `docs/NATIVE-ANALYSIS.md`.
+- Result and checks: `docs/EVIDENCE.md`, addendum for `z` and `z2`. Digest `303e6abb61db5b19ee2c95210dc4d36124d2225698b021585bb6363214ee6387` (regeneration `ac`; `ad` repeated it), 1384 module files, unit tests 129 of 129, parity matched, build, audit, orphans strict and `npm run test-start` pass.
+- Sizes now (formatted lines, regeneration `ak`): ChatComposer 1189 (was 1359), ChatPage 1364, ChatWorkspace 922 (was 1036), ModelResponseGenerator 703, PageMetadata 443, CustomModelEditor 407, Session 194, builtInModels 27 (all under 1500).
+- Deviations: see the evidence addendum (child-render evaluation, wide interfaces, import cycle 234 files, inferred names, `impl.call(this, ...)` for moved members, data evaluated in its own module, redeclared private temporaries).
+- New deviation from `objectify`: hook results are read as `x.name` at the use site, spreads pass every returned key to a closed-pattern receiver, and risky callees use `(0, x.a)()`. `ChatComposer` is under the target, but its hook interfaces are still very wide (about 300 values). About 13,600 uses of neutral placeholder names remain; local names are inferred, not original. The import cycle is 236 files (was 234). Rollback copies of the earlier trees are on the machine that ran the work only.
+
+## 16. Render helpers become components (2026-12-21, regenerations `ae`, `af`, then `ag` and `ah`)
+
+New generator pass `scripts/render-components.mjs`, run in `scripts/regenerate.mjs` after the last `extract` and before prettier. The `views` pass had made `renderX({ ... })` functions. This pass turns a helper into a component `X` and its calls into `<X ... />`.
+
+- A helper converts only when it is `export function renderX(param)` with no param, one identifier or one object pattern, and has no hook call, no `this` or `arguments` of its own, no `await` or `yield` of its own (an `async` callback inside is fine). The file must be imported only by name (no default or namespace import, no `export *` or re-export, no dynamic `import()`). The helper must not be used in its own file.
+- Every use must be a direct call with one object literal (or none), in a JSX child slot or returned from any synchronous function (not `async`, not a generator), through `? :`, `&&` and `||` only. Keys must be plain names and not `key` (`ref` is allowed, React 19 passes it as a prop); spreads are kept as `{...x}`. The new name is `X`, or `XView` when `X` is taken; it must be free in the declaring file and at every call. If one use fails, the helper is left unchanged everywhere.
+- Result on the real tree: 44 candidates, 43 converted (43 call sites). First version (`ae`) converted 37; the second round (`ag`) added returns from any sync function, `ref` props and the `XView` fallback and converted 6 more. 1 is left because it is re-exported (`renderFeatureDescription`, two positional parameters). 1 `export function render*` remains, and 4 local `render*` props (`renderHeader`, `renderMessage` x2, `renderTextContent`) were not touched.
+- Tests: `tests/render-components.test.mjs` (23 tests; render before and after with esbuild and react-dom/server, plus refusals for every rule above). Unit tests are now 152 of 152.
+- Checks on `ag`: check-tree 0 issues (1390 audit files), orphans strict 0, build, parity matched (49, 33, 296), `npm run test-start`; `ah` repeated the digest. Only 11 module files differ from `ae`.
+- Deviation (intentional, small): the helper body now runs in the new component's own render, one level deeper in the React tree. Output markup is the same; component identity and re-render boundary are new. Not verified in a logged-in session.
+
+## 17. Last open items (2026-12-21, regenerations `ai`, `ak` and `al`)
+
+The four items the user asked for at the end of section 16, and what was done.
+
+- **Last render helper and the 4 local render props.** `render-components` now follows re-exports, so `renderFeatureDescription` converts. Result on `ak`: 44 of 44 candidates converted, 47 call sites, no `function renderX` left. The 4 local `render*` values (`renderHeader` in `ChatSidebar`, `renderMessage` x2, `renderTextContent`) are kept on purpose: they are render-prop callbacks passed to a child that calls them with positional values, which is a normal React pattern and not a helper called from JSX. Faithful.
+- **Narrower hook interfaces.** `objectify` now starts at 1000 lines (was 1500) and runs twice, with a third `extract` after the second. `ChatComposer` went from 1359 to 1189 lines and `ChatWorkspace` from 1036 to 922. `ChatComposer` now holds 3 hook results read as objects (`selectArtifactResult`, `isDragActiveResult`, `maxLengthResult`) plus 3 remaining destructures. The hook parameter objects are still wide; a count of values per interface was not measured, so "narrower" here means fewer destructured names in the hub, not a smaller contract. `ChatPage` is an export hub (no wide hook call), so nothing was narrowed there.
+- **Bug found by parity, fixed.** The second `objectify`/`extract` round named a new hook `useChatComposerPart4`, which overwrote an existing file of that name that another hook still imported (runtime error `Cannot read properties of undefined (reading 'allPlugins')` in the parity run of candidate `aj`). `extractFile` now seeds its name sets from the `...Hooks/` and `...Sections/` folders on disk. Test: `tests/extract.test.mjs`, "a hook or section file already on disk is never overwritten" (fails without the fix, checked).
+- **`history.replaceState`.** Intentionally NOT replaced. 13 uses in 8 files only change the hash. The Next router would fire route events and change `history.state` (`__N`), the logged-in flows cannot be verified here, and the brief says not to change behaviour. Documented as an intentional non-change.
+- **Neutral placeholder names.** `scripts/locals.mjs` has a new rule: a parameter takes the name its callers agree on (all references are direct calls, same plain name or member name; never for exported functions, functions used as values, spreads or rest). It also accepts optional calls as callbacks (`tag`). Fallback names (`value`, `helper`, `Component`): 3036 (was 3153). Names are inferred, not original. 5 unit tests.
+- **Checks on `ak`:** digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02` (`al` repeated it), check-tree 0 issues (1391 audit files), orphans strict 0 (1391 modules), `next build source`, parity matched (49, 33, 296), `npm run test-start`, 163 of 163 unit tests. Import cycle 236 files.
+- **Not verified:** the logged-in app, sending chats, storage migrations, billing and live services were not exercised. The 28 toolbox payloads are not webpacked code and were not changed.
+
+## 18. Merging repeated markup, with class order kept (regenerations `ap` and `aq`)
+
+Request: one component with different parameters for look-alike markup (for example the `@container` grid in `ModelSettingsDialog` and the `@[600px]` grid in `Memories`), across all files and any pattern, with class order kept.
+
+What changed (generator, not hand edits, so regeneration keeps it): `scripts/components.mjs` covers each element's class tokens only with option runs that are contiguous and in the option's own order, and checks the rendered string equals the original; `ui/ordered.js` joins props in call order; `Stack` and `Text` gained about 110 option groups (responsive container and grid, spacing, borders, sizing, text styles); `scripts/svg-icons.mjs` shares the svg and stroked-path boilerplate (`SvgIcon` 250, `StrokePath` 205); a tag plus class used 2 or more times becomes a named shared component that keeps each call's own `data-element-id` and props (150 files in `components/common`, names in `scripts/components.json`); `scripts/survey.mjs` repeats the counts.
+
+Results: the active tree is regeneration `ap`, digest `77d0bb8e6be8d6078c6a24466f807943c5e6364ad76eb5e522422fa791cb89b1`; a second run, `aq`, gave the same digest. Build, audit (0 issues), orphans (0), parity (49 33 296, landing controls matched), startup test and 175 unit tests pass. Rollbacks kept outside the project: `modules.pre-ap` and `recovery.pre-ap.json`.
+
+Deviations (full list and the hand-review list in `docs/COMPONENT-SURVEY.md`): elements whose option tokens are interleaved stay plain rather than being reordered (about 365 buttons); dynamic `className` (915), spread elements, plain `svg` and `path` with `fill="currentColor"` stay inline; 93 two-use shapes are not named yet. Not verified: pixel identity of licensed app screens.
+
+## 19. Stale utility names and self-calling wrappers (regenerations `ar` and `as`)
+
+Report: sending to an OpenAI-compatible endpoint failed with `(0 , undefinedBinding9.BU) is not a function` in `getLastHumanMessage`.
+
+Cause 1, stale member names. Turbopack sometimes keeps a duplicate alias of a module (`module3572872 = module357287`). `restore.mjs` read the alias digits as a module id, `pascal("")` gave `undefined`, and the regex-based member rename never reached accesses through the alias. Four accesses kept their minified keys: `ModelResponse.jsx` `.BU` (now `getMessageText`), `useFileUploader.jsx` `.mC` (`uploadChatFile`), `deleteSyncedBlobsViaCloudStorage.jsx` `.kk` (`resolveApiOrigin`) and `.q9.BLOB` (`resourceTypes.BLOB`). Fix: `scripts/utility-aliases.mjs` resolves aliases by binding (`aliasedModule`) and renames members through scope bindings (`renameUtilityMembers`), so direct, indirect, shadowed and cross-module aliases are handled; shadowed names are left alone. The `(0, fn)(...)` call form is kept. Other `.BU`-like keys (DocumentPreview, ToolboxPayloads, ImportDataDialog) belong to other objects and were not touched.
+
+Cause 2, found while testing the send path: `extract-big.mjs` named an extracted handler after the local that held it, so the wrapper `let appendReplyAndSubmit = (...args) => appendReplyAndSubmit({...}, ...args)` called itself and the import was pruned. Sending overflowed the stack; saving a custom model (`CustomModelEditor.jsx` `handleClick2`) had the same bug. Fix: `uniqueName` also avoids names bound in the enclosing scopes. The extracted files are now `appendReplyAndSubmit2.jsx` and `handleClick22.jsx`.
+
+New gates (regeneration fails on them): `scripts/api-contract.mjs` checks every member access on an object table (getter keys) against the table's real keys, and flags any function whose body only calls itself. `scripts/utility-audit.mjs <modules>` lists all 31 utility-name entries with their consumers; all 31 are in the table and used, 0 stale on the new tree. `npm run test-send -- <roots>` serves a mocked OpenAI-compatible SSE endpoint (no network, fake key) and asserts the Authorization header, the last user message, the model id and the shown reply; it passes on `../src` and the new tree with identical payloads and failed on the old tree. Unit tests: 202 (alias, contract, self-call and naming cases added).
+
+Not verified at runtime: file upload and cloud blob deletion need a signed-in cloud account and licence state, so they are only checked statically by the contract gate.
+
+Results: the active tree is regeneration `ar`, digest `3c259c6729ab35b461d55dbb064edc4a7d0c9f3e10e7bdcacd086a65931e5d36`; a second run, `as`, gave the same digest and an identical module tree. On the promoted tree: unit tests 202 of 202, audit-source 1518 files and 0 issues (new contract and self-call gates included), orphans 0, utility audit 31 entries, 146 table keys, 0 stale, `next build source` exit 0, parity matched (49 33 296), `npm run test-start` no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads (Authorization header, roles system and user, last user message, model id, stream, reply shown). The previous tree `ap` failed the send test (stack overflow). Rollbacks outside the project: `modules.pre-ar` and `recovery.pre-ar.json`.
+
+
+## 20. CommonJS wrappers, minifier literals, Tailwind reference and a steadier appearance check (regenerations `au` and `av`)
+
+New passes, in pipeline order after `svg-icons`:
+
+- `scripts/unwrap-cjs.mjs`: the 66 modules that still used a CommonJS wrapper (`const options = { exports: {} }; options.exports = ...`) now declare their value directly (`const SupportedLocaleCatalog = [...]`). One module built its exports property by property and is rebuilt as an object. Tests: `tests/unwrap-cjs.test.mjs`.
+- `scripts/literals.mjs`: minifier literals back to plain code across 454 files: `!0` and `!1` to `true` and `false` (1478), `void 0` to `undefined` where no local `undefined` exists (401), and literal-first equality checks flipped so the variable comes first (2595, only `===`, `!==`, `==`, `!=`, which are symmetric). Indirect calls `(0, x.y)()` are kept on purpose because rewriting them changes `this`. Tests: `tests/literals.test.mjs`.
+
+Appearance check (`scripts/parity.mjs`), made steadier. Repeated runs on the already promoted tree failed at random spots, so the failures came from timing, not from the code:
+
+- the composer's autofocus landed before or after the reading (focus ring); focus is now cleared on both sides;
+- the model comparison demo moves its highlighted avatar every second; the reading now waits until both the logo strip and the demo are at their first step;
+- images are loaded (lazy ones too) before reading;
+- the page clock is paused for the reading, so a timer still pending never fired on one side; the check now waits 1.5 s with the real clock first;
+- elements with zero width or height paint nothing; up to 4 of them may differ between the two sides (reported as a warning), more is still a failure. Visible elements are compared strictly, in order, as before.
+- `PARITY_RAW=1` prints the differing style properties and text; `PARITY_CLASS=1` prints sorted class lists, for diagnosis only.
+
+Tailwind: see "Styles" below. At this point the build still shipped the original's compiled CSS.
+
+Component survey, this round (see `docs/COMPONENT-SURVEY.md`, "Repeated shapes left after regeneration au"): 397 files, 4497 elements, 120 shared components, 94 layouts, 44 render helpers turned into components. The remaining repeated shapes are listed there; none was merged in this round.
+
+Results: the active tree is regeneration `av`, digest `dad0e05b4cb8b14e7f2ebf185d70c8259c6e8c5f46184b861a0641a324b8e773`; regeneration `au` gave the same digest. On the promoted tree: unit tests 219 of 219, audit-source 1483 files and 0 issues, orphans 0, utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, parity matched (49 33 296, appearance entries 2701 417 2636) on the second of two runs, `npm run test-start` no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads. The first parity run on the promoted tree failed once on the landing look: a `textarea` box at 530,0,750,24 appeared in the rebuilt page at element 322 of 2521 and not at that spot in the original. This looks like the hidden measuring textarea used by the auto-growing input, caught at a different moment; it is recorded as an open timing flake, not fixed. Rollbacks outside the project: `modules.pre-av` and `recovery.pre-av.json`.
+
+## 21. Shared field shapes, JSX runtime leftovers, package namespace calls and the measuring textarea (regenerations `aw`, `ax` and `ay`)
+
+New passes, in pipeline order after `render-components`:
+
+- `scripts/shapes.mjs` merges the four repeated shapes listed in the last survey into shared components in `components/common/`: `FieldHeading` (9 uses), `RequiredLabel` (5), `CaptionedHeading` (5) and `SortIndicator` (4), across 12 files. The rendered markup and class strings are unchanged. Tests: `tests/shapes.test.mjs`.
+- `scripts/jsx-runtime.mjs` reverses what the bundler left of the JSX runtime:
+  - 305 `<ReactJsxRuntime.Fragment>` tags without attributes become `<>`.
+  - 16 direct `jsx()`/`jsxs()` calls become JSX elements, with their keys kept.
+  - An element type chosen at run time is stored in a capitalised constant just before the statement (`Tag`, `Icon`, `StandardIcon`). This is done only when every name it uses resolves the same there and is never reassigned. 6 such types. An expression-bodied arrow gets a block body when that is needed.
+  - The runtime import stays as a bare import, so the load order is kept.
+  - Tests: `tests/jsx-runtime.test.mjs`.
+- `scripts/ns-calls.mjs` turns 99 `(0, Package.member)(...)` calls on package namespaces (classnames, lodash helpers, next/dynamic, next/router, react, react-dom, crypto-js, md5, object-sizeof, fast-json-stable-stringify) into normal imports. An existing import is reused when there is one. A namespace that is no longer used becomes a bare import.
+  - 31 stale `loadableGenerated: { modules: [ids] }` options on `dynamic()` are removed; they named module ids of the original bundle. The prerendered page keeps the same preload and script tags (1 and 40).
+  - Tests: `tests/ns-calls.test.mjs`.
+- Not done: the same call form on the project's own modules (for example `SiteLocaleAndPathUtilities.getLocalizedPath`, `LinguiReact.z`). Their default exports are object literals whose members are not exported one by one, and some members are `function`s that may use `this`, so a rewrite needs export changes across modules. Left as indirect calls.
+
+Appearance check: the hidden textarea that the auto-growing input appends to `<body>` to measure text (react-textarea-autosize, visibility hidden, z-index -1000) is now read last on both sides. The flake recorded in section 20 came from its position among body-level nodes changing with timing. Regeneration `aw` hit it again, at the same element 322. Its box and styles are still compared strictly; only its place in the order is normalised. After the change, parity on `aw` matched.
+
+Component survey: see `docs/COMPONENT-SURVEY.md`, "Regeneration aw (promoted as ax)". The remaining repeated shapes appear only twice each and are left inline.
+
+Results: the active tree is regeneration `ax`, digest `64c73cb5366743f91bcec7c1584d5cd625fc411e00bef687a71bd4f93dfe118a`; regeneration `ay` gave the same digest, and the promoted tree digests to the same value. Regeneration `aw` stopped at the appearance check on the measuring textarea described above; after the fix its parity run matched, and it was not promoted. On the promoted tree: unit tests 247 of 247, audit-source 1487 files and 0 issues, orphans 0 (1487 modules), utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, `npm run test-start` (with `npm start` running) no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads, and parity matched (49 33 296, appearance entries 2701 417 2636) on the second and third of three runs. The prerendered page keeps the same preload and script tags as `av` (1 and 40). The first parity run on the promoted tree failed once on the mobile dark look: at element 283 of 2457, a 390-pixel-wide block at y 440 was 102 tall in the original and 56 tall in the rebuilt page, with every following element in the same place. It did not repeat in the next two runs or in the `ax` and `ay` candidate runs, so it is recorded as an open timing flake, not fixed and not explained. Rollbacks outside the project: `modules.pre-ax` and `recovery.pre-ax.json`.
+
+## 22. Reusable components, native imports, readable names (2026-12-22, regenerations `ba`, `bb`, `bc` and `be`; `bf` and `bg` on 2026-12-25)
+
+Twelve passes were added after `ns-calls` in `scripts/regenerate.mjs`:
+
+| Pass | What it reverses | Result |
+|---|---|---|
+| `local-calls.mjs` | `(0, Api.member)(x)` on our own modules, when the member provably never reads `this` | 26 calls |
+| `presets.mjs` | Recurring option sets of `Text`, `Stack`, `Button` and the other primitives become named components (`Row`, `Column`, `Heading`, `Paragraph`, `ActionButton`, `SelectField` and others) | 383 files; `Text` 1066 to 505 uses, `Stack` 2299 to 1139, `Button` 399 to 187 |
+| `class-components.mjs` | Elements styled by one shared class constant become `FormLabel`, `MutedText`, `InlineLink`, `ErrorNotice` and others | 30 files |
+| `blocks.mjs` | Repeated blocks of markup become 24 components with parameters in `components/blocks/` (`BackButton`, `OrDivider`, `HintedField`, `WarningAlert` and others) | 44 files |
+| `import-tables.mjs` | The bundler's export tables (`const X = { z: Package["useLingui"] }`) become plain imports | 306 files |
+| `bundled-packages.mjs` | npm packages compiled into app files (uuid, jose, use-exit-intent and others) go back to the published package | 14 files removed |
+| `idioms.mjs` | Minifier shorthand: `a && b();` statements, swapped comparisons, `typeof` tricks, comma sequences, `React.useState` | 996 files, 1149 `if` statements, 2212 hook imports |
+| `give-names.mjs` | Stand-in names (`value3`, `callback`, `flag2`) and minified props; hand choices in `scripts/hand-names.json` | 6595 variables renamed; the rest go to `hand-locals.mjs` |
+| `shared-helpers.mjs` | Private copies of the class joiner become `joinClassNames`; hand-inlined icons become the `@heroicons/react` icon with the same path | 18 joiners, 4 icons |
+| `message-comments.mjs` | Writes the English text beside every translation id, as a comment | 500 files, 5221 messages |
+| `hand-locals.mjs` | Runs after the other naming passes. Names chosen by reading each file, in `scripts/hand-locals.json`; setters, call results and list entries follow the name they belong to | 2424 names chosen (2053 in `locals`, 371 in `more`), 1056 followed, 10 generic names left on purpose |
+| `looks.mjs` | Runs last. Long class lists and raw Headless UI menus, popovers, inputs and rows become components whose props say what the classes were for (names in `scripts/looks-table.mjs`) | 429 files; elements outside `components/ui` with 5 or more classes 1468 to 605 |
+
+The passes in this table are covered by the unit tests in `tests/` (some share a file: `presets`, `class-components` and `local-calls` are in `readable-components.test.mjs`). Classes may be reordered, never added or lost, so the appearance is unchanged.
+
+Rebuild: `npm run recover -- --input ../src --output ../rebuild-7`. The last line must end in `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`. The output folder must not exist yet.
+
+Digests: `ba` `35896abdd1bebd541b89959fab11d3db01075722bc73dca47b8a791766c16532` (rebuilt from the original export on the owner's Mac with the same result), `bb` `621d67ade1dd537035bdded8e4c15e1f3e961686973b3d567b823bd9997eaab0`, `bc` `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402`, `be` `48db6eda59ef88be45ffb88265b6836546a7dae70fb68c6f6e942656721b35d1`, `bf` `41c4d47354c59e799f20e2bcb08f87b040121f71401fafc65aed63918e7fe6ba`, `bg` (active) `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`.
+
+Checked on this tree (`bg`, 2026-12-25, Linux sandbox, Node 24): unit tests 306 of 306 (six are skipped unless the original export is at `../src`), `check-tree` (1542 files, 0 issues), `orphans --strict` 0, `next build`, `npm test` (appearance entries 2701, 417, 2636), the mocked send-message check, `test-start` with the server running, and 2851 class combinations compared before and after the looks pass with 0 differences. Applying the looks pass again to the same input gives the same digest.
+
+Not run on this tree: the full rebuild from the original export, and the signed-in comparison (`npm run test-account`). The signed-in comparison was clean on the first version of this round (39 screens, 22258 elements, 23 requests; and 12 screens, 6728 elements, 8 requests; 0 differences in both). The second looks round and the `process` import fix came after it.
+
+**Long commands go to the owner.** The full rebuild (13 minutes or more) and `npm run test-account` are not run in the sandbox. Hand over the command and the expected output; the owner runs it and reports back.
+
+The original for these comparisons is `src/` from the public TypingMind/typingmind repository (commit `7e7be57`), static build `FyICPhe88Xy1iSb6TIEv7`.
+
+**Looks pass (2026-12-25, `bg`).** `bf` still had elements such as `<MenuButton className={joinClassNames(...)}>` with long class lists, for example in `ModelPicker`. `scripts/looks.mjs` turns them into components:
+
+- `MenuTrigger`, `MenuPanel`, `PopoverTrigger`, `PopoverCard`, `OptionList`, `OptionRow`, `ComboboxField`, `GrowingTextArea`, `Dropdown` and `PopTransition` replace raw Headless UI parts.
+- `Anchor`, `TableCell`, `TableHeader`, `SummaryLine`, `Preformatted`, `CodeText`, `Label`, `List`, `DialogTitleText` and `Box` replace plain elements with named classes.
+- `Stack`, `Text`, `Button`, `Field` and `ThemedButton` gained option names for class groups that were still written out.
+
+An element keeps its set of classes, its props and its place in the React tree. Classes without a name stay in `className`. The pass stops when one name would stand for two sets of classes. It reads formatted code, so it runs between two prettier passes. To name more, add to `scripts/looks-table.mjs`.
+
+What is left: 605 elements with 5 or more classes, mostly one-off designs (landing page, pricing, sidebar) and icons, and 2518 with 1 to 4 classes. A name for a one-off list would say less than the classes do.
+
+**Signed-in comparison.** `npm run test-account` (`scripts/account-screens.mjs`) signs in with a made-up account through the real email and code form, opens the screens that need an account, and compares visible text, element boxes, styles, page errors and requests with the original. All `/api/` calls are answered locally with fixed data; other non-local requests are aborted.
+
+**Leftover imports.** The bundler's `process` import became the plain global, and three bare `import "process"` lines that remained (`ModelResponse`, `PresignedResourceFetch`, `DynamicContextManager`) are now dropped by `shared-helpers.mjs`. `check-tree` would have stopped a full rebuild on them.
+
+Second naming round (2026-12-25, `bf`): the remaining generic names were read in context and named in the `more` table of `scripts/hand-locals.json` (182 files). It runs after `locals`, and its places (`value#2`) count what `locals` leaves. Only names changed: the pass compares the code before and after and stops on any other difference. Less certain names, inferred from little context: `isAppDialogOpen`, `recordPromptUse`, `isRequestPending`, `lastLicenseReminderAt`, the `pluginID` in `ChatComposer` and the `tag` in the training examples. A formatting check on the 89 multi-line objects that contain a renamed variable found none that a rebuild would be expected to lay out differently.
+
+Not verified: live AI providers, real cloud sync, licence activation and payments. Screens behind a login are only compared with a made-up account and fixed answers. Names are inferred, and 10 local variables (in 9 files, named `value` or `handler`) keep that name because it is accurate there or is the real prop name. The previous record said 406 in 199 files; a recount before this round found 380 in 189, and the difference is not explained. The full rebuild from the original export has not been repeated for `be`, `bf` or `bg`: `be` comes from the steps after the module recovery, run on the recovered files of `ba`, and `bf` is `be` with the `more` table applied and the changed files reformatted. `bg` is `bf` with the `process` import fix, then the looks pass and prettier. The command above settles it.
+
+Fixed on the way: scripts did nothing when the project folder name contained a space or `%20` (they now compare with `pathToFileURL`, enforced by `tests/folder-names.test.mjs`), and the appearance check waits for the page to settle.
+
+To name more variables: add `"file": { "currentName": "newName" }` to `names` in `scripts/hand-names.json`. The pass stops if a name would collide.
+
+## 23. Named pieces, unbundled code, plain names (2026-12-25, tree `bh`)
+
+Section 22 describes `bg` (digest `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`). Its rebuild digest no longer applies: three passes now run after `looks` in `scripts/regenerate.mjs`, each followed by prettier.
+
+| Pass | What it does | Result |
+|---|---|---|
+| `pieces.mjs` | Every element with a long list of looks gets a named component. Repeated designs are shared and take parameters | 881 elements use 325 shared components in `components/{layout,text,icons,fields,buttons,menus,common}`; 1531 one-off components sit in 359 `<File>Elements.jsx` files |
+| `unbundle.mjs` | Takes apart comma chains, functions called on the spot and the bundler's lazy module wrappers | names in `scripts/unbundle.json` |
+| `plain-names.mjs` (calls `message-names.mjs`) | Values, props and list entries are named after what they hold | 1909 values and 836 properties; hand choices in `scripts/plain-names.json` |
+
+Rebuild: `npm run recover -- --input ../src --output ../rebuild-8`. The last line must end in `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. The output folder must not exist yet.
+
+Checked on `bh` (Linux sandbox, Node 24): unit tests 317 of 317, `check-tree` 2220 files and 0 issues, orphans 0, `next build`, `npm test` (2701, 417, 2636), `test-send`, `test-start`. Running the three passes on `bg` gives this digest exactly.
+
+Not run on `bh`: the full rebuild from the original export and `npm run test-account`. The owner runs both. The owner reported on 2026-12-25 that the build and test commands for `bg` ran fine.
+
+Open:
+
+- About 150 bindings are still called `_`, `_Viewa`, `WidthHeightView` or similar (some `_` are Lingui's own idiom and stay), and about 55 components have a made-up name such as `AccountView2`. `plain-names.mjs` leaves 3175 dull but readable names (`item`, `result2`).
+- About 30 files are named after a variable, for example `handleUrls.jsx` and `readOVERRIDESYNCENDPOINT.jsx`.
+- 22 assignments inside expressions, and seven lazy wrappers (six kept because of load-order cycles, plus `DynamicContextManager`).
+- `plain-names.mjs` and `message-names.mjs` have no unit tests yet.

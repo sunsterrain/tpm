@@ -1,3 +1,4 @@
+import type { Message } from "../../../shared/types";
 import { useComposerModel, useChatPanels } from "./context/composerContexts.ts";
 import { SideChat } from "../conversation/SideChat.tsx";
 import { toast } from "react-hot-toast";
@@ -11,9 +12,9 @@ export function SideChatList() {
     <>
       {sideChats.map((sideChat) => (
         <SideChat
-          question={sideChat.question}
+          question={sideChat.question as string}
           position={sideChat.position}
-          historyMessages={sideChat.historyMessages}
+          historyMessages={sideChat.historyMessages as Message[]}
           modelID={sideChat.modelID}
           showModelPicker={showModelPicker}
           onModelChange={(modelID) => {

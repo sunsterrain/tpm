@@ -1,7 +1,8 @@
+import type { IconComponent } from "../../../shared/types";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { useResolvedSidebarTheme } from "../useResolvedSidebarTheme.ts";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
-import type { ComponentProps, ElementType, MouseEventHandler } from "react";
+import type { ComponentProps, MouseEventHandler } from "react";
 
 export function SidebarIconButton(props: ComponentProps<"svg">) {
   const fill = props.fill || "currentColor";
@@ -50,7 +51,7 @@ type SidebarThemedIconButtonProps = Omit<
   | "iconClassName"
   | "followSidebarTheme"
 > & {
-  icon: ElementType<any>;
+  icon: IconComponent;
   className?: string;
   onClick: MouseEventHandler<HTMLButtonElement>;
   size?: "medium" | "small" | "extra-medium";

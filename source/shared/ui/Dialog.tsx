@@ -50,7 +50,7 @@ interface AppDialogProps {
   title?: ReactNode;
   position?: "top";
   open: any;
-  setOpen: (value: boolean) => void;
+  setOpen: (value: false) => void;
   hideOverflow?: boolean;
   children: ReactNode;
   size?: "lg" | "3xl" | "xl" | "7xl" | "5xl" | "2xl" | "sm";
@@ -164,7 +164,11 @@ export function AppDialog({
         as="div"
         data-element-id={dataElementID}
         className={joinClassNames("fixed inset-0 overflow-y-auto w-screen", customZ || "z-[70] ")}
-        onClose={openingPopupIDs[openingPopupIDs.length - 1] === id ? setOpen : () => {}}
+        onClose={
+          openingPopupIDs[openingPopupIDs.length - 1] === id
+            ? (setOpen as (value: boolean) => void)
+            : () => {}
+        }
       >
         <TransitionChildSection
           className={`sm:block ${position === "top" ? "items-start" : "items-center"} ${position === "top" ? "pt-12" : "pt-4"}`}

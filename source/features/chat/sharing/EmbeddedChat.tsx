@@ -4,14 +4,17 @@ import { EmbeddedChatToolbar } from "./EmbeddedChatToolbar.tsx";
 
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { useLingui } from "@lingui/react";
-import { ConversationMessages } from "../conversation/blocks/ConversationMessages.tsx";
+import { ChatMessage } from "../conversation/blocks/ChatMessage.tsx";
 import { AttachmentViewerProvider } from "../../attachments/AttachmentAndImageViewer.tsx";
 import { useCallback } from "react";
+import { useStableObject } from "../../../shared/hooks/useStableObject.ts";
 import { getPluginResponseData } from "../../plugins/pluginExecution.ts";
 import { tryParseJson } from "../../../shared/utils/data.ts";
 import { EmbeddedChatInput } from "../../attachments/EmbeddedChatInput.tsx";
 
 import { ItalicEmptyNote } from "../ui/ItalicEmptyNote.tsx";
+
+const MESSAGE_APPEARANCE = { fontSize: "small", showAvatar: false, showThinkingBlock: true };
 
 /** The plugin a tool call belongs to: by its own id, or by the function name it calls. */
 function findPluginForToolCall(plugins: Plugin[], toolCall: ToolCall) {
@@ -111,6 +114,11 @@ export function EmbeddedChat({
     (toolCall: ToolCall) => findPluginForToolCall(plugins, toolCall),
     [plugins],
   );
+  const messageTools = useStableObject({
+    lookupPluginByCallParam,
+    getToolResultMessage,
+    onToolCallClick: handleToolCallClick,
+  });
   return (
     <AttachmentViewerProvider attachmentRegistry={attachmentRegistry}>
       <div
@@ -143,15 +151,11 @@ export function EmbeddedChat({
           ) : null}
           {addedMessages.map((addedMessage, index: number) => (
             <div className="px-4 rounded-lg mb-2" key={index}>
-              <ConversationMessages
-                fontSize="small"
+              <ChatMessage
                 message={addedMessage}
                 showActions={false}
-                showAvatar={false}
-                showThinkingBlock={true}
-                onToolCallClick={handleToolCallClick}
-                getToolResultMessage={getToolResultMessage}
-                lookupPluginByCallParam={lookupPluginByCallParam}
+                appearance={MESSAGE_APPEARANCE}
+                tools={messageTools}
               />
             </div>
           ))}

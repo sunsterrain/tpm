@@ -1,11 +1,12 @@
-import type { ComponentProps, ElementType, ReactNode } from "react";
+import type { IconComponent } from "../../shared/types";
+import type { ComponentProps, ReactNode } from "react";
 import type { Translate } from "../../shared/types/i18n.d.ts";
 
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 
 interface ModelCapabilityProps {
   label: ReactNode;
-  icon: ElementType<any>;
+  icon: IconComponent;
   isSupported: boolean;
   translate: Translate;
 }

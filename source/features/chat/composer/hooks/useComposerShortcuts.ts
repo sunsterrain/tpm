@@ -1,5 +1,5 @@
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Agent, Message, Model, ModelParameters } from "../../../../shared/types";
+import type { Agent, Folder, Message, Model, ModelParameters } from "../../../../shared/types";
 import { useKeyboardShortcut } from "../../useKeyboardShortcut.ts";
 import { getMessageText } from "../../conversation/messageText.ts";
 import { assertNoInfiniteLoop } from "../../../../shared/utils/asyncTasks.ts";
@@ -35,7 +35,7 @@ export function useComposerShortcuts({
   canUseTemporaryChats: boolean;
   chatController: ChatController;
   chatID: string;
-  currentFolder: boolean;
+  currentFolder: Folder | null | undefined;
   fallbackCharacter: Agent;
   fallbackModel: string;
   inert: boolean;

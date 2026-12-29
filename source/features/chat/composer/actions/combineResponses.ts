@@ -37,7 +37,7 @@ export function combineResponses(
     ) => void;
     chatController: ChatController;
     chatID: string;
-    currentFolder: Folder;
+    currentFolder: Folder | null | undefined;
     enhancedRendering: boolean;
     fallbackCharacter: Agent;
     pluginsInUse: Plugin[];

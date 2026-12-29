@@ -37,7 +37,7 @@ interface SelectedChatsActionBarProps {
   resolvedSidebarTheme: string;
   moveToFolder: (value: { onFolderSelected: (targetFolderID: string) => Promise<void> }) => void;
   moveChatsToFolder: (selectedChatIDs: string[], value: string | null) => void;
-  stopSelecting: any;
+  stopSelecting: () => void;
   viewArchivedChats: boolean;
   onUnarchiveMultipleChats: (selectedChatIDs: string[]) => void;
   onArchiveMultipleChats: (selectedChatIDs: string[]) => void;

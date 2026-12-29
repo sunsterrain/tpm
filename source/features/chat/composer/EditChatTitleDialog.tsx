@@ -1,3 +1,4 @@
+import type { Chat, Message } from "../../../shared/types";
 import { type FieldProps, Field } from "../../../shared/ui/Field.tsx";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { AppDialog } from "../../../shared/ui/Dialog.tsx";
@@ -9,12 +10,11 @@ import { RefreshIcon } from "../../../shared/icons/RefreshIcon.tsx";
 
 import { ThemedButton } from "../../../shared/ui/ThemedButton.tsx";
 import { Trans } from "@lingui/react";
-import type { Message } from "../../../shared/types";
 
 interface EditChatTitleDialogProps {
   dialogs: any;
   setChatTitle: (chatTitle: (previousChatTitle: string) => any) => void;
-  preloadChatData: any;
+  preloadChatData: Chat | null;
   onEditChatTitle: ((...args: any[]) => void) | null | undefined;
   chatID: string;
   chatTitle: string | number | string[];

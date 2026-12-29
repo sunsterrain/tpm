@@ -27,7 +27,6 @@
   "CharacterSummary showKnowledgeBaseResults",
   "CharacterSummary showOpenInCodePen",
   "CloudStorageLimitDialog onContinueWithoutSync",
-  "ConversationMessages generalInstructions",
   "CopyContentButton className",
   "CustomModelEditor error",
   "CustomModelEditor loading",

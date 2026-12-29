@@ -1,6 +1,7 @@
 import { ChatAvatarContainer } from "../chat/conversation/ChatAvatarContainer.tsx";
 
-import { ConversationMessages } from "../chat/conversation/blocks/ConversationMessages.tsx";
+import { ChatMessage } from "../chat/conversation/blocks/ChatMessage.tsx";
+import { findCalledPlugin } from "../chat/conversation/findCalledPlugin.ts";
 import { MultiResponseGroup } from "../chat/conversation/MultiResponseGroup.tsx";
 import type { AgentSummary, Chat, Message, ToolCall } from "../../shared/types";
 import type { Key } from "react";
@@ -78,41 +79,35 @@ export function CharacterSummaryMessages({
               collapseArtifacts && !expandedMessageIDs.has(repliedMessage.uuid);
             return (
               <div className="mb-2">
-                <ConversationMessages
-                  fontSize="small"
-                  showSystemMessage={!character}
+                <ChatMessage
                   message={repliedMessage}
                   renderOnlyPart={renderOnly}
-                  showAvatar={showAvatar}
-                  invisibleAvatar={suppressAvatar}
+                  showSystemMessage={!character}
                   showActions={false}
-                  renderAvatar={(props: { model: string | null | undefined }) =>
-                    renderAvatar(
-                      {
-                        ...props,
-                        model: props.model || model,
-                      },
-                      modelInfo?.iconUrl,
-                    )
-                  }
-                  functionInfo={
-                    repliedMessage.function_call || repliedMessage.role === "function"
-                      ? items.find(
-                          (item) =>
-                            item.id === repliedMessage.function_call?.name ||
-                            item.id === repliedMessage.name,
-                        )
-                      : null
-                  }
-                  lookupPluginByCallParam={lookupPluginByCallParam}
-                  getToolResultMessage={getToolResultMessage}
-                  onToolCallClick={handleToolCallClick}
-                  artifactsPinned={artifactsPinned}
-                  showPinArtifact={artifactsPinned}
-                  onArtifactSelect={handleArtifactSelect}
-                  showKnowledgeBaseResults={showKnowledgeBaseResults}
-                  showOpenInCodePen={showOpenInCodePen}
-                  showThinkingBlock={showThinkingBlock}
+                  appearance={{
+                    fontSize: "small",
+                    showAvatar,
+                    invisibleAvatar: suppressAvatar,
+                    renderAvatar: (avatarMessage: Message) =>
+                      renderAvatar(
+                        { ...avatarMessage, model: avatarMessage.model || model },
+                        modelInfo?.iconUrl,
+                      ),
+                    showOpenInCodePen,
+                    showThinkingBlock,
+                  }}
+                  artifacts={{
+                    artifactsPinned,
+                    showPinArtifact: artifactsPinned,
+                    onArtifactSelect: handleArtifactSelect,
+                  }}
+                  tools={{
+                    functionInfo: findCalledPlugin(items, repliedMessage),
+                    lookupPluginByCallParam,
+                    getToolResultMessage,
+                    showKnowledgeBaseResults,
+                    onToolCallClick: handleToolCallClick,
+                  }}
                 />
               </div>
             );

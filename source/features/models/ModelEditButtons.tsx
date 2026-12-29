@@ -1,4 +1,4 @@
-import type { Translate } from "../../shared/types";
+import type { IconComponent, Translate } from "../../shared/types";
 import { EditPencilIcon } from "../../shared/icons/EditPencilIcon.tsx";
 import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIcon.tsx";
 import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
@@ -6,13 +6,13 @@ import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 
 import { tooltip } from "../../shared/ui/tooltip.ts";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
-import type { ComponentProps, ElementType, Key, MouseEventHandler } from "react";
+import type { ComponentProps, Key, MouseEventHandler } from "react";
 
 const editButtonClasses =
   "focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2";
 
 type ModelIconButtonProps = Omit<ComponentProps<"button">, "icon" | "label"> & {
-  icon: ElementType<any>;
+  icon: IconComponent;
   label: Key;
 };
 

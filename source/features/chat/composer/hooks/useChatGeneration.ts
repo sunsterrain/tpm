@@ -1,3 +1,4 @@
+import type { Message } from "../../../../shared/types";
 import type { ComposerPage, ComposerSettings } from "../composerTypes.ts";
 import { type Dispatch, type SetStateAction, useCallback } from "react";
 import { i18n } from "@lingui/core";
@@ -162,7 +163,7 @@ export function useChatGeneration({
     [fallbackCharacter, activeModelParameters, modelsSettings],
   );
   const removeUnansweredMessages = useCallback(() => {
-    persistMessages((items: any[]) => {
+    persistMessages((items) => {
       const lastPromptIndex = items.findLastIndex(
         (item) => item.role === "user" || item.role === "tool",
       );
@@ -232,7 +233,7 @@ export function useChatGeneration({
   const getCanvasResponse = async ({ prompt, content }: { prompt: string; content: any }) => {
     let historyMessages;
     if (editingIndex === -1) {
-      historyMessages = messages.concat({ role: "user", content });
+      historyMessages = messages.concat({ role: "user", content } as Message);
     } else {
       const message = messages[editingIndex];
       if (!message) return;
@@ -245,7 +246,7 @@ export function useChatGeneration({
       metadata: { type: "GEN_CANVAS_RESPONSE" },
     }).getFirstResponseMessage({
       model: modelInfo.id,
-      historyMessages: historyMessages.concat({ role: "user", content: prompt }),
+      historyMessages: historyMessages.concat({ role: "user", content: prompt } as Message),
     });
   };
   const stopGenerators = async () => {

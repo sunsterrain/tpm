@@ -19,7 +19,7 @@ interface ToolResponseContentProps {
   plugin: Plugin;
   rawContent: string;
   components: ReturnType<typeof createMarkdownComponents>;
-  artifactsPinned?: any;
+  artifactsPinned?: boolean;
   artifactVersion: boolean;
   showPinArtifact?: boolean;
   onArtifactSelect?: (uuid: string) => void;

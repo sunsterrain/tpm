@@ -58,7 +58,7 @@ interface ConversationStartProps {
   showTemporaryChatToggle: boolean;
   persisted: boolean;
   onRegenerateTitleClicked: () => any;
-  currentFolder: Folder;
+  currentFolder: Folder | null | undefined;
   selectMode?: boolean;
   onToggleSelectMode: any;
   isChatInfoOpen: boolean;

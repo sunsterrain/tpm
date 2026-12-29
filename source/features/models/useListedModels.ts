@@ -13,7 +13,7 @@ export function useListedModels({
   allModelIDs,
 }: {
   isSelectingMultiple: boolean;
-  matchingModels: any[];
+  matchingModels: Model[];
   searchText: string;
   showHandle: boolean;
   allModels: Model[];

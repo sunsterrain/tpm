@@ -8,7 +8,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface LicenseKeyDialogProps {
   isLicenseKeyDialogOpen: boolean;
   setIsLicenseKeyDialogOpen: Dispatch<SetStateAction<boolean>>;
-  licenseError: any;
+  licenseError: string | null;
   workspaceSession: any;
   licensePayload: LicensePayload;
   setIsLandingPageOpen: Dispatch<SetStateAction<boolean>>;

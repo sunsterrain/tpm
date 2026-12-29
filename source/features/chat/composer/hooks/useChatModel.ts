@@ -1,4 +1,4 @@
-import type { Agent, CustomModel, Model, Folder } from "../../../../shared/types";
+import type { Agent, Chat, CustomModel, Folder, Model } from "../../../../shared/types";
 import {
   useDefaultModel,
   useStreaming,
@@ -36,7 +36,7 @@ export function useChatModel({
   initialChatSystemMessage: string;
   isNewChat: boolean;
   orgDefaultModel: any;
-  preloadChatData: any;
+  preloadChatData: Chat | null;
   preloadUserData: any;
   systemCharacters: Agent[];
 }) {
@@ -78,7 +78,7 @@ export function useChatModel({
     useProviders();
   const [fallbackCharacter, setFallbackCharacter] = useState(() => {
     if (preloadChatData) {
-      const characterByID = findCharacterByID(preloadChatData.character?.id);
+      const characterByID = findCharacterByID(preloadChatData.character?.id as string);
       if (!(!characterByID && isNewChat)) {
         return characterByID;
       }

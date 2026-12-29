@@ -1,4 +1,6 @@
-import { type ComponentProps, type MouseEvent, memo } from "react";
+import type { Chat } from "../../../shared/types";
+import type { ChatItemActions } from "./ChatItemMenuActions.tsx";
+import { type ComponentProps, type MouseEvent, type ReactNode, memo } from "react";
 import { ChatItemSelectPanel } from "./ChatItemSelectPanel.tsx";
 import { FolderDepthLines } from "./FolderDepthLines.tsx";
 import { FOLLOW_APP_THEME } from "../../../shared/constants/ApplicationConstants.ts";
@@ -16,26 +18,26 @@ function SidebarChatItemFrame({ className, ...props }: ComponentProps<"div">) {
 }
 
 interface SidebarChatItemProps {
-  chat: any;
-  onMoveToFolder?: any;
+  chat: Chat;
+  onMoveToFolder?: (chat: any) => void;
   thin?: any;
-  onEditName?: any;
-  onDelete?: any;
+  onEditName?: (chatID: string, title: string) => void;
+  onDelete?: ChatItemActions["onDelete"];
   onArchive?: any;
   onUnarchive?: any;
-  onSelect?: any;
+  onSelect?: (chat: any) => void;
   selected?: any;
-  syncFailureReason?: any;
-  highlightedTitle?: any;
-  highlightedPreview?: any;
-  onToggleFavorite?: ((...args: any[]) => void) | null | undefined;
-  loading?: any;
+  syncFailureReason?: string | null;
+  highlightedTitle?: ReactNode;
+  highlightedPreview?: ReactNode;
+  onToggleFavorite?: ((chat: any) => void) | null;
+  loading?: boolean;
   checked?: any;
-  onCheck?: any;
+  onCheck?: ((listedChat: Chat, event: MouseEvent<HTMLDivElement>) => void) | null;
   overrideBotAvatarURL?: any;
   fallbackAvatarURL?: string;
   onSelectTag?: any;
-  onExport?: any;
+  onExport?: ChatItemActions["onExport"];
   onDuplicate?: any;
   onOpenShareChatPopup?: any;
   onOpenTagsPopup?: any;

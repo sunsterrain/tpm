@@ -42,7 +42,7 @@ export function McpConnectorTypePicker({
           ],
           tags: [translate("Advanced setup"), translate("Isolated environment")],
         },
-      ].map((item: any) => (
+      ].map((item) => (
         <ConnectorChoiceCard selected={item.id === selectedConnectorType} key={item.label}>
           <div className="flex justify-between items-center border-b border-gray-200 dark:border-zinc-400 gap-2 py-3 px-4">
             <div className="flex items-center justify-start gap-2">

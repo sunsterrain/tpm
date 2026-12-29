@@ -1,10 +1,11 @@
+import type { IconComponent } from "../../../shared/types";
 import { MenuItem } from "@headlessui/react";
 import { CompactMenuButton } from "./CompactMenuButton.tsx";
 import type { ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { ElementType, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type FolderMenuItemProps = Omit<ButtonProps, "icon" | "isDestructive" | "onSelect" | "children"> & {
-  icon: ElementType<any>;
+  icon: IconComponent;
   isDestructive?: boolean;
   onSelect: () => void;
   children: ReactNode;

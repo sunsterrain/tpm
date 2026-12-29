@@ -73,7 +73,7 @@ export async function resetUserSettings({
   setAutoArchiveOldChats: (value: string) => void;
   setAutoDeleteArchivedChats: (value: string) => void;
   setAutomaticTitle: (value: boolean) => void;
-  setCharacterSettings: (value: any) => void;
+  setCharacterSettings: (value: {}) => void;
   setCompactSidebarLine: (value: boolean) => void;
   setContentWidth: (value: number) => void;
   setContextSummarySettings: (value: { enabled: boolean; prompt: string }) => void;
@@ -102,11 +102,11 @@ export async function resetUserSettings({
     enableProject: boolean;
   }) => void;
   setModelPresets: (value: any) => void;
-  setModelsSettings: (value: any) => void;
+  setModelsSettings: (value: {}) => void;
   setPinnedCharacterLayout: (value: string) => void;
   setPinnedCharacterOrder: (value: any) => void;
-  setPromptSettings: (value: any) => void;
-  setProviderSettings: (value: any) => void;
+  setPromptSettings: (value: {}) => void;
+  setProviderSettings: (value: {}) => void;
   setReopenPreviousChat: (value: boolean) => void;
   setSearchEngine: (value: string) => void;
   setSentFirstMessage: (value: boolean) => void;
@@ -119,7 +119,7 @@ export async function resetUserSettings({
   setTitleGenerationSettings: (value: { prompt: string; model: string }) => void;
   setUserInstalledModelIDs: (value: string[]) => void;
   setUserMemories: (value: any) => void;
-  setUserPluginSettings: (value: any) => void;
+  setUserPluginSettings: (value: {}) => void;
   setUserProfiles: (value: any) => void;
 }) {
   setFontSize("small");

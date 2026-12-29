@@ -1,7 +1,8 @@
+import type { IconComponent } from "../../../shared/types";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { MenuItem } from "@headlessui/react";
 import { Button, type ButtonProps } from "../../../shared/ui/Button.tsx";
-import type { ElementType, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 function ConversationMenuButton(props: ButtonProps) {
   return (
@@ -16,7 +17,7 @@ function ConversationMenuButton(props: ButtonProps) {
 }
 
 type ConversationMenuItemProps = Omit<ButtonProps, "icon" | "children"> & {
-  icon: ElementType<any>;
+  icon: IconComponent;
   children: ReactNode;
 };
 

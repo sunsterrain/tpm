@@ -1,0 +1,10 @@
+.next
+source/.next
+source/out
+source/public
+source/i18n/messages
+# These keep their own layout.
+scripts/account-screens.mjs
+scripts/appearance.mjs
+scripts/editor-screens.mjs
+scripts/parity.mjs

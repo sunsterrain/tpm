@@ -15,7 +15,6 @@ interface UserMessageContentProps {
   index?: number;
   fontSize: string;
   isEditing?: boolean;
-  generalInstructions: any;
   onForkChat?: (index: number | undefined, value: { defaultEditting: boolean }) => void;
 }
 
@@ -25,7 +24,6 @@ export function UserMessageContent({
   index,
   fontSize,
   isEditing,
-  generalInstructions,
   onForkChat,
 }: UserMessageContentProps) {
   return (
@@ -67,12 +65,7 @@ export function UserMessageContent({
           </div>
         </div>
       ) : (
-        <UserMessageView
-          fontSize={fontSize}
-          isEditing={isEditing}
-          generalInstructions={generalInstructions}
-          content={message.content}
-        />
+        <UserMessageView fontSize={fontSize} isEditing={isEditing} content={message.content} />
       )}
       {isEditing ? (
         <>

@@ -1,12 +1,13 @@
 import type {
-  ContentPart,
-  RequestUsage,
   Attachment,
   Chat,
+  ContentPart,
   Message,
   MessageThread,
-  ToolCall,
+  MessagesUpdate,
   Model,
+  RequestUsage,
+  ToolCall,
   UsageRecord,
 } from "../../../shared/types";
 import type { ModelResponseGenerator } from "./ModelResponseGenerator.ts";
@@ -141,7 +142,7 @@ export class ChatController extends EventEmitter {
   setMainChatGenerator = (mainChatGenerator: any) => {
     if (this._mainChatGenerator) throw Error("Only one main chat generator can be set at a time.");
     this._mainChatGenerator = mainChatGenerator;
-    mainChatGenerator.on("messagesAdded", (items: string[]) => {
+    mainChatGenerator.on("messagesAdded", (items: Message[]) => {
       this.saveMessages((previousMessages) => [...previousMessages, ...items]);
     });
     mainChatGenerator.on("started", () => {
@@ -201,7 +202,7 @@ export class ChatController extends EventEmitter {
         };
       });
     };
-    generator.on("messagesAdded", (items: string[]) => {
+    generator.on("messagesAdded", (items: Message[]) => {
       updateResponseInChat(responseID, (response) => ({
         ...response,
         messages: [...response.messages, ...items],
@@ -395,7 +396,7 @@ export class ChatController extends EventEmitter {
         return clonedData;
       });
   };
-  saveMessages = async (updater: (messages: Message[]) => any) => {
+  saveMessages = async (updater: MessagesUpdate) => {
     this._sendEvent("messagesUpdated", updater);
     const savedChats = await this._saveChatData(
       this._chatID,

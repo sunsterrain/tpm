@@ -16,7 +16,7 @@ import { HeaderMenuTrigger } from "../../../shared/ui/buttons/HeaderMenuTrigger.
 import { MutedChevronDown } from "../../../shared/ui/icons/MutedChevronDown.tsx";
 
 interface ChatTitleMenuContainerProps {
-  chatTitle: boolean;
+  chatTitle: string;
   onEditChatTitle: () => void;
   onDeleteChat: () => void;
   onShareChat: () => void;

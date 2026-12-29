@@ -1,5 +1,5 @@
 import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
-import { type ComponentProps, Fragment } from "react";
+import { type ComponentProps, Fragment, type ReactNode } from "react";
 
 import { nameToHexColor } from "../../../shared/utils/colors.ts";
 import { Trans } from "@lingui/react";
@@ -11,7 +11,7 @@ interface ChatItemPreviewProps {
   chat: Chat;
   onSelectTag: (tag: string) => void;
   resolvedSidebarTheme: string;
-  highlightedPreview: boolean;
+  highlightedPreview: ReactNode;
 }
 
 export function ChatItemPreview({

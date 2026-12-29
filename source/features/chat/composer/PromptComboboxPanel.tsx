@@ -1,3 +1,4 @@
+import type { Prompt } from "../../../shared/types";
 import { ComboboxSearchPanel } from "../../../shared/ui/menus/ComboboxSearchPanel.tsx";
 import { ComboboxListOption } from "../../../shared/ui/menus/ComboboxListOption.tsx";
 
@@ -29,7 +30,7 @@ interface PromptComboboxPanelProps {
   inputText: string;
   comboboxInputRef: RefObject<HTMLInputElement | null>;
   matchingPrompts: any[];
-  onPreview: (value: string) => void;
+  onPreview: (prompt: Prompt) => void;
 }
 
 export function PromptComboboxPanel({

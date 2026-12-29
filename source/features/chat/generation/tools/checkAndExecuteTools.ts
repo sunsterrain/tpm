@@ -42,7 +42,7 @@ export async function checkAndExecuteTools(
     plugins: Plugin[];
     agent: Agent;
     contextVariables: Record<string, any>;
-    functionNamePluginMap: any;
+    functionNamePluginMap: Record<string, any>;
     resources: { activeMessages: any; lastUserMessage: any; modelInfo: Model };
   },
 ) {

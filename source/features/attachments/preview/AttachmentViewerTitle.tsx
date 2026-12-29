@@ -6,7 +6,7 @@ import type { AttachmentMetadata } from "../../../shared/types";
 interface AttachmentViewerTitleProps {
   title: string;
   fileTypeLabel: string;
-  isImageAttachmentResult: boolean;
+  isImage: boolean;
   metadata: AttachmentMetadata;
   isPDF: boolean;
   totalPages: any;
@@ -17,7 +17,7 @@ interface AttachmentViewerTitleProps {
 export function AttachmentViewerTitle({
   title,
   fileTypeLabel,
-  isImageAttachmentResult,
+  isImage,
   metadata,
   isPDF,
   totalPages,
@@ -30,7 +30,7 @@ export function AttachmentViewerTitle({
         {title}
       </h2>
       <p className="max-w-[45%] shrink-0 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
-        {fileTypeLabel || (isImageAttachmentResult ? i18n._("Image") : i18n._("File"))}
+        {fileTypeLabel || (isImage ? i18n._("Image") : i18n._("File"))}
         {metadata.size != null ? (
           <>
             {" · "}
@@ -61,7 +61,7 @@ export function AttachmentViewerTitle({
             />
           </>
         ) : null}
-        {isImageAttachmentResult && metadata.width && metadata.height ? (
+        {isImage && metadata.width && metadata.height ? (
           <>
             {" "}
             {"· "}

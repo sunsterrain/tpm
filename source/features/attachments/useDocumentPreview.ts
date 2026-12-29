@@ -1,7 +1,13 @@
 import { downloadBlob } from "../../shared/utils/downloadFile.ts";
 import { i18n } from "@lingui/core";
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { MouseEventHandler, ReactEventHandler } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEventHandler,
+  type ReactEventHandler,
+} from "react";
 import { useAttachmentBlobUrl } from "./AttachmentBlobUrlHook.tsx";
 import {
   FILE_FORMAT,
@@ -227,7 +233,7 @@ export function useDocumentPreview({ attachment }: DocumentPreviewProps) {
   return {
     title: documentTitle,
     fileTypeLabel,
-    isImageAttachmentResult: isImage,
+    isImage: isImage,
     metadata,
     isPDF,
     totalPages,

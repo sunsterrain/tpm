@@ -7,7 +7,7 @@ import { Button } from "../../../../shared/ui/Button.tsx";
 import { tooltip } from "../../../../shared/ui/tooltip.ts";
 
 import { Trans } from "@lingui/react";
-import { MessageItem } from "../MessageContent.tsx";
+import { MessageActionBar } from "../MessageActionBar.tsx";
 import type { Message, Translate } from "../../../../shared/types";
 
 interface ContextSummaryCardProps {
@@ -89,7 +89,7 @@ export function ContextSummaryCard({
         </div>
       ) : null}
       {isSummaryPending ? null : (
-        <MessageItem
+        <MessageActionBar
           showCopy={false}
           index={index}
           textContent={""}
@@ -103,7 +103,6 @@ export function ContextSummaryCard({
           onDelete={onDeleteMessage}
           onEditMessage={onEditMessage}
           onPlay={() => {}}
-          showPinArtifact={false}
           message={message}
           onlyShowActions={["edit", "show-raw", "delete"]}
         />

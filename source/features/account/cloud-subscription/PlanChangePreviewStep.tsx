@@ -65,7 +65,7 @@ export function PlanChangePreviewStep({
               <MediumSlateParagraph>
                 <Trans id="Plan change details:" />
               </MediumSlateParagraph>
-              {planChange.immediateTransaction.lineItems?.map((lineItem: any, index: Key) => (
+              {planChange.immediateTransaction.lineItems?.map((lineItem, index: Key) => (
                 <div key={index} className="flex justify-between">
                   <span>
                     {lineItem.productName}

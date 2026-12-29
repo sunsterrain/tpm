@@ -4,31 +4,11 @@ import { PluginIcon } from "../../../plugins/PluginIcon.tsx";
 import { Trans } from "@lingui/react";
 import { ToolCallSummary } from "./ToolCallSummary.tsx";
 
-import type {
-  READ_KB_DOCUMENT_PLUGIN,
-  SEARCH_KB_PLUGIN,
-} from "../../../../shared/constants/ApplicationConstants.ts";
 import type { Message, Plugin, ToolCall } from "../../../../shared/types";
-import type { MEMORY_PLUGIN } from "../../../agents/MemoryCommandRuntime.ts";
-import type { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.ts";
-import type { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.ts";
 
 interface MessageToolUseProps {
   message: Message;
-  functionInfo:
-    | Plugin
-    | typeof MEMORY_PLUGIN
-    | typeof TOOLBOX_PLUGIN
-    | typeof SEARCH_KB_PLUGIN
-    | typeof READ_KB_DOCUMENT_PLUGIN
-    | typeof ATTACHMENTS_PLUGIN
-    | {
-        id: string;
-        uuid: string | null | undefined;
-        title: ReactNode;
-        emoji: any;
-        iconURL: string | null | undefined;
-      };
+  functionInfo?: Plugin | null;
   toolArgumentsText: ReactNode;
   isToolVisible: any;
   getToolResultMessage?: (toolCall: ToolCall) => any;

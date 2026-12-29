@@ -24,9 +24,9 @@ import { InlineTitleTextArea } from "../ui/InlineTitleTextArea.tsx";
 import type { Chat } from "../../../shared/types";
 
 interface ChatItemLeadingControlProps {
-  loading: boolean;
+  loading?: boolean;
   thin: boolean;
-  onCheck: (chat: Chat, event: MouseEvent<HTMLDivElement>) => void;
+  onCheck?: ((chat: Chat, event: MouseEvent<HTMLDivElement>) => void) | null;
   chat: Chat;
   checked: boolean;
   overrideBotAvatarURL: string;
@@ -92,16 +92,16 @@ interface ChatItemSelectPanelProps {
   chat: Chat;
   renaming: ChatRenaming;
   actions: ChatItemActions;
-  onSelect: (chat: Chat) => void;
+  onSelect?: (chat: Chat) => void;
   resolvedSidebarTheme: string;
   thin: boolean;
-  loading: boolean;
-  onCheck: (chat: Chat, event: MouseEvent<HTMLDivElement>) => void;
+  loading?: boolean;
+  onCheck?: ((chat: Chat, event: MouseEvent<HTMLDivElement>) => void) | null;
   checked: boolean;
   overrideBotAvatarURL: string;
   fallbackAvatarURL: string;
   highlightedTitle: ReactNode;
-  highlightedPreview: boolean;
+  highlightedPreview: ReactNode;
   syncFailureLabel: string | null;
   showShareMenu: boolean;
   onSelectTag: (tag: string) => void;

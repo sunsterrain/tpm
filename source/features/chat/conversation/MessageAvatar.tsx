@@ -33,8 +33,8 @@ interface MessageAvatarProps {
   userProfilePicURL: string | Blob;
   lookupPluginByCallParam: any;
   onUserProfileClick?: MouseEventHandler<HTMLButtonElement>;
-  onCharacterAvatarClick?: Dispatch<SetStateAction<boolean>>;
-  onBotAvatarClick?: Dispatch<SetStateAction<boolean>>;
+  onCharacterAvatarClick?: Dispatch<SetStateAction<Agent | null | false>>;
+  onBotAvatarClick?: Dispatch<SetStateAction<string | null | false>>;
   onPluginClick?: (
     pluginID:
       | Plugin

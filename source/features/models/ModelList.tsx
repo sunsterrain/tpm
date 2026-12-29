@@ -159,7 +159,7 @@ export function ModelList({
                 const showCustomParamsIndicator = modelsWithCustomParams.includes(modelInfo.id);
                 const showLimitsIndicator = modelsWithLimits.includes(modelInfo.id);
                 const isRecentlyReleased =
-                  Date.now() - new Date(modelInfo.releaseDate).getTime() <= 604_800_000;
+                  Date.now() - new Date(modelInfo.releaseDate as string).getTime() <= 604_800_000;
                 return (
                   <SortableItem id={modelInfo.id} customHandlePosition={true} key={modelInfo.id}>
                     {({ listeners, attributes }) => (

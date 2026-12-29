@@ -1,11 +1,12 @@
-import type { ElementType, MouseEventHandler } from "react";
+import type { IconComponent } from "../../shared/types";
+import type { MouseEventHandler } from "react";
 
 interface AgentActionButtonProps {
   disabled?: boolean;
   onClick: MouseEventHandler<HTMLButtonElement>;
   disabledContent?: string;
   tooltipContent: string;
-  icon: ElementType<any>;
+  icon: IconComponent;
 }
 
 /** One icon button in the action row of an agent card. */

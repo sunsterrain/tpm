@@ -1,3 +1,4 @@
+import type { IconComponent } from "../../shared/types";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -8,7 +9,7 @@ import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.tsx";
 import { MenuItemButton } from "../../shared/ui/MenuItemButton.tsx";
 import { MenuPanel, type MenuPanelProps } from "../../shared/ui/MenuPanel.tsx";
 import { MenuTrigger, type MenuTriggerProps } from "../../shared/ui/MenuTrigger.tsx";
-import type { ElementType, Key, MouseEvent, MouseEventHandler, ReactNode } from "react";
+import type { Key, MouseEvent, MouseEventHandler, ReactNode } from "react";
 
 function SplitButtonTrigger(props: MenuTriggerProps) {
   return (
@@ -45,7 +46,7 @@ interface SplitButtonMenuButtonProps {
 interface LocalInput {
   id: Key;
   label: ReactNode;
-  Icon: ElementType<any>;
+  Icon: IconComponent;
   onClick: MouseEventHandler<HTMLButtonElement>;
 }
 

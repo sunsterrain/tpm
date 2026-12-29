@@ -3,7 +3,7 @@ import { AgentCombobox } from "../../agents/AgentCombobox.tsx";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";
 import type { Agent } from "../../../shared/types";
-import type { RefObject } from "react";
+import type { Dispatch, RefObject, SetStateAction } from "react";
 
 interface AgentListPopupProps {
   characterListRef: RefObject<any> | ((instance: any) => void | (() => void));
@@ -16,7 +16,7 @@ interface AgentListPopupProps {
   };
   focusTextInput: () => void;
   fallbackCharacter: Agent;
-  setCharacter: (event: Record<string, any>) => void;
+  setCharacter: Dispatch<SetStateAction<Agent | null>>;
   handleMessageContentUpdate: (value: (text: string) => string) => void;
 }
 
@@ -46,7 +46,7 @@ export function AgentListPopup({
               }),
             );
           else {
-            setCharacter(event);
+            setCharacter(event as Agent);
             handleMessageContentUpdate((text) => (text.endsWith("@") ? text.slice(0, -1) : text));
             setTimeout(() => {
               focusTextInput();

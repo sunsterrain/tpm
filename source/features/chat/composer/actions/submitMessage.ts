@@ -1,4 +1,5 @@
-import type { Attachment, Message } from "../../../../shared/types"; import type { Agent } from "../../../../shared/types";
+import type { Attachment, Message } from "../../../../shared/types";
+import type { Agent } from "../../../../shared/types";
 import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.ts";
 import { createMessageBlock } from "../../../../services/storage/ChatStorage.ts";
 import { toAttachmentReference } from "../../../attachments/AttachmentReferenceResolver.ts";
@@ -29,13 +30,16 @@ export async function submitMessage({
   pendingUploads,
   clientSideModel,
 }: {
-  appendReplyAndSubmit: (args: any[], value: { queuedMessages: Message[]; attachments: Attachment[] }) => void;
+  appendReplyAndSubmit: (
+    args: any[],
+    value: { queuedMessages: Message[]; attachments: Attachment[] },
+  ) => void;
   findCharacterByTitle: (title: string) => Agent | undefined;
   ensureReadyToSend: (value: { allowPendingAttachments: boolean }) => any;
   ensureLicensedFeatures: () => any;
   splitQueuedContent: (content: any) => any;
   saveEditedMessage: (changes: Record<string, any>) => void;
-  character: Agent;
+  character: Agent | null;
   content: any;
   editingIndex: number;
   enableBackgroundMode: boolean;

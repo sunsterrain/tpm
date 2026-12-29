@@ -23,7 +23,7 @@ const reportConversionFailure = (location: string, error: any, suffix = "") => {
  * Returns the blob to store, or nothing when the part holds no base64 data or the data can't be read.
  */
 function extractBlobFromContentPart(
-  contentPart: any,
+  contentPart: ContentPart,
   {
     location,
     foundIn = location,
@@ -116,9 +116,7 @@ function extractBlobsFromMessage(message: Message, path: (string | number)[], ch
           location: messageLocation,
           continueOnFailure: true,
           onImageMoved: ({ url, id, mimeType }: { url: string; id: string; mimeType: string }) => {
-            const sameImage = pluginResponse?.content?.find(
-              (part: any) => part?.image_url?.url === url,
-            );
+            const sameImage = pluginResponse?.content?.find((part) => part?.image_url?.url === url);
             if (sameImage) {
               turnIntoStoredImage(sameImage, { id, mimeType });
             }

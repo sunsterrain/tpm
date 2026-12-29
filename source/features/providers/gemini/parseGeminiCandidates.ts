@@ -211,7 +211,7 @@ export const parseGeminiCandidates = (parsed: GeminiResponse) => {
   const cachedContentTokenCount = parsed.usageMetadata?.cachedContentTokenCount || 0;
   const tokenCount =
     parsed.usageMetadata?.candidatesTokensDetails?.find(
-      (candidatesTokensDetail: any) => candidatesTokensDetail.modality === "IMAGE",
+      (candidatesTokensDetail) => candidatesTokensDetail.modality === "IMAGE",
     )?.tokenCount || 0;
   return {
     content,

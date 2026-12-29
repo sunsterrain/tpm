@@ -8,7 +8,7 @@ interface AttachmentDescriptionProps {
   error: boolean;
   errorContent: string;
   fileTypeLabel: boolean;
-  isImageAttachmentResult: boolean;
+  isImage: boolean;
   translate: Translate;
   metadata: AttachmentMetadata;
   showEstimatedCost: boolean | undefined;
@@ -19,7 +19,7 @@ export function AttachmentDescription({
   error,
   errorContent,
   fileTypeLabel,
-  isImageAttachmentResult,
+  isImage,
   translate,
   metadata,
   showEstimatedCost,
@@ -31,9 +31,7 @@ export function AttachmentDescription({
         errorContent
       ) : (
         <>
-          <span>
-            {fileTypeLabel || (isImageAttachmentResult ? translate("Image") : translate("File"))}
-          </span>
+          <span>{fileTypeLabel || (isImage ? translate("Image") : translate("File"))}</span>
           {metadata.size != null ? (
             <>
               {" · "}

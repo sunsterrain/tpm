@@ -44,7 +44,7 @@ function DocumentPreview(props: DocumentPreviewProps) {
   const {
     title,
     fileTypeLabel,
-    isImageAttachmentResult,
+    isImage,
     metadata,
     isPDF,
     totalPages,
@@ -89,7 +89,7 @@ function DocumentPreview(props: DocumentPreviewProps) {
         <AttachmentViewerTitle
           title={title}
           fileTypeLabel={fileTypeLabel}
-          isImageAttachmentResult={isImageAttachmentResult}
+          isImage={isImage}
           metadata={metadata}
           isPDF={isPDF}
           totalPages={totalPages}
@@ -144,8 +144,8 @@ function DocumentPreview(props: DocumentPreviewProps) {
         </div>
       ) : isFileLoaded &&
         loadStatus !== "error" &&
-        (isImageAttachmentResult || isAudioOrVideo ? src : classifyPreviewFormatResult) ? (
-        isImageAttachmentResult ? (
+        (isImage || isAudioOrVideo ? src : classifyPreviewFormatResult) ? (
+        isImage ? (
           <AttachmentImagePreview
             src={src}
             alt={metadata.alt || title}

@@ -92,7 +92,7 @@ export const MessageHistory = memo(
             end: Infinity,
           },
     );
-    const [focusedMessageUUID, setFocusedMessageUUID] = useState(-1);
+    const [focusedMessageUUID, setFocusedMessageUUID] = useState<string | number>(-1);
     const streamingDelta = loading ? deltaMessage : null;
     const lastMessage = messages.at(-1);
     const streamingMessage = {
@@ -102,7 +102,7 @@ export const MessageHistory = memo(
       inlineCharacterInfo:
         streamingDelta?.inlineCharacterInfo ??
         (lastMessage?.role === "user" ? lastMessage.inlineCharacterInfo : undefined),
-    };
+    } as Partial<Message> as Message;
     const visibleActions = useMemo(
       () => ["copy", "show-raw", "fork", "play", "delete", "exclude-context", "regenerate"],
       [],
@@ -139,7 +139,7 @@ export const MessageHistory = memo(
           showThinkingBlock={showThinkingBlock}
           messages={messages}
           loading={loading}
-          deltaMessage={deltaMessage}
+          deltaMessage={deltaMessage as Message}
           expandAllActivityGroups={selectMode}
           visibleRange={visibleRange}
           renderAvatar={
@@ -249,7 +249,7 @@ export const MessageHistory = memo(
                   {streaming &&
                   renderOnly === "content" &&
                   loading &&
-                  isWritingText(streamingDelta) ? (
+                  isWritingText(streamingDelta as Message) ? (
                     <StreamingTypingIndicator
                       loading={loading}
                       assistantTitle={assistantTitle}

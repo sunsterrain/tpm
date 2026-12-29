@@ -66,7 +66,7 @@ function getReloadAction({
   return "force-reload";
 }
 
-function markForcedReload(buildSHA: any) {
+function markForcedReload(buildSHA: string) {
   try {
     window.sessionStorage.setItem(getForcedReloadKey(buildSHA), "1");
     return true;

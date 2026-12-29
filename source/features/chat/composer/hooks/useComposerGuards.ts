@@ -80,7 +80,7 @@ export function useComposerGuards({
   chatID: string;
   chatRuntimeContext: ChatRuntime;
   checkProviderConfigured: (...args: any[]) => any;
-  currentFolder: Folder;
+  currentFolder: Folder | null | undefined;
   enableBackgroundMode: boolean;
   enableKB: boolean;
   enhancedRendering: boolean;

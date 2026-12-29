@@ -166,7 +166,7 @@ export function AssignedLimits({
               setGroup(null as any);
               if ((group as any).forLimitID) {
                 setLimits((previousLimits: AssignedLimit[]) =>
-                  previousLimits.map((previousLimit: any) =>
+                  previousLimits.map((previousLimit) =>
                     previousLimit.id !== (group as any).forLimitID
                       ? previousLimit
                       : {

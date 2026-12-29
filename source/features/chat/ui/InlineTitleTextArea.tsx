@@ -8,7 +8,7 @@ const THEMED_CLASS =
 type InlineTitleTextAreaProps = Omit<GrowingTextAreaProps, "alwaysDark" | "type" | "value"> & {
   alwaysDark: boolean;
   type?: string;
-  value?: any;
+  value?: string | number | string[];
 };
 
 /** Title edited in place in the sidebar. */

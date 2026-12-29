@@ -35,7 +35,7 @@ export function ChatItemActionsPanel({
           <div data-open={open} className="flex items-center justify-center group">
             <ConfirmationButton
               data-element-id="chat-item-delete-button"
-              onConfirmed={() => actions.onDelete(chat.id)}
+              onConfirmed={() => actions.onDelete!(chat.id)}
               className={`pointer-fine:opacity-0 pointer-fine:w-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto flex items-center justify-center rounded-md transition-all text-sm p-1 cursor-default leading-none ${resolvedSidebarTheme === "always-dark" ? "disabled:text-neutral-400" : "disabled:text-neutral-50 dark:disabled:text-neutral-400"}`}
               variant={resolvedSidebarTheme === "always-dark" ? "sidebarDark" : "sidebar"}
               aria-label={i18n._("Delete Chat")}

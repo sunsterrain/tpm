@@ -45,7 +45,7 @@ export async function generateMainResponse(
     clearErrors: () => void;
     chatController: ChatController;
     chatID: string;
-    currentFolder: Folder;
+    currentFolder: Folder | null | undefined;
     enableBackgroundMode: boolean;
     enableKB: boolean;
     enhancedRendering: boolean;

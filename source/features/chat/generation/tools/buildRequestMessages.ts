@@ -42,8 +42,8 @@ export async function buildRequestMessages(
     modelInfo: Model;
     pluginToolSets: { extractedPluginFunctions: any; uuid: string }[];
     plugins: Plugin[];
-    postMessageReminder: any;
-    prefillMessages: any;
+    postMessageReminder: string | undefined;
+    prefillMessages: Message[];
     project: any;
     timezoneOffset: any;
     userProfile: any;

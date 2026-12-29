@@ -14,7 +14,6 @@ interface UserMessageViewProps {
   content: string | ContentPart[] | null | undefined;
   isEditing?: boolean;
   fontSize: string;
-  generalInstructions?: any;
 }
 
 export function UserMessageView({ content, isEditing, fontSize }: UserMessageViewProps) {

@@ -1,5 +1,5 @@
 import { type Dispatch, useCallback } from "react";
-import type { Attachment, Message, MessageThread } from "../../../../shared/types";
+import type { Attachment, Message, MessageThread, MessagesUpdate } from "../../../../shared/types";
 import lodash from "lodash";
 import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.ts";
 
@@ -14,7 +14,7 @@ export function useMessageEditor({
   setDraftAttachments,
 }: {
   attachmentRegistry: Record<string, Attachment>;
-  persistMessages: (nextMessages: (items: any[]) => any[]) => void;
+  persistMessages: (nextMessages: MessagesUpdate) => void;
   focusTextInput: (forceFocus?: boolean | undefined) => void;
   isSendWaitingRef: { current: any };
   textInputRef: { current: any };
@@ -71,7 +71,7 @@ export function useMessageEditor({
   const startEditingMessage = useCallback(
     (editingIndex: number) => {
       if (!isSendWaitingRef.current) {
-        persistMessages((items: any) => {
+        persistMessages((items) => {
           const messageToEdit = items[editingIndex];
           if (messageToEdit) {
             setTimeout(() => {

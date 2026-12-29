@@ -21,6 +21,11 @@ export interface TokenPrice {
  * so the value isn't sent. Defaults are in features/models/modelDefaults.ts.
  */
 export interface ModelParameters {
+  /** Tone, language, style and format asked for in replies. */
+  outputTone?: string;
+  outputLanguage?: string;
+  outputStyle?: string;
+  outputFormat?: string;
   temperature: number | null;
   presencePenalty: number | null;
   frequencyPenalty: number | null;

@@ -11,7 +11,19 @@ import { MEMORY_RUNTIME_ID } from "../agents/MemoryCommandRuntime.ts";
 import { isSkillPlugin, SKILL_RUNTIME_ID } from "../agents/skills.ts";
 import { TOOLBOX_PLUGIN } from "./Toolbox.ts";
 
-function PluginIconImage({ plugin }: { plugin: Plugin }) {
+/** The part of a plugin the icon is drawn from. */
+type PluginIconSource =
+  | {
+      id?: string;
+      iconURL?: string | null;
+      emoji?: string | null;
+      mcpDetails?: any;
+      [key: string]: any;
+    }
+  | null
+  | undefined;
+
+function PluginIconImage({ plugin }: { plugin: PluginIconSource }) {
   if (plugin?.iconURL)
     return (
       <img
@@ -30,7 +42,7 @@ function PluginIconImage({ plugin }: { plugin: Plugin }) {
 }
 
 interface PluginIconProps {
-  plugin?: any;
+  plugin?: PluginIconSource;
   size?: "extra-small" | "medium" | "regular" | "size6" | "small";
   className?: string;
 }

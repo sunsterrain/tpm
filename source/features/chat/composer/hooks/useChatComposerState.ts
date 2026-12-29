@@ -1,6 +1,17 @@
+import type { MessageHistoryHandle } from "../../conversation/useMessageScrolling.ts";
+import type { LoadedChat } from "../chatPage.ts";
+import type {
+  Agent,
+  Attachment,
+  Chat,
+  Message,
+  MessagesUpdate,
+  Plugin,
+  Prompt,
+  SideChat,
+} from "../../../../shared/types";
 import { type ChatFeatures, isChatFeatureEnabled } from "../../chatFeatures.ts";
 import type { ChatController } from "../../generation/ChatController.ts";
-import type { Agent } from "../../../../shared/types";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getTextOrContent } from "../../generation/mergeIntoMessageField.ts";
 import { ChatUploads } from "../ChatUploads.ts";
@@ -71,8 +82,8 @@ export function useChatComposerState({
   onCloseDesktopSidebar: () => void;
   onUnauthorized: (() => void) | null;
   orgDefaultModel: any;
-  preloadChatData: any;
-  preloadUserData: any;
+  preloadChatData: Chat | null;
+  preloadUserData: LoadedChat["preloadUserData"];
   sidebarOpen: boolean;
   sidebarWidth: number;
   systemCharacters: Agent[];
@@ -85,15 +96,15 @@ export function useChatComposerState({
   const initialDraftKey = preloadChatData ? chatID : "GLOBAL_NEW_CHAT_DRAFT_ID";
   const [draftKey, setDraftKey] = useState(initialDraftKey);
   const draftContentEntry = draftContent?.[draftKey];
-  const [messages, setMessages] = useState(preloadChatData?.messages || []);
-  const [attachmentRegistry, setAttachmentRegistry] = useState(
+  const [messages, setMessages] = useState<Message[]>(preloadChatData?.messages || []);
+  const [attachmentRegistry, setAttachmentRegistry] = useState<Record<string, Attachment>>(
     preloadChatData?.attachmentRegistry || {},
   );
   const [chatTitle, setChatTitle] = useState(preloadChatData?.chatTitle || "");
   const [pluginInputRequest, setPluginInputRequest] = useState<any>(null);
   const [isHeaderBusy, setIsHeaderBusy] = useState(false);
   const persistMessages = useCallback(
-    (nextMessages: any) => {
+    (nextMessages: MessagesUpdate) => {
       chatController.saveMessages(nextMessages);
     },
     [chatController],
@@ -127,7 +138,9 @@ export function useChatComposerState({
   const [persisted, setPersisted] = useState(!!preloadChatData);
   const [deltaMessage, setDeltaMessage] = useState<Record<string, any>>({});
   const dialogs = useComposerDialogs({
-    initiallyOpen: { outputSettings: preloadChatData?.chatParams?.showOutputSettings || "" },
+    initiallyOpen: {
+      outputSettings: (preloadChatData?.chatParams as any)?.showOutputSettings || "",
+    },
   });
   const composerState = {
     ...useComposerPreferences({ defaultEditingIndex }),
@@ -144,8 +157,8 @@ export function useChatComposerState({
   const [isInputMultiline, setIsInputMultiline] = useState(false);
   const shouldShowDraftEditorButton = !!content && isInputMultiline;
   const [openEditorClicked, setOpenEditorClicked] = useOpenEditorClicked(false);
-  const [viewedCharacter, setViewedCharacter] = useState<any>(false);
-  const [modelInfoDialogModel, setModelInfoDialogModel] = useState<any>(false);
+  const [viewedCharacter, setViewedCharacter] = useState<Agent | null | false>(false);
+  const [modelInfoDialogModel, setModelInfoDialogModel] = useState<string | null | false>(false);
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const [inputQueue, setInputQueue] = useState<any[]>([]);
   const [showEstimatedCost] = useShowEstimatedCost(false);
@@ -189,8 +202,8 @@ export function useChatComposerState({
     preloadedInstalledPlugins: preloadUserData?.installedPlugins,
   });
   const [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
-  const [pluginNeedingSignIn, setPluginNeedingSignIn] = useState<any>(null);
-  const [character, setCharacter] = useState(() => {
+  const [pluginNeedingSignIn, setPluginNeedingSignIn] = useState<Plugin | null>(null);
+  const [character, setCharacter] = useState<Agent | null>(() => {
     const inlineCharacterInfoID =
       preloadChatData?.messages?.[preloadChatData?.messages?.length - 1]?.inlineCharacterInfo?.id;
     return (inlineCharacterInfoID && chatModel.findCharacterByID(inlineCharacterInfoID)) || null;
@@ -213,16 +226,16 @@ export function useChatComposerState({
   );
   const [openedToolCall, setOpenedToolCall] = useState<any>(null);
   const [responseInfo, setResponseInfo] = useState<any>(null);
-  const generatorCleanupsRef = useRef(new Set<any>());
+  const generatorCleanupsRef = useRef(new Set<() => void>());
   const [queueDelaySeconds] = useQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS);
-  const [sideChats, setSideChats] = useState<any[]>([]);
+  const [sideChats, setSideChats] = useState<SideChat[]>([]);
   const { mcpConnections, getClientSideMCPClient } = useMcpClients();
   const [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(
     DEFAULT_HIDDEN_COMPOSER_ACTIONS,
   );
   const { renderShortcut } = useShortcutRenderer();
   const [selectMode, setSelectMode] = useState(false);
-  const [selectedMessageUUIDs, setSelectedMessageUUIDs] = useState(new Set<any>());
+  const [selectedMessageUUIDs, setSelectedMessageUUIDs] = useState(new Set<string>());
   const showOpenInCodePen = useMemo(
     () => isChatFeatureEnabled("openInCodePen", chatFeatures),
     [chatFeatures],
@@ -232,7 +245,7 @@ export function useChatComposerState({
     chatFeatures?.actionButtons !== false &&
     isChatFeatureEnabled("actionButtons.select-mode", chatFeatures);
   const numberOfMessagesToLoad = parseInt(customNumberMessagesToLoad);
-  const [selectedPrompt, setSelectedPrompt] = useState<any>(null);
+  const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(null);
   const [enableFloatingToolbar] = useEnableFloatingToolbar(true);
   const [agentError, setAgentError] = useState<any>(null);
   const [snapshotID, setSnapshotID] = useState<string | null>(null);
@@ -251,22 +264,22 @@ export function useChatComposerState({
     draftKey,
     draftAttachments: composerState.draftAttachments,
   });
-  const outputSettingsMenuRef = useRef<any>(undefined);
-  const characterListRef = useRef<any>(undefined);
-  const chatMessagesScrollerRef = useRef<any>(undefined);
-  const messageHistoryRef = useRef<any>(undefined);
-  const uploadDocumentButtonRef = useRef<any>(undefined);
-  const promptLibraryRef = useRef<any>(undefined);
-  const promptLibraryButtonRef = useRef<any>(undefined);
-  const characterListButtonRef = useRef<any>(undefined);
+  const outputSettingsMenuRef = useRef<HTMLDivElement>(null);
+  const characterListRef = useRef<HTMLDivElement>(null);
+  const chatMessagesScrollerRef = useRef<HTMLDivElement>(null);
+  const messageHistoryRef = useRef<MessageHistoryHandle>(null);
+  const uploadDocumentButtonRef = useRef<HTMLButtonElement>(null);
+  const promptLibraryRef = useRef<HTMLDivElement>(null);
+  const promptLibraryButtonRef = useRef<HTMLButtonElement>(null);
+  const characterListButtonRef = useRef<HTMLButtonElement>(null);
   useClickOutside(outputSettingsMenuRef, () => composerState.setIsOutputSettingsOpen(false));
   useClickOutside(characterListRef, (event) => {
-    if (!characterListButtonRef.current?.contains(event.target)) {
+    if (!characterListButtonRef.current?.contains(event.target as Node)) {
       dialogs.agentList.setOpen(false);
     }
   });
   useClickOutside(promptLibraryRef, (event) => {
-    if (!promptLibraryButtonRef.current?.contains(event.target)) {
+    if (!promptLibraryButtonRef.current?.contains(event.target as Node)) {
       dialogs.promptLibrary.setOpen(false);
     }
   });

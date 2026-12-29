@@ -10,7 +10,13 @@ const fontSizes: Record<string, any> = {
 };
 
 /** The coloured bubble around the user's own message. */
-export function UserMessageBubble({ fontSize, children }: { fontSize: any; children: ReactNode }) {
+export function UserMessageBubble({
+  fontSize,
+  children,
+}: {
+  fontSize: string;
+  children: ReactNode;
+}) {
   return (
     <div
       data-element-id="user-message"

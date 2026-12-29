@@ -16,15 +16,15 @@ import type { MouseEventHandler } from "react";
 
 /** What the menu and the buttons of one chat in the sidebar can do. */
 export interface ChatItemActions {
-  onDelete: (id: string) => void;
+  onDelete?: (id: string) => void;
   toggleFavorite: MouseEventHandler<HTMLButtonElement>;
   startRenaming: () => void;
   onOpenTagsPopup: (chat: Chat) => void;
-  onMoveToFolder: (chat: Chat) => void;
+  onMoveToFolder?: (chat: Chat) => void;
   onDuplicate: (id: string) => void;
   onArchive: (id: string) => void;
   onUnarchive: (id: string) => void;
-  onExport: (id: string) => void;
+  onExport?: (id: string) => void;
   onOpenShareChatPopup: (id: string) => void;
 }
 
@@ -96,7 +96,7 @@ export function ChatItemMenuActions({ chat, actions, showShareMenu }: ChatItemMe
         <ConversationMenuItem
           icon={DocumentExportIcon}
           data-element-id="export-chat-button"
-          onClick={() => actions.onExport(chat.id)}
+          onClick={() => actions.onExport!(chat.id)}
         >
           <Trans id="Export" />
         </ConversationMenuItem>

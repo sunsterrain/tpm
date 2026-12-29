@@ -1,6 +1,13 @@
 import { type Dispatch, type SetStateAction, useCallback, useImperativeHandle } from "react";
 import type { Message } from "../../../shared/types";
 
+/** What the chat can ask the list of messages to do. */
+export interface MessageHistoryHandle {
+  scrollToMessageUUID: (messageUUID: string) => void;
+  showMoreMessages: () => void;
+  setVisibleMessagesRange: Dispatch<SetStateAction<{ start: number; end: number }>>;
+}
+
 /** Loads more messages and scrolls to a message, also when it is not loaded yet. */
 export function useMessageScrolling({
   chatScrollerRef,
