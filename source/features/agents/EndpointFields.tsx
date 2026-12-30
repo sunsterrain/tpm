@@ -22,7 +22,7 @@ interface EndpointFieldsProps {
   disabled: boolean;
   endpoint: DynamicContextEndpoint;
   onFieldChange: (...args: any[]) => void;
-  renderMutedText: () => ReactNode;
+  variablesHint: ReactNode;
   testEndpoint: () => void;
   errorMessage: any;
 }
@@ -32,7 +32,7 @@ export function EndpointFields({
   disabled,
   endpoint,
   onFieldChange,
-  renderMutedText,
+  variablesHint,
   testEndpoint,
   errorMessage,
 }: EndpointFieldsProps) {
@@ -74,7 +74,7 @@ export function EndpointFields({
         onFieldChange={onFieldChange}
         isTesting={showLoadingSpinner}
         disabled={disabled}
-        renderMutedText={renderMutedText}
+        variablesHint={variablesHint}
       />
       {endpoint.enableCache ? (
         <EndpointCachePolicyField

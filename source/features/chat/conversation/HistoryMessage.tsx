@@ -1,4 +1,4 @@
-import type { Agent, Message } from "../../../shared/types";
+import type { Message } from "../../../shared/types";
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.tsx";
 import { ChatMessage } from "./blocks/ChatMessage.tsx";
 import { findCalledPlugin } from "./findCalledPlugin.ts";
@@ -7,52 +7,61 @@ import { isHtmlOrMarkdownToolMessage } from "./messages.ts";
 import { isChatFeatureEnabled } from "../chatFeatures.ts";
 import { useStableObject } from "../../../shared/hooks/useStableObject.ts";
 
-interface HistoryMessageProps {
-  isTmMultiResponses: boolean;
-  visibleActions: string[];
-  showAvatar: boolean | undefined;
+const MULTI_RESPONSE_ACTIONS = [
+  "copy",
+  "show-raw",
+  "fork",
+  "play",
+  "delete",
+  "exclude-context",
+  "regenerate",
+];
+
+export interface HistoryMessageProps {
+  history: MessageHistoryProps;
+  message: Message;
+  index: number;
+  /** The message in the chat that this one belongs to. */
+  groupUUID: string;
+  isMultiResponse: boolean;
+  responseID?: string;
+  indexInGroup?: any;
   renderOnly: string;
   isStreaming: boolean;
-  isActivityPart: boolean;
+  showAvatar?: boolean;
   suppressAvatar: boolean;
-  index: number;
-  message: Message;
-  responseID: string | undefined;
-  indexInGroup: any;
-  messageCharacter: Agent;
   fontSize: string;
-  handlePinArtifact: (value: string) => void;
   contentWidth: string | number;
-  groupUUID: string;
   showThinkingBlock: boolean;
+  handlePinArtifact: (value: string) => void;
   handleResponseSelected: (value: { messageUUID: string; selected: boolean }) => void;
-  history: MessageHistoryProps;
 }
 
 /** One message, or one part of it, as shown in the conversation. */
 export function HistoryMessage({
-  isTmMultiResponses,
-  visibleActions,
-  showAvatar,
-  renderOnly,
-  isStreaming,
-  isActivityPart,
-  suppressAvatar,
-  index,
+  history,
   message,
+  index,
+  groupUUID,
+  isMultiResponse,
   responseID,
   indexInGroup,
-  messageCharacter,
+  renderOnly,
+  isStreaming,
+  showAvatar,
+  suppressAvatar,
   fontSize,
-  handlePinArtifact,
   contentWidth,
-  groupUUID,
   showThinkingBlock,
+  handlePinArtifact,
   handleResponseSelected,
-  history,
 }: HistoryMessageProps) {
   const { editingIndex, renderAvatar, loading } = history;
-  const { allPlugins, lookupPluginByCallParam } = history.models;
+  const { allPlugins, character, findCharacterByID, lookupPluginByCallParam } = history.models;
+  const messageCharacter =
+    (message.inlineCharacterInfo ? findCharacterByID(message.inlineCharacterInfo.id) : null) ||
+    character;
+  const isActivityPart = ["thinking", "provider-tools"].includes(renderOnly);
   const {
     chatFeatures,
     showPlayButton,
@@ -134,12 +143,12 @@ export function HistoryMessage({
         })
     : undefined;
   const actions = useStableObject({
-    onlyShowActions: isTmMultiResponses ? visibleActions : undefined,
+    onlyShowActions: isMultiResponse ? MULTI_RESPONSE_ACTIONS : undefined,
     onDeleteMessage,
     onEditMessage,
-    onForkChat: isTmMultiResponses ? forkFromResponse : onForkChat,
+    onForkChat: isMultiResponse ? forkFromResponse : onForkChat,
     onPinMessage,
-    onRegenerateMessage: isTmMultiResponses ? regenerateResponse : onRegenerateMessage,
+    onRegenerateMessage: isMultiResponse ? regenerateResponse : onRegenerateMessage,
     changeExcludeContextStatus: onExcludeFromContext,
     onSetMessageThreadIndex,
   });

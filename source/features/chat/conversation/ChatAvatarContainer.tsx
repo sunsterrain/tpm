@@ -21,6 +21,8 @@ interface ChatAvatarContainerProps {
   visibleRange?: { start: number; end: number };
 }
 
+const getPartKey = ({ index, renderOnly }: ContentPart) => `${index}-${renderOnly || "all"}`;
+
 export function ChatAvatarContainer({
   messages,
   loading,
@@ -61,17 +63,6 @@ export function ChatAvatarContainer({
     group?.kind === "activity-group" ||
     group?.renderOnly === "content" ||
     group?.message?.type === "tm_multi_responses";
-  const renderFragment = (group: ContentPart, areBothActivityGroups: boolean) => {
-    const { index, renderOnly } = group;
-    return (
-      <Fragment key={`${index}-${renderOnly || "all"}`}>
-        {renderMessage({
-          ...group,
-          suppressAvatar: areBothActivityGroups,
-        })}
-      </Fragment>
-    );
-  };
   let group: any = null;
   return (
     <>
@@ -86,9 +77,11 @@ export function ChatAvatarContainer({
         const areBothActivityGroups = isActivityGroup(itemGroup) && isActivityGroup(group);
         group = itemGroup;
         if (itemGroup.kind === "message")
-          return isInVisibleRange(itemGroup)
-            ? renderFragment(itemGroup, areBothActivityGroups)
-            : null;
+          return isInVisibleRange(itemGroup) ? (
+            <Fragment key={getPartKey(itemGroup)}>
+              {renderMessage({ ...itemGroup, suppressAvatar: areBothActivityGroups })}
+            </Fragment>
+          ) : null;
         const index = itemGroup.index;
         if (
           (itemGroup.parts.at(-1)?.index ?? index) < visibleRange.start ||
@@ -141,7 +134,11 @@ export function ChatAvatarContainer({
                   message.role === "function" ||
                   message.type === "tool-response") &&
                 message.pluginResponse?.type !== "respond_to_ai";
-              return expanded || isPluginResponse ? renderFragment(part, true) : null;
+              return expanded || isPluginResponse ? (
+                <Fragment key={getPartKey(part)}>
+                  {renderMessage({ ...part, suppressAvatar: true })}
+                </Fragment>
+              ) : null;
             })}
           </Fragment>
         );

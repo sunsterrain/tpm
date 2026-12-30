@@ -95,109 +95,87 @@ export function ArtifactCardsAndSearchSources({
   );
 }
 
+const truncationTips = {
+  "raise-max-tokens":
+    "If you set Max tokens in the model settings, raise it or reset it to default.",
+  "split-task": "Ask for a shorter answer, or split the task into smaller steps.",
+  "lower-thinking-effort":
+    "Choose a lower thinking effort, so the model thinks less before it answers.",
+  "shorten-chat": "Delete some old messages from this chat, or continue in a new chat.",
+  "check-custom-model":
+    'If you are using a custom model, make sure to set a correct Context Length and set the "max_tokens" body parameter to the recommended value by the provider. Contact your model provider for more information.',
+  "smaller-parts":
+    "Ask the model to do the task in smaller steps, for example to write a long program in several parts.",
+  continue: 'Ask the model to continue where it stopped, for example by sending "Continue".',
+  "long-chat":
+    "If this chat is very long, it may have filled the model's context window: delete some old messages, or continue in a new chat.",
+};
+
+interface TruncationReason {
+  headline: string;
+  explanation: string;
+  tips: (keyof typeof truncationTips)[];
+}
+
+const answerTooLong: TruncationReason = {
+  headline: "This response was cut off: it reached the model's maximum output length.",
+  explanation:
+    "The model stopped at the max tokens limit for a single response. The limit is the model's maximum, or the Max tokens value in the model settings when you set one.",
+  tips: ["continue", "raise-max-tokens", "split-task", "long-chat", "check-custom-model"],
+};
+
+const truncationReasons: Record<string, TruncationReason> = {
+  thinking: {
+    headline: "The model used up its output limit while thinking, before it wrote an answer.",
+    explanation:
+      "Thinking counts toward the max tokens limit of a response. If the model went on to write a long tool call, such as a whole program for a plugin to run, that call was cut off too and can't be shown.",
+    tips: ["lower-thinking-effort", "split-task", "raise-max-tokens"],
+  },
+  "no-answer": {
+    headline: "The model reached its maximum output length before it wrote any answer.",
+    explanation:
+      "It was cut off while writing a long tool call, such as a whole program for a plugin to run, or while thinking, so there is nothing to show.",
+    tips: ["smaller-parts", "raise-max-tokens", "lower-thinking-effort"],
+  },
+  "context-window": {
+    headline: "This response was cut off: the chat filled the model's context window.",
+    explanation: "The context window holds the whole chat and the response being written.",
+    tips: ["shorten-chat", "check-custom-model"],
+  },
+};
+
+interface ResponseTruncatedNoticeProps {
+  message?: ReactNode;
+  reason?: string;
+}
+
+/** Tells the user why a response stops early and what they can do about it. */
 export function ResponseTruncatedNotice({
   message,
   reason = "answer",
-}: {
-  message?: ReactNode;
-  reason?: string;
-}) {
-  let headline;
-  let explanation;
-  let items;
-  const raiseMaxTokensTip = (
-    <li key="raise-max-tokens">
-      <Trans id="If you set Max tokens in the model settings, raise it or reset it to default." />
-    </li>
-  );
-  const splitTaskTip = (
-    <li key="split-task">
-      <Trans id="Ask for a shorter answer, or split the task into smaller steps." />
-    </li>
-  );
-  const lowerThinkingEffortTip = (
-    <li key="lower-thinking-effort">
-      <Trans id="Choose a lower thinking effort, so the model thinks less before it answers." />
-    </li>
-  );
-  const shortenChatTip = (
-    <li key="shorten-chat">
-      <Trans id="Delete some old messages from this chat, or continue in a new chat." />
-    </li>
-  );
-  const checkCustomModelTip = (
-    <li key="check-custom-model">
-      <Trans
-        id={
-          'If you are using a custom model, make sure to set a correct Context Length and set the "max_tokens" body parameter to the recommended value by the provider. Contact your model provider for more information.'
-        }
-      />
-    </li>
-  );
-  if (reason === "thinking") {
-    headline = (
-      <Trans id="The model used up its output limit while thinking, before it wrote an answer." />
-    );
-    explanation = (
-      <Trans id="Thinking counts toward the max tokens limit of a response. If the model went on to write a long tool call, such as a whole program for a plugin to run, that call was cut off too and can't be shown." />
-    );
-    items = [lowerThinkingEffortTip, splitTaskTip, raiseMaxTokensTip];
-  } else if (reason === "no-answer") {
-    headline = (
-      <Trans id="The model reached its maximum output length before it wrote any answer." />
-    );
-    explanation = (
-      <Trans id="It was cut off while writing a long tool call, such as a whole program for a plugin to run, or while thinking, so there is nothing to show." />
-    );
-    items = [
-      <li key="smaller-parts">
-        <Trans id="Ask the model to do the task in smaller steps, for example to write a long program in several parts." />
-      </li>,
-      raiseMaxTokensTip,
-      lowerThinkingEffortTip,
-    ];
-  } else if (reason === "context-window") {
-    headline = (
-      <Trans id="This response was cut off: the chat filled the model's context window." />
-    );
-    explanation = (
-      <Trans id="The context window holds the whole chat and the response being written." />
-    );
-    items = [shortenChatTip, checkCustomModelTip];
-  } else {
-    headline = (
-      <Trans id="This response was cut off: it reached the model's maximum output length." />
-    );
-    explanation = (
-      <Trans id="The model stopped at the max tokens limit for a single response. The limit is the model's maximum, or the Max tokens value in the model settings when you set one." />
-    );
-    items = [
-      <li key="continue">
-        <Trans
-          id={'Ask the model to continue where it stopped, for example by sending "Continue".'}
-        />
-      </li>,
-      raiseMaxTokensTip,
-      splitTaskTip,
-      <li key="long-chat">
-        <Trans id="If this chat is very long, it may have filled the model's context window: delete some old messages, or continue in a new chat." />
-      </li>,
-      checkCustomModelTip,
-    ];
-  }
+}: ResponseTruncatedNoticeProps) {
+  const { headline, explanation, tips } = truncationReasons[reason] ?? answerTooLong;
   return (
     <div className="text-yellow-600 text-xs my-4 text-start">
       {message ? <div className="my-2 text-red-500">{message}</div> : null}
       <div className="font-semibold my-2">
         <InlineAlertIcon />
-        {headline}
+        <Trans id={headline} />
       </div>
-      <div>{explanation}</div>
+      <div>
+        <Trans id={explanation} />
+      </div>
       <div>
         <div className="font-semibold my-2">
           <Trans id="Possible workarounds" />:
         </div>
-        <ul className="ps-4 list-decimal">{items}</ul>
+        <ul className="ps-4 list-decimal">
+          {tips.map((tip) => (
+            <li key={tip}>
+              <Trans id={truncationTips[tip]} />
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
@@ -428,18 +406,10 @@ function resolveStoredCard(card: any, storedCards: Record<string, any>) {
     : null;
 }
 
-interface ArtifactCardsProps {
-  cards: { metadata?: AttachmentMetadata }[] | undefined;
-  title: ReactNode;
-}
-
-export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
-  const { attachmentRegistry } = useAttachmentViewer();
+/** The picture of an image card, or the icon, title and description of any other card. */
+function ArtifactCardContent({ card }: { card: Attachment }) {
   const { getImageProps } = useViewableImageProps();
-  const resolvedCards = cards!
-    .map((card) => resolveStoredCard(card, attachmentRegistry))
-    .filter(Boolean);
-  const getCardImageProps = ({ card, src }: { card: Attachment; src: string }) =>
+  const getCardImageProps = (src: string) =>
     getImageProps({
       src,
       alt: card.image?.alt,
@@ -447,47 +417,59 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
       className: "h-[100px] w-auto max-w-full object-cover rounded-md !my-0",
       enabled: !IsHttpUrl(card.link),
     });
+
+  if (card.type === "image") {
+    return (
+      <img
+        src={card.image?.url}
+        alt={card.image?.alt}
+        data-element-id="plugin-response-card-image"
+        {...(getCardImageProps(card.image?.url) as any)}
+      />
+    );
+  }
+  if (card.type === "tm_image_file") {
+    return (
+      <div className="h-[100px]">
+        <AttachmentBlobUrlHook attachment={card}>
+          {({ blobURL }: { blobURL: any }) => (
+            <img
+              src={blobURL || card.metadata?.base64}
+              alt={card.image?.alt}
+              data-element-id="plugin-response-card-image"
+              {...(getCardImageProps(blobURL || card.metadata?.base64) as any)}
+            />
+          )}
+        </AttachmentBlobUrlHook>
+      </div>
+    );
+  }
+  return (
+    <>
+      {card.icon ? <img src={card.icon} className="h-8 w-8 rounded-md m-0" /> : null}
+      <div className="truncate">
+        <div className="font-semibold truncate">{card.title}</div>
+        <div className="text-gray-500 text-xs truncate">{card.description}</div>
+      </div>
+    </>
+  );
+}
+
+interface ArtifactCardsProps {
+  cards: { metadata?: AttachmentMetadata }[] | undefined;
+  title: ReactNode;
+}
+
+export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
+  const { attachmentRegistry } = useAttachmentViewer();
+  const resolvedCards = cards!
+    .map((card) => resolveStoredCard(card, attachmentRegistry))
+    .filter(Boolean);
   return (
     <div>
       {title && <div className="text-sm text-gray-500 font-semibold mb-2">{title}</div>}
       <ArtifactCardsRow>
         {resolvedCards.map((card: Attachment, index: Key) => {
-          const imgElement =
-            card.type === "image" ? (
-              <img
-                src={card.image?.url}
-                alt={card.image?.alt}
-                data-element-id="plugin-response-card-image"
-                {...(getCardImageProps({
-                  card,
-                  src: card.image?.url,
-                }) as any)}
-              />
-            ) : card.type === "tm_image_file" ? (
-              <div className="h-[100px]">
-                <AttachmentBlobUrlHook attachment={card}>
-                  {({ blobURL }: { blobURL: any }) => (
-                    <img
-                      src={blobURL || card.metadata?.base64}
-                      alt={card.image?.alt}
-                      data-element-id="plugin-response-card-image"
-                      {...(getCardImageProps({
-                        card,
-                        src: blobURL || card.metadata?.base64,
-                      }) as any)}
-                    />
-                  )}
-                </AttachmentBlobUrlHook>
-              </div>
-            ) : (
-              <>
-                {card.icon ? <img src={card.icon} className="h-8 w-8 rounded-md m-0" /> : null}
-                <div className="truncate">
-                  <div className="font-semibold truncate">{card.title}</div>
-                  <div className="text-gray-500 text-xs truncate">{card.description}</div>
-                </div>
-              </>
-            );
           const text =
             card.type === "image" || card.type === "tm_image_file"
               ? "shrink-0 overflow-hidden"
@@ -502,7 +484,7 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
               rel="noreferrer noopener"
               key={card.id || index}
             >
-              {imgElement}
+              <ArtifactCardContent card={card} />
             </PluginsResponseCard>
           ) : (
             <div
@@ -511,7 +493,7 @@ export function ArtifactCards({ cards, title }: ArtifactCardsProps) {
               data-element-key={card.id || card.image?.url || card.metadata?.name}
               key={card.id || index}
             >
-              {imgElement}
+              <ArtifactCardContent card={card} />
             </div>
           );
         })}

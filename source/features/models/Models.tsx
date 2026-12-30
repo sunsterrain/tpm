@@ -171,13 +171,11 @@ function Models(props: {}) {
         setCustomModels={setCustomModels}
         customModels={customModels}
         setUserInstalledModelIDs={setUserInstalledModelIDs}
-        serverHostConfig={serverHostConfig}
       />
       <EditCustomModelDialog
         customModel={customModel}
         setCustomModel={setCustomModel}
         setCustomModels={setCustomModels}
-        serverHostConfig={serverHostConfig}
       />
     </div>
   );

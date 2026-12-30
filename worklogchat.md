@@ -2972,3 +2972,23 @@ Checks here: typecheck, orphans, architecture, props, calls, source audit, style
 `npm audit` still reports `tar` (through `canvas`, only used while installing) and `postcss-selector-parser` (through Tailwind, only used while building). Neither is in the built app. The `parse5` and `katex` reports are gone.
 
 Left: the service worker, on its own, because it changes behaviour.
+
+## Update 33: `test-messages` waits for menus
+
+User: `test-all` on update 32, 1 of 10 failed: `test-messages`, a click on a message's menu button blocked by the chat header's menu.
+
+**Cause:** Headless UI, in the original as well. A menu clicked while it is still fading in, on a busy browser, closes for the app but stays on the page: invisible (`opacity-0`) and still catching clicks. The header menu was left behind at "context cleared" and blocked a click five steps later. Not caused by the upgrades in update 32. Forced here by delaying React's updates by up to 80 ms: 9 of 64 tries got stuck in the original, 21 of 64 in the rebuild. Whether that gap means anything is not known; both use the same version of the library.
+
+**Fix, in the test only:** `menuReady` in `scripts/menu.mjs` waits until the open menu has finished fading in. With the same delay: 0 of 64 in both. The forced tries and the full walk used an older build of the rebuild; the user runs the test on the current one.
+
+The fault itself is kept, as in the original, and listed in HANDOFF.md under "Known faults".
+
+## Update 34: render functions become components, stuck menu fixed
+
+User: a complete analysis of what can still be simplified (their examples: ChatFileActions, ChatInfoDetails, CustomModelEditor), then "go" on the 7-step plan that came out of it. This is step 1.
+
+**Components:** functions that returned markup, and markup kept in variables, are now components declared at the top of a file: custom models, chat files, chat details, message blocks, the agent editor, sidebar folders, provider forms, attachments, plugin sections, artifact cards, the artifact menu, the cut-off notice, sign-in help, the landing page and the plan table. Old and new names: docs/RENAMES.md. A few places stay as they are because the value is a normal slot of another component (for example `renderIcon`, the provider card's fields). The stored buttons in PluginCatalog and SkillStore go with step 3.
+
+**Stuck menu:** fixed in the app. Headless UI drops the closing step when it interrupts a running transition. Menus now pop in with a CSS animation, which looks the same and doesn't count as a transition. Tried on a small page with the same two sets of props and React's updates delayed by up to 80 ms: 38 of 56 stuck before, 0 of 56 after. Without the delay neither got stuck. One side effect: the plugin menu's search box gets the focus about 0.1 s sooner.
+
+**Checked here:** types, structure checks, styles, 67 unit tests. The build and the browser tests are for the user to run.

@@ -19,6 +19,20 @@ import { MfaRequiredVerifyPanel } from "./MfaRequiredVerifyPanel.tsx";
 import { MfaRecoveryCodesLeftPanel } from "./MfaRecoveryCodesLeftPanel.tsx";
 import { MfaLogOutRow } from "./MfaLogOutRow.tsx";
 
+function MfaRequiredHeading({ workspaceName }: { workspaceName: string }) {
+  if (!workspaceName) {
+    return <Trans id="Your workspace requires two-factor authentication" />;
+  }
+  return (
+    <Trans
+      id="{workspaceName} requires two-factor authentication"
+      values={{
+        workspaceName,
+      }}
+    />
+  );
+}
+
 interface MfaRequiredProps {
   requirement: Record<string, any> | null | undefined;
   workspaceName: string;
@@ -126,16 +140,6 @@ export function MfaRequired({
   const activeMethod =
     selectedMethod ||
     (canUsePasskey ? "passkey" : hasTotp || statusUnavailable ? "totp" : "recovery_code");
-  const heading = workspaceName ? (
-    <Trans
-      id="{workspaceName} requires two-factor authentication"
-      values={{
-        workspaceName,
-      }}
-    />
-  ) : (
-    <Trans id="Your workspace requires two-factor authentication" />
-  );
   return (
     <div
       data-element-id="mfa-required-screen"
@@ -150,7 +154,7 @@ export function MfaRequired({
       >
         {step === "intro" ? (
           <MfaRequiredIntroPanel
-            heading={heading}
+            heading={<MfaRequiredHeading workspaceName={workspaceName} />}
             workspaceLabel={workspaceLabel}
             canAddPasskeyHere={canAddPasskeyHere}
             hasLoadedStatus={hasLoadedStatus}
@@ -204,7 +208,7 @@ export function MfaRequired({
         ) : null}
         {step === "verify" ? (
           <MfaRequiredVerifyPanel
-            heading={heading}
+            heading={<MfaRequiredHeading workspaceName={workspaceName} />}
             workspaceLabel={workspaceLabel}
             activeMethod={activeMethod}
             hasLoadedStatus={hasLoadedStatus}

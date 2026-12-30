@@ -4,7 +4,7 @@
 
 How it was recovered: [docs/history/RECOVERY.md](docs/history/RECOVERY.md). What changed after that: [docs/history/UPDATES.md](docs/history/UPDATES.md) and [worklogchat.md](worklogchat.md). Old and new names: [docs/RENAMES.md](docs/RENAMES.md).
 
-Current tree: update 32, 2026-12-29. Fingerprint of `source/` (`node scripts/digest.mjs source`): `2e0187e311f24bf146065f7066d2450ca2f598828f9a88dcf039bbd85c9c7cfd`.
+Current tree: update 34, 2026-12-30. Fingerprint of `source/` (`node scripts/digest.mjs source`): `2d12cb3b6ab74a6411242359b4072cecac4a1eac7dd9629dcee601e3e38c9662`.
 
 ## Run
 
@@ -109,7 +109,11 @@ The styles of `katex` and `react-tooltip` come from their packages. `source/page
 
 - `public/sw.js` reads `url.pathname` from something that already is a pathname, so its offline cache never works. Fixing it changes behaviour.
 
+Fixed, unlike the original: a menu clicked while it was still fading in could stay on the page, invisible and still catching clicks (Headless UI). Menus now pop in with an animation instead of a transition (`shared/ui/PopTransition.tsx`). The tests still wait with `menuReady` (`scripts/menu.mjs`), because the original has the fault.
+
 ## Remaining work
+
+Plan of 2026-12-30, one update per step or less: (1) render functions and stored markup become components: done in update 34; (2) one shared set of basics (notices, labelled rows, filter chips, menu items, text fields), and `className` merges instead of overwriting; (3) merge near copies (share panels, stores, tables, repeated forms); (4) fewer files (one-use files, `XxxApi` wrappers, wrong names); (5) split components and hooks over 150 lines; (6) clean up minified habits; (7) real types, chat first.
 
 | Step | State |
 |---|---|

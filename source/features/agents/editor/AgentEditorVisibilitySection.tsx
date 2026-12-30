@@ -9,11 +9,11 @@ import { AgentVisibilityFields } from "./AgentVisibilityFields.tsx";
 import { FormGroupCaption } from "../ui/FormGroupCaption.tsx";
 
 import type { Dispatch, SetStateAction } from "react";
+import { EditorBadgeLabel } from "../ui/EditorBadgeLabel.tsx";
+import { AgentEditorSection } from "./AgentEditorSection.tsx";
 
 interface AgentEditorVisibilitySectionProps {
   translate: Translate;
-  renderBadgeLabel: (label: string | number) => any;
-  agentEditorRenderers: (value: any) => any;
   character: Agent;
   isGeneratingFields: boolean;
   isLoadingLimits: boolean;
@@ -41,8 +41,6 @@ interface AgentEditorVisibilitySectionProps {
 
 export function AgentEditorVisibilitySection({
   translate,
-  renderBadgeLabel,
-  agentEditorRenderers,
   character,
   isGeneratingFields,
   isLoadingLimits,
@@ -67,84 +65,79 @@ export function AgentEditorVisibilitySection({
       <FormGroupCaption>
         <Trans id="Usage" />
       </FormGroupCaption>
-      {showUserTags
-        ? agentEditorRenderers({
-            sectionCode: "visibility",
-            title: translate("Visibility"),
-            dataElementId: "ai-characters-visibility",
-            indicator: () =>
-              renderBadgeLabel(
-                isLimitedToTags
-                  ? isExcludedForUserTags
-                    ? translate("Except users from specific groups")
-                    : translate("Only users in specific groups")
-                  : translate("All users"),
-              ),
-            children: (
-              <AgentVisibilityFields
-                translate={translate}
-                orgUserGroups={orgUserGroups}
-                setIsExcludedForUserTags={setIsExcludedForUserTags}
-                setIsLimitedToTags={setIsLimitedToTags}
-                setTags={setTags}
-                isExcludedForUserTags={isExcludedForUserTags}
-                isLimitedToTags={isLimitedToTags}
-                tags={tags}
-              />
-            ),
-          })
-        : null}
-      {showUsageLimits
-        ? agentEditorRenderers({
-            sectionCode: "usage-limits",
-            title: translate("Usage limits"),
-            dataElementId: "ai-characters-usage-limits",
-            indicator: () => (
-              <>
-                {isLoadingLimits ? (
-                  <span className="text-gray-500 dark:text-gray-400 inline-flex items-center ms-1 group-open:hidden sm:ms-2">
-                    <LoadingSpinner className="h-4 w-4" />
-                  </span>
-                ) : null}
-                {limits?.length > 0 ? renderBadgeLabel(limits.length) : null}
-              </>
-            ),
-            children: (
-              <AssignedLimits
-                limits={limits}
-                setLimits={setLimits}
-                orgUserGroups={orgUserGroups}
-                entity={LIMIT_BY.CHARACTER}
-                entityID={character?.id}
-                isNewEntity={!character}
-                disabled={isGeneratingFields || isUpdating}
-                onLimitsFetching={() => {
-                  setIsLoadingLimits(true);
-                }}
-                onLimitsFetched={(event) => {
-                  setIsLoadingLimits(false);
-                  if (event && character) {
-                    character.appliedLimits = event;
-                  }
-                }}
-              />
-            ),
-          })
-        : null}
-      {character?.id && instanceBaseURL
-        ? agentEditorRenderers({
-            sectionCode: "chat-with-agent",
-            title: translate("Chat with this AI agent"),
-            dataElementId: "ai-characters-open-chat-with-this-ai-agent",
-            children: (
-              <AgentEmbedOptions
-                isOrgAdmin={isOrgAdmin}
-                character={character}
-                instanceBaseURL={instanceBaseURL}
-              />
-            ),
-          })
-        : null}
+      {showUserTags ? (
+        <AgentEditorSection
+          sectionCode="visibility"
+          title={translate("Visibility")}
+          indicator={
+            <EditorBadgeLabel>
+              {isLimitedToTags
+                ? isExcludedForUserTags
+                  ? translate("Except users from specific groups")
+                  : translate("Only users in specific groups")
+                : translate("All users")}
+            </EditorBadgeLabel>
+          }
+        >
+          <AgentVisibilityFields
+            translate={translate}
+            orgUserGroups={orgUserGroups}
+            setIsExcludedForUserTags={setIsExcludedForUserTags}
+            setIsLimitedToTags={setIsLimitedToTags}
+            setTags={setTags}
+            isExcludedForUserTags={isExcludedForUserTags}
+            isLimitedToTags={isLimitedToTags}
+            tags={tags}
+          />
+        </AgentEditorSection>
+      ) : null}
+      {showUsageLimits ? (
+        <AgentEditorSection
+          sectionCode="usage-limits"
+          title={translate("Usage limits")}
+          indicator={
+            <>
+              {isLoadingLimits ? (
+                <span className="text-gray-500 dark:text-gray-400 inline-flex items-center ms-1 group-open:hidden sm:ms-2">
+                  <LoadingSpinner className="h-4 w-4" />
+                </span>
+              ) : null}
+              {limits?.length > 0 ? <EditorBadgeLabel>{limits.length}</EditorBadgeLabel> : null}
+            </>
+          }
+        >
+          <AssignedLimits
+            limits={limits}
+            setLimits={setLimits}
+            orgUserGroups={orgUserGroups}
+            entity={LIMIT_BY.CHARACTER}
+            entityID={character?.id}
+            isNewEntity={!character}
+            disabled={isGeneratingFields || isUpdating}
+            onLimitsFetching={() => {
+              setIsLoadingLimits(true);
+            }}
+            onLimitsFetched={(event) => {
+              setIsLoadingLimits(false);
+              if (event && character) {
+                character.appliedLimits = event;
+              }
+            }}
+          />
+        </AgentEditorSection>
+      ) : null}
+      {character?.id && instanceBaseURL ? (
+        <AgentEditorSection
+          sectionCode="chat-with-agent"
+          title={translate("Chat with this AI agent")}
+        >
+          <AgentEmbedOptions
+            isOrgAdmin={isOrgAdmin}
+            character={character}
+            instanceBaseURL={instanceBaseURL}
+          />
+        </AgentEditorSection>
+      ) : null}
     </div>
   );
 }

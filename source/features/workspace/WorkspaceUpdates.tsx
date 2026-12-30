@@ -104,18 +104,6 @@ export function WorkspaceUpdates({
   const divRef = useRef<HTMLDivElement | null>(null);
   const hasUpdates = updates.length > 0;
   const isMessageSkeletonOpen = loading && !hasUpdates;
-  const aElement = (
-    <WorkspaceChangelogAllUpdatesLink
-      data-element-id="workspace-changelog-all-updates-link"
-      href={homeURL ?? undefined}
-      aria-disabled={homeURL ? undefined : "true"}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <Trans id="See changelog" />
-      <UpdateLinkArrow aria-hidden="true" />
-    </WorkspaceChangelogAllUpdatesLink>
-  );
   return (
     <div className="flex flex-col min-h-0">
       <div className="shrink-0 px-4 pb-2 pt-3.5">
@@ -152,23 +140,32 @@ export function WorkspaceUpdates({
       </div>
       {newVersionAvailable ? (
         <div className="shrink-0 border-t border-slate-200 p-1.5 dark:border-white/10">
-          <NewVersionAlert>{aElement}</NewVersionAlert>
+          <NewVersionAlert>
+            <SeeChangelogLink homeURL={homeURL} />
+          </NewVersionAlert>
         </div>
       ) : (
         <div className="shrink-0 border-t border-slate-200 px-4 py-3 dark:border-white/10">
-          {aElement}
+          <SeeChangelogLink homeURL={homeURL} />
         </div>
       )}
     </div>
   );
 }
 
-function WorkspaceChangelogAllUpdatesLink(props: ComponentProps<"a">) {
+function SeeChangelogLink({ homeURL }: { homeURL: string }) {
   return (
     <a
+      data-element-id="workspace-changelog-all-updates-link"
       className="text-blue-600 dark:text-blue-400 inline-flex items-center focus-visible:outline-offset-2 focus-visible:outline-blue-500 text-sm font-medium gap-1 rounded-md transition-colors hover:text-blue-700 group aria-disabled:cursor-default aria-disabled:opacity-50 dark:hover:text-blue-300"
-      {...props}
-    />
+      href={homeURL ?? undefined}
+      aria-disabled={homeURL ? undefined : "true"}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Trans id="See changelog" />
+      <UpdateLinkArrow aria-hidden="true" />
+    </a>
   );
 }
 

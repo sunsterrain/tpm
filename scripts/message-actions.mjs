@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { countCalls, progress, stepCounter } from "./progress.mjs";
+import { menuReady } from "./menu.mjs";
 import { welcomeReady } from "./welcome.mjs";
 
 const [original, rebuilt = "source/out"] = process.argv.slice(2);
@@ -169,10 +170,12 @@ async function walk(root, browser, label) {
         .click();
     const messageMenu = async (number, label) => {
       await toolbar(number, "more-actions-menu-button");
+      await menuReady(page);
       await choose(label);
     };
     const headerAction = async (action) => {
       await page.locator(`${part("chat-header-more-button")}:visible`).click();
+      await menuReady(page);
       await page
         .locator(`${part(action)}:visible`)
         .first()

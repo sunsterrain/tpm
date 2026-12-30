@@ -39,11 +39,37 @@ const getImageSizeStyle = ({
     : {}),
 });
 
-interface RenderImgInput {
-  alt: string;
-  src: string | Blob;
-  width: number | undefined;
-  height: number | undefined;
+/** The picture of an attachment, at no more than half its own size. */
+function AttachmentImage({
+  block,
+  src,
+  allowPreview,
+}: {
+  block: ContentPart;
+  src: string;
+  allowPreview: boolean;
+}) {
+  const { _: translate } = useLingui();
+  const { getImageProps }: any = useViewableImageProps();
+  const { width, height, name } = block.metadata || {};
+  const alt = block.metadata?.alt || name || translate("Image Attachment");
+  return (
+    <img
+      alt={alt}
+      src={src}
+      {...getImageProps({
+        src,
+        alt,
+        name,
+        className:
+          "max-w-full rounded-lg block bg-black/20 w-full border-gray-200 dark:border-gray-600 border",
+        enabled: allowPreview,
+      })}
+      data-width={width || undefined}
+      data-height={height || undefined}
+      style={getImageSizeStyle({ width, height })}
+    />
+  );
 }
 
 export function ImageBlock({
@@ -53,39 +79,12 @@ export function ImageBlock({
   block: ContentPart;
   allowPreview?: boolean;
 }) {
-  const { _: translate } = useLingui();
-  const { getImageProps }: any = useViewableImageProps();
   if (!block) return null;
-  const renderImg = ({ alt, src, width, height }: RenderImgInput) => (
-    <img
-      alt={alt}
-      src={src}
-      {...getImageProps({
-        src,
-        alt,
-        name: block.metadata?.name,
-        className:
-          "max-w-full rounded-lg block bg-black/20 w-full border-gray-200 dark:border-gray-600 border",
-        enabled: allowPreview,
-      })}
-      data-width={width || undefined}
-      data-height={height || undefined}
-      style={getImageSizeStyle({
-        width,
-        height,
-      })}
-    />
-  );
   return (
     <div className="w-full">
       {block.type === "image_url" ? (
         <div className="w-full">
-          {renderImg({
-            src: block.image_url?.url!,
-            alt: block.metadata?.alt || block.metadata?.name || translate("Image Attachment"),
-            width: block.metadata?.width,
-            height: block.metadata?.height,
-          })}
+          <AttachmentImage block={block} src={block.image_url?.url!} allowPreview={allowPreview} />
         </div>
       ) : block.type === "tm_image_file" ? (
         <div
@@ -100,14 +99,13 @@ export function ImageBlock({
           }
         >
           <AttachmentBlobUrlHook attachment={block}>
-            {({ blobURL }: { blobURL?: string }) =>
-              renderImg({
-                alt: block.metadata?.alt || block.metadata?.name || translate("Image Attachment"),
-                src: blobURL || (block.metadata?.base64 as string),
-                width: block.metadata?.width,
-                height: block.metadata?.height,
-              })
-            }
+            {({ blobURL }: { blobURL?: string }) => (
+              <AttachmentImage
+                block={block}
+                src={blobURL || (block.metadata?.base64 as string)}
+                allowPreview={allowPreview}
+              />
+            )}
           </AttachmentBlobUrlHook>
         </div>
       ) : (

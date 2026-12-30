@@ -1,19 +1,17 @@
 import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { CustomModelEditor } from "./CustomModelEditor.tsx";
-import type { HostConfig, Model } from "../../shared/types";
+import type { Model } from "../../shared/types";
 
 interface EditCustomModelDialogProps {
   customModel: Model;
   setCustomModel: (value: null) => void;
   setCustomModels: (nextStateOrUpdater: (previousCustomModels: any) => any[]) => void;
-  serverHostConfig: HostConfig;
 }
 
 export function EditCustomModelDialog({
   customModel,
   setCustomModel,
   setCustomModels,
-  serverHostConfig,
 }: EditCustomModelDialogProps) {
   return (
     <AppDialog
@@ -33,7 +31,6 @@ export function EditCustomModelDialog({
                 [...previousCustomModels].map((item) => (item.id === event.id ? event : item)),
               );
             }}
-            links={serverHostConfig?.links}
             onClose={() => setCustomModel(null)}
             showIconInput={true}
             showPricingInput={true}

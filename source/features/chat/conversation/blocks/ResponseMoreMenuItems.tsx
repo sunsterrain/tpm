@@ -1,8 +1,8 @@
 import { Button } from "../../../../shared/ui/Button.tsx";
 import { MenuPanel } from "../../../../shared/ui/MenuPanel.tsx";
+import { PopTransition } from "../../../../shared/ui/PopTransition.tsx";
 
-import { Transition, MenuItem } from "@headlessui/react";
-import { Fragment } from "react";
+import { MenuItem } from "@headlessui/react";
 
 import { joinClassNames } from "../../../../shared/utils/joinClassNames.ts";
 
@@ -18,12 +18,10 @@ export function ResponseMoreMenuItems({
   inlineStartPlace,
 }: ResponseMoreMenuItemsProps) {
   return (
-    <Transition
-      as={Fragment}
-      enter="transition ease-out duration-100"
-      enterFrom="transform opacity-0 scale-95"
-      enterTo="transform opacity-100 scale-100"
+    <PopTransition
       leave="opacity-0"
+      leaveFrom=""
+      leaveTo=""
       beforeLeave={() => {
         document.querySelector("html")!.style.overflow = "hidden";
       }}
@@ -70,7 +68,7 @@ export function ResponseMoreMenuItems({
           ))}
         </div>
       </MenuPanel>
-    </Transition>
+    </PopTransition>
   );
 }
 

@@ -1008,3 +1008,18 @@ Removed files:
 ## Update 30
 
 - `chat/conversation/blocks/ConversationMessages.tsx` is now `ChatMessage.tsx`: it shows one message.
+
+## Update 34
+
+Render functions and stored markup became components:
+
+- `chat/conversation/ChatFileActions.tsx` is now `ChatFilesTab.tsx`, with `useChatFilesFilter.ts` and `ChatFileThumbnail.tsx`.
+- `chat/conversation/blocks/renderMessageBlock.tsx` is now `MessageBlock.tsx` (with `MessageText.tsx`).
+- `chat/composer/actions/renderAttachmentFile.tsx` is now `chat/composer/DraftAttachment.tsx`.
+- `chat/sidebar/createFolderRenderers.tsx` and `FolderRenderHeader.tsx` are now `SidebarFolder.tsx`.
+- `chat/ui/ChatInfoRow.tsx` is gone; its rows are in `ChatInfoDetails.tsx`.
+- `agents/editor/createAgentEditorRenderers.tsx` is now `AgentEditorSection.tsx` and `AgentPluginGroup.tsx`.
+- `models/customModel/renderModelCapabilityCheckbox.tsx` is now `CapabilityCheckbox.tsx`. New next to it: `CustomModelPricingSection.tsx`, `customModelTestResponse.ts`.
+- `providers/ProviderFormField.tsx` is now `ProviderSettingsForm.tsx`; `ProviderSettingFields.tsx` is now `ProviderSettingField.tsx`.
+- `plugins/PluginMenuSection.tsx` and `plugins/ui/PluginDisclosurePanel.tsx` are now `plugins/PluginSection.tsx`.
+- `marketing/PlansRenderBuyButton.tsx` is now `PlanComparisonTable.tsx`.

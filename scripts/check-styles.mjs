@@ -36,6 +36,8 @@ const expected = new Map([
   ["@media (width<=640px) :root", "only an animation that nothing uses needs it"],
   ["textarea[dir=auto]:-moz-placeholder-shown", "for Firefox versions the app doesn't support"],
   ["input[dir=auto]:-moz-placeholder-shown", "for Firefox versions the app doesn't support"],
+  ["@keyframes pop-in 0%", "menus pop in with an animation, see PopTransition.tsx"],
+  [".animate-pop-in", "menus pop in with an animation, see PopTransition.tsx"],
   [":root", "only an animation that nothing uses needs --typing-animation-width"],
 ]);
 

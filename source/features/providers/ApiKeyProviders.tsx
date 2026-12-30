@@ -15,7 +15,7 @@ import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useState, type SubmitEvent } from "react";
-import { ProviderFormField } from "./ProviderFormField.tsx";
+import { ProviderSettingsForm } from "./ProviderSettingsForm.tsx";
 
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 
@@ -174,7 +174,7 @@ export const ApiKeyProviders = ({
               </div>
             ) : null}
             <div className="mt-8 space-y-2">
-              <ProviderFormField
+              <ProviderSettingsForm
                 provider={providerInfoByID}
                 settings={providerSettings[providerID] || {}}
                 draftSettings={draftSettings}

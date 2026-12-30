@@ -6,6 +6,7 @@ import type { ComponentProps } from "react";
 import type { Plugin } from "../../shared/types";
 import type { MenuPanelProps } from "../../shared/ui/MenuPanel.tsx";
 import { MenuPanel } from "../../shared/ui/MenuPanel.tsx";
+import { PluginSection } from "./PluginSection.tsx";
 import { PluginPresetsPanel } from "./PluginPresetsPanel.tsx";
 import { PluginsMenuSearchBar } from "./PluginsMenuSearchBar.tsx";
 import { PluginsMenuNotices } from "./PluginsMenuNotices.tsx";
@@ -60,6 +61,18 @@ function PluginCountBadge({
   );
 }
 
+/** Says which of the selected models can't use a model tool; empty when they all can. */
+function getUnsupportedReason(
+  plugin: Plugin,
+  getTitles: (providerToolID: string | undefined) => string[],
+) {
+  const modelTitles =
+    plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ? getTitles(plugin.providerToolID) : [];
+  return modelTitles.length > 0
+    ? i18n._("Not supported by: {0}", { 0: modelTitles.join(", ") })
+    : "";
+}
+
 export function EnabledPlugins(props: EnabledPluginsProps) {
   const { hidePluginsOnMobile, allowModifyPlugins, inactive, onOpenPluginSettings } = props;
   const {
@@ -96,29 +109,17 @@ export function EnabledPlugins(props: EnabledPluginsProps) {
     shortcuts,
     setActivatePlugins,
   } = useEnabledPlugins(props);
-  const renderPluginsNavPluginMenuItem = (plugin: Plugin) => {
-    const titles =
-      plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ? getTitles(plugin.providerToolID) : [];
-    return (
-      <PluginsNavPluginMenuItem
-        plugin={plugin}
-        enabledPluginsMap={enabledPluginsMap}
-        userPluginSettings={userPluginSettings}
-        activatePlugins={activatePlugins}
-        onOpenPluginSettings={onOpenPluginSettings}
-        setEnabledPluginsMap={setEnabledPluginsMap}
-        disabled={titles.length > 0}
-        disabledReason={
-          titles.length > 0
-            ? i18n._("Not supported by: {0}", {
-                0: titles.join(", "),
-              })
-            : ""
-        }
-        key={plugin.uuid}
-      />
-    );
-  };
+  const pluginSections = [
+    { elementId: "plugins-nav-enabled-section-button", title: "Enabled", plugins: enabledPlugins },
+    { elementId: "plugins-nav-plugins-section-button", title: "Plugins", plugins: otherPlugins },
+    { elementId: "plugins-nav-mcp-section-button", title: "MCP", plugins: mcpPlugins },
+    { elementId: "plugins-nav-skills-section-button", title: "Skills", plugins: skillPlugins },
+    {
+      elementId: "plugins-nav-model-tools-section-button",
+      title: "Model tools",
+      plugins: providerPlugins,
+    },
+  ].filter((section) => section.plugins.length > 0);
 
   return (
     <PluginsDropdown hiddenOnMobile={hidePluginsOnMobile}>
@@ -194,15 +195,36 @@ export function EnabledPlugins(props: EnabledPluginsProps) {
                       activatePlugins={activatePlugins}
                       applyPreset={applyPreset}
                       setPreset={setPreset}
-                      enabledPlugins={enabledPlugins}
-                      renderPluginsNavPluginMenuItem={renderPluginsNavPluginMenuItem}
-                      otherPlugins={otherPlugins}
-                      mcpPlugins={mcpPlugins}
-                      skillPlugins={skillPlugins}
-                      providerPlugins={providerPlugins}
                       searchKeyword={searchKeyword}
                       plugins={plugins}
-                    />
+                    >
+                      {pluginSections.map((section) => (
+                        <PluginSection
+                          variant="menu"
+                          elementId={section.elementId}
+                          title={<Trans id={section.title} />}
+                          count={section.plugins.length}
+                          key={section.elementId}
+                        >
+                          {section.plugins.map((plugin) => {
+                            const disabledReason = getUnsupportedReason(plugin, getTitles);
+                            return (
+                              <PluginsNavPluginMenuItem
+                                plugin={plugin}
+                                enabledPluginsMap={enabledPluginsMap}
+                                userPluginSettings={userPluginSettings}
+                                activatePlugins={activatePlugins}
+                                onOpenPluginSettings={onOpenPluginSettings}
+                                setEnabledPluginsMap={setEnabledPluginsMap}
+                                disabled={disabledReason !== ""}
+                                disabledReason={disabledReason}
+                                key={plugin.uuid}
+                              />
+                            );
+                          })}
+                        </PluginSection>
+                      ))}
+                    </PluginPresetsPanel>
                   </MenuScrollSection>
                 ) : null}
                 <PluginsMenuNotices

@@ -1,10 +1,7 @@
-import type { ComponentProps } from "react";
-
 import { AgentHeader } from "./editor/AgentHeader.tsx";
 import { AgentIdentity } from "./editor/AgentIdentity.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
-import { createAgentEditorRenderers } from "./editor/createAgentEditorRenderers.tsx";
 import { useAgentEditorState } from "./editor/useAgentEditorState.ts";
 
 import { AgentPreviewHeading } from "./editor/AgentPreviewHeading.tsx";
@@ -53,7 +50,7 @@ export function AgentEditor(editorOptions: any) {
     handleSaveAgent,
     handleUpdate,
     closeIfConfirmed,
-    renderFieldset,
+    autoFill,
     overrideSystemInstruction,
     isGeneratingFields,
     isAvatarUploading,
@@ -74,7 +71,6 @@ export function AgentEditor(editorOptions: any) {
     setInstruction,
     setTags,
     agentTitle,
-    assignedPlugins,
     pinned,
     avatarURL,
     characterDescription,
@@ -82,14 +78,6 @@ export function AgentEditor(editorOptions: any) {
     tags,
     textareaRef,
   } = editor;
-  const renderDivider = () => <span className="mb-2.5 w-full bg-gray-100 dark:bg-zinc-700 h-px" />;
-  const renderBadgeLabel = (label: string | number | null) => (
-    <EditorBadgeLabel>{label}</EditorBadgeLabel>
-  );
-  const { renderPluginChoice, agentEditorRenderers }: any = createAgentEditorRenderers({
-    setAssignedPlugins,
-    assignedPlugins,
-  });
   return (
     <div className="h-full">
       {showPreview ? <AgentPreviewHeading editor={editor} /> : null}
@@ -118,7 +106,6 @@ export function AgentEditor(editorOptions: any) {
         <div className="@container">
           <div className="grid @[700px]:grid-cols-2 @[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0">
             <AgentIdentity
-              agentEditorRenderers={agentEditorRenderers}
               inputRef={inputRef}
               translate={translate}
               handleKeyDown={handleKeyDown}
@@ -126,7 +113,7 @@ export function AgentEditor(editorOptions: any) {
               setAgentTitle={setAgentTitle}
               isGeneratingFields={isGeneratingFields}
               isUpdating={isUpdating}
-              renderFieldset={renderFieldset}
+              autoFill={autoFill}
               characterDescription={characterDescription}
               setCharacterDescription={setCharacterDescription}
               tags={tags}
@@ -141,7 +128,6 @@ export function AgentEditor(editorOptions: any) {
               uploadAvatarAsPublic={uploadAvatarAsPublic}
               textareaRef={textareaRef}
               instruction={instruction}
-              renderBadgeLabel={renderBadgeLabel}
               showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
               setInstruction={setInstruction}
               isOrgAdmin={isOrgAdmin}
@@ -149,10 +135,6 @@ export function AgentEditor(editorOptions: any) {
               setOverrideSystemInstruction={setOverrideSystemInstruction}
             />
             <AgentSettingsColumn
-              renderBadgeLabel={renderBadgeLabel}
-              agentEditorRenderers={agentEditorRenderers}
-              renderDivider={renderDivider}
-              renderPluginChoice={renderPluginChoice}
               orgUserGroups={orgUserGroups}
               editor={editor}
               editorOptions={editorOptions}
@@ -161,14 +143,5 @@ export function AgentEditor(editorOptions: any) {
         </div>
       </div>
     </div>
-  );
-}
-
-function EditorBadgeLabel(props: ComponentProps<"span">) {
-  return (
-    <span
-      className="text-gray-600 dark:text-gray-300 inline-flex items-center text-xs font-medium rounded-md px-2 py-0.5 ms-1 sm:ms-2 bg-gray-500/10 dark:bg-gray-700"
-      {...props}
-    />
   );
 }

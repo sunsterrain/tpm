@@ -1,11 +1,7 @@
-import type { ComponentProps, Key } from "react";
-import {
-  useWorkspaceOptions,
-  useComposerModel,
-  useComposerDraft,
-} from "./context/composerContexts.ts";
-
-import { renderAttachmentFile } from "./actions/renderAttachmentFile.tsx";
+import type { ComponentProps } from "react";
+import type { Attachment } from "../../../shared/types";
+import { useComposerDraft } from "./context/composerContexts.ts";
+import { DraftAttachment } from "./DraftAttachment.tsx";
 import { InfoCircleIcon } from "../../../shared/icons/InfoCircleIcon.tsx";
 import { Trans } from "@lingui/react";
 import { WrappingAttachmentRow } from "../../../shared/ui/layout/WrappingAttachmentRow.tsx";
@@ -21,61 +17,26 @@ function MessagesWillBeQueuedSection(props: ComponentProps<"div">) {
 }
 
 export function ChatInputAttachmentList() {
-  const { allowToShowCostEstimation, chatFeatures } = useWorkspaceOptions();
-  const { modelInfo, fallbackModel } = useComposerModel();
   const {
     draftContent,
-    handleMessageContentUpdate,
-    editingIndex,
     draftAttachments,
-    setDraftAttachments,
-    pendingUploads,
-    setPendingUploads,
-    failedUploads,
-    uploadProgressByFile,
-    chatUploadsRef,
     isMessageSplitEnabled,
     setIsMessageSplitEnabled,
     splitQueuedContent,
-    textInputRef,
-    focusTextInput,
     inert,
-    showEstimatedCost,
   } = useComposerDraft();
 
   return (
     <div inert={inert} className={inert ? "opacity-50" : ""}>
       {draftAttachments.length ? (
         <WrappingAttachmentRow data-element-id="chat-input-attachment-list">
-          {draftAttachments.map(
-            (
-              draftAttachment: string | { metadata?: { memoryBlobURL?: string } | null },
-              index: Key,
-            ) =>
-              renderAttachmentFile(
-                {
-                  allowToShowCostEstimation,
-                  focusTextInput,
-                  chatFeatures,
-                  content: draftContent,
-                  editingIndex,
-                  fallbackModel,
-                  handleMessageContentUpdate,
-                  modelInfo,
-                  chatUploadsRef,
-                  textInputRef,
-                  setDraftAttachments,
-                  setPendingUploads,
-                  showEstimatedCost,
-                  draftAttachments,
-                  pendingUploads,
-                  uploadProgressByFile,
-                  failedUploads,
-                },
-                draftAttachment,
-                index,
-              ),
-          )}
+          {draftAttachments.map((draftAttachment: Attachment, index: number) => (
+            <DraftAttachment
+              key={draftAttachment.id || draftAttachment.metadata?.localBlobID || index}
+              attachment={draftAttachment}
+              index={index}
+            />
+          ))}
         </WrappingAttachmentRow>
       ) : null}
       {isMessageSplitEnabled && (draftContent || "").indexOf("\n----") > -1 ? (

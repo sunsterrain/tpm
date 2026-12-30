@@ -1,10 +1,11 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { CheckCircleFilledIcon } from "../../shared/icons/CheckCircleFilledIcon.tsx";
 import { CircleLineIcon } from "../../shared/icons/CircleLineIcon.tsx";
 
+import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { planFeatures } from "./planFeatures.ts";
 import { PRICING_TOOLTIP_ID } from "./PricingTooltip.tsx";
-import { useLingui } from "@lingui/react";
+import { Trans, useLingui } from "@lingui/react";
 
 const COMPARED_PLAN_IDS = ["standard", "extended", "premium"];
 
@@ -24,12 +25,32 @@ function PlanFeatureAvailability({ isIncluded }: { isIncluded: boolean }) {
   );
 }
 
-interface PlansRenderBuyButtonProps {
-  plans: Record<string, any>[];
-  renderBuyButton: (plan: Record<string, any>) => ReactNode;
+interface ComparisonBuyButtonProps {
+  plan: Record<string, any>;
+  onBuy: (plan: Record<string, any>) => void;
 }
 
-export function PlansRenderBuyButton({ plans, renderBuyButton }: PlansRenderBuyButtonProps) {
+function ComparisonBuyButton({ plan, onBuy }: ComparisonBuyButtonProps) {
+  return (
+    <ThemedButton
+      data-element-id="pricing-comparison-buy-button"
+      data-element-key={plan.id}
+      className="w-full !text-sm !h-9 !px-2"
+      theme={plan.isPopular ? "blue" : "slate"}
+      onClick={() => onBuy(plan)}
+    >
+      <Trans id="Buy " />
+      <span className="hidden sm:inline">{plan.name}</span>
+    </ThemedButton>
+  );
+}
+
+interface PlanComparisonTableProps {
+  plans: Record<string, any>[];
+  onBuy: (plan: Record<string, any>) => void;
+}
+
+export function PlanComparisonTable({ plans, onBuy }: PlanComparisonTableProps) {
   const { i18n } = useLingui();
   return (
     <section className="text-start bg-white dark:bg-[#09090b] overflow-x-auto sm:overflow-x-visible">
@@ -44,7 +65,7 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }: PlansRenderBuyB
               >
                 <div className="space-y-2">
                   <div className="text-sm sm:text-base font-semibold">{plan.name}</div>
-                  {renderBuyButton ? renderBuyButton(plan) : null}
+                  <ComparisonBuyButton plan={plan} onBuy={onBuy} />
                 </div>
               </th>
             ))}

@@ -1,6 +1,5 @@
-import { type ComponentProps, type Key, type ReactNode, useRef, useState } from "react";
+import { type ComponentProps, type ReactNode, useRef, useState } from "react";
 import { ChevronDownIcon } from "../../../../shared/icons/ChevronDownIcon.tsx";
-import { getMessageText } from "../messageText.ts";
 import { Trans } from "@lingui/react";
 
 import { ThinkingSummary } from "../../ui/ThinkingSummary.tsx";
@@ -17,18 +16,10 @@ function ThinkingSideLine(props: ComponentProps<"span">) {
 
 interface ThinkingBlockViewProps {
   durationSeconds: number;
-  content: string;
-  renderTextContent: (
-    blockText: string,
-    blockKey?: string | number | bigint | symbol | Key | undefined,
-  ) => ReactNode;
+  children: ReactNode;
 }
 
-export function ThinkingBlockView({
-  durationSeconds,
-  content,
-  renderTextContent,
-}: ThinkingBlockViewProps) {
+export function ThinkingBlockView({ durationSeconds, children }: ThinkingBlockViewProps) {
   const [isOpen, setIsOpen] = useState(false);
   const detailsRef = useRef<HTMLDetailsElement | null>(null);
   return (
@@ -84,7 +75,7 @@ export function ThinkingBlockView({
         >
           <ThinkingSideLine />
         </Button>
-        {renderTextContent(getMessageText(content))}
+        {children}
       </div>
     </details>
   );

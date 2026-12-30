@@ -41,36 +41,30 @@ export function ResettableParameterField({
   const { _: translate } = useLingui();
   const isDefault = value === null;
 
-  const renderAction = () => {
-    if (readOnly) {
-      return null;
-    }
-
-    return (
-      <LinkButton
-        data-element-id={`${elementIdPrefix}-${isDefault ? "enable" : "reset"}-button`}
-        onClick={() =>
-          onPatchModelParameters({
-            [parameterName]: isDefault
-              ? valueWhenEnabled
-              : (defaultModelParameters as any)[parameterName],
-          })
-        }
-        variant="linkAuto"
-        className="font-semibold text-xs"
-      >
-        ({isDefault ? <Trans id="Change" /> : <Trans id="Reset to default" />})
-      </LinkButton>
-    );
-  };
-
   return (
     <ParameterField
       labelClassName={labelClassName}
       label={
         <Trans id={labelMessageId!} values={{ 0: isDefault ? translate("DEFAULT") : valueLabel }} />
       }
-      action={renderAction()}
+      action={
+        readOnly ? null : (
+          <LinkButton
+            data-element-id={`${elementIdPrefix}-${isDefault ? "enable" : "reset"}-button`}
+            onClick={() =>
+              onPatchModelParameters({
+                [parameterName]: isDefault
+                  ? valueWhenEnabled
+                  : (defaultModelParameters as any)[parameterName],
+              })
+            }
+            variant="linkAuto"
+            className="font-semibold text-xs"
+          >
+            ({isDefault ? <Trans id="Change" /> : <Trans id="Reset to default" />})
+          </LinkButton>
+        )
+      }
       hint={hint}
     >
       {!isDefault && children}

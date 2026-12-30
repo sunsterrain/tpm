@@ -9,47 +9,20 @@ import { SearchInput } from "../../shared/ui/SearchInput.tsx";
 import { SidebarThemedIconButton } from "../settings/ui/SidebarIconButton.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Menu, Disclosure, MenuItem } from "@headlessui/react";
+import { Menu, MenuItem } from "@headlessui/react";
 import { PluginsListItem } from "./PluginsListItem.tsx";
 
-import { PluginSectionToggle } from "./ui/PluginSectionToggle.tsx";
+import { PluginSection } from "./PluginSection.tsx";
 
 import { MenuDotsIcon } from "../../shared/ui/icons/MenuDotsIcon.tsx";
 import { MoreActionsPanel } from "../../shared/ui/menus/MoreActionsPanel.tsx";
 import { MoreActionsTrigger } from "../../shared/ui/buttons/MoreActionsTrigger.tsx";
-import { PluginDisclosurePanel } from "./ui/PluginDisclosurePanel.tsx";
 
 import { StoreEmptyNote } from "./ui/StoreEmptyNote.tsx";
 
 import type { Plugin } from "../../shared/types";
-import type { Dispatch, MouseEvent, ReactNode, SetStateAction } from "react";
+import type { Dispatch, MouseEvent, SetStateAction } from "react";
 import { MenuItemButton } from "../../shared/ui/MenuItemButton.tsx";
-
-interface PluginListSectionProps {
-  elementId: string;
-  title: ReactNode;
-  plugins: Plugin[];
-  renderPlugin: (plugin: Plugin, index: number, array: Plugin[]) => ReactNode;
-}
-
-function PluginListSection({ elementId, title, plugins, renderPlugin }: PluginListSectionProps) {
-  return (
-    <Disclosure defaultOpen={true}>
-      {({ open }) => (
-        <>
-          <PluginSectionToggle
-            variant="list"
-            data-element-id={elementId}
-            title={title}
-            count={plugins.length}
-            open={open}
-          />
-          <PluginDisclosurePanel>{plugins.map(renderPlugin)}</PluginDisclosurePanel>
-        </>
-      )}
-    </Disclosure>
-  );
-}
 
 interface PluginsManagerStoreTabProps {
   selectedUUID: string | null;
@@ -114,21 +87,20 @@ export function PluginsManagerStoreTab({
   skillPlugins,
   providerPlugins,
 }: PluginsManagerStoreTabProps) {
-  const renderPluginListItem = (plugin: Plugin) => (
-    <PluginsListItem
-      plugin={plugin}
-      isEditMode={isEditMode}
-      selectedUUID={selectedUUID}
-      onSelect={setSelectedUUID}
-      enabledPluginsMap={enabledPluginsMap}
-      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
-      userPluginSettings={userPluginSettings}
-      isBulkActionMode={isBulkActionMode}
-      isSelected={selectedPluginIDs.has(plugin.uuid)}
-      onToggleSelection={handleToggleSelection}
-      key={plugin.uuid}
-    />
-  );
+  const pluginSections = [
+    {
+      elementId: "plugins-manager-plugins-section-button",
+      title: "Plugins",
+      plugins: otherPlugins,
+    },
+    { elementId: "plugins-manager-mcp-section-button", title: "MCP", plugins: mcpPlugins },
+    { elementId: "plugins-manager-skills-section-button", title: "Skills", plugins: skillPlugins },
+    {
+      elementId: "plugins-manager-model-tools-section-button",
+      title: "Model tools",
+      plugins: providerPlugins,
+    },
+  ].filter((section) => section.plugins.length > 0);
 
   return (
     <div
@@ -240,38 +212,31 @@ export function PluginsManagerStoreTab({
             {searchText}"
           </StoreEmptyNote>
         ) : null}
-        {otherPlugins.length > 0 ? (
-          <PluginListSection
-            elementId="plugins-manager-plugins-section-button"
-            title={<Trans id="Plugins" />}
-            plugins={otherPlugins}
-            renderPlugin={renderPluginListItem}
-          />
-        ) : null}
-        {mcpPlugins.length > 0 ? (
-          <PluginListSection
-            elementId="plugins-manager-mcp-section-button"
-            title={<Trans id="MCP" />}
-            plugins={mcpPlugins}
-            renderPlugin={renderPluginListItem}
-          />
-        ) : null}
-        {skillPlugins.length > 0 ? (
-          <PluginListSection
-            elementId="plugins-manager-skills-section-button"
-            title={<Trans id="Skills" />}
-            plugins={skillPlugins}
-            renderPlugin={renderPluginListItem}
-          />
-        ) : null}
-        {providerPlugins.length > 0 ? (
-          <PluginListSection
-            elementId="plugins-manager-model-tools-section-button"
-            title={<Trans id="Model tools" />}
-            plugins={providerPlugins}
-            renderPlugin={renderPluginListItem}
-          />
-        ) : null}
+        {pluginSections.map((section) => (
+          <PluginSection
+            variant="list"
+            elementId={section.elementId}
+            title={<Trans id={section.title} />}
+            count={section.plugins.length}
+            key={section.elementId}
+          >
+            {section.plugins.map((plugin) => (
+              <PluginsListItem
+                plugin={plugin}
+                isEditMode={isEditMode}
+                selectedUUID={selectedUUID}
+                onSelect={setSelectedUUID}
+                enabledPluginsMap={enabledPluginsMap}
+                getMCPConnectionByPluginID={getMCPConnectionByPluginID}
+                userPluginSettings={userPluginSettings}
+                isBulkActionMode={isBulkActionMode}
+                isSelected={selectedPluginIDs.has(plugin.uuid)}
+                onToggleSelection={handleToggleSelection}
+                key={plugin.uuid}
+              />
+            ))}
+          </PluginSection>
+        ))}
       </div>
     </div>
   );

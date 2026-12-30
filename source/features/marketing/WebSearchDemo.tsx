@@ -108,23 +108,6 @@ export function WebSearchDemo() {
       imageSrc: "/assets/landing-page/plugins/render-html-plugin.webp",
     },
   ];
-  const renderPluginDemo = ({
-    plugin,
-  }: {
-    plugin: { name: string; description: string; imageSrc: string };
-  }) => (
-    <div className="cursor-default w-full max-w-xs p-4 rounded-2xl bg-slate-100">
-      <div className="flex items-center gap-3">
-        <WebSearchDemoLogo>
-          <SpriteImage src={plugin.imageSrc} className="block w-7 h-7" alt={plugin.name} />
-        </WebSearchDemoLogo>
-        <div className="text-start">
-          <h3 className="font-medium text-base">{plugin.name}</h3>
-          <p className="text-slate-600 text-sm line-clamp-1">{plugin.description}</p>
-        </div>
-      </div>
-    </div>
-  );
   return (
     <div className="relative">
       <div
@@ -145,9 +128,7 @@ export function WebSearchDemo() {
         <div className="flex items-center gap-x-4">
           {items.slice(0, 10).map((plugin) => (
             <div className="flex items-center justify-center" key={plugin.name}>
-              {renderPluginDemo({
-                plugin,
-              })}
+              <DemoPluginCard plugin={plugin} />
             </div>
           ))}
         </div>
@@ -156,13 +137,31 @@ export function WebSearchDemo() {
         <div className="flex items-center gap-x-4">
           {items.slice(10, 20).map((plugin) => (
             <div className="flex items-center justify-center" key={plugin.name}>
-              {renderPluginDemo({
-                plugin,
-              })}
+              <DemoPluginCard plugin={plugin} />
             </div>
           ))}
         </div>
       </Marquee>
+    </div>
+  );
+}
+
+interface DemoPluginCardProps {
+  plugin: { name: string; description: string; imageSrc: string };
+}
+
+function DemoPluginCard({ plugin }: DemoPluginCardProps) {
+  return (
+    <div className="cursor-default w-full max-w-xs p-4 rounded-2xl bg-slate-100">
+      <div className="flex items-center gap-3">
+        <WebSearchDemoLogo>
+          <SpriteImage src={plugin.imageSrc} className="block w-7 h-7" alt={plugin.name} />
+        </WebSearchDemoLogo>
+        <div className="text-start">
+          <h3 className="font-medium text-base">{plugin.name}</h3>
+          <p className="text-slate-600 text-sm line-clamp-1">{plugin.description}</p>
+        </div>
+      </div>
     </div>
   );
 }

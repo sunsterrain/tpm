@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 
@@ -7,28 +7,29 @@ import { TruncatedCaption } from "../../../shared/ui/text/TruncatedCaption.tsx";
 import { i18n } from "@lingui/core";
 import { formatBytes } from "../../../shared/utils/text.ts";
 
+import { type ChatFileMenuActions, ChatFileMenu } from "./ChatFileMenu.tsx";
+import { ChatFileThumbnail } from "./ChatFileThumbnail.tsx";
+import { FileSyncStatusIcon } from "./FileSyncStatusIcon.tsx";
 import type { Attachment } from "../../../shared/types";
 
 interface ChatFilesGridProps {
-  visibleFiles: Record<string, any>[];
+  visibleFiles: Attachment[];
   openFileMessage: (attachment: Attachment) => void;
   internalFileHint: string;
-  renderThumbnail: (attachment: Attachment, value: { iconClassName: string }) => ReactNode;
-  renderText: (attachment: Attachment, textClassName?: string | undefined) => ReactNode;
-  renderMenu: (attachment: Attachment, className: string) => ReactNode;
+  syncsAttachments: boolean;
+  menuActions: ChatFileMenuActions;
 }
 
 export function ChatFilesGrid({
   visibleFiles,
   openFileMessage,
   internalFileHint,
-  renderThumbnail,
-  renderText,
-  renderMenu,
+  syncsAttachments,
+  menuActions,
 }: ChatFilesGridProps) {
   return (
     <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
-      {(visibleFiles as Attachment[]).map((attachment) => (
+      {visibleFiles.map((attachment) => (
         <ChatFileCard
           data-element-id="chat-files-item"
           data-element-key={attachment.key}
@@ -44,9 +45,10 @@ export function ChatFilesGrid({
           {...tooltip(attachment.internal ? internalFileHint : attachment.metadata?.name || "")}
           key={attachment.key}
         >
-          {renderThumbnail(attachment, {
-            iconClassName: "w-8 h-8 text-slate-400 dark:text-slate-500",
-          })}
+          <ChatFileThumbnail
+            attachment={attachment}
+            iconClassName="w-8 h-8 text-slate-400 dark:text-slate-500"
+          />
           {isMediaMimeType(attachment.metadata?.type!) ? null : (
             <div className="absolute bottom-0 inset-x-0 px-2 pb-2 text-center">
               <span className="block truncate text-xs text-slate-700 dark:text-slate-200 font-medium">
@@ -59,12 +61,18 @@ export function ChatFilesGrid({
           )}
           {attachment.internal ? null : (
             <>
-              <ChatFileTypeMark>{renderText(attachment)}</ChatFileTypeMark>
+              <ChatFileTypeMark>
+                <FileSyncStatusIcon attachment={attachment} syncsAttachments={syncsAttachments} />
+              </ChatFileTypeMark>
               <ChatFileOverlay>
                 <span className="text-white text-xs truncate">
                   {attachment.metadata?.name || ""}
                 </span>
-                {renderMenu(attachment, "text-white hover:bg-white/20 active:bg-white/30 shrink-0")}
+                <ChatFileMenu
+                  attachment={attachment}
+                  className="text-white hover:bg-white/20 active:bg-white/30 shrink-0"
+                  {...menuActions}
+                />
               </ChatFileOverlay>
             </>
           )}

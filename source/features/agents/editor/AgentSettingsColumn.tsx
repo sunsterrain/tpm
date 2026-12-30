@@ -4,20 +4,8 @@ import { AgentMemory } from "./AgentMemory.tsx";
 import { AgentChatExperienceSettings } from "../AgentChatExperienceSettings.tsx";
 import { AgentEditorVisibilitySection } from "./AgentEditorVisibilitySection.tsx";
 import type { useAgentEditorState } from "./useAgentEditorState.ts";
-import type { ReactElement, ReactNode } from "react";
 
 interface AgentSettingsColumnProps {
-  renderBadgeLabel: (label: number | string | null) => ReactNode;
-  agentEditorRenderers: (
-    value:
-      | bigint
-      | Iterable<ReactNode>
-      | Promise<ReactNode>
-      | { sectionCode: string; title: string; indicator: () => void; children: ReactElement }
-      | ReactNode,
-  ) => void;
-  renderDivider: () => ReactNode;
-  renderPluginChoice: (value: { title: ReactNode; plugins: any }) => ReactNode;
   orgUserGroups: any[];
   editor: ReturnType<typeof useAgentEditorState>;
   editorOptions: any;
@@ -25,10 +13,6 @@ interface AgentSettingsColumnProps {
 
 /** The right-hand column of the agent editor: model, tools and skills, memory, chat experience, and who can use the agent. */
 export function AgentSettingsColumn({
-  renderBadgeLabel,
-  agentEditorRenderers,
-  renderDivider,
-  renderPluginChoice,
   orgUserGroups,
   editor,
   editorOptions,
@@ -73,7 +57,7 @@ export function AgentSettingsColumn({
     setTemporaryChatByDefault,
     welcomeMessageRef,
     welcomeMessage,
-    renderFieldset,
+    autoFill,
     setWelcomeMessage,
     conversationStarters,
     setConversationStarters,
@@ -117,8 +101,6 @@ export function AgentSettingsColumn({
             <AgentEditorStack
               translate={translate}
               allowSettingModelParameters={allowSettingModelParameters}
-              renderBadgeLabel={renderBadgeLabel}
-              agentEditorRenderers={agentEditorRenderers}
               isEnforceDefaultModel={isEnforceDefaultModel}
               isEnforceModelParameters={isEnforceModelParameters}
               availableModels={availableModels}
@@ -129,20 +111,17 @@ export function AgentSettingsColumn({
               setDefaultModel={setDefaultModel}
               defaultModel={defaultModel}
             />
-            {renderDivider()}
+            <EditorDivider />
           </>
         ) : null}
         <AgentToolsAndSkills
-          agentEditorRenderers={agentEditorRenderers}
           translate={translate}
           isEnforceAssignedPlugins={isEnforceAssignedPlugins}
-          renderBadgeLabel={renderBadgeLabel}
           assignedPlugins={assignedPlugins}
           setIsEnforceAssignedPlugins={setIsEnforceAssignedPlugins}
           setAssignedPlugins={setAssignedPlugins}
           assignedPluginList={assignedPluginList}
           allPlugins={allPlugins}
-          renderPluginChoice={renderPluginChoice}
           pluginChoices={pluginChoices}
           isEnforceSpeechSettings={isEnforceSpeechSettings}
           speechSettings={speechSettings}
@@ -150,13 +129,11 @@ export function AgentSettingsColumn({
           isOrgAdmin={isOrgAdmin}
           setSpeechSettings={setSpeechSettings}
         />
-        {renderDivider()}
+        <EditorDivider />
         <AgentMemory
           showMemorySection={showMemorySection}
-          agentEditorRenderers={agentEditorRenderers}
           translate={translate}
           memoryEnabled={memoryEnabled}
-          renderBadgeLabel={renderBadgeLabel}
           setMemoryEnabled={setMemoryEnabled}
           showMemoryDisabledWarning={showMemoryDisabledWarning}
           hasModelSection={hasModelSection}
@@ -183,17 +160,15 @@ export function AgentSettingsColumn({
           isGeneratingFields={isGeneratingFields}
           handleTextAreaFieldKeyDown={handleKeyDown}
         />
-        {renderDivider()}
+        <EditorDivider />
         <AgentChatExperienceSettings
           showTemporaryChatSection={showTemporaryChatSection}
-          agentEditorRenderers={agentEditorRenderers}
           translate={translate}
           temporaryChatByDefault={temporaryChatByDefault}
-          renderBadgeLabel={renderBadgeLabel}
           setTemporaryChatByDefault={setTemporaryChatByDefault}
           welcomeMessageRef={welcomeMessageRef}
           welcomeMessage={welcomeMessage}
-          renderFieldset={renderFieldset}
+          autoFill={autoFill}
           isGeneratingFields={isGeneratingFields}
           isUpdating={isUpdating}
           setWelcomeMessage={setWelcomeMessage}
@@ -206,11 +181,9 @@ export function AgentSettingsColumn({
         (character?.id && instanceBaseURL) ||
         historyVersions?.length > 0 ? (
           <>
-            {renderDivider()}
+            <EditorDivider />
             <AgentEditorVisibilitySection
               translate={translate}
-              renderBadgeLabel={renderBadgeLabel}
-              agentEditorRenderers={agentEditorRenderers}
               character={character}
               isGeneratingFields={isGeneratingFields}
               isLoadingLimits={isLoadingLimits}
@@ -235,4 +208,8 @@ export function AgentSettingsColumn({
       </div>
     </section>
   );
+}
+
+function EditorDivider() {
+  return <span className="mb-2.5 w-full bg-gray-100 dark:bg-zinc-700 h-px" />;
 }

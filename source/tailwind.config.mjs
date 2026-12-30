@@ -37,6 +37,8 @@ export default {
     screens: { xs: "475px", ...defaultTheme.screens },
     extend: {
       fontFamily: { inter: ["var(--font-inter)", "sans-serif"] },
+      keyframes: { "pop-in": { from: { opacity: "0", transform: "scale(.95)" } } },
+      animation: { "pop-in": "pop-in 100ms cubic-bezier(0, 0, 0.2, 1)" },
       typography: {
         DEFAULT: withoutCodeStyles,
         sm: withoutCodeStyles,

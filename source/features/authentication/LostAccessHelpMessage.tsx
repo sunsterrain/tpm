@@ -11,6 +11,19 @@ function LoginMfaSupportEmailLink(props: ComponentProps<"a">) {
   );
 }
 
+function AdminContact({ email, asLink }: { email: ReactNode; asLink: boolean }) {
+  if (!asLink) return <span className="break-words">{email}</span>;
+  return (
+    <a
+      data-element-id="login-mfa-admin-email-link"
+      className="dark:text-blue-400 hover:underline text-blue-600 font-medium break-words"
+      href={`mailto:${email}`}
+    >
+      {email}
+    </a>
+  );
+}
+
 interface LostAccessHelpMessageProps {
   lostAccessHelp: any;
   hasLostAccessHelp: boolean;
@@ -43,27 +56,14 @@ export function LostAccessHelpMessage({
         }}
       />
     );
-  const adminContact = adminContactEmail ? (
-    hasLostAccessHelp ? (
-      <a
-        data-element-id="login-mfa-admin-email-link"
-        className="dark:text-blue-400 hover:underline text-blue-600 font-medium break-words"
-        href={`mailto:${adminContactEmail}`}
-      >
-        {adminContactEmail}
-      </a>
-    ) : (
-      <span className="break-words">{adminContactEmail}</span>
-    )
-  ) : null;
   if (isRecoveryCodeEvent) {
-    if (adminContact && workspaceName) {
+    if (adminContactEmail && workspaceName) {
       return (
         <Trans
           id="If you've lost your recovery codes too, ask an admin of {workspaceName} to reset your 2FA: {adminContact}"
           values={{
             workspaceName,
-            adminContact,
+            adminContact: <AdminContact email={adminContactEmail} asLink={hasLostAccessHelp} />,
           }}
         />
       );
@@ -82,13 +82,13 @@ export function LostAccessHelpMessage({
       <Trans id="If you've lost your recovery codes too, ask your workspace admin to reset your 2FA." />
     );
   }
-  if (adminContact && workspaceName) {
+  if (adminContactEmail && workspaceName) {
     return (
       <Trans
         id="Lost access? Ask an admin of {workspaceName} to reset your 2FA: {adminContact}"
         values={{
           workspaceName,
-          adminContact,
+          adminContact: <AdminContact email={adminContactEmail} asLink={hasLostAccessHelp} />,
         }}
       />
     );

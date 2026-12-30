@@ -21,7 +21,9 @@ import type {
   Message,
   Translate,
 } from "../../../shared/types";
-import type { Dispatch, KeyboardEvent, ReactElement, ReactNode, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
+import { EditorBadgeLabel } from "../ui/EditorBadgeLabel.tsx";
+import { AgentEditorSection } from "./AgentEditorSection.tsx";
 
 function getTrainingDataAccessLabel(trainingDataAcessibility: string | undefined, _: Translate) {
   if (trainingDataAcessibility === "NONE")
@@ -41,14 +43,8 @@ function getTrainingDataAccessLabel(trainingDataAcessibility: string | undefined
 
 interface AgentMemoryProps {
   showMemorySection: boolean;
-  agentEditorRenderers: (
-    value:
-      | { sectionCode: string; title: string; indicator: () => void; children: ReactElement }
-      | ReactNode,
-  ) => any;
   translate: Translate;
   memoryEnabled: boolean;
-  renderBadgeLabel: (label: string | number | null) => ReactNode;
   setMemoryEnabled: Dispatch<SetStateAction<boolean>>;
   showMemoryDisabledWarning: boolean;
   hasModelSection: (() => any) | null | undefined;
@@ -78,10 +74,8 @@ interface AgentMemoryProps {
 
 export function AgentMemory({
   showMemorySection,
-  agentEditorRenderers,
   translate,
   memoryEnabled,
-  renderBadgeLabel,
   setMemoryEnabled,
   showMemoryDisabledWarning,
   hasModelSection,
@@ -113,146 +107,143 @@ export function AgentMemory({
       <FormGroupCaption>
         <Trans id="Knowledge" />
       </FormGroupCaption>
-      {showMemorySection
-        ? agentEditorRenderers({
-            sectionCode: "memory",
-            title: translate("Memory"),
-            indicator: () => {
-              if (memoryEnabled) return renderBadgeLabel(translate("On"));
-            },
-            children: (
-              <div className="space-y-3">
-                <LabeledToggleSwitch
-                  data-element-id="agents-editor-memory-checkbox"
-                  className="text-gray-200"
-                  label={translate("Use memory for this agent")}
-                  description={translate("Allow this agent to use its own private memories.")}
-                  enabled={memoryEnabled}
-                  setEnabled={setMemoryEnabled}
-                />
-                {showMemoryDisabledWarning ? (
-                  <AmberNotice>
-                    <Trans id="Agent scoped memory is not enabled. Go to Memory > Settings and enable it to use this feature." />
-                  </AmberNotice>
-                ) : null}
-              </div>
-            ),
-          })
-        : null}
-      {hasModelSection
-        ? agentEditorRenderers({
-            sectionCode: "training-files",
-            title: translate("Training files"),
-            indicator: () => {
-              if (trainingFiles?.length > 0) return renderBadgeLabel(trainingFiles.length);
-            },
-            children: (
-              <AgentTrainingFiles
-                showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
-                defaultModel={defaultModel}
-                isEnforceDefaultModel={isEnforceDefaultModel}
-                shouldSyncTrainingFiles={shouldSyncTrainingFiles}
-                trainingFiles={trainingFiles}
-                amount={amount}
-                translate={translate}
-                setTrainingFiles={setTrainingFiles}
-              />
-            ),
-          })
-        : null}
-      {knowledgeBaseTags && showKnowledgeBaseSection
-        ? agentEditorRenderers({
-            sectionCode: "knowledge-base-access",
-            title: translate("Knowledge base access"),
-            indicator: () =>
-              renderBadgeLabel(getTrainingDataAccessLabel(trainingDataAcessibility, translate)),
-            children: (
-              <AgentTrainingDataAccess
-                trainingDataAcessibility={trainingDataAcessibility}
-                setTrainingDataAcessibility={setTrainingDataAcessibility}
-                setTags={setTags}
-                tags={tags}
-                knowledgeBaseTags={knowledgeBaseTags}
-                translate={translate}
-              />
-            ),
-          })
-        : null}
-      {showDynamicContextSection
-        ? agentEditorRenderers({
-            sectionCode: "dynamic-context",
-            title: translate("Dynamic context"),
-            indicator: () => {
-              if (dynamicContextEndpoints?.length > 0)
-                return renderBadgeLabel(dynamicContextEndpoints.length);
-            },
-            children: (
-              <>
-                <div>
-                  {showOrgUserVisibilityLabel ? (
-                    <div className="text-xs text-orange-500">
-                      <Trans id="Your users will not see the endpoints and the content of the Dynamic Context." />
-                    </div>
-                  ) : null}
-                </div>
-                <DynamicContextEndpointEditor
-                  dynamicContextEndpoints={dynamicContextEndpoints}
-                  setDynamicContextEndpoints={setDynamicContextEndpoints}
-                  isUpdating={isUpdating}
-                  isOrgAdmin={isOrgAdmin}
-                />
-              </>
-            ),
-          })
-        : null}
-      {agentEditorRenderers({
-        sectionCode: "few-shot-prompting",
-        title: translate("Few-shot prompting"),
-        indicator: () => {
-          if (trainingExamples?.length > 0) return renderBadgeLabel(trainingExamples.length);
-        },
-        children: (
-          <>
-            <div className="text-xs text-gray-500">
-              <Trans id="Few-shot prompting is a technique to help the AI agent learn how to respond to users in a specific way by providing demonstrations in the prompt to steer the model toward better performance. The prompts will be automatically inserted at the beginning of every conversation, right after the system instructions (but not included in the system instruction). This is useful when you want the AI to always respond in a very specific format." />
-              {showOrgUserVisibilityLabel ? (
-                <div className="text-xs text-orange-500">
-                  <Trans id="Your users will not see these prompts" />
-                </div>
-              ) : null}
-            </div>
-            {trainingExamples.length > 0 ? (
-              <AgentTrainingExamples
-                trainingExamples={trainingExamples}
-                setTrainingExamples={setTrainingExamples}
-                isGeneratingFields={isGeneratingFields}
-                isUpdating={isUpdating}
-                translate={translate}
-                handleTextAreaFieldKeyDown={handleTextAreaFieldKeyDown}
-              />
+      {showMemorySection ? (
+        <AgentEditorSection
+          sectionCode="memory"
+          title={translate("Memory")}
+          indicator={memoryEnabled ? <EditorBadgeLabel>{translate("On")}</EditorBadgeLabel> : null}
+        >
+          <div className="space-y-3">
+            <LabeledToggleSwitch
+              data-element-id="agents-editor-memory-checkbox"
+              className="text-gray-200"
+              label={translate("Use memory for this agent")}
+              description={translate("Allow this agent to use its own private memories.")}
+              enabled={memoryEnabled}
+              setEnabled={setMemoryEnabled}
+            />
+            {showMemoryDisabledWarning ? (
+              <AmberNotice>
+                <Trans id="Agent scoped memory is not enabled. Go to Memory > Settings and enable it to use this feature." />
+              </AmberNotice>
             ) : null}
-            <div>
-              <LinkButton
-                icon={<PlusSolidIcon className="w-4 h-4" />}
-                data-element-id="ai-characters-add-training-examples"
-                onClick={() => {
-                  setTrainingExamples((previousTrainingExamples) => [
-                    ...previousTrainingExamples,
-                    {
-                      id: uuidv4(),
-                      userText: "",
-                      assistantText: "",
-                    },
-                  ]);
-                }}
-                className="font-semibold flex items-center justify-center gap-1"
-              >
-                <Trans id="Add New Prompt" />
-              </LinkButton>
+          </div>
+        </AgentEditorSection>
+      ) : null}
+      {hasModelSection ? (
+        <AgentEditorSection
+          sectionCode="training-files"
+          title={translate("Training files")}
+          indicator={
+            trainingFiles?.length > 0 ? (
+              <EditorBadgeLabel>{trainingFiles.length}</EditorBadgeLabel>
+            ) : null
+          }
+        >
+          <AgentTrainingFiles
+            showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
+            defaultModel={defaultModel}
+            isEnforceDefaultModel={isEnforceDefaultModel}
+            shouldSyncTrainingFiles={shouldSyncTrainingFiles}
+            trainingFiles={trainingFiles}
+            amount={amount}
+            translate={translate}
+            setTrainingFiles={setTrainingFiles}
+          />
+        </AgentEditorSection>
+      ) : null}
+      {knowledgeBaseTags && showKnowledgeBaseSection ? (
+        <AgentEditorSection
+          sectionCode="knowledge-base-access"
+          title={translate("Knowledge base access")}
+          indicator={
+            <EditorBadgeLabel>
+              {getTrainingDataAccessLabel(trainingDataAcessibility, translate)}
+            </EditorBadgeLabel>
+          }
+        >
+          <AgentTrainingDataAccess
+            trainingDataAcessibility={trainingDataAcessibility}
+            setTrainingDataAcessibility={setTrainingDataAcessibility}
+            setTags={setTags}
+            tags={tags}
+            knowledgeBaseTags={knowledgeBaseTags}
+            translate={translate}
+          />
+        </AgentEditorSection>
+      ) : null}
+      {showDynamicContextSection ? (
+        <AgentEditorSection
+          sectionCode="dynamic-context"
+          title={translate("Dynamic context")}
+          indicator={
+            dynamicContextEndpoints?.length > 0 ? (
+              <EditorBadgeLabel>{dynamicContextEndpoints.length}</EditorBadgeLabel>
+            ) : null
+          }
+        >
+          <div>
+            {showOrgUserVisibilityLabel ? (
+              <div className="text-xs text-orange-500">
+                <Trans id="Your users will not see the endpoints and the content of the Dynamic Context." />
+              </div>
+            ) : null}
+          </div>
+          <DynamicContextEndpointEditor
+            dynamicContextEndpoints={dynamicContextEndpoints}
+            setDynamicContextEndpoints={setDynamicContextEndpoints}
+            isUpdating={isUpdating}
+            isOrgAdmin={isOrgAdmin}
+          />
+        </AgentEditorSection>
+      ) : null}
+      <AgentEditorSection
+        sectionCode="few-shot-prompting"
+        title={translate("Few-shot prompting")}
+        indicator={
+          trainingExamples?.length > 0 ? (
+            <EditorBadgeLabel>{trainingExamples.length}</EditorBadgeLabel>
+          ) : null
+        }
+      >
+        <div className="text-xs text-gray-500">
+          <Trans id="Few-shot prompting is a technique to help the AI agent learn how to respond to users in a specific way by providing demonstrations in the prompt to steer the model toward better performance. The prompts will be automatically inserted at the beginning of every conversation, right after the system instructions (but not included in the system instruction). This is useful when you want the AI to always respond in a very specific format." />
+          {showOrgUserVisibilityLabel ? (
+            <div className="text-xs text-orange-500">
+              <Trans id="Your users will not see these prompts" />
             </div>
-          </>
-        ),
-      })}
+          ) : null}
+        </div>
+        {trainingExamples.length > 0 ? (
+          <AgentTrainingExamples
+            trainingExamples={trainingExamples}
+            setTrainingExamples={setTrainingExamples}
+            isGeneratingFields={isGeneratingFields}
+            isUpdating={isUpdating}
+            translate={translate}
+            handleTextAreaFieldKeyDown={handleTextAreaFieldKeyDown}
+          />
+        ) : null}
+        <div>
+          <LinkButton
+            icon={<PlusSolidIcon className="w-4 h-4" />}
+            data-element-id="ai-characters-add-training-examples"
+            onClick={() => {
+              setTrainingExamples((previousTrainingExamples) => [
+                ...previousTrainingExamples,
+                {
+                  id: uuidv4(),
+                  userText: "",
+                  assistantText: "",
+                },
+              ]);
+            }}
+            className="font-semibold flex items-center justify-center gap-1"
+          >
+            <Trans id="Add New Prompt" />
+          </LinkButton>
+        </div>
+      </AgentEditorSection>
     </div>
   );
 }

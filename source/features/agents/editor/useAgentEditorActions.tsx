@@ -13,7 +13,7 @@ import { generateAgentFields } from "./generateAgentFields.ts";
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.ts";
 import { createAgentSaver } from "./createAgentSaver.ts";
-import { AgentAutoFillPanel } from "./AgentAutoFillPanel.tsx";
+import type { AgentAutoFill } from "./AgentAutoFillPanel.tsx";
 import type { I18n } from "@lingui/core";
 import lodash from "lodash";
 import { revokeBlobUrls } from "../../../shared/utils/revokeBlobUrls.ts";
@@ -233,25 +233,22 @@ export function useAgentEditorActions({
     id: item,
     name: item,
   }));
-  const renderFieldset = (fieldName: string) => (
-    <AgentAutoFillPanel
-      fieldName={fieldName}
-      agentTitle={agentTitle}
-      isGeneratingFields={isGeneratingFields}
-      getAgentFields={getAgentFields}
-      allowSelectModelAutoFill={allowSelectModelAutoFill}
-      canFillWithAI={canFillWithAI}
-      getModelToAutoFillCharacter={getModelToAutoFillCharacter}
-      setModelToAutoFillCharacter={setModelToAutoFillCharacter}
-      availableModels={availableModels}
-    />
-  );
+  const autoFill: AgentAutoFill = {
+    agentTitle,
+    isGeneratingFields,
+    getAgentFields,
+    allowSelectModelAutoFill,
+    canFillWithAI,
+    getModelToAutoFillCharacter,
+    setModelToAutoFillCharacter,
+    availableModels,
+  };
   return {
     amount: halfContextLength,
     handleSaveAgent,
     handleUpdate: saveEditedAgent,
     closeIfConfirmed,
-    renderFieldset,
+    autoFill,
     handleKeyDown,
     tagSuggestions,
   };

@@ -6,8 +6,11 @@ import { GrowingTextColumn } from "../../../shared/ui/text/GrowingTextColumn.tsx
 import { i18n } from "@lingui/core";
 import { formatBytes } from "../../../shared/utils/text.ts";
 
+import { type ChatFileMenuActions, ChatFileMenu } from "./ChatFileMenu.tsx";
+import { ChatFileThumbnail } from "./ChatFileThumbnail.tsx";
+import { FileSyncStatusIcon } from "./FileSyncStatusIcon.tsx";
 import type { Attachment } from "../../../shared/types";
-import type { ReactNode, ComponentProps } from "react";
+import type { ComponentProps } from "react";
 
 function ChatFileOpenButton({
   readOnly,
@@ -26,32 +29,30 @@ function ChatFileOpenButton({
 }
 
 interface ChatFilesListProps {
-  visibleFiles: Record<string, any>[];
+  visibleFiles: Attachment[];
   openFileMessage: (attachment: Attachment) => void;
   internalFileHint: string;
-  renderThumbnail: (attachment: Attachment, value: { iconClassName: string }) => ReactNode;
-  renderText: (attachment: Attachment, textClassName: string) => ReactNode;
-  renderMenu: (attachment: Attachment, className: string) => ReactNode;
+  syncsAttachments: boolean;
+  menuActions: ChatFileMenuActions;
 }
 
 export function ChatFilesList({
   visibleFiles,
   openFileMessage,
   internalFileHint,
-  renderThumbnail,
-  renderText,
-  renderMenu,
+  syncsAttachments,
+  menuActions,
 }: ChatFilesListProps) {
   return (
     <DividedColumn>
-      {visibleFiles.map((attachment: any) => (
+      {visibleFiles.map((attachment) => (
         <ChatFileListRow
           data-element-id="chat-files-item"
           data-element-key={attachment.key}
           key={attachment.key}
         >
           <ChatFileOpenButton
-            readOnly={attachment.internal}
+            readOnly={!!attachment.internal}
             onClick={() => openFileMessage(attachment)}
             {...(attachment.internal
               ? {
@@ -61,9 +62,10 @@ export function ChatFilesList({
               : {})}
           >
             <ChatFileIconTile>
-              {renderThumbnail(attachment, {
-                iconClassName: "w-4 h-4 text-slate-500 dark:text-slate-400",
-              })}
+              <ChatFileThumbnail
+                attachment={attachment}
+                iconClassName="w-4 h-4 text-slate-500 dark:text-slate-400"
+              />
             </ChatFileIconTile>
             <GrowingTextColumn className="text-start gap-0.5">
               <span className="font-medium text-sm truncate">
@@ -76,11 +78,16 @@ export function ChatFilesList({
           </ChatFileOpenButton>
           {attachment.internal ? null : (
             <div className="flex items-center gap-1 px-2">
-              {renderText(attachment, "p-2")}
-              {renderMenu(
-                attachment,
-                "hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15",
-              )}
+              <FileSyncStatusIcon
+                attachment={attachment}
+                syncsAttachments={syncsAttachments}
+                className="p-2"
+              />
+              <ChatFileMenu
+                attachment={attachment}
+                className="hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
+                {...menuActions}
+              />
             </div>
           )}
         </ChatFileListRow>

@@ -9,6 +9,7 @@ import { Trans } from "@lingui/react";
 
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
 import { PluginIcon } from "../../plugins/PluginIcon.tsx";
+import { AgentPluginGroup } from "./AgentPluginGroup.tsx";
 
 function NoAgentPluginsRow(props: ComponentProps<"div">) {
   return (
@@ -21,19 +22,19 @@ function NoAgentPluginsRow(props: ComponentProps<"div">) {
 
 interface AgentPluginChoicesProps {
   assignedPluginList: Plugin[];
+  assignedPlugins: Record<string, any>;
   setAssignedPlugins: (value: (previous: any) => any) => void;
   translate: Translate;
   allPlugins: Plugin[];
-  renderPluginChoice: (value: { title: string; plugins: any }) => any;
   pluginChoices: Record<string, any>;
 }
 
 export function AgentPluginChoices({
   assignedPluginList,
+  assignedPlugins,
   setAssignedPlugins,
   translate,
   allPlugins,
-  renderPluginChoice,
   pluginChoices,
 }: AgentPluginChoicesProps) {
   return (
@@ -95,22 +96,30 @@ export function AgentPluginChoices({
       ) : null}
       {allPlugins?.length > 0 ? (
         <>
-          {renderPluginChoice({
-            title: translate("Provider tools"),
-            plugins: pluginChoices.modelTools,
-          })}
-          {renderPluginChoice({
-            title: translate("MCP"),
-            plugins: pluginChoices.mcp,
-          })}
-          {renderPluginChoice({
-            title: translate("Skills"),
-            plugins: pluginChoices.skills,
-          })}
-          {renderPluginChoice({
-            title: translate("Plugins"),
-            plugins: pluginChoices.plugins,
-          })}
+          <AgentPluginGroup
+            title={translate("Provider tools")}
+            plugins={pluginChoices.modelTools}
+            assignedPlugins={assignedPlugins}
+            setAssignedPlugins={setAssignedPlugins}
+          />
+          <AgentPluginGroup
+            title={translate("MCP")}
+            plugins={pluginChoices.mcp}
+            assignedPlugins={assignedPlugins}
+            setAssignedPlugins={setAssignedPlugins}
+          />
+          <AgentPluginGroup
+            title={translate("Skills")}
+            plugins={pluginChoices.skills}
+            assignedPlugins={assignedPlugins}
+            setAssignedPlugins={setAssignedPlugins}
+          />
+          <AgentPluginGroup
+            title={translate("Plugins")}
+            plugins={pluginChoices.plugins}
+            assignedPlugins={assignedPlugins}
+            setAssignedPlugins={setAssignedPlugins}
+          />
         </>
       ) : assignedPluginList.length === 0 ? (
         <NoAgentPluginsRow>

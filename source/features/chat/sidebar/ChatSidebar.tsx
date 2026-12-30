@@ -25,7 +25,6 @@ import { useChatSelection } from "./useChatSelection.ts";
 import { SidebarFooter } from "./SidebarFooter.tsx";
 import { SidebarDialogs } from "./SidebarDialogs.tsx";
 import { useSidebarChatActions } from "./useSidebarChatActions.ts";
-import { createFolderRenderers } from "./createFolderRenderers.tsx";
 import type { SidebarAccount, WorkspaceChatActions } from "./sidebarTypes.ts";
 import type { Chat } from "../../../shared/types";
 
@@ -125,7 +124,7 @@ export const ChatSidebar = memo(function ChatSidebar({
     searchText,
   });
   if (!isMounted) return null;
-  const { renderFolderChildren, renderFolder } = createFolderRenderers({
+  const folderListProps = {
     searchText,
     resolvedSidebarTheme,
     compactSidebarLine,
@@ -139,7 +138,7 @@ export const ChatSidebar = memo(function ChatSidebar({
     chatActions,
     sidebarActions,
     selection,
-  });
+  };
   const isWorkspaceBarHidden = !isChatFeatureEnabled("showWorkspaceBar", hostConfig.chatFeatures);
   return (
     <div
@@ -194,9 +193,8 @@ export const ChatSidebar = memo(function ChatSidebar({
             setSavedFolderOpenState={setSavedFolderOpenState}
             filteredChats={filteredChats}
             moveChatsToFolder={moveChatsToFolder}
-            renderFolder={renderFolder}
+            folderListProps={folderListProps}
             compactSidebarLine={compactSidebarLine}
-            renderFolderChildren={renderFolderChildren}
           />
           <div className="flex-shrink-0">
             <SidebarFooter

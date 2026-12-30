@@ -1,4 +1,9 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
+import {
+  SidebarFolder,
+  SidebarFolderChats,
+  type SidebarFolderListProps,
+} from "./SidebarFolder.tsx";
 import { SidebarSectionTitle } from "./SidebarSectionTitle.tsx";
 
 import { Button } from "../../../shared/ui/Button.tsx";
@@ -57,9 +62,8 @@ interface SidebarMiddlePartProps {
   ) => void;
   filteredChats: Chat[];
   moveChatsToFolder: (value: any[], value2: any) => void;
-  renderFolder: (folder: Folder, index: number, array: any[]) => ReactNode;
+  folderListProps: SidebarFolderListProps;
   compactSidebarLine: boolean;
-  renderFolderChildren: (folderID: string, depth: number) => ReactNode;
 }
 
 export function SidebarMiddlePart({
@@ -78,9 +82,8 @@ export function SidebarMiddlePart({
   setSavedFolderOpenState,
   filteredChats,
   moveChatsToFolder,
-  renderFolder,
+  folderListProps,
   compactSidebarLine,
-  renderFolderChildren,
 }: SidebarMiddlePartProps) {
   return (
     <div
@@ -164,7 +167,9 @@ export function SidebarMiddlePart({
                     !folder.parentID ||
                     !visibleFolders.some((visibleFolder) => visibleFolder.id === folder.parentID),
                 )
-                .map(renderFolder)
+                .map((folder) => (
+                  <SidebarFolder key={folder.id} folder={folder} {...folderListProps} />
+                ))
             : null}
           <DroppableArea
             id="ROOT"
@@ -178,7 +183,7 @@ export function SidebarMiddlePart({
               compactSidebarLine ? "" : "space-y-2 mt-2",
             )}
           >
-            {renderFolderChildren("ROOT", 0)}
+            <SidebarFolderChats folderID="ROOT" depth={0} {...folderListProps} />
           </DroppableArea>
         </SortableFolderList>
       </SidebarThemeContainer>

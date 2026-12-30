@@ -72,8 +72,8 @@ const VIEWABLE_IMAGE_CLASS = "!cursor-zoom-in";
 
 interface LocalInput {
   src: any;
-  alt: string | null | undefined;
-  name: string | undefined;
+  alt?: string | null;
+  name?: string;
   className: string;
   enabled?: boolean;
 }
@@ -97,7 +97,7 @@ export function useViewableImageProps() {
               label: altText,
             })
           : translate("View image"),
-        "aria-haspopup": "dialog",
+        "aria-haspopup": "dialog" as const,
         className: joinClassNames(className, VIEWABLE_IMAGE_CLASS),
         onClick: (event: any) => {
           event.stopPropagation();
@@ -363,13 +363,14 @@ interface AttachmentAndImageViewerProps {
   showError?: boolean;
 }
 
-interface RenderAttachmentItemInput {
-  blobURL: string;
+interface AttachmentTileProps extends AttachmentAndImageViewerProps {
+  blobURL?: string;
   error?: boolean;
-  loading?: boolean;
+  /** The address of the stored file is still being looked up. */
+  isResolving?: boolean;
 }
 
-export function AttachmentAndImageViewer({
+function AttachmentTile({
   attachmentFile,
   onRemove,
   onPasteAsText,
@@ -385,7 +386,10 @@ export function AttachmentAndImageViewer({
   showEstimatedCost,
   modelInfo,
   showError,
-}: AttachmentAndImageViewerProps) {
+  blobURL,
+  error,
+  isResolving,
+}: AttachmentTileProps) {
   const { _: translate } = useLingui();
   const { onViewAttachment }: any = useAttachmentViewer();
   const { getImageProps } = useViewableImageProps();
@@ -396,7 +400,7 @@ export function AttachmentAndImageViewer({
     (isImage ? translate("Image attachment") : translate("Attachment"));
   const metadata = attachmentFile.metadata || {};
   const hasProgress = Number.isFinite(uploadProgress);
-  const downloadAttachment = async (blobURL?: string) => {
+  const downloadAttachment = async () => {
     const url = blobURL || metadata.base64;
     if (!url && !attachmentFile.text) return;
     const name = metadata.name || "download";
@@ -422,64 +426,62 @@ export function AttachmentAndImageViewer({
         : 0,
     [attachmentFile?.metadata?.estimatedTokens, model, showEstimatedCost, modelInfo],
   );
-  const renderAttachmentItem = ({
-    blobURL,
-    error,
-    loading: isLoading,
-  }: RenderAttachmentItemInput) => {
-    const src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
-    if (isImage && previewImage && !error)
-      return (
-        <AttachmentPreviewItem
-          attachmentFile={attachmentFile}
-          metadata={metadata}
-          isLoading={isLoading}
-          src={src!}
-          attachmentName={attachmentName}
-          getImageProps={getImageProps}
-          allowPreview={allowPreview}
-          loading={loading}
-          hasProgress={hasProgress}
-          uploadProgress={uploadProgress}
-          onRemove={onRemove}
-          showError={showError}
-        />
-      );
-    const thumbnailSrc = !error && (isImage && previewImage ? src : metadata.thumbnailBase64);
-    const isViewable =
-      allowPreview && !!onViewAttachment && !loading && !isLoading && !renaming.isRenaming;
+  const src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
+  if (isImage && previewImage && !error)
     return (
-      <AttachmentItem
+      <AttachmentPreviewItem
         attachmentFile={attachmentFile}
+        metadata={metadata}
+        isLoading={isResolving}
+        src={src!}
         attachmentName={attachmentName}
-        isImage={isImage}
-        thumbnailSrc={thumbnailSrc}
-        fullWidth={fullWidth}
+        getImageProps={getImageProps}
+        allowPreview={allowPreview}
         loading={loading}
+        hasProgress={hasProgress}
         uploadProgress={uploadProgress}
-        error={error}
-        showError={showError}
-        showEstimatedCost={showEstimatedCost}
-        estimatedCost={estimatedCost}
-        renaming={renaming}
-        onView={isViewable ? () => onViewAttachment({ attachment: attachmentFile }) : undefined}
-        onDownload={showDownload ? () => downloadAttachment(blobURL) : undefined}
-        onPasteAsText={showPasteAsText ? onPasteAsText : undefined}
         onRemove={onRemove}
+        showError={showError}
       />
     );
-  };
+  const thumbnailSrc = !error && (isImage && previewImage ? src : metadata.thumbnailBase64);
+  const isViewable =
+    allowPreview && !!onViewAttachment && !loading && !isResolving && !renaming.isRenaming;
+  return (
+    <AttachmentItem
+      attachmentFile={attachmentFile}
+      attachmentName={attachmentName}
+      isImage={isImage}
+      thumbnailSrc={thumbnailSrc}
+      fullWidth={fullWidth}
+      loading={loading}
+      uploadProgress={uploadProgress}
+      error={error}
+      showError={showError}
+      showEstimatedCost={showEstimatedCost}
+      estimatedCost={estimatedCost}
+      renaming={renaming}
+      onView={isViewable ? () => onViewAttachment({ attachment: attachmentFile }) : undefined}
+      onDownload={showDownload ? downloadAttachment : undefined}
+      onPasteAsText={showPasteAsText ? onPasteAsText : undefined}
+      onRemove={onRemove}
+    />
+  );
+}
+
+export function AttachmentAndImageViewer(props: AttachmentAndImageViewerProps) {
+  const { attachmentFile } = props;
   return attachmentFile.type === "image_url" ? (
-    renderAttachmentItem({
-      blobURL: attachmentFile.image_url?.url!,
-    })
+    <AttachmentTile {...props} blobURL={attachmentFile.image_url?.url} />
   ) : (
     <AttachmentBlobUrlHook
       attachment={attachmentFile}
       passErrorToChildren={true}
       renderWhileLoading={true}
     >
-      {renderAttachmentItem}
+      {({ blobURL, error, loading }: { blobURL?: string; error?: boolean; loading?: boolean }) => (
+        <AttachmentTile {...props} blobURL={blobURL} error={error} isResolving={loading} />
+      )}
     </AttachmentBlobUrlHook>
   );
 }

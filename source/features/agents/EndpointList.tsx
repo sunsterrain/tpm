@@ -77,7 +77,7 @@ export function EndpointList({
     }
     setIsTesting(false);
   };
-  const renderMutedText = () => (
+  const variablesHint = (
     <div className="text-sm text-slate-600 dark:text-slate-400">
       <Trans id="Available variables" />
       {":"}{" "}
@@ -146,7 +146,7 @@ export function EndpointList({
       </div>
       {endpoint.source === "static" ? (
         <div className="space-y-2">
-          {renderMutedText()}
+          {variablesHint}
           <StyledTextarea
             data-element-id="dynamic-context-endpoint-static-content-textarea"
             placeholder={translate("Enter your prompt here...")}
@@ -164,7 +164,7 @@ export function EndpointList({
           disabled={disabled}
           endpoint={endpoint}
           onFieldChange={onFieldChange}
-          renderMutedText={renderMutedText}
+          variablesHint={variablesHint}
           testEndpoint={testEndpoint}
           errorMessage={errorMessage}
         />

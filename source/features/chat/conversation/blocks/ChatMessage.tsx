@@ -1,6 +1,5 @@
 import {
   type ComponentProps,
-  type Key,
   type ReactNode,
   memo,
   useCallback,
@@ -24,18 +23,13 @@ import {
   wrapJsonInCodeFence,
 } from "../MessageContent.tsx";
 import { MessageActionBar } from "../MessageActionBar.tsx";
-import { MathRenderer } from "../../../../shared/ui/MathRenderer.tsx";
 import { createMarkdownComponents } from "../markdown/createMarkdownComponents.tsx";
-import { REMARK_PLUGINS, REHYPE_PLUGINS } from "../MessageRendering.ts";
 import { useInView } from "react-intersection-observer";
 import { resolveContentAttachments } from "../../../attachments/AttachmentReferenceResolver.ts";
 import { getMessageText } from "../messageText.ts";
 import { formatToolArguments } from "../../../plugins/pluginExecution.ts";
 import { parseChatHash } from "../../history/chatList.ts";
-import {
-  useViewableImageProps,
-  useAttachmentViewer,
-} from "../../../attachments/AttachmentAndImageViewer.tsx";
+import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.tsx";
 import { DEFAULT_CONTENT_WIDTH } from "../../../../shared/constants/ApplicationConstants.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginOauthDisconnectButton } from "./PluginOauthDisconnectButton.tsx";
@@ -48,9 +42,8 @@ import {
   isMessageHidden,
   selectVisibleContent,
 } from "./messageVisibility.ts";
-import { renderMessageBlock } from "./renderMessageBlock.tsx";
 import { useTypingAnimation } from "./useTypingAnimation.ts";
-import type { Attachment, ContentPart, Message, Plugin, ToolCall } from "../../../../shared/types";
+import type { ContentPart, Message, Plugin, ToolCall } from "../../../../shared/types";
 
 /** How a message looks. */
 export interface MessageAppearance {
@@ -191,7 +184,6 @@ export const ChatMessage = memo(function ChatMessage({
   const rendersTools = !renderOnlyPart || renderOnlyPart === "tools";
   const rendersProviderTools = !renderOnlyPart || renderOnlyPart === "provider-tools";
   const { attachmentRegistry } = useAttachmentViewer();
-  const { getImageProps } = useViewableImageProps();
   const [showRaw, setShowRaw] = useState(false);
   const [showAudio, setShowAudio] = useState(defaultShowAudio);
   const [playOnMount, setPlayOnMount] = useState(false);
@@ -335,28 +327,6 @@ export const ChatMessage = memo(function ChatMessage({
       />
     );
   }
-  const renderTextContent = (
-    blockText: string,
-    blockKey: Key | string | number | bigint | symbol | undefined,
-  ) => (
-    <MathRenderer
-      remarkPlugins={REMARK_PLUGINS}
-      rehypePlugins={REHYPE_PLUGINS}
-      components={components}
-      key={blockKey as any}
-    >
-      {typedText !== null ? typedText : wrapJsonInCodeFence(blockText)}
-    </MathRenderer>
-  );
-  const renderBlock = (block: Attachment, fallbackKey: number) =>
-    renderMessageBlock(block, fallbackKey, {
-      message,
-      renderTextContent,
-      webSearchSources,
-      fileAttachments,
-      showThinkingBlock,
-      getImageProps,
-    });
   const showEdit =
     !(rendersTools && (message.function_call || message.tool_calls)) &&
     message.type !== "attachment" &&
@@ -453,8 +423,8 @@ export const ChatMessage = memo(function ChatMessage({
           rendersProviderTools={rendersProviderTools}
           showThinkingBlock={showThinkingBlock}
           showActions={showActions}
-          renderTextContent={renderTextContent}
-          renderBlock={renderBlock}
+          textFormat={{ components, typedText }}
+          fileAttachments={fileAttachments}
           toolResponse={
             <ToolResponseContent
               message={message}

@@ -1,17 +1,13 @@
-import { type ComponentProps, type MouseEvent, type ReactNode, useState } from "react";
+import { type ComponentProps, type MouseEvent, useState } from "react";
 
-import { Field } from "../../shared/ui/Field.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { useLingui, Trans } from "@lingui/react";
 
 import { addSelectedModels } from "./customModel/addSelectedModels.ts";
-import { renderModelCapabilityCheckbox } from "./customModel/renderModelCapabilityCheckbox.tsx";
 import { CustomModelHeader } from "./customModel/CustomModelHeader.tsx";
 import { CustomModelManualForm } from "./customModel/CustomModelManualForm.tsx";
 import { getModelEditorOptions } from "./customModel/getModelEditorOptions.ts";
-import { useCustomModelForm as useCustomModelForm } from "./customModel/useCustomModelForm.ts";
-import { ModelFieldLabel } from "./ui/ModelFieldLabel.tsx";
-import { FieldAffix } from "./ui/FieldAffix.tsx";
+import { useCustomModelForm } from "./customModel/useCustomModelForm.ts";
 
 import type { Model, CustomModel } from "../../shared/types";
 
@@ -30,7 +26,6 @@ interface CustomModelEditorProps {
   showClaudeBedrockOption?: boolean;
   showProxyOptions?: boolean;
   uploadIconAsPublic?: any;
-  links?: any;
 }
 
 export function CustomModelEditor({
@@ -77,11 +72,9 @@ export function CustomModelEditor({
     divRef,
     capabilitiesAutoCheck,
     isAddingModels,
-    modelPricingEntry,
     testResponse,
     selectedOrModels,
     setIsAddingModels,
-    setModelPricingEntry,
     setErrorMessage,
     entryMethodID,
     errorMessage,
@@ -98,57 +91,13 @@ export function CustomModelEditor({
       showPricingInput,
       openRouterAPIKey,
     });
-  const renderCostField = ({ id, label }: { id?: string; label?: ReactNode }) => (
-    <div>
-      <ModelFieldLabel>{label}</ModelFieldLabel>
-      <div className="relative">
-        <FieldAffix className="ps-3 start-0">
-          <span className="text-gray-500">$</span>
-        </FieldAffix>
-        <Field
-          data-element-id="custom-model-pricing-input"
-          data-element-key={id}
-          type="text"
-          placeholder="0.00"
-          variant="inset"
-          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50 min-w-[80px] !ps-7 !pe-[112px]"
-          autoComplete="off"
-          value={modelPricingEntry[id as keyof typeof modelPricingEntry]}
-          onChange={(event) =>
-            setModelPricingEntry((previousRecord) => ({
-              ...previousRecord,
-              [id as string]: event.target.value,
-            }))
-          }
-          disabled={locked}
-        />
-        <FieldAffix className="pe-3 end-0">
-          <span className="text-gray-500 text-xs">
-            <Trans id="/ 1M tokens" />
-          </span>
-        </FieldAffix>
-      </div>
-    </div>
-  );
-  const renderCapabilityCheckbox = (...args: any) =>
-    (renderModelCapabilityCheckbox as any)(
-      {
-        translate,
-        capabilitiesAutoCheck,
-        locked,
-        testResponse,
-      },
-      ...args,
-    );
   return (
     <div className="relative">
       <CustomModelHeader translate={translate} form={form} items={items} locked={locked} />
       <CustomModelManualForm
-        renderCapabilityCheckbox={renderCapabilityCheckbox}
         translate={translate}
         formatExample={formatExample}
         form={form}
-        renderCostField={renderCostField}
         isIconLoading={isIconLoading}
         parameterDefinitions={parameterDefinitions}
         locked={locked}
@@ -202,9 +151,9 @@ export function CustomModelEditor({
               {entryMethodID === "input-manually" &&
               capabilitiesAutoCheck &&
               testResponse.status === "completed" ? (
-                <Trans id={"Confirm & Proceed"} />
+                <Trans id="Confirm & Proceed" />
               ) : (
-                <Trans id={"Test & Save"} />
+                <Trans id="Test & Save" />
               )}
             </ThemedButton>
           )}

@@ -1,3 +1,6 @@
+import { MessageBlock } from "./MessageBlock.tsx";
+import { MessageText, type MessageTextFormat } from "./MessageText.tsx";
+import { getMessageText } from "../messageText.ts";
 import { ThinkingBlockView } from "./ThinkingBlockView.tsx";
 import { WebsearchCallsBlockView } from "./WebsearchCallsBlockView.tsx";
 import { ResponseCitations } from "./ResponseCitations.tsx";
@@ -20,11 +23,8 @@ interface AssistantMessageContentProps {
   rendersProviderTools: boolean;
   showThinkingBlock?: boolean;
   showActions: boolean;
-  renderTextContent: (
-    blockText: string,
-    blockKey?: string | number | bigint | symbol | undefined,
-  ) => ReactNode;
-  renderBlock: (block: Attachment, fallbackKey: number, array: any[]) => ReactNode;
+  textFormat: MessageTextFormat;
+  fileAttachments: Attachment[];
   toolResponse: ReactNode;
   toolUse: ReactNode;
   speechPlayer: ReactNode;
@@ -44,8 +44,8 @@ export function AssistantMessageContent({
   rendersProviderTools,
   showThinkingBlock,
   showActions,
-  renderTextContent,
-  renderBlock,
+  textFormat,
+  fileAttachments,
   toolResponse,
   toolUse,
   speechPlayer,
@@ -76,9 +76,9 @@ export function AssistantMessageContent({
           durationSeconds={Math.round(
             (message._reasoning_finish - message._reasoning_start) / 1000,
           )}
-          renderTextContent={renderTextContent}
-          content={message.reasoning_content}
-        />
+        >
+          <MessageText text={getMessageText(message.reasoning_content)} {...textFormat} />
+        </ThinkingBlockView>
       ) : null}
       {message.type === "tool-response" ? (
         toolResponse
@@ -89,9 +89,19 @@ export function AssistantMessageContent({
           ) : null}
           {message.content && (rendersContent || rendersThinking || rendersProviderTools) ? (
             Array.isArray(message.content) ? (
-              visibleContent.map(renderBlock)
+              visibleContent.map((block, index) => (
+                <MessageBlock
+                  key={index}
+                  block={block}
+                  message={message}
+                  textFormat={textFormat}
+                  webSearchSources={webSearchSources}
+                  fileAttachments={fileAttachments}
+                  showThinkingBlock={showThinkingBlock}
+                />
+              ))
             ) : rendersContent ? (
-              renderTextContent(rawContent)
+              <MessageText text={rawContent} {...textFormat} />
             ) : null
           ) : message.function_call || message.tool_calls ? null : (
             <GrayItalicNote> </GrayItalicNote>

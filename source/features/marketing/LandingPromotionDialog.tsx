@@ -14,14 +14,14 @@ interface LandingPromotionDialogProps {
   open: boolean;
   onClosed?: () => void;
   setOpen: Dispatch<SetStateAction<boolean>>;
-  renderBanner: () => ReactNode;
+  children: ReactNode;
 }
 
 export function LandingPromotionDialog({
   open,
   onClosed,
   setOpen,
-  renderBanner,
+  children,
 }: LandingPromotionDialogProps) {
   return (
     <Transition show={open} as={Fragment} afterLeave={onClosed}>
@@ -55,9 +55,7 @@ export function LandingPromotionDialog({
             >
               <Root type={"none" as any} className="w-screen h-screen">
                 <Viewport className="w-full h-full relative z-50">
-                  <LandingDialog data-element-id="landing-dialog-panel">
-                    {renderBanner()}
-                  </LandingDialog>
+                  <LandingDialog data-element-id="landing-dialog-panel">{children}</LandingDialog>
                   <LandingCloseButton
                     data-element-id="landing-close-button"
                     onClick={() => setOpen(false)}

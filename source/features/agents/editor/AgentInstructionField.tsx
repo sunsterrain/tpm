@@ -5,11 +5,12 @@ import type { Translate } from "../../../shared/types";
 import { Trans } from "@lingui/react";
 
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx";
-import type { Dispatch, KeyboardEvent, ReactNode, RefObject, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, RefObject, SetStateAction } from "react";
+import { AgentAutoFillPanel, type AgentAutoFill } from "./AgentAutoFillPanel.tsx";
 
 interface AgentInstructionFieldProps {
   showOrgUserVisibilityLabel: boolean;
-  renderFieldset: (fieldName: string) => ReactNode;
+  autoFill: AgentAutoFill;
   textareaRef: RefObject<any>;
   isGeneratingFields: boolean;
   isUpdating: boolean;
@@ -24,7 +25,7 @@ interface AgentInstructionFieldProps {
 
 export function AgentInstructionField({
   showOrgUserVisibilityLabel,
-  renderFieldset,
+  autoFill,
   textareaRef,
   isGeneratingFields,
   isUpdating,
@@ -50,7 +51,7 @@ export function AgentInstructionField({
               </div>
             ) : null}
           </div>
-          {renderFieldset("system-instruction")}
+          <AgentAutoFillPanel fieldName="system-instruction" {...autoFill} />
         </div>
         <AiCharactersSystemInstructionTextArea
           ref={textareaRef}

@@ -14,7 +14,10 @@ import { TrashIcon } from "../../../shared/icons/TrashIcon.tsx";
 import type { IconComponent, Attachment } from "../../../shared/types";
 import type { ComponentProps, ReactNode } from "react";
 
-type ChatFileMenuItemProps = Omit<ComponentProps<"button">, "Icon" | "children"> & {
+const menuItemLook =
+  "data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20 w-full rounded-[10px] antialiased flex-none text-sm flex items-center gap-2 truncate px-2 py-2 cursor-pointer hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 disabled:opacity-50 disabled:cursor-not-allowed";
+
+type ChatFileMenuItemProps = Omit<ComponentProps<"button">, "children" | "className"> & {
   Icon: IconComponent;
   children: ReactNode;
 };
@@ -22,7 +25,7 @@ type ChatFileMenuItemProps = Omit<ComponentProps<"button">, "Icon" | "children">
 function ChatFileMenuItem({ Icon, children, ...props }: ChatFileMenuItemProps) {
   return (
     <MenuItem>
-      <button type="button" {...props}>
+      <button type="button" className={menuItemLook} {...props}>
         <Icon aria-hidden="true" className="w-4 h-4" />
         {children}
       </button>
@@ -30,19 +33,21 @@ function ChatFileMenuItem({ Icon, children, ...props }: ChatFileMenuItemProps) {
   );
 }
 
-interface ChatFileMenuProps {
-  className: string;
-  buttonClassName: string;
+/** What the menu of a file can do. */
+export interface ChatFileMenuActions {
   onOpenMessage: (event: Attachment) => void;
-  attachment: Attachment;
   downloading: boolean;
   onDownload: (attachment: Attachment) => void;
   onDelete: (attachment: Attachment) => void;
 }
 
+interface ChatFileMenuProps extends ChatFileMenuActions {
+  attachment: Attachment;
+  className: string;
+}
+
 export function ChatFileMenu({
   className,
-  buttonClassName,
   onOpenMessage,
   attachment,
   downloading,
@@ -77,7 +82,6 @@ export function ChatFileMenu({
           >
             <ChatFileMenuItem
               data-element-id="chat-files-find-in-chat-menu-item"
-              className={buttonClassName}
               onClick={() => onOpenMessage(attachment)}
               Icon={ChatBubbleEmptyIcon}
             >
@@ -85,7 +89,6 @@ export function ChatFileMenu({
             </ChatFileMenuItem>
             <ChatFileMenuItem
               data-element-id="chat-files-download-menu-item"
-              className={buttonClassName}
               disabled={downloading}
               onClick={() => onDownload(attachment)}
               Icon={DownloadIcon}
@@ -95,7 +98,7 @@ export function ChatFileMenu({
             {onDelete ? (
               <ConfirmationButton
                 data-element-id="chat-files-delete-menu-item"
-                className={joinClassNames("text-red-600 dark:text-red-400", buttonClassName)}
+                className={joinClassNames(menuItemLook, "text-red-600 dark:text-red-400")}
                 onConfirmed={() => {
                   close();
                   onDelete(attachment);

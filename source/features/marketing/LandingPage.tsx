@@ -72,43 +72,34 @@ function LandingFeatureListSection({ ctaText, onBuyClick }: LandingFeatureListSe
   );
 }
 
-interface LandingPageProps {
-  open: boolean;
-  setOpen: Dispatch<SetStateAction<boolean>>;
-  setOpenBuy: Dispatch<SetStateAction<boolean>>;
+interface LandingPageContentProps {
+  withPopup: boolean;
+  withHero: boolean;
+  withBanner: boolean;
+  showFloatingTeamAd: boolean;
+  showTryFreeButton: boolean;
+  showFooter: boolean;
+  ctaText: boolean | undefined;
+  openBuyDialog: () => void;
   onTryNow: () => void;
-  onClosed?: () => void;
-  withPopup?: boolean;
-  withHero?: boolean;
-  withBanner?: boolean;
-  showFloatingTeamAd?: boolean;
-  showTryFreeButton?: boolean;
-  showFooter?: boolean;
-  ctaText?: boolean;
+  onClose: () => void;
 }
 
-export function LandingPage({
-  open,
-  setOpen,
-  setOpenBuy,
-  onTryNow,
-  onClosed,
-  withPopup = true,
-  withHero = true,
-  withBanner = false,
-  showFloatingTeamAd = true,
-  showTryFreeButton = true,
-  showFooter = true,
+function LandingPageContent({
+  withPopup,
+  withHero,
+  withBanner,
+  showFloatingTeamAd,
+  showTryFreeButton,
+  showFooter,
   ctaText,
-}: LandingPageProps) {
+  openBuyDialog,
+  onTryNow,
+  onClose,
+}: LandingPageContentProps) {
   const { _: translate } = useLingui();
   const { localizeHref } = useSiteLocale();
-  const openBuyDialog = () => {
-    trackVercelEvent("landing-get-lifetime-license-clicked");
-    setOpenBuy(true);
-  };
-
-  const renderBanner = () => (
+  return (
     <>
       {withBanner ? <LandingSaleBannerButton onClick={openBuyDialog} /> : null}
       {withHero ? (
@@ -224,24 +215,66 @@ export function LandingPage({
       <LandingSectionSpacer />
       <LandingFeatureListSection ctaText={ctaText} onBuyClick={openBuyDialog} />
       {showFooter ? (
-        <MarketingFooter
-          handleBuyLicenseKey={openBuyDialog}
-          handleTryForFree={() => setOpen(false)}
-        />
+        <MarketingFooter handleBuyLicenseKey={openBuyDialog} handleTryForFree={onClose} />
       ) : null}
     </>
   );
+}
+
+interface LandingPageProps {
+  open: boolean;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+  setOpenBuy: Dispatch<SetStateAction<boolean>>;
+  onTryNow: () => void;
+  onClosed?: () => void;
+  withPopup?: boolean;
+  withHero?: boolean;
+  withBanner?: boolean;
+  showFloatingTeamAd?: boolean;
+  showTryFreeButton?: boolean;
+  showFooter?: boolean;
+  ctaText?: boolean;
+}
+
+export function LandingPage({
+  open,
+  setOpen,
+  setOpenBuy,
+  onTryNow,
+  onClosed,
+  withPopup = true,
+  withHero = true,
+  withBanner = false,
+  showFloatingTeamAd = true,
+  showTryFreeButton = true,
+  showFooter = true,
+  ctaText,
+}: LandingPageProps) {
+  const openBuyDialog = () => {
+    trackVercelEvent("landing-get-lifetime-license-clicked");
+    setOpenBuy(true);
+  };
+
+  const content = (
+    <LandingPageContent
+      withPopup={withPopup}
+      withHero={withHero}
+      withBanner={withBanner}
+      showFloatingTeamAd={showFloatingTeamAd}
+      showTryFreeButton={showTryFreeButton}
+      showFooter={showFooter}
+      ctaText={ctaText}
+      openBuyDialog={openBuyDialog}
+      onTryNow={onTryNow}
+      onClose={() => setOpen(false)}
+    />
+  );
   return withPopup ? (
-    <>
-      <LandingPromotionDialog
-        open={open}
-        onClosed={onClosed}
-        setOpen={setOpen}
-        renderBanner={renderBanner}
-      />
-    </>
+    <LandingPromotionDialog open={open} onClosed={onClosed} setOpen={setOpen}>
+      {content}
+    </LandingPromotionDialog>
   ) : (
-    renderBanner()
+    content
   );
 }
 

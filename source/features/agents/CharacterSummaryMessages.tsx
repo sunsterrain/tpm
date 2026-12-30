@@ -30,7 +30,10 @@ interface LocalInput {
   suppressAvatar: boolean;
 }
 
-interface RenderMessageInput {
+interface SummaryMessageProps {
+  summary: CharacterSummaryMessagesProps;
+  /** The message of the chat, which holds the responses when more than one model replied. */
+  sourceMessage: Message;
   message: Message;
   responseID?: string;
   renderOnly: boolean;
@@ -38,22 +41,74 @@ interface RenderMessageInput {
   showAvatar?: boolean;
 }
 
-export function CharacterSummaryMessages({
-  chat,
-  showThinkingBlock,
-  renderAvatar,
-  lookupPluginByCallParam,
-  getModelInfo,
-  collapseArtifacts,
-  expandedMessageIDs,
-  character,
-  items,
-  getToolResultMessage,
-  handleToolCallClick,
-  handleArtifactSelect,
-  showKnowledgeBaseResults,
-  showOpenInCodePen,
-}: CharacterSummaryMessagesProps) {
+/** One message of the preview, or one reply of a message that several models answered. */
+function SummaryMessage({
+  summary,
+  sourceMessage,
+  message,
+  responseID,
+  renderOnly,
+  suppressAvatar,
+  showAvatar = true,
+}: SummaryMessageProps) {
+  const {
+    chat,
+    showThinkingBlock,
+    renderAvatar,
+    lookupPluginByCallParam,
+    getModelInfo,
+    collapseArtifacts,
+    expandedMessageIDs,
+    character,
+    items,
+    getToolResultMessage,
+    handleToolCallClick,
+    handleArtifactSelect,
+    showKnowledgeBaseResults,
+    showOpenInCodePen,
+  } = summary;
+  const matchingResponse = sourceMessage.responses?.find((response) => response?.id === responseID);
+  const model = message.model || matchingResponse?.model || chat.model;
+  const modelInfo = matchingResponse?.modelInfo || getModelInfo(model);
+  const artifactsPinned = collapseArtifacts && !expandedMessageIDs.has(message.uuid);
+  return (
+    <div className="mb-2">
+      <ChatMessage
+        message={message}
+        renderOnlyPart={renderOnly}
+        showSystemMessage={!character}
+        showActions={false}
+        appearance={{
+          fontSize: "small",
+          showAvatar,
+          invisibleAvatar: suppressAvatar,
+          renderAvatar: (avatarMessage: Message) =>
+            renderAvatar(
+              { ...avatarMessage, model: avatarMessage.model || model },
+              modelInfo?.iconUrl,
+            ),
+          showOpenInCodePen,
+          showThinkingBlock,
+        }}
+        artifacts={{
+          artifactsPinned,
+          showPinArtifact: artifactsPinned,
+          onArtifactSelect: handleArtifactSelect,
+        }}
+        tools={{
+          functionInfo: findCalledPlugin(items, message),
+          lookupPluginByCallParam,
+          getToolResultMessage,
+          showKnowledgeBaseResults,
+          onToolCallClick: handleToolCallClick,
+        }}
+      />
+    </div>
+  );
+}
+
+export function CharacterSummaryMessages(props: CharacterSummaryMessagesProps) {
+  const { chat, showThinkingBlock, renderAvatar, lookupPluginByCallParam, getModelInfo } = props;
   return (
     <div className="chat-messages-container mx-auto w-full pb-10">
       <ChatAvatarContainer
@@ -62,77 +117,32 @@ export function CharacterSummaryMessages({
         renderAvatar={renderAvatar}
         activityGroupClassName="px-4 max-w-2xl mx-auto"
         lookupPluginByCallParam={lookupPluginByCallParam}
-        renderMessage={({ message, index, renderOnly, suppressAvatar }: LocalInput) => {
-          const renderMessage = ({
-            message: repliedMessage,
-            responseID,
-            renderOnly,
-            suppressAvatar,
-            showAvatar = true,
-          }: RenderMessageInput) => {
-            const matchingResponse = message.responses?.find(
-              (response) => response?.id === responseID,
-            );
-            const model = repliedMessage.model || matchingResponse?.model || chat.model;
-            const modelInfo = matchingResponse?.modelInfo || getModelInfo(model);
-            const artifactsPinned =
-              collapseArtifacts && !expandedMessageIDs.has(repliedMessage.uuid);
-            return (
-              <div className="mb-2">
-                <ChatMessage
-                  message={repliedMessage}
-                  renderOnlyPart={renderOnly}
-                  showSystemMessage={!character}
-                  showActions={false}
-                  appearance={{
-                    fontSize: "small",
-                    showAvatar,
-                    invisibleAvatar: suppressAvatar,
-                    renderAvatar: (avatarMessage: Message) =>
-                      renderAvatar(
-                        { ...avatarMessage, model: avatarMessage.model || model },
-                        modelInfo?.iconUrl,
-                      ),
-                    showOpenInCodePen,
-                    showThinkingBlock,
-                  }}
-                  artifacts={{
-                    artifactsPinned,
-                    showPinArtifact: artifactsPinned,
-                    onArtifactSelect: handleArtifactSelect,
-                  }}
-                  tools={{
-                    functionInfo: findCalledPlugin(items, repliedMessage),
-                    lookupPluginByCallParam,
-                    getToolResultMessage,
-                    showKnowledgeBaseResults,
-                    onToolCallClick: handleToolCallClick,
-                  }}
-                />
-              </div>
-            );
-          };
-          return message.type === "tm_multi_responses" ? (
+        renderMessage={({ message, index, renderOnly, suppressAvatar }: LocalInput) =>
+          message.type === "tm_multi_responses" ? (
             <MultiResponseGroup
               readOnly={true}
               showThinkingBlock={showThinkingBlock}
               message={message}
               getModelInfo={getModelInfo}
-              renderMessage={renderMessage}
+              renderMessage={(part: any) => (
+                <SummaryMessage {...part} summary={props} sourceMessage={message} />
+              )}
               renderAvatar={renderAvatar}
               lookupPluginByCallParam={lookupPluginByCallParam}
               key={message.uuid || index}
             />
           ) : (
             <div className="px-4 rounded-lg max-w-2xl mx-auto" key={message.uuid || index}>
-              {renderMessage({
-                message,
-                renderOnly,
-                suppressAvatar,
-              })}
+              <SummaryMessage
+                summary={props}
+                sourceMessage={message}
+                message={message}
+                renderOnly={renderOnly}
+                suppressAvatar={suppressAvatar}
+              />
             </div>
-          );
-        }}
+          )
+        }
       />
     </div>
   );

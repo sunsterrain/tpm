@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { Trans } from "@lingui/react";
 import { JsonTextField } from "../../shared/ui/fields/JsonTextField.tsx";
@@ -8,7 +9,7 @@ interface EndpointCacheAndHeaderOptionsProps {
   onFieldChange: (event: string, fieldValue: boolean | string) => void;
   isTesting: boolean;
   disabled: boolean;
-  renderMutedText: () => any;
+  variablesHint: ReactNode;
 }
 
 export function EndpointCacheAndHeaderOptions({
@@ -16,7 +17,7 @@ export function EndpointCacheAndHeaderOptions({
   onFieldChange,
   isTesting,
   disabled,
-  renderMutedText,
+  variablesHint,
 }: EndpointCacheAndHeaderOptionsProps) {
   return (
     <div className="space-y-4">
@@ -58,7 +59,7 @@ export function EndpointCacheAndHeaderOptions({
         <JsonTextField
           elementId="dynamic-context-endpoint-body-textarea"
           label={<Trans id="Request Body (JSON)" />}
-          hint={renderMutedText()}
+          hint={variablesHint}
           placeholder={`{
   "userID": "{userID}"
 }`}
@@ -71,7 +72,7 @@ export function EndpointCacheAndHeaderOptions({
         <JsonTextField
           elementId="dynamic-context-endpoint-headers-textarea"
           label={<Trans id="Request Headers (JSON)" />}
-          hint={renderMutedText()}
+          hint={variablesHint}
           placeholder={`{
   "Content-Type": "application/json"
 }`}

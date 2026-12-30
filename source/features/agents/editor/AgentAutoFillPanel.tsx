@@ -32,6 +32,9 @@ interface AgentAutoFillPanelProps {
   availableModels: Model[];
 }
 
+/** Everything the panel needs besides the field it fills in. */
+export type AgentAutoFill = Omit<AgentAutoFillPanelProps, "fieldName">;
+
 /** Offer to fill in a field of the agent with AI. */
 export function AgentAutoFillPanel({
   fieldName,

@@ -1,5 +1,5 @@
 import type { Translate } from "../../../shared/types";
-import type { ReactNode, Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 import { TabBar } from "../../../shared/ui/TabBar.tsx";
 import { CustomModelEditorStack } from "./CustomModelEditorStack.tsx";
@@ -23,10 +23,8 @@ function CustomModelJsonText(props: FieldProps) {
 
 interface CustomModelManualFormProps {
   form: ReturnType<typeof useCustomModelForm>;
-  renderCapabilityCheckbox: (args: any[] | Record<string, any>) => ReactNode;
   translate: Translate;
   formatExample: (example: string) => void;
-  renderCostField: (value: { id: string; label: string }) => ReactNode;
   isIconLoading: boolean;
   parameterDefinitions: { id: string; title: string; description: string }[];
   locked: boolean;
@@ -40,10 +38,8 @@ interface CustomModelManualFormProps {
 
 export function CustomModelManualForm({
   form,
-  renderCapabilityCheckbox,
   translate,
   formatExample,
-  renderCostField,
   isIconLoading,
   parameterDefinitions,
   locked,
@@ -105,10 +101,8 @@ export function CustomModelManualForm({
             />
           </div>
           <CustomModelEditorStack
-            renderCapabilityCheckbox={renderCapabilityCheckbox}
             translate={translate}
             getExamplePlaceholder={formatExample}
-            renderCostField={renderCostField}
             form={form}
             parameterDefinitions={parameterDefinitions}
             locked={locked}

@@ -1,9 +1,9 @@
 import { ChatTitleRegeneration } from "../history/ChatTitleRegeneration.tsx";
-import { ChatInfoRow } from "../ui/ChatInfoRow.tsx";
 import { Trans } from "@lingui/react";
 
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.ts";
 
+import type { ReactNode } from "react";
 import type { Folder, Message } from "../../../shared/types";
 
 interface ChatInfoDetailsProps {
@@ -39,41 +39,23 @@ export function ChatInfoDetails({
         containerClassName="leading-6 text-base font-semibold flex items-center gap-2"
       />
       {currentFolder ? (
-        <ChatInfoRow>
-          <span>
-            <Trans id="Folder" />:
-          </span>
-          <p className="font-medium text-slate-900 dark:text-white">
-            {localizeExamplesFolderTitle(currentFolder)}
-          </p>
+        <ChatInfoRow label={<Trans id="Folder" />}>
+          {localizeExamplesFolderTitle(currentFolder)}
         </ChatInfoRow>
       ) : null}
       {createdAt ? (
-        <div className="flex flex-wrap text-slate-500 dark:text-slate-400 items-center gap-2">
-          <span>
-            <Trans id="Created at" />:
-          </span>
-          <span className="font-medium text-slate-900 dark:text-white">
-            {new Date(createdAt).toLocaleString()}
-          </span>
-        </div>
+        <ChatInfoRow label={<Trans id="Created at" />}>
+          {new Date(createdAt).toLocaleString()}
+        </ChatInfoRow>
       ) : null}
       {lastAssistantMessage?.createdAt ? (
-        <div className="flex flex-wrap text-slate-500 dark:text-slate-400 items-center gap-2">
-          <span className="min-w-[71px]">
-            <Trans id="Last used" />:
-          </span>
-          <span className="font-medium text-slate-900 dark:text-white">
-            {new Date(lastAssistantMessage?.createdAt).toLocaleString()}
-          </span>
-        </div>
+        <ChatInfoRow label={<Trans id="Last used" />} labelClassName="min-w-[71px]">
+          {new Date(lastAssistantMessage.createdAt).toLocaleString()}
+        </ChatInfoRow>
       ) : null}
       {selectedMultimodelIDs!.length > 1 ? null : (
-        <ChatInfoRow>
-          <p>
-            <Trans id="Current context length" />:
-          </p>
-          <div className="flex items-center text-slate-900 dark:text-white gap-1 font-medium">
+        <ChatInfoRow label={<Trans id="Current context length" />}>
+          <div className="flex items-center gap-1">
             <div
               className="flex items-center justify-center rounded-full p-1 h-4 w-4 bg-slate-300"
               style={
@@ -96,6 +78,21 @@ export function ChatInfoDetails({
           </div>
         </ChatInfoRow>
       )}
+    </div>
+  );
+}
+
+interface ChatInfoRowProps {
+  label: ReactNode;
+  labelClassName?: string;
+  children: ReactNode;
+}
+
+function ChatInfoRow({ label, labelClassName, children }: ChatInfoRowProps) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+      <span className={labelClassName}>{label}:</span>
+      <div className="font-medium text-slate-900 dark:text-white">{children}</div>
     </div>
   );
 }

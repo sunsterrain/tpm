@@ -197,7 +197,7 @@ export function useAgentEditorState({
     handleSaveAgent,
     handleUpdate,
     closeIfConfirmed,
-    renderFieldset,
+    autoFill,
     handleKeyDown,
     tagSuggestions,
   } = useAgentEditorActions({
@@ -245,7 +245,7 @@ export function useAgentEditorState({
     handleSaveAgent,
     handleUpdate,
     closeIfConfirmed,
-    renderFieldset,
+    autoFill,
     dynamicContextEndpoints,
     overrideSystemInstruction,
     isEnforceDefaultModel,

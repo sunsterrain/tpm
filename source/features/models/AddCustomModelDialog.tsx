@@ -1,6 +1,6 @@
-import type { CustomModel } from "../../shared/types"; import { AppDialog } from "../../shared/ui/Dialog.tsx";
+import type { CustomModel } from "../../shared/types";
+import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { CustomModelEditor } from "./CustomModelEditor.tsx";
-import type { HostConfig } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
 interface AddCustomModelDialogProps {
@@ -11,7 +11,6 @@ interface AddCustomModelDialogProps {
   setUserInstalledModelIDs: (
     nextStateOrUpdater: (previousUserInstalledModelIDs: string[]) => any[],
   ) => void;
-  serverHostConfig: HostConfig;
 }
 
 export function AddCustomModelDialog({
@@ -20,7 +19,6 @@ export function AddCustomModelDialog({
   setCustomModels,
   customModels,
   setUserInstalledModelIDs,
-  serverHostConfig,
 }: AddCustomModelDialogProps) {
   return (
     <AppDialog
@@ -39,7 +37,6 @@ export function AddCustomModelDialog({
             ...previousUserInstalledModelIDs,
           ]);
         }}
-        links={serverHostConfig?.links}
         onClose={() => setIsAddModelDialogOpen(false)}
         showIconInput={true}
         showPricingInput={true}

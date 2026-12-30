@@ -12,7 +12,7 @@ import { Menu, MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { PluginIdentity } from "../plugins/PluginIdentity.ts";
-import { useCallback, useMemo, type MouseEventHandler } from "react";
+import { useCallback, useMemo, type MouseEventHandler, type ReactNode } from "react";
 import { createMarkdownComponents } from "../chat/conversation/markdown/createMarkdownComponents.tsx";
 
 import { isChatFeatureEnabled } from "../chat/chatFeatures.ts";
@@ -145,7 +145,82 @@ function ArtifactsPanel({
     [selectedArtifact, selectedPluginFunction],
   );
   if (selectedVersionIndex === -1) return null;
-  const artifactMenu = selectedPluginFunction?.hideUsageInUserConversation ? null : (
+  const versionNumber = selectedVersionIndex + 1;
+  const versionCount = artifactsGroup.length;
+  const isFirstVersion = versionNumber === 1;
+  const isLatestVersion = versionNumber === versionCount;
+  const showsArtifactPicker = !selectedPluginFunction?.hideUsageInUserConversation;
+  const showsVersions = versionCount > 1;
+  const isSelectedArtifactMissing =
+    artifactsNeedUpgrade && !IMAGE_PLUGIN_IDS.includes(selectedArtifact!.name!);
+  return (
+    <SelectedArtifactPreview
+      selectedArtifact={selectedArtifact}
+      artifactResult={artifactResult}
+      navbarItem={
+        showsArtifactPicker || showsVersions ? (
+          <div className="flex items-center min-w-0 gap-1">
+            {showsArtifactPicker ? (
+              <ArtifactPickerMenu
+                title={getTitle(selectedPluginFunction, selectedArtifact)}
+                artifactOptions={artifactOptions}
+                selectedArtifactGroupID={selectedArtifactGroupID}
+                selectArtifact={selectArtifact}
+              />
+            ) : null}
+            {showsVersions ? (
+              <ArtifactVersionNavigation
+                isFirstVersion={isFirstVersion}
+                selectArtifact={selectArtifact}
+                artifactsGroup={artifactsGroup}
+                selectedVersionIndex={selectedVersionIndex}
+                versionNumber={versionNumber}
+                versionCount={versionCount}
+                isLatestVersion={isLatestVersion}
+              />
+            ) : null}
+          </div>
+        ) : null
+      }
+      navbarTrailingActions={
+        <Button
+          data-element-id="artifacts-panel-close-button"
+          type="button"
+          aria-label={i18n._("Close artifact panel")}
+          onClick={onClose}
+          variant="tabBase"
+          tabState="idle"
+          className="shrink-0 w-9"
+        >
+          <CloseIcon className="w-5 h-5" />
+        </Button>
+      }
+      onUnpinArtifacts={onUnpinArtifacts}
+      onShareArtifact={onShareArtifact}
+      components={components}
+      isSelectedArtifactMissing={isSelectedArtifactMissing}
+    />
+  );
+}
+
+export const ArtifactsPanelApi = {
+  default: ArtifactsPanel,
+};
+
+interface ArtifactPickerMenuProps {
+  title: ReactNode;
+  artifactOptions: { groupKey: string; latestArtifactUUID: string; label: ReactNode }[];
+  selectedArtifactGroupID: string | undefined;
+  selectArtifact?: (latestArtifactUUID: string) => void;
+}
+
+function ArtifactPickerMenu({
+  title,
+  artifactOptions,
+  selectedArtifactGroupID,
+  selectArtifact,
+}: ArtifactPickerMenuProps) {
+  return (
     <Menu as="div" className="sm:relative z-30 antialiased min-w-0">
       <MenuTrigger
         data-element-id="artifacts-panel-group-menu-button"
@@ -153,9 +228,7 @@ function ArtifactsPanel({
         variant="tabBase"
         tabState="idle"
       >
-        <span className="block font-semibold text-sm truncate min-w-0">
-          {getTitle(selectedPluginFunction, selectedArtifact)}
-        </span>
+        <span className="block font-semibold text-sm truncate min-w-0">{title}</span>
         <MutedChevronDown />
       </MenuTrigger>
       <PopTransition>
@@ -193,61 +266,7 @@ function ArtifactsPanel({
       </PopTransition>
     </Menu>
   );
-  const versionNumber = selectedVersionIndex + 1;
-  const versionCount = artifactsGroup.length;
-  const isFirstVersion = versionNumber === 1;
-  const isLatestVersion = versionNumber === versionCount;
-  const versionNavigation =
-    versionCount > 1 ? (
-      <ArtifactVersionNavigation
-        isFirstVersion={isFirstVersion}
-        selectArtifact={selectArtifact}
-        artifactsGroup={artifactsGroup}
-        selectedVersionIndex={selectedVersionIndex}
-        versionNumber={versionNumber}
-        versionCount={versionCount}
-        isLatestVersion={isLatestVersion}
-      />
-    ) : null;
-  const navbarItem =
-    artifactMenu || versionNavigation ? (
-      <div className="flex items-center min-w-0 gap-1">
-        {artifactMenu}
-        {versionNavigation}
-      </div>
-    ) : null;
-  const isSelectedArtifactMissing =
-    artifactsNeedUpgrade && !IMAGE_PLUGIN_IDS.includes(selectedArtifact!.name!);
-  const navbarTrailingActions = (
-    <Button
-      data-element-id="artifacts-panel-close-button"
-      type="button"
-      aria-label={i18n._("Close artifact panel")}
-      onClick={onClose}
-      variant="tabBase"
-      tabState="idle"
-      className="shrink-0 w-9"
-    >
-      <CloseIcon className="w-5 h-5" />
-    </Button>
-  );
-  return (
-    <SelectedArtifactPreview
-      selectedArtifact={selectedArtifact}
-      artifactResult={artifactResult}
-      navbarItem={navbarItem}
-      navbarTrailingActions={navbarTrailingActions}
-      onUnpinArtifacts={onUnpinArtifacts}
-      onShareArtifact={onShareArtifact}
-      components={components}
-      isSelectedArtifactMissing={isSelectedArtifactMissing}
-    />
-  );
 }
-
-export const ArtifactsPanelApi = {
-  default: ArtifactsPanel,
-};
 
 function ArtifactsPanelGroup(props: MenuPanelProps) {
   return (

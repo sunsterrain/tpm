@@ -13,7 +13,7 @@ import { KeyIcon } from "../../shared/icons/KeyIcon.tsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.tsx";
 import { Trans } from "@lingui/react";
 import { PricingSaleHeadlinePanel } from "./PricingSaleHeadlinePanel.tsx";
-import { PlansRenderBuyButton } from "./PlansRenderBuyButton.tsx";
+import { PlanComparisonTable } from "./PlanComparisonTable.tsx";
 
 import type { getActivePromotion } from "./PromotionPricingRules.ts";
 import type { I18n } from "@lingui/core";
@@ -139,26 +139,7 @@ export function PricingPlanItem({
             <Trans id="Compare all plan features" />
           </ThemedButton>
         </div>
-        {isExpanded ? (
-          <PlansRenderBuyButton
-            plans={plans}
-            renderBuyButton={(plan) => {
-              const theme = plan?.isPopular ? "blue" : "slate";
-              return (
-                <ThemedButton
-                  data-element-id="pricing-comparison-buy-button"
-                  data-element-key={plan.id}
-                  className="w-full !text-sm !h-9 !px-2"
-                  theme={theme}
-                  onClick={() => handleRememberPageLocale(plan)}
-                >
-                  <Trans id="Buy " />
-                  <span className="hidden sm:inline">{plan.name}</span>
-                </ThemedButton>
-              );
-            }}
-          />
-        ) : null}
+        {isExpanded ? <PlanComparisonTable plans={plans} onBuy={handleRememberPageLocale} /> : null}
       </div>
     </section>
   );

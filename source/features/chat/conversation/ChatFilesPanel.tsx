@@ -5,7 +5,7 @@ import { ConfigurableToggleSwitch } from "../../../shared/ui/ConfigurableToggleS
 import { CloseIcon } from "../../../shared/icons/CloseIcon.tsx";
 import { TabBar } from "../../../shared/ui/TabBar.tsx";
 import { ChatSnapshotsList } from "./ChatSnapshotsList.tsx";
-import { ChatFileActions } from "./ChatFileActions.tsx";
+import { ChatFilesTab } from "./ChatFilesTab.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { listMessageEntries } from "../../../services/storage/chatStorageHelpers.ts";
 import { ATTACHMENT_REF_TYPE } from "../../attachments/AttachmentReferenceResolver.ts";
@@ -104,7 +104,7 @@ function ChatFilesPanel(props: ChatFilesPanelProps) {
             onViewSnapshot={onViewSnapshot!}
           />
         ) : selectedTab.id === "files" ? (
-          <ChatFileActions
+          <ChatFilesTab
             attachments={attachments}
             internalDataSize={internalDataSize}
             downloading={downloading}

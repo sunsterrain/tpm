@@ -20,16 +20,6 @@ function ComparisonHighlight(props: ComponentProps<"div">) {
 
 export function LicenseCostComparison() {
   const { i18n, _: translate } = useLingui();
-  const includedMark = (
-    <FeatureMarkSlot>
-      <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
-    </FeatureMarkSlot>
-  );
-  const excludedMark = (
-    <FeatureMarkSlot>
-      <CircleLineIcon className="w-4 h-4 text-orange-400 dark:text-orange-300" />
-    </FeatureMarkSlot>
-  );
   const cellBorderClass = "border-t border-slate-900/10 dark:border-white/10";
   return (
     <section className="mt-20 text-start space-y-8">
@@ -74,7 +64,9 @@ export function LicenseCostComparison() {
                 <ComparisonFeatureRow
                   className={`col-span-5 ${index > 0 ? "border-slate-900/10 dark:border-white/10" : ""} ${index > 0 ? "border-t" : ""}`}
                 >
-                  <span className="sm:mt-0.5">{includedMark}</span>
+                  <span className="sm:mt-0.5">
+                    <IncludedMark />
+                  </span>
                   <span>
                     <FeatureDescription features={licenseComparisonRow.typingmind} i18n={i18n} />
                   </span>
@@ -82,7 +74,9 @@ export function LicenseCostComparison() {
                 <ComparisonFeatureRow
                   className={`col-span-4 ${index > 0 ? "border-slate-900/10 dark:border-white/10" : ""} ${index > 0 ? "border-t" : ""}`}
                 >
-                  <span className="sm:mt-0.5">{excludedMark}</span>
+                  <span className="sm:mt-0.5">
+                    <ExcludedMark />
+                  </span>
                   <span>
                     <FeatureDescription features={licenseComparisonRow.subs} i18n={i18n} />
                   </span>
@@ -100,7 +94,7 @@ export function LicenseCostComparison() {
               </p>
               <div className="space-y-2 p-3 rounded-2xl border-blue-600 border-2 dark:border-blue-400">
                 <div className="flex items-center gap-1.5 text-base font-semibold">
-                  {includedMark}
+                  <IncludedMark />
                   <span className="flex items-center gap-1">
                     <img
                       src="/logo.png"
@@ -117,7 +111,7 @@ export function LicenseCostComparison() {
               </div>
               <div className="space-y-2 rounded-xl px-3">
                 <div className="flex items-center gap-1.5 text-base font-semibold text-slate-700 dark:text-slate-300">
-                  {excludedMark}
+                  <ExcludedMark />
                   <span>ChatGPT Plus / Claude Pro</span>
                 </div>
                 <p className="text-slate-800 dark:text-slate-200 text-sm ps-6">
@@ -129,5 +123,21 @@ export function LicenseCostComparison() {
         </ul>
       </div>
     </section>
+  );
+}
+
+function IncludedMark() {
+  return (
+    <FeatureMarkSlot>
+      <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
+    </FeatureMarkSlot>
+  );
+}
+
+function ExcludedMark() {
+  return (
+    <FeatureMarkSlot>
+      <CircleLineIcon className="w-4 h-4 text-orange-400 dark:text-orange-300" />
+    </FeatureMarkSlot>
   );
 }
