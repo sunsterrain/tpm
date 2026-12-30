@@ -1,3 +1,4 @@
+import { toImageUrlPart } from "./toImageUrlPart.ts";
 import type {
   CacheController,
   BlobStorageController,
@@ -26,33 +27,12 @@ export const buildChatCompletionsMessages = async ({
 }) => {
   const { totalSizeInMB } = summarizeAttachmentSizes(messages);
   const canSendPdfDirectly = pdfSupported && totalSizeInMB <= 50;
-  const convertLocalAttachment = async (attachment: Attachment) => {
-    let url;
-    if (attachment.metadata?.localBlobID) {
-      if (!blobStorageController)
-        throw Error("Blob file found but blobStorageController is not provided");
-      url = await blobStorageController.getBlobBase64(attachment.metadata.localBlobID, {
-        metadata: attachment.metadata,
-      });
-      if (!url)
-        throw Error(
-          `Unable to access the attachment "${attachment.metadata.name || ""}". Please try again or check your attachments.`,
-        );
-    } else if (!externalImageURLSupported && attachment.sync?.url) {
-      const { base64 } = await parseAttachmentWithCache(attachment, {
-        cacheController,
-        blobStorageController,
-      });
-      url = base64;
-    } else url = attachment.sync?.url || attachment.metadata!.base64;
-    return {
-      type: "image_url",
-      image_url: {
-        url,
-        detail: "high",
-      },
-    };
-  };
+  const convertLocalAttachment = (attachment: Attachment) =>
+    toImageUrlPart(attachment, {
+      cacheController,
+      blobStorageController,
+      externalImageURLSupported,
+    });
   return await Promise.all(
     messages.map(async (message: Message) => {
       if (!Array.isArray(message.content)) return message;

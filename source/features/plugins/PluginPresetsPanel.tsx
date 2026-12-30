@@ -5,6 +5,7 @@ import { PluginPresetMenuItem } from "./PluginPresetMenuItem.tsx";
 import { PluginSection } from "./PluginSection.tsx";
 
 import type { Plugin } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface PluginPresetsPanelProps {
   pluginPresets: any[];
@@ -58,14 +59,14 @@ export function PluginPresetsPanel({
       ) : null}
       {children}
       {searchKeyword && plugins.length === 0 && matchingPluginPresets.length === 0 ? (
-        <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
+        <HelpText as="div" className="py-4 text-center">
           <Trans
             id={'No plugins found for "{searchKeyword}"'}
             values={{
               searchKeyword,
             }}
           />
-        </div>
+        </HelpText>
       ) : null}
     </div>
   );

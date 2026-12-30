@@ -13,6 +13,7 @@ import { SpeakerWavesIcon } from "../../shared/icons/SpeakerWavesIcon.tsx";
 import { Trans } from "@lingui/react";
 import { AgentMemoriesPopover } from "./AgentMemoriesPopover.tsx";
 import type { Agent } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface CurrentAgentCardProps {
   character: Agent;
@@ -68,12 +69,13 @@ export function CurrentAgentCard({
             </div>
           </div>
           {character.description ? (
-            <div
-              className="text-slate-600 dark:text-slate-400 text-sm mt-2 whitespace-pre-line"
+            <HelpText
+              as="div"
+              className="mt-2 whitespace-pre-line"
               data-element-id="current-character-description"
             >
               {character.description}
-            </div>
+            </HelpText>
           ) : null}
           <div className="flex items-center justify-center mt-3 gap-x-4 gap-y-1.5 flex-wrap empty:hidden cursor-default">
             {assignedPluginBadges}

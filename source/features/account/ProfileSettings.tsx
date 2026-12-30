@@ -19,6 +19,7 @@ import { ProfilePictureRow } from "./ProfilePictureRow.tsx";
 import { ProfileApiKeySettings } from "./ProfileApiKeySettings.tsx";
 import { useProfileEditor } from "./useProfileEditor.ts";
 import type { HostConfig, PluginSettingDefinition } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 export function ProfileSettings({
   hostConfig,
@@ -85,12 +86,9 @@ export function ProfileSettings({
       </h2>
       {selectedProfile ? (
         <>
-          <div
-            data-element-id="profile-setting-description"
-            className="mt-1 text-slate-600 dark:text-slate-400 text-sm"
-          >
+          <HelpText as="div" data-element-id="profile-setting-description" className="mt-1">
             <Trans id="The AI will remember your information on all future chats." />
-          </div>
+          </HelpText>
           <div className="mt-4 space-y-4">
             <Button
               icon={<ChevronLeftIcon className="w-4 h-4" />}

@@ -6,6 +6,7 @@ import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface AuthenticatorSetupStepProps {
   qrCodeURL: string;
@@ -45,9 +46,9 @@ export function AuthenticatorSetupStep({
           <FormLabel as="div">
             <Trans id="Setup key" />
           </FormLabel>
-          <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+          <HelpText className="mt-0.5">
             <Trans id="If you can't scan the QR code, enter this key in your authenticator app." />
-          </p>
+          </HelpText>
           <div className="flex items-center mt-1.5 gap-2 rounded-xl bg-slate-100 py-1 ps-3 pe-1 dark:bg-white/10">
             <MfaSetupKeyCodeText data-element-id="mfa-setup-key">
               {setupDetails?.secret

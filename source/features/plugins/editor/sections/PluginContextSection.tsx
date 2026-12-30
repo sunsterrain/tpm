@@ -6,6 +6,7 @@ import { IndentedFormSection } from "../../ui/IndentedFormSection.tsx";
 import { DynamicContextEndpointEditor } from "../../../agents/DynamicContextEndpointEditor.tsx";
 import type { DynamicContextEndpoint, Translate } from "../../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+import { HelpText } from "../../../../shared/ui/HelpText.tsx";
 
 interface PluginContextSectionProps {
   dynamicContextEndpoints: DynamicContextEndpoint[];
@@ -40,9 +41,9 @@ export function PluginContextSection({
         )}
       </SettingsSectionSummary>
       <IndentedFormSection>
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans id="Provide additional context and instructions to the AI's context. This works in combination with the plugin's spec function description, you can use this to provide more detailed prompts or add real-time data even before the plugin is run. Plugin context will be added directly to the AI's context (system prompt) when the plugin is enabled for the conversation, even when the plugin is not running." />
-        </div>
+        </HelpText>
         <DynamicContextEndpointEditor
           showTips={false}
           defaultSource="static"

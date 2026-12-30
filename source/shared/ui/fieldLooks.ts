@@ -35,6 +35,8 @@ export const FIELD_SCALES = {
   box: "h-6 w-6",
   field: "px-3 py-2 sm:text-sm w-full",
   roomy: "leading-6 px-3 py-2 text-base w-full",
+  rounded:
+    "rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50",
   selectCompact: "pe-10 ps-3 py-1.5 sm:leading-6 sm:text-sm w-full",
   selectLoose: "leading-6 pe-10 ps-3 py-2 text-base w-full",
   selectRoomy: "pe-10 ps-3 py-2 sm:leading-6 sm:text-sm w-full",

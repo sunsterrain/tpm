@@ -12,6 +12,7 @@ import { EXAMPLE_USER_SETTINGS, validateUserSettings } from "../../pluginDefinit
 import { StyledTextarea } from "../../../../shared/ui/StyledTextarea.tsx";
 import { ParserOverridingErrorMessageView } from "../../ParserOverridingErrorMessageView.tsx";
 import type { Dispatch, SetStateAction } from "react";
+import { HelpText } from "../../../../shared/ui/HelpText.tsx";
 
 interface PluginUserSettingsSectionProps {
   userSettingsJSON: string | null;
@@ -46,7 +47,7 @@ export function PluginUserSettingsSection({
         )}
       </SettingsSectionSummary>
       <IndentedFormSection>
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans
             id="User-specific settings that will be passed to the plugin when it is called. Must be a valid JSON. <0>See Example JSON and instruction here.</0>"
             components={{
@@ -60,7 +61,7 @@ export function PluginUserSettingsSection({
               ),
             }}
           />
-        </div>
+        </HelpText>
         <div>
           <TextLinkButton
             className="ms-auto flex items-end mb-2"

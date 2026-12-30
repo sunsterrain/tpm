@@ -24,6 +24,22 @@ import { i18n } from "@lingui/core";
 
 import { useCallback, useMemo, useState } from "react";
 
+/** The agents or projects that have memories, ordered by title. */
+function getSortedEntityIDs(
+  memories: Memory[],
+  scope: "agent" | "project",
+  titlesByID: Map<any, any>,
+) {
+  const entityIDs = memories
+    .filter((memory) => memory.scope === scope && memory.entityID)
+    .map((memory) => memory.entityID);
+  return [...new Set(entityIDs)].sort((left, right) =>
+    (titlesByID.get(left) || left).localeCompare(titlesByID.get(right) || right, undefined, {
+      sensitivity: "base",
+    }),
+  );
+}
+
 export function MemoryBrowser() {
   const { userMemories, setUserMemories } = useUserMemories();
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
@@ -65,41 +81,11 @@ export function MemoryBrowser() {
     [store],
   );
   const agentIDs = useMemo(
-    () =>
-      [
-        ...new Set(
-          store
-            .filter((item) => item.scope === "agent" && item.entityID)
-            .map((item) => item.entityID),
-        ),
-      ].sort((left, right) =>
-        (agentTitlesByID.get(left) || left).localeCompare(
-          agentTitlesByID.get(right) || right,
-          undefined,
-          {
-            sensitivity: "base",
-          },
-        ),
-      ),
+    () => getSortedEntityIDs(store, "agent", agentTitlesByID),
     [store, agentTitlesByID],
   );
   const projectIDs = useMemo(
-    () =>
-      [
-        ...new Set(
-          store
-            .filter((item) => item.scope === "project" && item.entityID)
-            .map((item) => item.entityID),
-        ),
-      ].sort((left, right) =>
-        (projectTitlesByID.get(left) || left).localeCompare(
-          projectTitlesByID.get(right) || right,
-          undefined,
-          {
-            sensitivity: "base",
-          },
-        ),
-      ),
+    () => getSortedEntityIDs(store, "project", projectTitlesByID),
     [store, projectTitlesByID],
   );
   const scopeOptions = useMemo(

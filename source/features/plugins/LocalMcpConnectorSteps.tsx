@@ -1,7 +1,6 @@
+import { McpServerCommand } from "./McpServerCommand.tsx";
 import { Trans } from "@lingui/react";
-import { CommandSnippetRow } from "./ui/CommandSnippetRow.tsx";
 
-import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { StatusMessageRow } from "./ui/StatusMessageRow.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 
@@ -31,26 +30,15 @@ export function LocalMcpConnectorSteps({
 }: LocalMcpConnectorStepsProps) {
   return (
     <div className="mt-4">
-      <label className="font-semibold text-sm">
-        <span>
-          <Trans id="Run this command on your device:" />
-        </span>{" "}
-        <a
-          data-element-id="mcp-setup-local-help-link"
-          className="hover:underline text-blue-500"
-          href="https://www.typingmind.com/mcp"
-          target="_blank"
-        >
-          <Trans id="(Need help?)" />
-        </a>
-      </label>
-      <div className="my-1 text-gray-500 text-xs">
-        <Trans id="System requirements: NodeJS 18+" />
-      </div>
-      <CommandSnippetRow>
-        <span className="truncate ps-2">{npxCommand}</span>
-        <CopyContentButton content={npxCommand} />
-      </CommandSnippetRow>
+      <McpServerCommand
+        label={<Trans id="Run this command on your device:" />}
+        helpLinkElementID="mcp-setup-local-help-link"
+        command={npxCommand}
+      >
+        <div className="my-1 text-gray-500 text-xs">
+          <Trans id="System requirements: NodeJS 18+" />
+        </div>
+      </McpServerCommand>
       <div className="text-xs text-gray-500">
         <Trans
           id={

@@ -9,6 +9,7 @@ import { createNewFunction } from "../../pluginDefinitions.ts";
 import { PlusIcon } from "../../../../shared/icons/PlusIcon.tsx";
 import type { PluginFunction } from "../../../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+import { HelpText } from "../../../../shared/ui/HelpText.tsx";
 
 interface PluginFunctionsSectionProps {
   getPluginFunctions: Record<string, any>[];
@@ -50,9 +51,9 @@ export function PluginFunctionsSection({
         />
       </SettingsSectionSummary>
       <IndentedFormSection>
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans id="Define the functions of this plugin. This can be a JavaScript code, HTTP request, or an MCP server. You can create multiple functions for a single plugin." />
-        </div>
+        </HelpText>
         <div className="space-y-4">
           {getPluginFunctions.map((pluginFunction) => (
             <PluginFunctions

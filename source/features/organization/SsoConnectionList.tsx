@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { Button } from "../../shared/ui/Button.tsx";
 
 import type { HostConfig } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 export function SsoConnectionList({ hostConfig }: { hostConfig: HostConfig }) {
   const { _: translate } = useLingui();
@@ -111,9 +112,9 @@ export function SsoConnectionList({ hostConfig }: { hostConfig: HostConfig }) {
                 </div>
               </div>
             ) : (
-              <div className="text-slate-600 dark:text-slate-400 text-sm mt-2">
+              <HelpText as="div" className="mt-2">
                 <Trans id="This instance does't have any SSO connections yet. If you are an admin, you can add a new SSO connection in the Admin Panel." />
-              </div>
+              </HelpText>
             )}
           </div>
         )}

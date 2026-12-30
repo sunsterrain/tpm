@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../utils/joinClassNames.ts";
 
 // A small round status light. Its colour says what it means; pick a tone by meaning, not by colour.
 const TONES = {
@@ -15,8 +16,14 @@ type StatusDotProps = Omit<ComponentProps<"span">, "tone" | "block"> & {
 };
 
 // `block` is for a dot inside running text: an inline span without content has no size there.
-export function StatusDot({ tone, block, ...props }: StatusDotProps) {
+export function StatusDot({ tone, block, className, ...props }: StatusDotProps) {
   return (
-    <span className={`${block ? "block " : ""}w-2 h-2 rounded-full ${TONES[tone]}`} {...props} />
+    <span
+      className={joinClassNames(
+        `${block ? "block " : ""}w-2 h-2 rounded-full ${TONES[tone]}`,
+        className,
+      )}
+      {...props}
+    />
   );
 }

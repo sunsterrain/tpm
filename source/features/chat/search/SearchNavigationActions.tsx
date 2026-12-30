@@ -1,13 +1,11 @@
+import { SearchActionPinButton } from "./SearchActionPinButton.tsx";
 import { ComboboxOption } from "@headlessui/react";
 
 import type { ComponentProps } from "react";
 
 import { StatusDot } from "../../../shared/ui/StatusDot.tsx";
 
-import { PinActionButton } from "../ui/PinActionButton.tsx";
-import { i18n as CoreI18n, type I18n } from "@lingui/core";
-import { UnpinnedIcon } from "../ui/UnpinnedIcon.tsx";
-import { PinnedIcon } from "../ui/PinnedIcon.tsx";
+import { type I18n } from "@lingui/core";
 
 interface SearchNavigationActionsProps {
   matchingNavItems: Record<string, any>[];
@@ -51,30 +49,12 @@ export function SearchNavigationActions({
             ) : null}
           </SearchResultRow>
           <div className="px-1 py-1 w-fit">
-            <PinActionButton
+            <SearchActionPinButton
               data-element-id="search-action-pin-button"
-              aria-label={
-                hiddenInputActions.includes(navItem.id)
-                  ? CoreI18n._("Pin this action")
-                  : CoreI18n._("Unpin this action")
-              }
-              onPointerDown={(event) => {
-                event.stopPropagation();
-                event.preventDefault();
-                setHiddenInputActions((previousHiddenInputActions) =>
-                  previousHiddenInputActions.includes(navItem.id)
-                    ? previousHiddenInputActions.filter(
-                        (previousHiddenInputAction) => previousHiddenInputAction !== navItem.id,
-                      )
-                    : [...previousHiddenInputActions, navItem.id],
-                );
-              }}
-              onClick={(event) => {
-                event.stopPropagation();
-              }}
-            >
-              {hiddenInputActions.includes(navItem.id) ? <UnpinnedIcon /> : <PinnedIcon />}
-            </PinActionButton>
+              actionID={navItem.id}
+              hiddenInputActions={hiddenInputActions}
+              setHiddenInputActions={setHiddenInputActions}
+            />
           </div>
         </SearchActionItemIdOption>
       ))}

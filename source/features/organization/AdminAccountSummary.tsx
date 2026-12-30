@@ -1,3 +1,4 @@
+import { AccountName, AccountSignInSource } from "../../shared/ui/AccountIdentity.tsx";
 import { Menu } from "@headlessui/react";
 import { AdminMenuItem } from "./ui/AdminMenuItem.tsx";
 import { MoreVerticalFilledIcon } from "../../shared/icons/MoreVerticalFilledIcon.tsx";
@@ -5,7 +6,6 @@ import { AccountIcon, UserEditIcon, PowerIcon } from "../../shared/icons/library
 import { useHostedUser } from "../account/HostedUserProvider.tsx";
 import { Trans } from "@lingui/react";
 
-import { CapitalizedText } from "../../shared/ui/common/CapitalizedText.tsx";
 import { PopTransition } from "../../shared/ui/PopTransition.tsx";
 import { AccountMenuPanel } from "../../shared/ui/menus/AccountMenuPanel.tsx";
 
@@ -35,28 +35,10 @@ export function AdminAccountSummary({
       </div>
       <div className="truncate">
         <div className="block font-semibold mb-0.5">
-          {user.profile?.firstName && user.profile?.lastName ? (
-            `${[user.profile?.firstName, user.profile?.lastName].join(" ")}`
-          ) : (
-            <Trans id="My Account" />
-          )}
+          <AccountName user={user} />
         </div>
         <div className="break-all text-sm truncate">
-          {user?.externalUserData?.provider ? (
-            <span className="text-sm">
-              <Trans
-                id="Connected via <0>{0}</0>"
-                values={{
-                  0: user.externalUserData?.provider,
-                }}
-                components={{
-                  0: <CapitalizedText />,
-                }}
-              />
-            </span>
-          ) : (
-            user.email || user.externalUserID
-          )}
+          <AccountSignInSource user={user} />
         </div>
       </div>
       <Menu as="div" className="relative flex text-start ms-auto">

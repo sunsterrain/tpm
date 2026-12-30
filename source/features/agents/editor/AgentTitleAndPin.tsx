@@ -1,3 +1,4 @@
+import { InUseStatus } from "../../../shared/ui/InUseStatus.tsx";
 import { IconButton } from "../../../shared/ui/IconButton.tsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import type { ComponentProps, Dispatch, SetStateAction } from "react";
@@ -10,9 +11,6 @@ import { GradientMagicWandIcon } from "../../../shared/icons/GradientMagicWandIc
 
 import { PinFilledIcon } from "../../../shared/icons/PinFilledIcon.tsx";
 import { PinOutlineIcon } from "../../../shared/icons/PinOutlineIcon.tsx";
-
-import { StatusDot } from "../../../shared/ui/StatusDot.tsx";
-import { Trans } from "@lingui/react";
 
 interface AgentTitleAndPinProps {
   avatarURL: string;
@@ -65,19 +63,7 @@ export function AgentTitleAndPin({
             )}
           </AgentPinIconButton>
         </AgentHeaderTitle>
-        <span className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
-          {isExistingCharacter ? (
-            <>
-              <StatusDot tone="success" />
-              <Trans id="In-use" />
-            </>
-          ) : (
-            <>
-              <StatusDot tone="idle" />
-              <Trans id="Draft" />
-            </>
-          )}
-        </span>
+        <InUseStatus isInUse={!!isExistingCharacter} />
       </div>
     </div>
   );

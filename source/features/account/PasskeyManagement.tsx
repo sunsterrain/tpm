@@ -10,6 +10,7 @@ import { Button } from "../../shared/ui/Button.tsx";
 
 import { SecuritySettingRow } from "./ui/SecuritySettingRow.tsx";
 import type { MouseEventHandler } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 const DATE_FORMAT = {
   year: "numeric",
@@ -164,12 +165,9 @@ export function PasskeyManagement({
           </ul>
         ) : null}
         {addPasskeyHint ? (
-          <p
-            data-element-id="user-security-passkey-unavailable"
-            className="mt-2 text-sm text-slate-600 dark:text-slate-400"
-          >
+          <HelpText data-element-id="user-security-passkey-unavailable" className="mt-2">
             {addPasskeyHint}
-          </p>
+          </HelpText>
         ) : (
           <Button
             type="button"

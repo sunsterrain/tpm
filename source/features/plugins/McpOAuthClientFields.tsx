@@ -8,6 +8,7 @@ import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { FormFieldLabel } from "./ui/FormFieldLabel.tsx";
 import { ConnectionField } from "./ui/ConnectionField.tsx";
 import { ConnectionSecretInput } from "./ui/ConnectionSecretInput.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface McpOAuthClientFieldsProps {
   hasCustomOAuth: boolean;
@@ -46,13 +47,13 @@ export function McpOAuthClientFields({
         <div className="space-y-3">
           {callbackURL ? (
             <>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <HelpText>
                 <Trans
                   id={
                     'To use a custom oauth client, enter your oauth client id/secret here. Here is your workspace callback URL (or "redirect URI"):'
                   }
                 />
-              </p>
+              </HelpText>
               <div className="flex items-center gap-2">
                 <CallbackUrlText>{callbackURL}</CallbackUrlText>
                 <CopyContentButton content={callbackURL} />

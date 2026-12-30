@@ -12,6 +12,7 @@ import { Trans } from "@lingui/react";
 import { BackArrowIcon } from "./ui/BackArrowIcon.tsx";
 
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 interface OrgLoginEmailStepProps {
   hostConfig: HostConfig;
@@ -69,12 +70,12 @@ export function OrgLoginEmailStep({
   return (
     <div>
       {useAltLogin ? (
-        <div className="flex items-start gap-2 my-2 rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+        <Notice tone="warning" className="flex items-start gap-2 my-2">
           <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
             <Trans id="Using alternative email server. Please enter your email and click send login code again." />
           </span>
-        </div>
+        </Notice>
       ) : null}
       <div className="my-4">
         <div className="mb-2 text-slate-900 dark:text-white block text-sm font-semibold">
@@ -118,13 +119,10 @@ export function OrgLoginEmailStep({
         />
       ) : null}
       {loginErrorMessage ? (
-        <div
-          role="alert"
-          className="flex items-center gap-2 my-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-        >
+        <Notice tone="error" role="alert" className="flex items-center gap-2 my-3">
           <SmallWarningIcon />
           {loginErrorMessage}
-        </div>
+        </Notice>
       ) : null}
       <div className="mt-4">
         <ThemedButton

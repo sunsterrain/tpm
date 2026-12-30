@@ -2992,3 +2992,37 @@ User: a complete analysis of what can still be simplified (their examples: ChatF
 **Stuck menu:** fixed in the app. Headless UI drops the closing step when it interrupts a running transition. Menus now pop in with a CSS animation, which looks the same and doesn't count as a transition. Tried on a small page with the same two sets of props and React's updates delayed by up to 80 ms: 38 of 56 stuck before, 0 of 56 after. Without the delay neither got stuck. One side effect: the plugin menu's search box gets the focus about 0.1 s sooner.
 
 **Checked here:** types, structure checks, styles, 67 unit tests. The build and the browser tests are for the user to run.
+
+## Update 35: one shared set of basics (step 2)
+
+User: `test-all` on update 34, 2 of 10 failed: `test-models` and the sweep of `test-editors`.
+
+**Cause:** the tests, not the app. They compare class names, and menus now have `animate-pop-in`, the intended change of update 34. `editor-screens.mjs`, `message-actions.mjs` and `model-picker.mjs` leave out that one class. Not re-run here: they need a build.
+
+**Shared pieces instead of copied classes**, with the same tags and classes as before:
+
+- `Notice` replaces four notice components and the copies of them. `HelpText` replaces 76 copies of the grey explaining text.
+- Three menu item components joined the ones they copied. `scale="rounded"` on `Field` covers 13 fields of the custom model form. `CodePill` and `OutlinedFormGroup` cover the plugin and endpoint forms.
+- Repeated blocks inside one file became small components in that file: project summary, appearance, plugin editor, plugin details, review, memory settings, tool call details.
+
+**`className` merges everywhere.** 281 shared components let a caller's `className` replace their own classes; now they join the two. `check-props` has a new rule against it. Run on update 34 it finds 3 places, all text fields: two now give only what differs, and the third (`TrustConnection`) is unstyled in the original too and stays so.
+
+**Checked here:** types, structure checks, props, styles (0 differences), 67 unit tests. The build and the browser tests are for the user to run.
+
+Next: step 3, merge near copies (share panels, stores, tables, repeated forms).
+
+## Update 36: near copies joined (step 3, first part)
+
+User: `test-all` on update 35, all passed.
+
+**Copies that became one component**, with the same tags, attributes and classes as before:
+
+- Sharing: `SharedLinksTable` serves the settings page and the dialog. `ShareOption` serves the chat, agent and plugin share panels (9 uses).
+- Stores: `InstallSelectionBar` (agents, prompts) and `StoreSelectionBar` (plugins, skills, MCP).
+- Libraries and setup: `LayoutButtons` (list or grid), `McpServerCommand` (local and remote).
+- Smaller ones: `AccountIdentity`, `ConfirmedRemoveButton`, `InUseStatus`, `SearchActionPinButton`, `SelectedCount`.
+- Repeats inside one file became small components there: `PurchaseConfirmation`, `MemoryGuideDialog`, `ConnectorStatusControl`.
+
+**Repeated logic:** `useReferralLink`, `toImageUrlPart`, `addToCategoryGroup`; one request function in `PluginOAuthStatus`, one sorting function in `MemoryBrowser`. `calculateTokenCost` is a price table instead of 20 formulas; compared with the old code in 1,764 cases (every model, prompt sizes around the limits, three dates), no difference.
+
+**Checked here:** types, structure checks, props, styles (0 differences), 67 unit tests. The build and the browser tests are for the user to run.

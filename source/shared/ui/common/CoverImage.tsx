@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 
-export function CoverImage(props: ComponentProps<"img">) {
-  return <img className="w-full h-full object-cover" {...props} />;
+export function CoverImage({ className, ...props }: ComponentProps<"img">) {
+  return <img className={joinClassNames("w-full h-full object-cover", className)} {...props} />;
 }

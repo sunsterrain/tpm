@@ -1,5 +1,11 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function ContainedCardImage(props: ComponentProps<"img">) {
-  return <img className="w-full object-contain @[380px]:order-2" {...props} />;
+export function ContainedCardImage({ className, ...props }: ComponentProps<"img">) {
+  return (
+    <img
+      className={joinClassNames("w-full object-contain @[380px]:order-2", className)}
+      {...props}
+    />
+  );
 }

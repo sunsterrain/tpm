@@ -1,3 +1,4 @@
+import { addToCategoryGroup } from "./addToCategoryGroup.ts";
 import type { Agent } from "../../shared/types";
 import { useDebouncedValue } from "../../shared/hooks/InteractionHooks.ts";
 import { useMemo } from "react";
@@ -51,16 +52,7 @@ export function useAgentFilter({
           (accumulator: any, item) => {
             (item.categories?.length ? item.categories : [UNCATEGORIZED_CATEGORY]).forEach(
               (category: any) => {
-                let categoryGroup = accumulator.find((group: any) => group.id === category);
-                if (!categoryGroup) {
-                  categoryGroup = {
-                    id: category,
-                    title: category,
-                    data: [],
-                  };
-                  accumulator.push(categoryGroup);
-                }
-                categoryGroup.data.push(item);
+                addToCategoryGroup(accumulator, category, item);
               },
             );
             return accumulator;

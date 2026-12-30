@@ -1,3 +1,4 @@
+import { ShareOption } from "../../../shared/ui/ShareOption.tsx";
 import { useMountEffect } from "../../../shared/hooks/useMountEffect.ts";
 import { useUserProfiles } from "../../account/accountPreferences.ts";
 import dynamic from "next/dynamic";
@@ -19,7 +20,6 @@ import { CloudShare } from "./CloudShare.tsx";
 import { TranscriptExport } from "./TranscriptExport.tsx";
 import { FineTuneExport } from "./FineTuneExport.tsx";
 
-import { ActionButton } from "../../../shared/ui/ActionButton.tsx";
 import type { Message, Model } from "../../../shared/types";
 
 const LazyShareChatHtml = dynamic(
@@ -74,46 +74,31 @@ function ShareModeContent({
       )}
       <div className="my-4">
         <div className="grid grid-cols-2 gap-4 items-center">
-          <div className="flex items-center justify-end">
-            <ActionButton
-              icon={<CloudIcon className="h-5 w-5" />}
-              data-element-id="share-chat-secret-link-button"
-              disabled={isDisabled}
-              onClick={() => setShareMode("typingmind")}
-              className="space-x-1"
-            >
-              <Trans id="Secret Link" />
-            </ActionButton>
-          </div>
-          <div>
+          <ShareOption
+            icon={<CloudIcon className="h-5 w-5" />}
+            elementID="share-chat-secret-link-button"
+            disabled={isDisabled}
+            onClick={() => setShareMode("typingmind")}
+            label={<Trans id="Secret Link" />}
+          >
             <Trans id="Upload and create a secret link that can be viewed by anyone who has the link." />
-          </div>
-          <div className="flex items-center justify-end">
-            <ActionButton
-              icon={<DocumentTextIcon className="h-5 w-5" />}
-              data-element-id="share-chat-markdown-button"
-              disabled={isDisabled}
-              onClick={() => setShareMode("text")}
-              className="space-x-1"
-            >
-              <Trans id="Text (Markdown)" />
-            </ActionButton>
-          </div>
-          <div>
+          </ShareOption>
+          <ShareOption
+            icon={<DocumentTextIcon className="h-5 w-5" />}
+            elementID="share-chat-markdown-button"
+            disabled={isDisabled}
+            onClick={() => setShareMode("text")}
+            label={<Trans id="Text (Markdown)" />}
+          >
             <Trans id="Share conversation in Markdown text format" />
-          </div>
-          <div className="flex items-center justify-end">
-            <ActionButton
-              icon={<JsonFileIcon className="h-5 w-5" />}
-              data-element-id="share-chat-json-button"
-              disabled={isDisabled}
-              onClick={() => setShareMode("json-fine-tune")}
-              className="space-x-1"
-            >
-              <Trans id="JSON" />
-            </ActionButton>
-          </div>
-          <div>
+          </ShareOption>
+          <ShareOption
+            icon={<JsonFileIcon className="h-5 w-5" />}
+            elementID="share-chat-json-button"
+            disabled={isDisabled}
+            onClick={() => setShareMode("json-fine-tune")}
+            label={<Trans id="JSON" />}
+          >
             <Trans
               id="Download as JSON file that can be used for <0>fine-tuning</0>"
               components={{
@@ -128,38 +113,26 @@ function ShareModeContent({
                 ),
               }}
             />
-          </div>
-          <div className="flex items-center justify-end">
-            <ActionButton
-              icon={<DocumentTextIcon className="h-5 w-5" />}
-              data-element-id="share-chat-html-button"
-              disabled={isDisabled}
-              onClick={() => setShareMode("html")}
-              className="space-x-1"
-            >
-              <Trans id="HTML Webpage" />
-            </ActionButton>
-          </div>
-          <div>
+          </ShareOption>
+          <ShareOption
+            icon={<DocumentTextIcon className="h-5 w-5" />}
+            elementID="share-chat-html-button"
+            disabled={isDisabled}
+            onClick={() => setShareMode("html")}
+            label={<Trans id="HTML Webpage" />}
+          >
             <Trans id="Share conversation in HTML format" />
-          </div>
+          </ShareOption>
           {!IS_TYPINGMIND_MAC_APP && (
-            <>
-              <div className="flex items-center justify-end">
-                <ActionButton
-                  icon={<PdfFileIcon className="h-5 w-5" />}
-                  data-element-id="share-chat-print-button"
-                  disabled={isDisabled}
-                  onClick={onPrint}
-                  className="space-x-1"
-                >
-                  <Trans id="Print / PDF" />
-                </ActionButton>
-              </div>
-              <div>
-                <Trans id="Print this page or save as PDF" />
-              </div>
-            </>
+            <ShareOption
+              icon={<PdfFileIcon className="h-5 w-5" />}
+              elementID="share-chat-print-button"
+              disabled={isDisabled}
+              onClick={onPrint}
+              label={<Trans id="Print / PDF" />}
+            >
+              <Trans id="Print this page or save as PDF" />
+            </ShareOption>
           )}
         </div>
       </div>

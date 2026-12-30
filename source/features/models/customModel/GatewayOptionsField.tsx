@@ -8,6 +8,7 @@ import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.tsx"
 import { ModelFieldLabel } from "../ui/ModelFieldLabel.tsx";
 
 import type { Dispatch, SetStateAction } from "react";
+import { HelpText } from "../../../shared/ui/HelpText.tsx";
 
 interface GatewayOptionsFieldProps {
   usesTypingMindProxy: boolean;
@@ -51,7 +52,8 @@ export function GatewayOptionsField({
                 as="select"
                 data-element-id="custom-model-proxy-expiration-select"
                 variant="inset"
-                className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50 !w-auto !pe-8"
+                scale="rounded"
+                className="!w-auto !pe-8"
                 value={proxyExpiryHours === null ? "never" : "custom"}
                 onChange={(event) =>
                   setProxyExpiryHours(event.target.value === "never" ? null : 24)
@@ -69,7 +71,8 @@ export function GatewayOptionsField({
                     min="1"
                     max="720"
                     variant="inset"
-                    className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50 !w-24"
+                    scale="rounded"
+                    className="!w-24"
                     value={proxyExpiryHours}
                     onChange={(event) =>
                       setProxyExpiryHours(
@@ -78,9 +81,9 @@ export function GatewayOptionsField({
                     }
                     disabled={locked}
                   />
-                  <span className="text-sm text-slate-600 dark:text-slate-400">
+                  <HelpText as="span">
                     <Trans id="hours" />
-                  </span>
+                  </HelpText>
                 </>
               ) : null}
             </div>

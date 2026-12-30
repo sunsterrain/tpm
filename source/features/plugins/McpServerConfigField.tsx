@@ -13,6 +13,7 @@ import stableStringify from "fast-json-stable-stringify";
 
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.tsx";
+import { CodePill } from "./ui/CodePill.tsx";
 
 interface McpServerConfigFieldProps {
   details?: Record<string, any> | null;
@@ -75,12 +76,7 @@ export function McpServerConfigField({
               <Trans id="Available variables" />
               {":"}{" "}
               {variables.length
-                ? variables.map((variable) => (
-                    <code
-                      className="rounded bg-slate-900/10 dark:bg-white/10 px-1 py-0.5 text-xs mx-0.5"
-                      key={variable}
-                    >{`{${variable}}`}</code>
-                  ))
+                ? variables.map((variable) => <CodePill key={variable}>{`{${variable}}`}</CodePill>)
                 : translate("(No variables)")}
             </>
           }

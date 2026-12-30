@@ -10,6 +10,7 @@ import { InlineLink } from "../../shared/ui/InlineLink.tsx";
 
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import type { HttpAction } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface PluginHttpRequestFieldsProps {
   httpAction: HttpAction;
@@ -102,9 +103,9 @@ export function PluginHttpRequestFields({
             <FormLabel as="div">
               <Trans id="Request Body Format" />
             </FormLabel>
-            <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+            <HelpText as="div" className="mt-1">
               <Trans id="If 'FormData' is selected, the request body JSON will be converted to FormData." />
-            </div>
+            </HelpText>
           </div>
           <PrefixedSelect
             data-element-id="plugins-action-body-format-select"
@@ -123,7 +124,7 @@ export function PluginHttpRequestFields({
             <FormLabel as="div">
               <Trans id="Post-Processing" />
             </FormLabel>
-            <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+            <HelpText as="div" className="mt-1">
               <Trans id="Note: Post-Processing only works with JSON responses." />{" "}
               <InlineLink
                 data-element-id="plugins-action-post-processing-docs-link"
@@ -132,7 +133,7 @@ export function PluginHttpRequestFields({
               >
                 <Trans id="Learn more" />
               </InlineLink>
-            </div>
+            </HelpText>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3">
             <div className="shrink-0 w-full sm:w-64 space-y-2">

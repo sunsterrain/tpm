@@ -21,6 +21,8 @@ import { isInIframe } from "../../shared/utils/browser.ts";
 import { requestMfaEndpoint } from "./requestMfaEndpoint.ts";
 
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 let json: any = null;
 function normalizeOtpCode(text: string) {
@@ -85,24 +87,30 @@ export function isPasskeySupported() {
   );
 }
 
+const BROWSER_PATTERNS: [string, RegExp][] = [
+  ["Edge", /Edg\/|EdgiOS\//],
+  ["Opera", /OPR\//],
+  ["Firefox", /Firefox\/|FxiOS\//],
+  ["Chrome", /Chrome\/|CriOS\//],
+  ["Safari", /Safari\//],
+];
+
+const SYSTEM_PATTERNS: [string, RegExp][] = [
+  ["iPhone", /iPhone/],
+  ["iPad", /iPad/],
+  ["Android", /Android/],
+  ["Mac", /Macintosh|Mac OS X/],
+  ["Windows", /Windows/],
+  ["ChromeOS", /CrOS/],
+  ["Linux", /Linux/],
+];
+
 export function detectBrowserName() {
   const userAgent = window.navigator.userAgent || "";
-  const browser = [
-    ["Edge", /Edg\/|EdgiOS\//],
-    ["Opera", /OPR\//],
-    ["Firefox", /Firefox\/|FxiOS\//],
-    ["Chrome", /Chrome\/|CriOS\//],
-    ["Safari", /Safari\//],
-  ].find(([, pattern]: any) => pattern.test(userAgent))?.[0];
-  const system = [
-    ["iPhone", /iPhone/],
-    ["iPad", /iPad/],
-    ["Android", /Android/],
-    ["Mac", /Macintosh|Mac OS X/],
-    ["Windows", /Windows/],
-    ["ChromeOS", /CrOS/],
-    ["Linux", /Linux/],
-  ].find(([, pattern]: any) => pattern.test(userAgent))?.[0];
+  const findName = (patterns: [string, RegExp][]) =>
+    patterns.find(([, pattern]) => pattern.test(userAgent))?.[0];
+  const browser = findName(BROWSER_PATTERNS);
+  const system = findName(SYSTEM_PATTERNS);
   return browser && system
     ? i18n._("{browser} on {system}", {
         browser,
@@ -287,13 +295,13 @@ export function MfaCodeForm({
         )}
       </FormLabel>
       {showHelp ? (
-        <div className="text-sm text-slate-600 dark:text-slate-400" id={helpID}>
+        <HelpText as="div" id={helpID}>
           {usesRecoveryCode ? (
             <Trans id="Enter one of your recovery codes." />
           ) : (
             <Trans id="Enter the 6-digit code that the app shows now." />
           )}
-        </div>
+        </HelpText>
       ) : null}
       <MfaCodeInput
         data-element-id="mfa-code-input"
@@ -345,17 +353,16 @@ export function MfaCodeForm({
       ) : null}
       <div>
         {error ? (
-          <div
+          <Notice
+            tone="error"
+            icon={<InlineWarningIcon />}
             id={errorID}
             role="alert"
-            className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+            className="mt-2"
           >
-            <InlineWarningIcon />
-            <div className="min-w-0 flex-1">
-              <div>{error}</div>
-              {errorAction ? <div className="mt-2">{errorAction}</div> : null}
-            </div>
-          </div>
+            <div>{error}</div>
+            {errorAction ? <div className="mt-2">{errorAction}</div> : null}
+          </Notice>
         ) : null}
       </div>
       <SubmitButtonRow fullWidth={fullWidthSubmit}>
@@ -396,10 +403,5 @@ export function MfaCodeForm({
 }
 
 function MfaCodeInput(props: ComponentProps<"input">) {
-  return (
-    <StyledTextInput
-      className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full font-mono text-base tracking-widest"
-      {...props}
-    />
-  );
+  return <StyledTextInput className="font-mono tracking-widest" {...props} />;
 }

@@ -1,4 +1,4 @@
-import type { ComponentProps, Dispatch, SetStateAction } from "react";
+import type { ComponentProps, Dispatch, SetStateAction, ReactNode } from "react";
 
 import { OutlinedPanelSection } from "./ui/OutlinedPanelSection.tsx";
 import { PreviewSectionButton } from "./ui/PreviewSectionButton.tsx";
@@ -38,14 +38,9 @@ export function PluginCallDebugInfo({
         calledFunction ? (
           <IndentedFormSection>
             {calledFunction.functionArguments ? (
-              <div className="space-y-2">
-                <div className="text-sm text-slate-900 dark:text-white font-semibold">
-                  <Trans id="Input:" />
-                </div>
-                <CodeOutput>
-                  <code>{JSON.stringify(calledFunction.functionArguments, null, 2)}</code>
-                </CodeOutput>
-              </div>
+              <DebugValue label={<Trans id="Input:" />}>
+                {JSON.stringify(calledFunction.functionArguments, null, 2)}
+              </DebugValue>
             ) : null}
             {calledFunction.error ? (
               <div className="space-y-2">
@@ -62,18 +57,11 @@ export function PluginCallDebugInfo({
               </div>
             ) : null}
             {calledFunction.toolResponse ? (
-              <div className="space-y-2">
-                <div className="text-sm text-slate-900 dark:text-white font-semibold">
-                  <Trans id="Output:" />
-                </div>
-                <CodeOutput>
-                  <code>
-                    {typeof calledFunction.toolResponse == "string"
-                      ? calledFunction.toolResponse
-                      : JSON.stringify(calledFunction.toolResponse, null, 2)}
-                  </code>
-                </CodeOutput>
-              </div>
+              <DebugValue label={<Trans id="Output:" />}>
+                {typeof calledFunction.toolResponse == "string"
+                  ? calledFunction.toolResponse
+                  : JSON.stringify(calledFunction.toolResponse, null, 2)}
+              </DebugValue>
             ) : null}
           </IndentedFormSection>
         ) : (
@@ -92,5 +80,16 @@ function PluginErrorDetails(props: ComponentProps<"pre">) {
       className="text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-500/10 whitespace-pre-wrap break-words text-xs rounded-xl p-3 overflow-auto max-h-[400px]"
       {...props}
     />
+  );
+}
+
+function DebugValue({ label, children }: { label: ReactNode; children: ReactNode }) {
+  return (
+    <div className="space-y-2">
+      <div className="text-sm text-slate-900 dark:text-white font-semibold">{label}</div>
+      <CodeOutput>
+        <code>{children}</code>
+      </CodeOutput>
+    </div>
   );
 }

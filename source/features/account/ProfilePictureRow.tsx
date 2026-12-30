@@ -9,8 +9,8 @@ import { Trans } from "@lingui/react";
 
 import { ImageUploader } from "../attachments/ImageUploader.tsx";
 import { NeutralButton } from "../../shared/ui/NeutralButton.tsx";
-import { WarningNotice } from "../../shared/ui/WarningNotice.tsx";
 import type { Dispatch, SetStateAction } from "react";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 interface ProfilePictureRowProps {
   selectedProfile: UserProfile;
@@ -61,9 +61,9 @@ export function ProfilePictureRow({
           ) : null}
         </div>
         {hasLoginToken ? null : (
-          <WarningNotice>
+          <Notice tone="warning">
             <Trans id="Sign in to TypingMind Cloud to upload a profile picture." />
-          </WarningNotice>
+          </Notice>
         )}
       </div>
     </div>

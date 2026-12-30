@@ -1,10 +1,11 @@
 import { ActionButton } from "../../../shared/ui/ActionButton.tsx";
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function SettingsSmallButton(props: ComponentProps<typeof ActionButton>) {
+export function SettingsSmallButton({ className, ...props }: ComponentProps<typeof ActionButton>) {
   return (
     <ActionButton
-      className="transition-colors disabled:cursor-default mt-3"
+      className={joinClassNames("transition-colors disabled:cursor-default mt-3", className)}
       padding="mini"
       {...props}
     />

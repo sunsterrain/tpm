@@ -7,6 +7,7 @@ import { useState, type ComponentProps, type MouseEvent } from "react";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 function getOptionClassName({ checked, focus }: { checked?: boolean; focus?: boolean }) {
   return joinClassNames(
@@ -66,9 +67,9 @@ export function MfaMethodChooser({
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="Set up two-factor authentication" />
         </DialogSectionHeading>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText>
           <Trans id="Choose one to start with. You can add the other later." />
-        </p>
+        </HelpText>
       </div>
       <RadioGroup
         data-element-id="mfa-method-options"

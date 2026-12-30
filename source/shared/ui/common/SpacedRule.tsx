@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 
-export function SpacedRule(props: ComponentProps<"hr">) {
-  return <hr className="my-4" {...props} />;
+export function SpacedRule({ className, ...props }: ComponentProps<"hr">) {
+  return <hr className={joinClassNames("my-4", className)} {...props} />;
 }

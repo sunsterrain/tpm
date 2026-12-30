@@ -17,18 +17,11 @@ import { Trans } from "@lingui/react";
 import { DialogButtonRow } from "../../shared/ui/layout/DialogButtonRow.tsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
-
-function PasskeyNameInput(props: Omit<ComponentProps<"input">, "value"> & { value?: any }) {
-  return (
-    <StyledTextInput
-      className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full text-base"
-      {...props}
-    />
-  );
-}
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface UserSecurityPasskeyNameFormProps {
-  initialName: string | RegExp;
+  initialName: string;
   submitLabel: string;
   cancelLabel: string;
   onSubmit: (value: { name: string }) => void;
@@ -74,10 +67,10 @@ export function UserSecurityPasskeyNameForm({
       <FormLabel htmlFor={id}>
         <Trans id="Name" />
       </FormLabel>
-      <div className="text-sm text-slate-600 dark:text-slate-400" id={hintID}>
+      <HelpText as="div" id={hintID}>
         <Trans id="Name it after the device or key, so you can tell it apart." />
-      </div>
-      <PasskeyNameInput
+      </HelpText>
+      <StyledTextInput
         data-element-id="user-security-passkey-name-input"
         ref={passkeyNameInputRef}
         id={id}
@@ -90,14 +83,15 @@ export function UserSecurityPasskeyNameForm({
         onChange={(event) => setInputText(event.target.value)}
       />
       {error ? (
-        <div
+        <Notice
+          tone="error"
+          icon={<InlineWarningIcon />}
           id={errorID}
           role="alert"
-          className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+          className="mt-2"
         >
-          <InlineWarningIcon />
-          <div className="min-w-0 flex-1">{error}</div>
-        </div>
+          {error}
+        </Notice>
       ) : null}
       <DialogButtonRow className="mt-2">
         {onCancel ? (

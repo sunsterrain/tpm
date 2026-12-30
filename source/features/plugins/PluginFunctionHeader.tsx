@@ -1,5 +1,4 @@
-import { DangerConfirmationButton } from "../../shared/ui/buttons/DangerConfirmationButton.tsx";
-import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
+import { ConfirmedRemoveButton } from "../../shared/ui/buttons/ConfirmedRemoveButton.tsx";
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.tsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
@@ -91,23 +90,12 @@ export function PluginFunctionHeader({
               <Trans id="Collapse" />
             </NeutralButton>
             {!canDelete ? null : (
-              <DangerConfirmationButton
-                icon={<TrashIcon className="w-4 h-4" />}
+              <ConfirmedRemoveButton
                 data-element-id="plugins-function-remove-button"
                 onConfirmed={() => {
                   onDelete();
                 }}
-                confirmText={() => (
-                  <>
-                    <TrashIcon className="w-4 h-4" />
-                    <span>
-                      <Trans id="Sure?" />
-                    </span>
-                  </>
-                )}
-              >
-                <Trans id="Remove" />
-              </DangerConfirmationButton>
+              />
             )}
           </>
         )}

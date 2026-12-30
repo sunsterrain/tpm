@@ -20,6 +20,7 @@ import { TOOLBOX_PLUGIN } from "../plugins/Toolbox.ts";
 
 import { CharacterSummaryMessages } from "./CharacterSummaryMessages.tsx";
 import type { ToolCall, Message } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface CharacterSummaryProps {
   chat: any;
@@ -150,12 +151,13 @@ export function CharacterSummary({
               <div className="text-center">
                 <div className="text-lg font-semibold text-balance">{character.title}</div>{" "}
                 {character.description ? (
-                  <div
+                  <HelpText
+                    as="div"
                     data-element-id="current-character-description"
-                    className="text-slate-600 dark:text-slate-400 text-sm whitespace-pre-line"
+                    className="whitespace-pre-line"
                   >
                     {character.description}
-                  </div>
+                  </HelpText>
                 ) : null}
               </div>
             </div>

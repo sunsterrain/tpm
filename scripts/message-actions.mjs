@@ -11,7 +11,8 @@ import { menuReady } from "./menu.mjs";
 import { welcomeReady } from "./welcome.mjs";
 
 const [original, rebuilt = "source/out"] = process.argv.slice(2);
-if (!original) throw Error("Usage: node scripts/message-actions.mjs <original root> [rebuilt root]");
+if (!original)
+  throw Error("Usage: node scripts/message-actions.mjs <original root> [rebuilt root]");
 const ENDPOINT = "https://mock-openai.invalid/v1/chat/completions";
 const part = (name) => `[data-element-id="${name}"]`;
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g;
@@ -30,7 +31,10 @@ const model = {
 };
 
 const stream = (text) =>
-  [...text.split(/(?= )/).map((content) => ({ delta: { content }, finish_reason: null })), { delta: {}, finish_reason: "stop" }]
+  [
+    ...text.split(/(?= )/).map((content) => ({ delta: { content }, finish_reason: null })),
+    { delta: {}, finish_reason: "stop" },
+  ]
     .map(
       (choice) =>
         `data: ${JSON.stringify({ id: "mock", object: "chat.completion.chunk", created: 0, model: "mock-model", choices: [{ index: 0, ...choice }] })}\n\n`,
@@ -42,7 +46,11 @@ async function walk(root, browser, label) {
   const server = createServer({ root, cache: -1 });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   const origin = `http://localhost:${server.server.address().port}`;
-  const context = await browser.newContext({ locale: "en-US", timezoneId: "UTC", viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({
+    locale: "en-US",
+    timezoneId: "UTC",
+    viewport: { width: 1280, height: 900 },
+  });
   const steps = [];
   const errors = [];
   let requests = [];
@@ -60,12 +68,19 @@ async function walk(root, browser, label) {
       const request = route.request();
       if (new URL(request.url()).origin === origin) return route.continue();
       if (request.url().split("?")[0] !== ENDPOINT) return route.abort();
-      const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST" };
+      const headers = {
+        "access-control-allow-origin": "*",
+        "access-control-allow-headers": "*",
+        "access-control-allow-methods": "POST",
+      };
       if (request.method() === "OPTIONS") return route.fulfill({ status: 204, headers });
       const body = JSON.parse(request.postData() || "null");
       // The app also asks for a chat title; it is answered, but its timing differs from run to run.
       const isTitle =
-        body?.stream === false || !body?.messages?.some(({ content }) => /^(Question|Changed|\[)/.test(JSON.stringify(content).replace(/^"/, "")));
+        body?.stream === false ||
+        !body?.messages?.some(({ content }) =>
+          /^(Question|Changed|\[)/.test(JSON.stringify(content).replace(/^"/, "")),
+        );
       if (!isTitle) requests.push(body);
       const text = isTitle ? "Mock title" : `Reply number ${++replies} from the model`;
       if (!isTitle && holdReplies) await new Promise((ok) => setTimeout(ok, 4000));
@@ -78,10 +93,14 @@ async function walk(root, browser, label) {
               id: "mock",
               object: "chat.completion",
               model: "mock-model",
-              choices: [{ index: 0, message: { role: "assistant", content: text }, finish_reason: "stop" }],
+              choices: [
+                { index: 0, message: { role: "assistant", content: text }, finish_reason: "stop" },
+              ],
             }),
           })
-        : route.fulfill({ status: 200, contentType: "text/event-stream", headers, body: stream(text) }).catch(() => {});
+        : route
+            .fulfill({ status: 200, contentType: "text/event-stream", headers, body: stream(text) })
+            .catch(() => {});
     });
     const page = await context.newPage();
     page.setDefaultTimeout(30_000);
@@ -108,8 +127,25 @@ async function walk(root, browser, label) {
           const lines = (element) =>
             [element, ...element.querySelectorAll("*")].map((node) => {
               const attributes = [...node.attributes]
-                .filter(({ name: key, value }) => !["id", "style", "d"].includes(key) && !/headlessui/.test(value))
-                .map(({ name: key, value }) => `${key}=${key === "class" ? value.split(/\s+/).filter((name) => name && !/^jsx-[0-9a-f]+$/.test(name)).sort().join(" ") : value}`);
+                .filter(
+                  ({ name: key, value }) =>
+                    !["id", "style", "d"].includes(key) && !/headlessui/.test(value),
+                )
+                .map(
+                  ({ name: key, value }) =>
+                    `${key}=${
+                      key === "class"
+                        ? value
+                            .split(/\s+/)
+                            // Generated names, and the fade-in of menus that the original did in a script.
+                            .filter(
+                              (name) => name && !/^(jsx-[0-9a-f]+|animate-pop-in)$/.test(name),
+                            )
+                            .sort()
+                            .join(" ")
+                        : value
+                    }`,
+                );
               const text = [...node.childNodes]
                 .filter((child) => child.nodeType === 3)
                 .map((child) => child.data)
@@ -118,10 +154,12 @@ async function walk(root, browser, label) {
             });
           return {
             conversation: [...document.querySelectorAll(middle)].flatMap(lines),
-            messageBox: [...document.querySelectorAll('[data-element-id="chat-input-textbox"]')].map((input) => input.value),
-            buttons: [...document.querySelectorAll('[data-element-id="chat-space-end-part"] button')].map(
-              (button) => `${button.dataset.elementId} ${button.disabled} ${button.innerText}`,
-            ),
+            messageBox: [
+              ...document.querySelectorAll('[data-element-id="chat-input-textbox"]'),
+            ].map((input) => input.value),
+            buttons: [
+              ...document.querySelectorAll('[data-element-id="chat-space-end-part"] button'),
+            ].map((button) => `${button.dataset.elementId} ${button.disabled} ${button.innerText}`),
             chats: document.querySelectorAll('[data-element-id="custom-chat-item"]').length,
           };
         },
@@ -135,7 +173,10 @@ async function walk(root, browser, label) {
             .replace(/\b\d{1,2}:\d{2}(:\d{2})?( ?[AP]M)?/g, "TIME")
             .replace(/\d+(\.\d+)?( ?)(ms|s|tokens\/s)\b/g, "N$3")
             // The system prompt names the day and hour, which can change between the two walks.
-            .replace(/Today is \w{3} \w{3} \d{1,2} \d{4}, local time is \d{1,2} [AP]M/g, "Today is DATE, local time is HOUR"),
+            .replace(
+              /Today is \w{3} \w{3} \d{1,2} \d{4}, local time is \d{1,2} [AP]M/g,
+              "Today is DATE, local time is HOUR",
+            ),
         );
       steps.push([name, plain({ ...screen, sent: requests })]);
       requests = [];
@@ -201,7 +242,9 @@ async function walk(root, browser, label) {
 
     progress(`${label}: opening the app`);
     await page.goto(origin, { waitUntil: "domcontentloaded" });
-    const welcome = page.locator(`#headlessui-portal-root ${part("landing-try-free-button")}`).first();
+    const welcome = page
+      .locator(`#headlessui-portal-root ${part("landing-try-free-button")}`)
+      .first();
     await welcomeReady(page, 30000);
     await page.waitForLoadState("networkidle");
     await welcome.click();
@@ -215,7 +258,21 @@ async function walk(root, browser, label) {
   }
 }
 
-async function actions({ page, box, part, message, record, type, send, settled, toolbar, choose, messageMenu, headerAction, hold }) {
+async function actions({
+  page,
+  box,
+  part,
+  message,
+  record,
+  type,
+  send,
+  settled,
+  toolbar,
+  choose,
+  messageMenu,
+  headerAction,
+  hold,
+}) {
   await send("Question one");
   await settled(1);
   await record("first message");
@@ -288,8 +345,11 @@ async function actions({ page, box, part, message, record, type, send, settled, 
 function describe(name, expected, actual) {
   return Object.keys({ ...expected, ...actual }).flatMap((key) => {
     if (isDeepStrictEqual(expected[key], actual[key])) return [];
-    const [original, rebuilt] = [expected[key], actual[key]].map((value) => [value].flat().map((entry) => JSON.stringify(entry)));
-    const only = (from, other) => from.filter((entry) => !other.includes(entry)).map((entry) => shorten(entry, other));
+    const [original, rebuilt] = [expected[key], actual[key]].map((value) =>
+      [value].flat().map((entry) => JSON.stringify(entry)),
+    );
+    const only = (from, other) =>
+      from.filter((entry) => !other.includes(entry)).map((entry) => shorten(entry, other));
     const lines = [
       ...only(original, rebuilt).map((entry) => `    only in the original: ${entry}`),
       ...only(rebuilt, original).map((entry) => `    only in the rebuild:  ${entry}`),
@@ -313,7 +373,9 @@ function shorten(entry = "undefined", other) {
 }
 
 const differences = [];
-const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
+const browser = await chromium.launch({
+  args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"],
+});
 try {
   const before = await walk(original, browser, "original");
   const after = await walk(rebuilt, browser, "rebuilt");
@@ -323,19 +385,27 @@ try {
     assert.ok(expected.conversation.length > 0, `${name}: a conversation is on screen`);
     differences.push(...describe(name, expected, after.steps[position][1]));
   }
-  if (differences.length) throw Error(`the rebuild differs from the original:\n${differences.join("\n")}`);
+  if (differences.length)
+    throw Error(`the rebuild differs from the original:\n${differences.join("\n")}`);
   // The comparison would mean little if the original had not done what each step is named after.
   const questions = (step) =>
     before.steps
       .find(([name]) => name === step)[1]
       .sent.at(-1)
       .messages.filter(({ role }) => role === "user")
-      .map(({ content }) => (typeof content === "string" ? content : content.map(({ text }) => text).join("")));
+      .map(({ content }) =>
+        typeof content === "string" ? content : content.map(({ text }) => text).join(""),
+      );
   assert.deepEqual(questions("edited and sent again"), ["Question one", "Changed question two"]);
-  assert.deepEqual(questions("sent without the left out question"), ["Changed question two, not sent", "Question three"]);
+  assert.deepEqual(questions("sent without the left out question"), [
+    "Changed question two, not sent",
+    "Question three",
+  ]);
   assert.deepEqual(questions("sent after clearing the context"), ["Question four"]);
   assert.equal(questions("queued question sent").at(-1), "Question seven");
-  console.log(`message actions: ${before.steps.length} steps match (${before.steps.map(([name]) => name).join(", ")})`);
+  console.log(
+    `message actions: ${before.steps.length} steps match (${before.steps.map(([name]) => name).join(", ")})`,
+  );
 } catch (error) {
   console.error(String(error.message).slice(0, 12_000));
   process.exitCode = 1;

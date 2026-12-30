@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function PaddedCell(props: ComponentProps<"td">) {
-  return <td className="py-2 px-4" {...props} />;
+export function PaddedCell({ className, ...props }: ComponentProps<"td">) {
+  return <td className={joinClassNames("py-2 px-4", className)} {...props} />;
 }

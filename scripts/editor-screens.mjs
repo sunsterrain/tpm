@@ -14,7 +14,9 @@ import { tryForFree, welcomeReady } from "./welcome.mjs";
 const sweep = process.argv.includes("--sweep");
 const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length) || "";
 const jobs = jobsOption(Math.min(6, availableParallelism()));
-const [original = "../src", rebuilt = "source/out"] = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+const [original = "../src", rebuilt = "source/out"] = process.argv
+  .slice(2)
+  .filter((arg) => !arg.startsWith("--"));
 
 const models = [
   ["m-one", "Model One"],
@@ -56,7 +58,11 @@ const flows = {
     ["every", "plugins-editor-section-toggle-button"],
     ["click", "plugins-editor-fill-example-settings-button"],
     ["fill", "plugins-editor-user-settings-textarea", "[{bad"],
-    ["fill", "plugins-editor-user-settings-textarea", '[{"name":"key","label":"Key","type":"password","required":true}]'],
+    [
+      "fill",
+      "plugins-editor-user-settings-textarea",
+      '[{"name":"key","label":"Key","type":"password","required":true}]',
+    ],
     ["click", "plugins-editor-add-function-button"],
     ["options", "plugins-editor-auth-type-select"],
     ["every", "plugins-editor-mode-tab"],
@@ -90,24 +96,38 @@ async function openApp(root) {
         let seed = 7; // the app picks random avatars
         Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
         // The browser derives the storage limit from the free disk space, which changes between two pages.
-        const estimate = { usage: 1048576, quota: 1073741824, usageDetails: { indexedDB: 1048576 } };
-        StorageManager.prototype.estimate = async () => ({ ...estimate, usageDetails: { ...estimate.usageDetails } });
+        const estimate = {
+          usage: 1048576,
+          quota: 1073741824,
+          usageDetails: { indexedDB: 1048576 },
+        };
+        StorageManager.prototype.estimate = async () => ({
+          ...estimate,
+          usageDetails: { ...estimate.usageDetails },
+        });
         localStorage.setItem("ab_landing_cta", "a");
         localStorage.setItem("TM_useCustomModels", JSON.stringify(customModels));
         localStorage.setItem("TM_useDefaultModel", JSON.stringify(customModels[0].id));
-        localStorage.setItem("TM_useUserInstalledModelIDs", JSON.stringify(customModels.map((model) => model.id)));
+        localStorage.setItem(
+          "TM_useUserInstalledModelIDs",
+          JSON.stringify(customModels.map((model) => model.id)),
+        );
         localStorage.setItem("TM_useChatUniqeTags", JSON.stringify(chatTags));
       },
       [models, tags],
     );
-    await context.route("**/*", (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
+    await context.route("**/*", (route) =>
+      new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+    );
     const page = await context.newPage();
     page.errors = [];
     page.on("pageerror", (error) => page.errors.push(error.message.slice(0, 150)));
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     await welcomeReady(page);
     await page.locator(tryForFree).first().click({ timeout: 10000 });
-    await page.waitForFunction(() => !document.querySelector("#headlessui-portal-root"), null, { timeout: 10000 });
+    await page.waitForFunction(() => !document.querySelector("#headlessui-portal-root"), null, {
+      timeout: 10000,
+    });
     // Once the dialog has faded out the chat input sometimes gets the focus back and sometimes not, in both
     // apps, and its placeholder depends on it. So it is focused here.
     await page.waitForTimeout(300); // the app moves the focus itself in this time
@@ -148,7 +168,16 @@ async function pageText(page) {
         if (node.classList.contains("react-tooltip__closing")) return ""; // fading out, how long depends on how busy the computer is
         // A tab before each attribute, so a difference can be told per attribute.
         const attributes = [...node.attributes]
-          .map(({ name, value }) => [name, name === "class" ? [...new Set(value.split(/\s+/))].filter((name) => name && !/^jsx-[0-9a-f]+$/.test(name)).sort().join(" ") : value.replace(/\s/g, " ")])
+          .map(({ name, value }) => [
+            name,
+            name === "class"
+              ? [...new Set(value.split(/\s+/))]
+                  // Generated names, and the fade-in of menus that the original did in a script.
+                  .filter((name) => name && !/^(jsx-[0-9a-f]+|animate-pop-in)$/.test(name))
+                  .sort()
+                  .join(" ")
+              : value.replace(/\s/g, " "),
+          ])
           .filter(([name, value]) => name !== "class" || value)
           .map(([name, value]) => `\t${name}=${value}`);
         return `\n<${node.tagName}${attributes.sort().join("")}\t|${"value" in node ? String(node.value).replace(/\s/g, " ") : ""}>${[...node.childNodes].map(write).join("")}`;
@@ -173,12 +202,19 @@ async function pageText(page) {
 }
 
 // What the app has saved, as key -> number of characters. Only printed, to explain a difference.
-const saved = (page) => page.evaluate(() => Object.fromEntries(Object.entries(localStorage).map(([key, value]) => [key, value.length])));
+const saved = (page) =>
+  page.evaluate(() =>
+    Object.fromEntries(Object.entries(localStorage).map(([key, value]) => [key, value.length])),
+  );
 
 function printSaved(left, right) {
-  const keys = [...new Set([...Object.keys(left), ...Object.keys(right)])].filter((key) => left[key] !== right[key]);
+  const keys = [...new Set([...Object.keys(left), ...Object.keys(right)])].filter(
+    (key) => left[key] !== right[key],
+  );
   if (keys.length)
-    console.log(`  saved data, characters in original / rebuilt: ${keys.map((key) => `${key} ${left[key] ?? "none"} / ${right[key] ?? "none"}`).join(", ")}`);
+    console.log(
+      `  saved data, characters in original / rebuilt: ${keys.map((key) => `${key} ${left[key] ?? "none"} / ${right[key] ?? "none"}`).join(", ")}`,
+    );
 }
 
 async function runFlow(browser, app, steps, label) {
@@ -214,7 +250,8 @@ async function takeSteps(page, steps, report) {
     if (kind === "key") await take(name, () => page.keyboard.press(id));
     else if (kind === "fillEmpty")
       await take(name, async () => {
-        for (const box of await page.locator("textarea:visible:enabled").all()) if (!(await box.inputValue())) await box.fill(value, { timeout });
+        for (const box of await page.locator("textarea:visible:enabled").all())
+          if (!(await box.inputValue())) await box.fill(value, { timeout });
       });
     else if (kind === "fill") await take(name, () => found.first().fill(value, { timeout }));
     else if (kind === "last") await take(name, () => found.last().click({ timeout }));
@@ -225,7 +262,8 @@ async function takeSteps(page, steps, report) {
         .evaluateAll((all) => all.map((one) => one.value)))
         await take(`${name} ${option}`, () => found.first().selectOption(option, { timeout }));
     else if (kind === "every")
-      for (let index = 0, count = await found.count(); index < count; index++) await take(`${name} ${index}`, () => found.nth(index).click({ timeout }));
+      for (let index = 0, count = await found.count(); index < count; index++)
+        await take(`${name} ${index}`, () => found.nth(index).click({ timeout }));
     else await take(name, () => found.first().click({ timeout }));
   }
   return shots;
@@ -233,18 +271,25 @@ async function takeSteps(page, steps, report) {
 
 // Prints the result and returns whether the two are the same.
 function compare(name, left, right) {
-  const different = left.findIndex((shot, index) => shot.some((part, position) => part !== right[index]?.[position]));
+  const different = left.findIndex((shot, index) =>
+    shot.some((part, position) => part !== right[index]?.[position]),
+  );
   const notDone = left.filter(([label]) => label.includes("NOT DONE")).length;
   if (different < 0 && left.length === right.length) {
-    progress(`${name}: ${left.length} steps match${notDone ? `, ${notDone} not possible in either` : ""}`);
+    progress(
+      `${name}: ${left.length} steps match${notDone ? `, ${notDone} not possible in either` : ""}`,
+    );
     return true;
   }
   const [a = [], b = []] = [left[different], right[different]];
   const [linesA, linesB] = [a, b].map((shot) => (shot[1] || "").split("\n"));
   const onlyA = linesA.filter((line) => !linesB.includes(line));
   const onlyB = linesB.filter((line) => !linesA.includes(line));
-  progress(`${name}: DIFFERENT at "${a[0]}" / "${b[0]}"${a[2] || b[2] ? ` errors: ${a[2]} / ${b[2]}` : ""}`);
-  if (!onlyA.length && !onlyB.length) console.log("  the same elements, in another order or number");
+  progress(
+    `${name}: DIFFERENT at "${a[0]}" / "${b[0]}"${a[2] || b[2] ? ` errors: ${a[2]} / ${b[2]}` : ""}`,
+  );
+  if (!onlyA.length && !onlyB.length)
+    console.log("  the same elements, in another order or number");
   for (let index = 0; index < Math.min(4, Math.max(onlyA.length, onlyB.length)); index++) {
     const [partsA, partsB] = [onlyA[index], onlyB[index]].map((line) => (line || "").split("\t"));
     const print = (side, parts, other) => {
@@ -252,7 +297,9 @@ function compare(name, left, right) {
         .slice(1)
         .filter((part) => !other.includes(part))
         .map((part) => part.slice(0, 200));
-      console.log(`  ${side}: ${parts[0] ? `${parts[0].trim()} ${differing.join("  ") || "(other attributes missing)"}` : "no such element"}`);
+      console.log(
+        `  ${side}: ${parts[0] ? `${parts[0].trim()} ${differing.join("  ") || "(other attributes missing)"}` : "no such element"}`,
+      );
     };
     print("original", partsA, partsB);
     print("rebuilt ", partsB, partsA);
@@ -266,7 +313,8 @@ const apps = [await openApp(original), await openApp(rebuilt)];
 async function check(browser, name, steps, label) {
   try {
     const shots = [];
-    for (const [index, side] of ["original", "rebuilt"].entries()) shots.push(await runFlow(browser, apps[index], steps, label && `${label}, ${side}`));
+    for (const [index, side] of ["original", "rebuilt"].entries())
+      shots.push(await runFlow(browser, apps[index], steps, label && `${label}, ${side}`));
     return compare(name, ...shots);
   } catch (error) {
     progress(`${name}: NOT COMPARED, ${error.message.split("\n")[0]}`);
@@ -277,7 +325,9 @@ async function check(browser, name, steps, label) {
 // Every button of every tab as { name, steps }, found on one page of the original.
 async function listButtons(page) {
   const visibleIDs = (within) =>
-    page.locator(`${within}:visible:enabled`).evaluateAll((all) => [...new Set(all.map((one) => one.dataset.elementId).filter(Boolean))]);
+    page
+      .locator(`${within}:visible:enabled`)
+      .evaluateAll((all) => [...new Set(all.map((one) => one.dataset.elementId).filter(Boolean))]);
   // The chat sidebar starts closed, but its buttons are on the page. They need one more click to be reached.
   const outOfReach = (id) =>
     page
@@ -288,7 +338,9 @@ async function listButtons(page) {
         return !button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
       });
   await pageText(page);
-  const tabs = (await visibleIDs("[data-element-id^=workspace-tab-]")).filter((id) => id !== "workspace-tab-chat");
+  const tabs = (await visibleIDs("[data-element-id^=workspace-tab-]")).filter(
+    (id) => id !== "workspace-tab-chat",
+  );
   const cases = [];
   const seen = new Set();
   for (const [position, tab] of ["", ...tabs].entries()) {
@@ -299,25 +351,38 @@ async function listButtons(page) {
         .click({ timeout: 4000 })
         .catch(() => {});
     await pageText(page);
-    const ids = [...(await visibleIDs("button[data-element-id]")), ...(await visibleIDs("[role=button][data-element-id]"))];
-    const fresh = [...new Set(ids)].filter((id) => !seen.has(id) && !id.startsWith("workspace-tab-"));
+    const ids = [
+      ...(await visibleIDs("button[data-element-id]")),
+      ...(await visibleIDs("[role=button][data-element-id]")),
+    ];
+    const fresh = [...new Set(ids)].filter(
+      (id) => !seen.has(id) && !id.startsWith("workspace-tab-"),
+    );
     for (const id of fresh) {
       seen.add(id);
       if (!id.includes(only)) continue;
       const first = tab || ((await outOfReach(id)) && "workspace-bar");
-      cases.push({ name: `${tab || "start"} > ${id}`, steps: [...(first ? [["click", first]] : []), ["click", id]] });
+      cases.push({
+        name: `${tab || "start"} > ${id}`,
+        steps: [...(first ? [["click", first]] : []), ["click", id]],
+      });
     }
     if (tab && !ids.length && !only) cases.push({ name: tab, steps: [["click", tab]] });
-    progress(`listing the buttons: tab ${position + 1} of ${tabs.length + 1}, ${cases.length} so far`);
+    progress(
+      `listing the buttons: tab ${position + 1} of ${tabs.length + 1}, ${cases.length} so far`,
+    );
   }
-  console.log(`${[...seen].filter((id) => id.includes(only)).length} buttons on ${tabs.length + 1} tabs`);
+  console.log(
+    `${[...seen].filter((id) => id.includes(only)).length} buttons on ${tabs.length + 1} tabs`,
+  );
   return cases;
 }
 
 async function runFlows() {
   const browser = await chromium.launch();
   let failures = 0;
-  for (const [name, steps] of Object.entries(flows)) if (!(await check(browser, name, steps, name))) failures++;
+  for (const [name, steps] of Object.entries(flows))
+    if (!(await check(browser, name, steps, name))) failures++;
   await browser.close();
   return failures;
 }
@@ -346,11 +411,13 @@ async function runSweep() {
   // Many pages at once make the computer slow, and that alone can change what a page shows at a given
   // moment. So a few differences are checked once more, one at a time, and count only when they stay.
   const different = cases.filter((_, index) => !results[index]);
-  if (workers === 1 || !different.length || different.length > REPEAT_AT_MOST) return different.length;
+  if (workers === 1 || !different.length || different.length > REPEAT_AT_MOST)
+    return different.length;
   progress(`checking the ${different.length} that did not match once more, one at a time`);
   const browser = await chromium.launch();
   let failures = 0;
-  for (const { name, steps } of different) if (!(await check(browser, `${name}, alone`, steps))) failures++;
+  for (const { name, steps } of different)
+    if (!(await check(browser, `${name}, alone`, steps))) failures++;
   await browser.close();
   console.log(`${different.length - failures} of ${different.length} match when checked alone`);
   return failures;

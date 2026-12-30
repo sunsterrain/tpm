@@ -11,6 +11,8 @@ import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import type { HostConfig } from "../../shared/types";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 function OrgLoginAccountRow(props: ComponentProps<"div">) {
   return (
@@ -42,9 +44,9 @@ export function OrgLoginCodeStep({ hostConfig, signIn }: OrgLoginCodeStepProps) 
   return (
     <div data-element-id="org-login-code-panel">
       <div className="my-4">
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans id="If you have an account with this email, you will receive an email with a code." />
-        </div>
+        </HelpText>
         <OrgLoginAccountRow>
           <MailIcon className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
           <span className="min-w-0 break-all">{email}</span>
@@ -69,7 +71,7 @@ export function OrgLoginCodeStep({ hostConfig, signIn }: OrgLoginCodeStepProps) 
         />
       </div>
       {!hostConfig.alternativeLoginSupported || useAltLogin ? null : (
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans
             id="Don't see the email? Check your spam folder. If you have problem receiving emails from our system, try using our <0>Alternative Login</0>."
             components={{
@@ -85,16 +87,13 @@ export function OrgLoginCodeStep({ hostConfig, signIn }: OrgLoginCodeStepProps) 
               ),
             }}
           />
-        </div>
+        </HelpText>
       )}
       {loginFailure ? (
-        <div
-          role="alert"
-          className="flex items-center gap-2 my-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-        >
+        <Notice tone="error" role="alert" className="flex items-center gap-2 my-3">
           <SmallWarningIcon />
           {loginFailure}
-        </div>
+        </Notice>
       ) : null}
       <div className="flex items-center mt-4 gap-2">
         <ThemedButton

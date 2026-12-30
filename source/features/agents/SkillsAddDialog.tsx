@@ -13,8 +13,9 @@ import { AppDialog } from "../../shared/ui/Dialog.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { SkillFileUpload } from "./SkillFileUpload.tsx";
 
-import { BlueNoticeRow } from "../../shared/ui/layout/BlueNoticeRow.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface SkillsAddDialogProps {
   open: boolean;
@@ -97,7 +98,7 @@ export function SkillsAddDialog({
         className="flex flex-col gap-5 mt-2"
         aria-label={translate("Skill source")}
       >
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText>
           <Trans
             id="Import one or more skills from a public GitHub folder or a local .skill or .zip archive, or SKILL.md file. Skills are bundled procedural knowledge for specific tasks — see <0>agentskills.io</0> for the format."
             components={{
@@ -112,7 +113,7 @@ export function SkillsAddDialog({
               ),
             }}
           />
-        </p>
+        </HelpText>
         <TabBar
           data-element-id="skills-add-source-tab"
           tabList={tabList}
@@ -126,15 +127,16 @@ export function SkillsAddDialog({
           <SkillFileUpload file={file} setFile={changeFile} disabled={validating || installing} />
         )}
         {needsSignIn ? (
-          <BlueNoticeRow
+          <Notice
+            tone="info"
             data-element-id="skills-add-sign-in-notice"
-            className="rounded-lg text-blue-700 dark:text-blue-400"
+            className="flex items-start gap-2"
           >
             <InfoCircleIcon className="w-4 h-4 shrink-0 mt-0.5" />
             <p>
               <Trans id="Sign in to TypingMind Cloud to add skills from GitHub. Creating an account is free." />
             </p>
-          </BlueNoticeRow>
+          </Notice>
         ) : null}
         {message ? <InlineErrorMessage message={message} /> : null}
         {hasPreviews ? (

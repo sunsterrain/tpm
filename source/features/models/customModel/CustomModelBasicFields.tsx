@@ -70,7 +70,7 @@ export function CustomModelBasicFields({
             type="text"
             placeholder={formatExample("kimi-2.5")}
             variant="inset"
-            className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+            scale="rounded"
             autoComplete="off"
             value={modelID}
             onChange={(event) => setModelID(event.target.value)}
@@ -87,7 +87,7 @@ export function CustomModelBasicFields({
             type="text"
             placeholder={formatExample("128000")}
             variant="inset"
-            className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+            scale="rounded"
             autoComplete="off"
             value={contextLength}
             onChange={(event) => setContextLength(Number(event.target.value) || 0)}
@@ -106,7 +106,7 @@ export function CustomModelBasicFields({
             type="text"
             placeholder={translate("e.g., Suitable for simple creative writing tasks")}
             variant="inset"
-            className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+            scale="rounded"
             value={customModelDescription}
             onChange={(event) => setCustomModelDescription(event.target.value)}
             disabled={locked}

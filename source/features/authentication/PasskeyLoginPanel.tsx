@@ -6,6 +6,8 @@ import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import type { Dispatch, MouseEvent, ReactNode, SetStateAction } from "react";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface PasskeyLoginPanelProps {
   allowRecoveryCode: boolean;
@@ -28,9 +30,9 @@ export function PasskeyLoginPanel({
 }: PasskeyLoginPanelProps) {
   return (
     <div data-element-id="login-mfa-passkey-panel" className="flex flex-col gap-2">
-      <p className="text-sm text-slate-600 dark:text-slate-400">
+      <HelpText>
         <Trans id="Use your passkey to finish logging in." />
-      </p>
+      </HelpText>
       {allowRecoveryCode ? (
         <div className="flex flex-col items-start">
           <TextLinkButton
@@ -48,13 +50,9 @@ export function PasskeyLoginPanel({
         </div>
       ) : null}
       {mfaErrorMessage ? (
-        <div
-          role="alert"
-          className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-        >
-          <InlineWarningIcon />
-          <div className="min-w-0 flex-1">{mfaErrorMessage}</div>
-        </div>
+        <Notice tone="error" icon={<InlineWarningIcon />} role="alert" className="mt-2">
+          {mfaErrorMessage}
+        </Notice>
       ) : null}
       <div className="flex flex-col mt-2 gap-2">
         <ThemedButton

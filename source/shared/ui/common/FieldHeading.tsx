@@ -1,6 +1,7 @@
 import { FormLabel } from "../FormLabel.tsx";
 
 import type { ReactNode } from "react";
+import { HelpText } from "../HelpText.tsx";
 
 interface FieldHeadingProps {
   "data-element-id"?: string;
@@ -20,7 +21,9 @@ export function FieldHeading({
       <FormLabel data-element-id={elementId} htmlFor={htmlFor}>
         {label}
       </FormLabel>
-      <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">{hint}</div>
+      <HelpText as="div" className="mt-1">
+        {hint}
+      </HelpText>
     </div>
   );
 }

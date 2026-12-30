@@ -5,7 +5,7 @@ import { UserSecurityPasskeyNameForm } from "../UserSecurityPasskeyNameForm.tsx"
 import type { MouseEvent, ReactNode } from "react";
 
 interface RenamePasskeyPanelProps {
-  name: string | RegExp;
+  name: string;
   loading: boolean;
   error: ReactNode;
   onSubmit: (value: { name: string }) => void;

@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react";
 import { MfaShieldIcon } from "./ui/MfaShieldIcon.tsx";
 import { WrappingDialogTitle } from "./ui/WrappingDialogTitle.tsx";
 import type { MouseEvent, ReactNode } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface MfaRequiredIntroPanelProps {
   heading: ReactNode;
@@ -27,7 +28,7 @@ export function MfaRequiredIntroPanel({
     <div data-element-id="mfa-required-intro-panel">
       <MfaShieldIcon aria-hidden="true" />
       <WrappingDialogTitle as="h2">{heading}</WrappingDialogTitle>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <HelpText className="mt-1">
         {canAddPasskeyHere ? (
           <Trans
             id="Set it up to keep using {workspaceLabel}. Use a passkey or an authenticator app. It takes about 2 minutes."
@@ -43,7 +44,7 @@ export function MfaRequiredIntroPanel({
             }}
           />
         )}
-      </p>
+      </HelpText>
       <ThemedButton
         data-element-id="mfa-required-set-up-button"
         className="w-full mt-5"

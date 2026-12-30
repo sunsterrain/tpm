@@ -8,6 +8,7 @@ import { MfaProofFields } from "../MfaProofFields.tsx";
 import { WarningAlert } from "../../../shared/ui/blocks/WarningAlert.tsx";
 import { DialogButtonRow } from "../../../shared/ui/layout/DialogButtonRow.tsx";
 import type { MouseEvent, ReactNode } from "react";
+import { HelpText } from "../../../shared/ui/HelpText.tsx";
 
 interface RemoveMethodPanelProps {
   elementID: string | undefined;
@@ -45,7 +46,7 @@ export function RemoveMethodPanel({
     <div data-element-id={`${elementID}-panel`}>
       <div className="space-y-0.5 mb-4">
         <DialogSectionHeading className={titleClassName}>{title}</DialogSectionHeading>
-        <p className="text-sm text-slate-600 dark:text-slate-400">{description}</p>
+        <HelpText>{description}</HelpText>
       </div>
       {needsProof ? (
         <MfaProofFields

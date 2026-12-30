@@ -47,7 +47,7 @@ export function OpenRouterApiKeyStep({
             onChange={(event) => setOpenRouterAPIKey(event.target.value)}
             placeholder={translate("Enter Open Router API Key")}
             variant="inset"
-            className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+            scale="rounded"
             onKeyDown={(event) => {
               if (event.key === "Enter" && openRouterAPIKey) {
                 event.preventDefault();

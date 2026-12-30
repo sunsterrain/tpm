@@ -6,6 +6,7 @@ import { MfaShieldIcon } from "./ui/MfaShieldIcon.tsx";
 import { WrappingDialogTitle } from "./ui/WrappingDialogTitle.tsx";
 
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface MfaRequiredVerifyPanelProps {
   heading: ReactNode;
@@ -44,7 +45,7 @@ export function MfaRequiredVerifyPanel({
     <div data-element-id="mfa-required-verify-panel">
       <MfaShieldIcon aria-hidden="true" />
       <WrappingDialogTitle as="h2">{heading}</WrappingDialogTitle>
-      <p className="mb-4 mt-1 text-sm text-slate-600 dark:text-slate-400">
+      <HelpText className="mb-4 mt-1">
         {hasLoadedStatus ? (
           activeMethod === "passkey" ? (
             <Trans id="Use your passkey to continue." />
@@ -54,7 +55,7 @@ export function MfaRequiredVerifyPanel({
             <Trans id="Enter the 6-digit code from your authenticator app to continue." />
           )
         ) : null}
-      </p>
+      </HelpText>
       {hasLoadedStatus ? (
         <MfaProofFields
           data-element-id="mfa-required-verify-form"
@@ -78,10 +79,7 @@ export function MfaRequiredVerifyPanel({
         </div>
       )}
       {passkeyIsOnAnotherDevice ? (
-        <p
-          data-element-id="mfa-required-passkey-elsewhere-note"
-          className="mt-4 text-sm text-slate-600 dark:text-slate-400"
-        >
+        <HelpText data-element-id="mfa-required-passkey-elsewhere-note" className="mt-4">
           {passkeysSupported ? (
             <Trans
               id="Your passkey doesn't work here. Open {workspaceLabel} at the web address where you added it, or enter a recovery code."
@@ -97,7 +95,7 @@ export function MfaRequiredVerifyPanel({
               }}
             />
           )}
-        </p>
+        </HelpText>
       ) : null}
       {hasLoadedStatus && activeMethod === "recovery_code" ? (
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-4 border-t border-slate-200 pt-4 dark:border-white/10">

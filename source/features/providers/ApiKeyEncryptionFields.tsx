@@ -1,14 +1,13 @@
-import { WarningNotice } from "../../shared/ui/WarningNotice.tsx";
 import { Trans } from "@lingui/react";
 import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
 import { FieldHeading } from "../../shared/ui/common/FieldHeading.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { i18n } from "@lingui/core";
-import { ErrorNotice } from "../../shared/ui/ErrorNotice.tsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LockIcon } from "../../shared/icons/LockIcon.tsx";
 import type { Dispatch, SetStateAction } from "react";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 interface ApiKeyEncryptionFieldsProps {
   hasEncryptedKey: boolean;
@@ -38,14 +37,14 @@ export function ApiKeyEncryptionFields({
   return (
     <div className="space-y-4">
       {hasEncryptedKey && needsEncryption ? (
-        <WarningNotice>
+        <Notice tone="warning">
           <Trans
             id="Warning: you have {unencryptedKeys, plural, one {# unencrypted API key} other {# unencrypted API keys}}. Please enter your password again to encrypt them."
             values={{
               unencryptedKeys: unencryptedCount,
             }}
           />
-        </WarningNotice>
+        </Notice>
       ) : null}
       {hasEncryptedKey ? null : (
         <LabeledCheckbox
@@ -80,7 +79,11 @@ export function ApiKeyEncryptionFields({
               }
             }}
           />
-          {errorMessage ? <ErrorNotice role="alert">{errorMessage}</ErrorNotice> : null}
+          {errorMessage ? (
+            <Notice tone="error" role="alert">
+              {errorMessage}
+            </Notice>
+          ) : null}
           <div className="flex justify-center">
             <ThemedButton
               icon={<LockIcon className="w-4 h-4" />}

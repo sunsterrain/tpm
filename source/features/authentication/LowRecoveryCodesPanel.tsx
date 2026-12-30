@@ -3,6 +3,7 @@ import { Trans } from "@lingui/react";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface LowRecoveryCodesPanelProps {
   recoveryCodesRemaining: any;
@@ -34,9 +35,9 @@ export function LowRecoveryCodesPanel({
         )}
       </FormTitle>
       {isRunningLowOnRecoveryCodes ? (
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <HelpText className="mt-1">
           <Trans id="Get new codes so that you always have a way to log in." />
-        </p>
+        </HelpText>
       ) : null}
       {isRunningLowOnRecoveryCodes ? (
         <div className="flex flex-col mt-4 gap-2">

@@ -1,4 +1,5 @@
 import type { ChangeEventHandler, ComponentProps, ReactNode } from "react";
+import { HelpText } from "./HelpText.tsx";
 
 function CheckboxToggleInput(props: ComponentProps<"input">) {
   return (
@@ -64,9 +65,9 @@ export function LabeledCheckbox({
         >
           {label}
           {description ? (
-            <span className="text-slate-600 dark:text-slate-400 text-sm font-normal">
+            <HelpText as="span" className="font-normal">
               {description}
-            </span>
+            </HelpText>
           ) : null}
         </span>
       ) : null}

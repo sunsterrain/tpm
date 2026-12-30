@@ -2,8 +2,7 @@ import { tooltip } from "../../shared/ui/tooltip.ts";
 
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { ChipIconButton } from "./ui/ChipIconButton.tsx";
-import { CompactCloseIcon } from "./ui/CompactCloseIcon.tsx";
+import { SelectedCount } from "./ui/SelectedCount.tsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.tsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { TrailingMutedText } from "./ui/TrailingMutedText.tsx";
@@ -51,17 +50,11 @@ export function SharedLinksSelectionBar({
       </div>
       {selectedCount > 0 ? (
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-            <ChipIconButton
-              data-element-id="shared-links-clear-selection-button"
-              onClick={() => selectAll(false)}
-            >
-              <CompactCloseIcon />
-            </ChipIconButton>
-            <span>
-              {selectedCount} <Trans id="selected" />
-            </span>
-          </div>
+          <SelectedCount
+            count={selectedCount}
+            clearButtonElementID="shared-links-clear-selection-button"
+            onClear={() => selectAll(false)}
+          />
           <ConfirmationButton
             data-element-id="shared-links-delete-selected-button"
             variant="red"

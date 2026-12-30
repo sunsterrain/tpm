@@ -18,6 +18,9 @@ import { useState } from "react";
 import { MethodFieldColumn } from "../../shared/ui/layout/MethodFieldColumn.tsx";
 import { ResponsiveFormRow } from "../../shared/ui/layout/ResponsiveFormRow.tsx";
 import type { HttpAction } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
+import { CodePill } from "./ui/CodePill.tsx";
+import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.tsx";
 
 function isJSONObject(json: string) {
   try {
@@ -84,18 +87,13 @@ export function PluginHttpActionEditor({
   };
   const methodHasBody = (inputValue: string) => ["POST", "PUT", "PATCH"].includes(inputValue);
   return (
-    <div className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10">
-      <div className="text-sm text-slate-600 dark:text-slate-400">
+    <OutlinedFormGroup>
+      <HelpText as="div">
         <div>
           <Trans id="Available variables" />
           {":"}{" "}
           {variables.length
-            ? variables.map((variable) => (
-                <code
-                  className="rounded bg-slate-900/10 dark:bg-white/10 px-1 py-0.5 text-xs mx-0.5"
-                  key={variable}
-                >{`{${variable}}`}</code>
-              ))
+            ? variables.map((variable) => <CodePill key={variable}>{`{${variable}}`}</CodePill>)
             : translate("(No variables)")}
           {"."}{" "}
           <Trans id="You can use these variables in Request URL, Request Body, and Request Headers." />{" "}
@@ -107,7 +105,7 @@ export function PluginHttpActionEditor({
             <Trans id="Learn more" />
           </InlineLink>
         </div>
-      </div>
+      </HelpText>
       {hideDetails ? null : (
         <>
           <ResponsiveFormRow>
@@ -252,6 +250,6 @@ export function PluginHttpActionEditor({
           )}
         </div>
       ) : null}
-    </div>
+    </OutlinedFormGroup>
   );
 }

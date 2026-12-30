@@ -16,6 +16,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ArrowRightIcon } from "../../shared/icons/ArrowRightIcon.tsx";
 
 import type { DynamicContextEndpoint } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface EndpointFieldsProps {
   showLoadingSpinner: boolean;
@@ -123,9 +124,9 @@ export function EndpointFields({
                 />
                 )
               </div>
-              <div className="text-sm text-slate-600 dark:text-slate-400">
+              <HelpText as="div">
                 <Trans id="Note: The content of the API response will be injected to the system prompt, keep your API response short to avoid exceeding the context limit. The best response format is Markdown or Formatted JSON. API responses that are longer than 15% of the model context length will be truncated automatically." />
-              </div>
+              </HelpText>
             </>
           )}
           {errorMessage.error ? (

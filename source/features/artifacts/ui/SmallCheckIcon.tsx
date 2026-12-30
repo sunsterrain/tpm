@@ -1,6 +1,7 @@
 import { CheckIcon } from "../../../shared/icons/CheckIcon.tsx";
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function SmallCheckIcon(props: ComponentProps<typeof CheckIcon>) {
-  return <CheckIcon className="w-4 h-4 shrink-0" {...props} />;
+export function SmallCheckIcon({ className, ...props }: ComponentProps<typeof CheckIcon>) {
+  return <CheckIcon className={joinClassNames("w-4 h-4 shrink-0", className)} {...props} />;
 }

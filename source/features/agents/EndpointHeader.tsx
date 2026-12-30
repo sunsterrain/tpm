@@ -1,11 +1,10 @@
-import { DangerConfirmationButton } from "../../shared/ui/buttons/DangerConfirmationButton.tsx";
+import { ConfirmedRemoveButton } from "../../shared/ui/buttons/ConfirmedRemoveButton.tsx";
 
 import { ThemedBadge } from "../../shared/ui/ThemedBadge.tsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.tsx";
 import { NeutralButton } from "../../shared/ui/NeutralButton.tsx";
 import { ChevronUpIcon } from "../../shared/icons/ChevronUpIcon.tsx";
 import { Trans, useLingui } from "@lingui/react";
-import { TrashIcon } from "../../shared/icons/TrashIcon.tsx";
 import type { DynamicContextEndpoint } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
 
@@ -43,23 +42,12 @@ export function EndpointHeader({
           <Trans id="Collapse" />
         </NeutralButton>
         {disabled ? null : (
-          <DangerConfirmationButton
-            icon={<TrashIcon className="w-4 h-4" />}
+          <ConfirmedRemoveButton
             data-element-id="dynamic-context-endpoint-delete-button"
             onConfirmed={() => {
               onDelete();
             }}
-            confirmText={() => (
-              <>
-                <TrashIcon className="w-4 h-4" />
-                <span>
-                  <Trans id="Sure?" />
-                </span>
-              </>
-            )}
-          >
-            <Trans id="Remove" />
-          </DangerConfirmationButton>
+          />
         )}
       </div>
     </div>

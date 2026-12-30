@@ -2,7 +2,10 @@ import { ComboboxOption } from "@headlessui/react";
 import { joinClassNames } from "../../utils/joinClassNames.ts";
 import type { ComponentProps } from "react";
 
-type ComboboxListOptionProps = Omit<ComponentProps<typeof ComboboxOption>, "padded"> & {
+type ComboboxListOptionProps = Omit<
+  ComponentProps<typeof ComboboxOption>,
+  "padded" | "className"
+> & {
   padded?: boolean;
 };
 

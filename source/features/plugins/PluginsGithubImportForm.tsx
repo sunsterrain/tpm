@@ -1,10 +1,10 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
-import { ErrorNotice } from "../../shared/ui/ErrorNotice.tsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 import { useLingui, Trans } from "@lingui/react";
 import { useState, type SubmitEvent } from "react";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 export const PluginsGithubImportForm = ({ onSuccess }: { onSuccess: (value: string) => void }) => {
   const { _: translate } = useLingui();
@@ -52,7 +52,7 @@ export const PluginsGithubImportForm = ({ onSuccess }: { onSuccess: (value: stri
           <Trans id="Load plugin" />
         </ThemedButton>
       </div>
-      {errorMessage ? <ErrorNotice>{errorMessage}</ErrorNotice> : null}
+      {errorMessage ? <Notice tone="error">{errorMessage}</Notice> : null}
     </form>
   );
 };

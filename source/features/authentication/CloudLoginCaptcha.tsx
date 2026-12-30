@@ -6,6 +6,7 @@ import { preconnect } from "react-dom";
 import { ErrorMessage } from "../../shared/ui/ErrorMessage.tsx";
 
 import { LinkButton } from "../../shared/ui/LinkButton.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface CloudLoginCaptchaProps {
   onVerify: (token: string) => void;
@@ -84,9 +85,9 @@ export function CloudLoginCaptcha({
   return (
     <div className="w-full min-w-0" data-element-id="cloud-login-captcha">
       {isCaptchaVisible ? (
-        <p role="status" className="mb-2 text-sm text-slate-600 dark:text-slate-400">
+        <HelpText role="status" className="mb-2">
           <Trans id="Complete the check below to continue." />
-        </p>
+        </HelpText>
       ) : null}
       <iframe
         ref={iframeRef}

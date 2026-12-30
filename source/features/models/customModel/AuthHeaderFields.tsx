@@ -31,7 +31,7 @@ export function AuthHeaderFields({
           type="text"
           placeholder={getExamplePlaceholder("Authorization")}
           variant="inset"
-          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+          scale="rounded"
           value={authHeaderRows[0]?.key || ""}
           onChange={(event) => {
             const updatedRows = [...authHeaderRows];

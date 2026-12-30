@@ -201,7 +201,7 @@ export function ModelHeaders({
                   as="select"
                   data-element-id="custom-model-body-param-type-select"
                   variant="inset"
-                  className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+                  scale="rounded"
                   value={bodyRow.type}
                   onChange={(event) => updateBodyRow(index, { type: event.target.value })}
                 >

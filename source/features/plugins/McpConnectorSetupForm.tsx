@@ -1,9 +1,8 @@
+import { McpServerCommand } from "./McpServerCommand.tsx";
 import type { Translate } from "../../shared/types";
 
 import { Trans } from "@lingui/react";
-import { CommandSnippetRow } from "./ui/CommandSnippetRow.tsx";
 
-import { CopyContentButton } from "../../shared/ui/CopyContentButton.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -52,30 +51,19 @@ export function McpConnectorSetupForm({
       className="mt-4 space-y-4"
     >
       <div>
-        <label className="font-semibold text-sm">
-          <span>
-            <Trans id="Run this command on your remote server:" />
-          </span>{" "}
-          <a
-            data-element-id="mcp-setup-remote-help-link"
-            className="hover:underline text-blue-500"
-            href="https://www.typingmind.com/mcp"
-            target="_blank"
-          >
-            <Trans id="(Need help?)" />
-          </a>
-        </label>
-        <div className="my-1 text-gray-500 text-sm">
-          <Trans
-            id={
-              'System requirements: NodeJS 18+. Change the "PORT" and "auth-token" to your own value. Make sure the server is reachable from the port you have set.'
-            }
-          />
-        </div>
-        <CommandSnippetRow>
-          <span className="truncate ps-2">{npxCommandWithPort}</span>
-          <CopyContentButton content={npxCommandWithPort} />
-        </CommandSnippetRow>
+        <McpServerCommand
+          label={<Trans id="Run this command on your remote server:" />}
+          helpLinkElementID="mcp-setup-remote-help-link"
+          command={npxCommandWithPort}
+        >
+          <div className="my-1 text-gray-500 text-sm">
+            <Trans
+              id={
+                'System requirements: NodeJS 18+. Change the "PORT" and "auth-token" to your own value. Make sure the server is reachable from the port you have set.'
+              }
+            />
+          </div>
+        </McpServerCommand>
       </div>
       <div className="space-y-1">
         <label className="font-semibold text-sm">

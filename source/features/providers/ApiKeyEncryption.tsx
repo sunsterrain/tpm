@@ -10,6 +10,7 @@ import { useProviders } from "./useProviders.ts";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useId, useState } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 function tryDecryptPayload(encryptedText: string, password: string) {
   try {
@@ -162,13 +163,13 @@ export function ApiKeyEncryption({ selectedProfile, setSelectedProfile }: ApiKey
           <LockIcon className="w-4 h-4 shrink-0" />
           <Trans id="Your API key is encrypted with a password" />
         </div>
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans
             id={
               'If you forgot or want to change your password, click "Change Key" and enter the API key again.'
             }
           />
-        </div>
+        </HelpText>
       </div>
     );
   }

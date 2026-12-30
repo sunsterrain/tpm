@@ -1,11 +1,11 @@
 import { TabBar } from "../../../shared/ui/TabBar.tsx";
-import { WarningNotice } from "../../../shared/ui/WarningNotice.tsx";
 import { Trans } from "@lingui/react";
 
 import { HairlineSpan } from "../ui/HairlineSpan.tsx";
 import { EditorGroupCaption } from "../ui/EditorGroupCaption.tsx";
 import type { Plugin } from "../../../shared/types";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { Notice } from "../../../shared/ui/Notice.tsx";
 
 interface PluginsEditorModeTabProps {
   details: ReactNode;
@@ -41,9 +41,9 @@ export function PluginsEditorModeTab({
   return (
     <div className="space-y-6">
       {isSystemPlugin ? (
-        <WarningNotice>
+        <Notice tone="warning">
           <Trans id="This is a built-in plugin, you can read the details but cannot edit it. If you want to customize it, you can duplicate and then edit the duplicated version." />
-        </WarningNotice>
+        </Notice>
       ) : null}
       {plugin.system ? null : (
         <TabBar
@@ -56,29 +56,18 @@ export function PluginsEditorModeTab({
       )}
       {tabID === "manually" ? (
         <div className="space-y-4">
-          <div className="flex flex-col antialiased gap-1">
-            <EditorGroupCaption>
-              <Trans id="General information" />
-            </EditorGroupCaption>
-            {details}
-          </div>
+          <EditorGroup caption={<Trans id="General information" />}>{details}</EditorGroup>
           <HairlineSpan />
-          <div className="flex flex-col antialiased gap-1">
-            <EditorGroupCaption>
-              <Trans id={"Settings & authentication"} />
-            </EditorGroupCaption>
+          <EditorGroup caption={<Trans id={"Settings & authentication"} />}>
             {userSettings}
             {authentication}
             {permissionList}
-          </div>
+          </EditorGroup>
           <HairlineSpan />
-          <div className="flex flex-col antialiased gap-1">
-            <EditorGroupCaption>
-              <Trans id={"Context & functions"} />
-            </EditorGroupCaption>
+          <EditorGroup caption={<Trans id={"Context & functions"} />}>
             {context}
             {functions}
-          </div>
+          </EditorGroup>
         </div>
       ) : tabID === "json" ? (
         jsonEditor
@@ -87,6 +76,15 @@ export function PluginsEditorModeTab({
           <Trans id="Invalid mode" />
         </div>
       )}
+    </div>
+  );
+}
+
+function EditorGroup({ caption, children }: { caption: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex flex-col antialiased gap-1">
+      <EditorGroupCaption>{caption}</EditorGroupCaption>
+      {children}
     </div>
   );
 }

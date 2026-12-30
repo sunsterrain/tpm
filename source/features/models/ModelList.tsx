@@ -18,6 +18,7 @@ import { ModelListRow } from "./ModelListRow.tsx";
 import { useListedModels } from "./useListedModels.ts";
 import type { Model } from "../../shared/types";
 import { useResetAfterDelay } from "../../shared/hooks/useResetAfterDelay.ts";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface ModelListProps {
   allModels: Model[];
@@ -127,11 +128,11 @@ export function ModelList({
         </div>
       )}
       {searchText && listedModels.length === 0 ? (
-        <div className="text-sm text-center text-slate-600 dark:text-slate-400 my-4 antialiased">
+        <HelpText as="div" className="text-center my-4 antialiased">
           <Trans id="No models found for " />
           {' "'}
           {searchText}"
-        </div>
+        </HelpText>
       ) : null}
       {listedModels.length > 0 ? (
         <p className="text-slate-600 dark:text-slate-400 text-xs antialiased -mb-1">

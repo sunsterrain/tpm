@@ -1,5 +1,11 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function VerticalRule(props: ComponentProps<"div">) {
-  return <div className="w-[1px] self-stretch bg-gray-300 dark:bg-gray-500" {...props} />;
+export function VerticalRule({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={joinClassNames("w-[1px] self-stretch bg-gray-300 dark:bg-gray-500", className)}
+      {...props}
+    />
+  );
 }

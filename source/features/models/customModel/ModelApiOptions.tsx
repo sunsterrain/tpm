@@ -98,7 +98,7 @@ export function ModelApiOptions({
           as="select"
           data-element-id="custom-model-api-type-select"
           variant="inset"
-          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+          scale="rounded"
           value={apiType}
           onChange={(event) => {
             const inputValue = event.target.value;
@@ -162,7 +162,7 @@ export function ModelApiOptions({
                 : "http://localhost:8080/v1/completions",
             )}
             variant="inset"
-            className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+            scale="rounded"
             value={endpoint}
             autoComplete="off"
             onChange={(event) => setEndpoint(event.target.value)}

@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 
-export function CapitalizedText(props: ComponentProps<"span">) {
-  return <span className="capitalize" {...props} />;
+export function CapitalizedText({ className, ...props }: ComponentProps<"span">) {
+  return <span className={joinClassNames("capitalize", className)} {...props} />;
 }

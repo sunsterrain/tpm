@@ -1,3 +1,4 @@
+import { toImageUrlPart } from "./toImageUrlPart.ts";
 import type { BlobStorageController } from "../../chat/generation/generatorTypes.ts";
 import type { Attachment, ContentPart, Message } from "../../../shared/types";
 import { responsesItemAllowedFields } from "./responsesItemAllowedFields.ts";
@@ -181,36 +182,12 @@ export const buildResponsesInput = async ({
                 message.content.map(async (attachment: ContentPart) => {
                   const usableAttachment = omitAnimatedGifImage(attachment);
                   if (usableAttachment) return usableAttachment;
-                  if (attachment.type === "tm_image_file") {
-                    let url;
-                    if (attachment.metadata?.localBlobID) {
-                      if (!blobStorageController)
-                        throw Error("Blob file found but blobStorageController is not provided");
-                      url = await blobStorageController.getBlobBase64(
-                        attachment.metadata.localBlobID,
-                        {
-                          metadata: attachment.metadata,
-                        },
-                      );
-                      if (!url)
-                        throw Error(
-                          `Unable to access the attachment "${attachment.metadata.name || ""}". Please try again or check your attachments.`,
-                        );
-                    } else if (!externalImageURLSupported && attachment.sync?.url) {
-                      const { base64 } = await parseAttachmentWithCache(attachment, {
-                        cacheController,
-                        blobStorageController,
-                      });
-                      url = base64;
-                    } else url = attachment.sync?.url || attachment.metadata!.base64;
-                    return {
-                      type: "image_url",
-                      image_url: {
-                        url,
-                        detail: "high",
-                      },
-                    };
-                  }
+                  if (attachment.type === "tm_image_file")
+                    return await toImageUrlPart(attachment as Attachment, {
+                      cacheController,
+                      blobStorageController,
+                      externalImageURLSupported,
+                    });
                   if (["tm_text_file", "tm_blob_file"].includes(attachment.type)) {
                     const rawPDF =
                       canSendPDFs &&
@@ -255,7 +232,7 @@ export const buildResponsesInput = async ({
               )
             )
               .filter(Boolean)
-              .filter((item) => typeof item.text != "string" || item.text.trim() !== "");
+              .filter((item: any) => typeof item.text != "string" || item.text.trim() !== "");
             return {
               ...message,
               content: joinTextParts(convertedParts),

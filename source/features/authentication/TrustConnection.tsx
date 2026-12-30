@@ -1,5 +1,4 @@
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
-import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { TRUST_CONNECTION_EXPIRED_ERRORS } from "./authenticationConstants.ts";
 import { requestConnectionTrust } from "./requestConnectionTrust.ts";
@@ -12,6 +11,8 @@ import { useEffect, useId, useRef, useState, type MouseEvent, type SubmitEvent }
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
 import { TrustShieldIcon } from "./ui/TrustShieldIcon.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface TrustConnectionProps {
   maskedEmail: any;
@@ -133,7 +134,7 @@ export function TrustConnection({
           noValidate={true}
           className="flex flex-col gap-2"
         >
-          <p id={descriptionID} className="mb-2 text-sm text-slate-600 dark:text-slate-400">
+          <HelpText id={descriptionID} className="mb-2">
             <Trans
               id="This is your first sign-in with <0>{connectionName}</0> ({connectionKind}). To keep your account safe, we sent a code to <1>{maskedEmail}</1>."
               values={{
@@ -146,11 +147,12 @@ export function TrustConnection({
                 1: <strong className="text-slate-900 dark:text-white font-semibold break-all" />,
               }}
             />
-          </p>
+          </HelpText>
           <FormLabel htmlFor={id}>
             <Trans id="Code from the email" />
           </FormLabel>
-          <StyledTextInput
+          <input
+            type="text"
             data-element-id="login-connection-trust-code-input"
             ref={codeInputRef}
             id={id}
@@ -180,17 +182,20 @@ export function TrustConnection({
           </div>
           <div aria-live="polite">
             {errorMessage ? (
-              <div
+              <Notice
+                tone="error"
+                icon={<InlineWarningIcon />}
                 id={errorID}
                 role="alert"
-                className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
+                className="mt-2"
               >
-                <InlineWarningIcon />
-                <div className="min-w-0 flex-1">{errorMessage}</div>
-              </div>
+                {errorMessage}
+              </Notice>
             ) : null}
             {resendNotice && !errorMessage ? (
-              <div className="mt-2 text-slate-600 dark:text-slate-400 text-sm">{resendNotice}</div>
+              <HelpText as="div" className="mt-2">
+                {resendNotice}
+              </HelpText>
             ) : null}
           </div>
           <div className="flex flex-col mt-2 gap-2">

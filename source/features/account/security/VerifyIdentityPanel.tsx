@@ -6,6 +6,8 @@ import { Trans, useLingui } from "@lingui/react";
 import { MfaProofFields } from "../MfaProofFields.tsx";
 
 import type { MouseEvent, ReactNode } from "react";
+import { Notice } from "../../../shared/ui/Notice.tsx";
+import { HelpText } from "../../../shared/ui/HelpText.tsx";
 
 interface VerifyIdentityPanelProps {
   isRequestingCodes: boolean;
@@ -48,23 +50,20 @@ export function VerifyIdentityPanel({
             <Trans id="Turn off two-factor authentication?" />
           )}
         </DialogSectionHeading>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText>
           {isRequestingCodes ? (
             <Trans id="Your current recovery codes stop working as soon as you get new ones." />
           ) : (
             <Trans id="TypingMind will stop asking for a second step when you log in. Your two-factor methods and recovery codes for this workspace will stop working." />
           )}
-        </p>
+        </HelpText>
       </div>
       {isRequestingCodes && canSkipProof ? (
         <div className="flex flex-wrap justify-end gap-3">
           {error ? (
-            <div
-              role="alert"
-              className="w-full rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-            >
+            <Notice tone="error" role="alert" className="w-full">
               {error}
-            </div>
+            </Notice>
           ) : null}
           <ThemedButton
             data-element-id="user-security-new-codes-cancel-button"

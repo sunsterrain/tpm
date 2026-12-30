@@ -11,6 +11,7 @@ import { ModelMenuItem } from "./ModelMenuItem.tsx";
 import { ModelPickerSearchInput } from "./ModelPickerSearchInput.tsx";
 import { ModelPresetList } from "./ModelPresetList.tsx";
 import type { Model } from "../../../shared/types";
+import { HelpText } from "../../../shared/ui/HelpText.tsx";
 
 interface ModelPickerChoicesProps {
   allModels: Model[];
@@ -93,14 +94,14 @@ export function ModelPickerChoices({
             <ModelMenuItem key={item.id} modelInfo={item} {...itemProps} />
           ))}
         {searchKeyword && filteredModels.length === 0 ? (
-          <div className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
+          <HelpText as="div" className="py-4 text-center">
             <Trans
               id={'No models found for "{searchKeyword}"'}
               values={{
                 searchKeyword,
               }}
             />
-          </div>
+          </HelpText>
         ) : null}
         {installedModels.length === 0 ? (
           <MenuItem disabled={true} key="no-models">

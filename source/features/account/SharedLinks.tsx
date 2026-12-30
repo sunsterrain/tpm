@@ -1,10 +1,9 @@
+import { SharedLinksTable } from "../chat/sharing/SharedLinksTable.tsx";
 import type { ComponentProps } from "react";
 
 import type { LicensePayload } from "../../shared/types";
 import { sharedLinkTypes, useSharedLinks } from "../chat/sharing/useSharedLinks.tsx";
 import { SharedLinksSelectionBar } from "./SharedLinksSelectionBar.tsx";
-import { SharedLinksTableHeader } from "./SharedLinksTableHeader.tsx";
-import { SharedLinkRow } from "./SharedLinkRow.tsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { Trans } from "@lingui/react";
@@ -22,6 +21,7 @@ export function SharedLinks({
   onBackButtonClicked: () => void;
   licensePayload?: LicensePayload;
 }) {
+  const sharedLinks = useSharedLinks();
   const {
     isLoading,
     isUpdating,
@@ -29,16 +29,11 @@ export function SharedLinks({
     shareType,
     setShareType,
     links,
-    sort,
-    changeSort,
-    selectedIDs,
     selectedCount,
     selectAll,
-    toggleSelected,
     deletingItemID,
-    setDeletingItemID,
     deleteSharedLinks,
-  } = useSharedLinks();
+  } = sharedLinks;
   return (
     <div className="flex flex-col gap-y-4 min-h-[450px]">
       <div className="flex flex-col gap-y-4">
@@ -88,22 +83,7 @@ export function SharedLinks({
           />
           <div className="overflow-auto">
             <DividedTable data-element-id="shared-links-list">
-              <SharedLinksTableHeader
-                selectedCount={selectedCount}
-                links={links}
-                selectAll={selectAll}
-                changeSort={changeSort}
-                sort={sort}
-              />
-              <SharedLinkRow
-                links={links}
-                selectedIDs={selectedIDs}
-                toggleSelected={toggleSelected}
-                shareType={shareType}
-                deletingItemID={deletingItemID}
-                setDeletingItemID={setDeletingItemID}
-                deleteSharedLinks={deleteSharedLinks}
-              />
+              <SharedLinksTable look="settings" sharedLinks={sharedLinks} />
             </DividedTable>
           </div>
         </div>

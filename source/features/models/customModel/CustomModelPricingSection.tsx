@@ -53,7 +53,8 @@ function CostField({ form, locked, id, label }: CostFieldProps) {
           type="text"
           placeholder="0.00"
           variant="inset"
-          className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50 min-w-[80px] !ps-7 !pe-[112px]"
+          scale="rounded"
+          className="min-w-[80px] !ps-7 !pe-[112px]"
           autoComplete="off"
           value={form.modelPricingEntry[id]}
           onChange={(event) =>

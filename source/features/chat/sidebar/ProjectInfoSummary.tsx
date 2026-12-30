@@ -39,9 +39,9 @@ export function ProjectInfoSummary({
     <div className="flex flex-col gap-3 p-2">
       {systemMessage ? (
         <div className="flex flex-col cursor-default gap-1.5">
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <SummaryLabel>
             <Trans id={"Project context & instructions"} />
-          </span>
+          </SummaryLabel>
           <div className="text-slate-700 dark:text-slate-300 p-2 rounded-lg text-xs bg-slate-100 dark:bg-white/15">
             <span className="line-clamp-3">{systemMessage}</span>
           </div>
@@ -49,9 +49,9 @@ export function ProjectInfoSummary({
       ) : null}
       {model ? (
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <SummaryLabel>
             <Trans id="Starting model" />
-          </span>
+          </SummaryLabel>
           <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
             <ModelAndProviderIcons model={model} size="size4" />
             <span className="truncate">{modelInfo?.title || model}</span>
@@ -60,9 +60,9 @@ export function ProjectInfoSummary({
       ) : null}
       {character ? (
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <SummaryLabel>
             <Trans id="Assigned AI agent" />
-          </span>
+          </SummaryLabel>
           <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 text-xs">
             <ResolvedImageAndCharacterAvatar character={character} size="size4" />
             <span className="truncate">
@@ -74,10 +74,10 @@ export function ProjectInfoSummary({
       {files.length > 0 ? (
         <div>
           <SmallSectionHeading>
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <SummaryLabel>
               <Trans id="Project documents" />
-            </span>
-            <span className="text-slate-400 dark:text-slate-500">({files.length})</span>
+            </SummaryLabel>
+            <ItemCount>{files.length}</ItemCount>
           </SmallSectionHeading>
           <div className="flex flex-wrap gap-1">
             {files.slice(0, 3).map((file, index) => (
@@ -97,7 +97,7 @@ export function ProjectInfoSummary({
             <span>
               <Trans id="Memories" />
             </span>
-            <span className="text-slate-400 dark:text-slate-500">({visibleMemories.length})</span>
+            <ItemCount>{visibleMemories.length}</ItemCount>
           </SmallSectionHeading>
           <ul
             data-element-id="project-info-memory-list"
@@ -125,12 +125,10 @@ export function ProjectInfoSummary({
       {dynamicContextEndpoints.length > 0 ? (
         <div>
           <SmallSectionHeading>
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <SummaryLabel>
               <Trans id="Dynamic context" />
-            </span>
-            <span className="text-slate-400 dark:text-slate-500">
-              ({dynamicContextEndpoints.length})
-            </span>
+            </SummaryLabel>
+            <ItemCount>{dynamicContextEndpoints.length}</ItemCount>
           </SmallSectionHeading>
           <div className="flex flex-wrap gap-1">
             {dynamicContextEndpoints.slice(0, 3).map((dynamicContextEndpoint, index) => (
@@ -148,4 +146,14 @@ export function ProjectInfoSummary({
       ) : null}
     </div>
   );
+}
+
+function SummaryLabel({ children }: { children: ReactNode }) {
+  return (
+    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">{children}</span>
+  );
+}
+
+function ItemCount({ children }: { children: ReactNode }) {
+  return <span className="text-slate-400 dark:text-slate-500">({children})</span>;
 }

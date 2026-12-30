@@ -1,4 +1,136 @@
-export const calculateTokenCost = ({
+/** Dollars for one million tokens of each kind. A kind that isn't listed is free. */
+interface TokenPrices {
+  prompt: number;
+  completion: number;
+  cacheRead?: number;
+  cacheCreation?: number;
+  imageCompletion?: number;
+  /** Thinking tokens, for the models that charge them on top of the reply. */
+  thinking?: number;
+}
+
+interface ModelPrices {
+  /** Beginnings of the model names these prices are for. The first match in the list wins. */
+  models: string[];
+  prices: TokenPrices;
+  /** Other prices for prompts with more tokens than `promptLimit`. */
+  longPrompt?: { promptLimit: number; prices: TokenPrices };
+  /** Other prices from a date on. */
+  priceChange?: { date: string; prices: TokenPrices };
+}
+
+const GEMINI_PRICES: ModelPrices[] = [
+  {
+    models: ["gemini-4-neon"],
+    prices: { prompt: 3, completion: 15, thinking: 15, cacheRead: 0.15 },
+  },
+  {
+    models: ["gemini-4-hydrogen"],
+    prices: { prompt: 1.5, completion: 7.5, thinking: 7.5, cacheRead: 0.075 },
+  },
+  {
+    models: ["gemini-4-carbon", "gemini-4-argon"],
+    prices: { prompt: 2, completion: 10, thinking: 10, cacheRead: 0.1 },
+    priceChange: {
+      date: "2026-12-01",
+      prices: { prompt: 4, completion: 20, thinking: 20, cacheRead: 0.2 },
+    },
+  },
+  {
+    models: ["gemini-3.7-flash", "gemini-3.8-flash"],
+    prices: { prompt: 0.75, completion: 3.75, cacheRead: 0.075, cacheCreation: 0.5 },
+    priceChange: {
+      date: "2027-01-01",
+      prices: { prompt: 1.5, completion: 7.5, cacheRead: 0.15, cacheCreation: 1 },
+    },
+  },
+  {
+    models: ["gemini-nano-banana-2.1"],
+    prices: { prompt: 1.5, completion: 7.5, imageCompletion: 30 },
+  },
+  {
+    models: ["gemini-3.1-flash-image"],
+    prices: { prompt: 0.5, completion: 3, imageCompletion: 60 },
+  },
+  {
+    models: ["gemini-3.1-flash-lite-image"],
+    prices: { prompt: 0.25, completion: 1.5, imageCompletion: 30 },
+  },
+  {
+    models: ["gemini-3.1-flash"],
+    prices: { prompt: 0.25, completion: 1.5, imageCompletion: 60 },
+  },
+  {
+    models: ["gemini-3-flash"],
+    prices: { prompt: 0.5, completion: 3, cacheRead: 0.05, cacheCreation: 1 },
+  },
+  {
+    models: ["gemini-3-pro", "gemini-3.1-pro"],
+    prices: { prompt: 2, completion: 12, cacheRead: 0.2, cacheCreation: 4.5, imageCompletion: 120 },
+    longPrompt: {
+      promptLimit: 200_000,
+      prices: {
+        prompt: 4,
+        completion: 18,
+        cacheRead: 0.4,
+        cacheCreation: 4.5,
+        imageCompletion: 120,
+      },
+    },
+  },
+  {
+    models: ["gemini-2.5-pro"],
+    prices: { prompt: 1.25, completion: 10, cacheRead: 0.31, cacheCreation: 4.5 },
+    longPrompt: {
+      promptLimit: 200_000,
+      prices: { prompt: 2.5, completion: 15, cacheRead: 0.625, cacheCreation: 4.5 },
+    },
+  },
+  {
+    models: ["gemini-2.5-flash-lite"],
+    prices: { prompt: 0.1, completion: 0.4, cacheRead: 0.025, cacheCreation: 1 },
+  },
+  {
+    models: ["gemini-2.5-flash"],
+    prices: { prompt: 0.3, completion: 2.5, cacheRead: 0.075, cacheCreation: 1 },
+  },
+  {
+    models: ["gemini-1.5-flash-8b"],
+    prices: { prompt: 0.0375, completion: 0.15, cacheRead: 0.01, cacheCreation: 0.25 },
+    longPrompt: {
+      promptLimit: 128_000,
+      prices: { prompt: 0.075, completion: 0.3, cacheRead: 0.02, cacheCreation: 0.25 },
+    },
+  },
+  {
+    models: ["gemini-1.5-flash"],
+    prices: { prompt: 0.075, completion: 0.3, cacheRead: 0.01875, cacheCreation: 1 },
+    longPrompt: {
+      promptLimit: 128_000,
+      prices: { prompt: 0.15, completion: 0.6, cacheRead: 0.0375, cacheCreation: 1 },
+    },
+  },
+  {
+    models: ["gemini-1.5-pro"],
+    prices: { prompt: 1.25, completion: 2.5, cacheRead: 0.3125, cacheCreation: 4.5 },
+    longPrompt: {
+      promptLimit: 128_000,
+      prices: { prompt: 5, completion: 10, cacheRead: 0.625, cacheCreation: 4.5 },
+    },
+  },
+];
+
+function findPrices(model: string, promptTokens: number): TokenPrices | undefined {
+  const entry = GEMINI_PRICES.find(({ models }) => models.some((name) => model.startsWith(name)));
+  if (!entry) return undefined;
+  const { prices, longPrompt, priceChange } = entry;
+  if (longPrompt && promptTokens > longPrompt.promptLimit) return longPrompt.prices;
+  if (priceChange && new Date() >= new Date(priceChange.date)) return priceChange.prices;
+  return prices;
+}
+
+/** What a reply from a Gemini model cost, in dollars. */
+export function calculateTokenCost({
   promptTokens,
   completionTokens,
   cacheCreationTokens = 0,
@@ -14,158 +146,16 @@ export const calculateTokenCost = ({
   imageCompletionTokens?: number;
   thinkingTokens?: number;
   model: string;
-}) => {
-  if (model.startsWith("gemini-4-neon"))
-    return (
-      (3 * promptTokens + 15 * (completionTokens + thinkingTokens) + 0.15 * cacheReadTokens) /
-      1_000_000
-    );
-  if (model.startsWith("gemini-4-hydrogen"))
-    return (
-      (1.5 * promptTokens + 7.5 * (completionTokens + thinkingTokens) + 0.075 * cacheReadTokens) /
-      1_000_000
-    );
-  if (model.startsWith("gemini-4-carbon") || model.startsWith("gemini-4-argon")) {
-    const date = new Date("2026-12-01");
-    const isBeforePriceChange = new Date() < date;
-    return (
-      ((isBeforePriceChange ? 2 : 4) * promptTokens +
-        (isBeforePriceChange ? 10 : 20) * (completionTokens + thinkingTokens) +
-        (isBeforePriceChange ? 0.1 : 0.2) * cacheReadTokens) /
-      1_000_000
-    );
-  }
-  if (model.startsWith("gemini-3.7-flash") || model.startsWith("gemini-3.8-flash")) {
-    const date = new Date("2027-01-01");
-    const isBeforePriceChange = new Date() < date;
-    return (
-      ((isBeforePriceChange ? 0.75 : 1.5) * promptTokens +
-        (isBeforePriceChange ? 3.75 : 7.5) * completionTokens +
-        (isBeforePriceChange ? 0.075 : 0.15) * cacheReadTokens +
-        (isBeforePriceChange ? 0.5 : 1) * cacheCreationTokens) /
-      1_000_000
-    );
-  }
-  if (model.startsWith("gemini-nano-banana-2.1"))
-    return (1.5 * promptTokens + 7.5 * completionTokens + 30 * imageCompletionTokens) / 1_000_000;
-  if (model.startsWith("gemini-3.1-flash-image"))
-    return (0.5 * promptTokens + 3 * completionTokens + 60 * imageCompletionTokens) / 1_000_000;
-  if (model.startsWith("gemini-3.1-flash-lite-image"))
-    return (0.25 * promptTokens + 1.5 * completionTokens + 30 * imageCompletionTokens) / 1_000_000;
-  if (model.startsWith("gemini-3.1-flash"))
-    return (0.25 * promptTokens + 1.5 * completionTokens + 60 * imageCompletionTokens) / 1_000_000;
-  if (model.startsWith("gemini-3-flash"))
-    return (
-      (0.5 * promptTokens + 3 * completionTokens + 0.05 * cacheReadTokens + +cacheCreationTokens) /
-      1_000_000
-    );
-  if (model.startsWith("gemini-3-pro") || model.startsWith("gemini-3.1-pro")) {
-    if (promptTokens <= 200_000)
-      return (
-        (2 * promptTokens +
-          12 * completionTokens +
-          0.2 * cacheReadTokens +
-          4.5 * cacheCreationTokens +
-          120 * imageCompletionTokens) /
-        1_000_000
-      );
-    else
-      return (
-        (4 * promptTokens +
-          18 * completionTokens +
-          0.4 * cacheReadTokens +
-          4.5 * cacheCreationTokens +
-          120 * imageCompletionTokens) /
-        1_000_000
-      );
-  }
-  if (model.startsWith("gemini-2.5-pro")) {
-    if (promptTokens <= 200_000)
-      return (
-        (1.25 * promptTokens +
-          10 * completionTokens +
-          0.31 * cacheReadTokens +
-          4.5 * cacheCreationTokens) /
-        1_000_000
-      );
-    else
-      return (
-        (2.5 * promptTokens +
-          15 * completionTokens +
-          0.625 * cacheReadTokens +
-          4.5 * cacheCreationTokens) /
-        1_000_000
-      );
-  }
-  if (model.startsWith("gemini-2.5-flash-lite"))
-    return (
-      (0.1 * promptTokens +
-        0.4 * completionTokens +
-        0.025 * cacheReadTokens +
-        +cacheCreationTokens) /
-      1_000_000
-    );
-  if (model.startsWith("gemini-2.5-flash"))
-    return (
-      (0.3 * promptTokens +
-        2.5 * completionTokens +
-        0.075 * cacheReadTokens +
-        +cacheCreationTokens) /
-      1_000_000
-    );
-  if (model.startsWith("gemini-1.5-flash-8b")) {
-    if (promptTokens <= 128_000)
-      return (
-        (0.0375 * promptTokens +
-          0.15 * completionTokens +
-          0.25 * cacheCreationTokens +
-          0.01 * cacheReadTokens) /
-        1_000_000
-      );
-    else
-      return (
-        (0.075 * promptTokens +
-          0.3 * completionTokens +
-          0.25 * cacheCreationTokens +
-          0.02 * cacheReadTokens) /
-        1_000_000
-      );
-  }
-  if (model.startsWith("gemini-1.5-flash")) {
-    if (promptTokens <= 128_000)
-      return (
-        (0.075 * promptTokens +
-          0.3 * completionTokens +
-          +cacheCreationTokens +
-          0.01875 * cacheReadTokens) /
-        1_000_000
-      );
-    else
-      return (
-        (0.15 * promptTokens +
-          0.6 * completionTokens +
-          +cacheCreationTokens +
-          0.0375 * cacheReadTokens) /
-        1_000_000
-      );
-  }
-  if (model.startsWith("gemini-1.5-pro")) {
-    if (promptTokens <= 128_000)
-      return (
-        (1.25 * promptTokens +
-          2.5 * completionTokens +
-          4.5 * cacheCreationTokens +
-          0.3125 * cacheReadTokens) /
-        1_000_000
-      );
-    else
-      return (
-        (5 * promptTokens +
-          10 * completionTokens +
-          4.5 * cacheCreationTokens +
-          0.625 * cacheReadTokens) /
-        1_000_000
-      );
-  }
-  return 0;
-};
+}) {
+  const prices = findPrices(model, promptTokens);
+  if (!prices) return 0;
+  return (
+    (prices.prompt * promptTokens +
+      prices.completion * completionTokens +
+      (prices.thinking ?? 0) * thinkingTokens +
+      (prices.cacheRead ?? 0) * cacheReadTokens +
+      (prices.cacheCreation ?? 0) * cacheCreationTokens +
+      (prices.imageCompletion ?? 0) * imageCompletionTokens) /
+    1_000_000
+  );
+}

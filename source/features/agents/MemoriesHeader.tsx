@@ -9,6 +9,7 @@ import { TabBar } from "../../shared/ui/TabBar.tsx";
 import { MemorySettings } from "./memories/MemorySettings.tsx";
 import { BookmarkRibbonIcon } from "../../shared/icons/BookmarkRibbonIcon.tsx";
 import { MemoryBrowser } from "./memories/MemoryBrowser.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface MemoriesHeaderProps {
   setIsOpen: Dispatch<SetStateAction<boolean>>;
@@ -73,9 +74,9 @@ export function MemoriesHeader({
             <h3 className="mt-5 text-xl font-semibold">
               <Trans id="Give your AI a memory" />
             </h3>
-            <p className="mt-2 max-w-lg text-sm text-slate-600 dark:text-slate-400">
+            <HelpText className="mt-2 max-w-lg">
               <Trans id="AI models identify relevant facts and notes throughout your conversations and save them to the appropriate memory scope. You can also ask the model to remember specific information during a conversation." />
-            </p>
+            </HelpText>
             <ThemedButton
               data-element-id="memory-enable-button"
               className="mt-5"

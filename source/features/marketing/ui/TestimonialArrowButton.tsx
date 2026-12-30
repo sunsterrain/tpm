@@ -7,6 +7,7 @@ const ACTIVE_CLASS = "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opa
 /** Previous/next arrow; small and faded when there is nothing further (`atEnd`). */
 export function TestimonialArrowButton({
   atEnd,
+  className,
   ...props
 }: Omit<ButtonProps, "atEnd"> & { atEnd: boolean }) {
   return (
@@ -14,6 +15,7 @@ export function TestimonialArrowButton({
       className={joinClassNames(
         "rounded-full transition-all border py-2 border-slate-200",
         atEnd ? END_CLASS : ACTIVE_CLASS,
+        className,
       )}
       {...props}
     />

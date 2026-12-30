@@ -18,6 +18,7 @@ import { LicenseKeyActivation } from "./LicenseKeyActivation.tsx";
 import { LicenseActionButtons } from "./LicenseActionButtons.tsx";
 import { LicenseErrorMessage } from "./LicenseErrorMessage.tsx";
 import type { LicensePayload } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 const UPGRADABLE_PLANS = ["standard", "extended"];
 
@@ -94,9 +95,9 @@ export function LinkedDeviceManagement({
   return (
     <div className="max-w-lg">
       {showsSavedKey ? null : (
-        <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
+        <HelpText className="mt-0.5">
           <Trans id="Enter your license key to unlock all premium features." />
-        </p>
+        </HelpText>
       )}
       {licenseError ? (
         <div className="text-red-600 dark:text-red-400 text-sm mt-4" role="alert">
@@ -125,7 +126,7 @@ export function LinkedDeviceManagement({
         )}
       </div>
       {showsSavedKey && savedLicenseKey && !hasLicenseServerConfig ? (
-        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+        <HelpText className="mt-1.5">
           <a
             data-element-id="settings-license-replace-key-link"
             className="text-blue-600 dark:text-blue-400 text-sm font-semibold hover:underline disabled:text-neutral-400 disabled:no-underline"
@@ -135,7 +136,7 @@ export function LinkedDeviceManagement({
           >
             <Trans id="Replace a leaked key" />
           </a>
-        </p>
+        </HelpText>
       ) : null}
       {errorMessage ? <RedFieldError role="alert">{errorMessage}</RedFieldError> : null}
       {looksLikeOpenAIKey ? (
@@ -153,7 +154,7 @@ export function LinkedDeviceManagement({
         />
       )}
       {licensePayload ? (
-        <div className="text-slate-600 dark:text-slate-400 text-sm mt-4">
+        <HelpText as="div" className="mt-4">
           <Trans
             id="You are on the <0>{0}</0> plan"
             values={{
@@ -163,7 +164,7 @@ export function LinkedDeviceManagement({
               0: <b className="text-slate-900 dark:text-white font-semibold" />,
             }}
           />
-        </div>
+        </HelpText>
       ) : null}
       <div>
         {showsSavedKey || hasSeparateRecoverLink ? (

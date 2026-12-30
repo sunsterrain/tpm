@@ -20,6 +20,7 @@ import { MfaProofFields } from "./MfaProofFields.tsx";
 
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
 import { SmallClipboardIcon } from "./ui/SmallClipboardIcon.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface MfaRecoveryCodesPanelProps {
   codes: any[];
@@ -56,9 +57,9 @@ export function MfaRecoveryCodesPanel({
         <DialogSectionHeading inDialog={inDialog}>
           <Trans id="Save your recovery codes" />
         </DialogSectionHeading>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText>
           <Trans id="If you can't use your passkey or authenticator app, each code lets you log in once. Keep them somewhere safe, such as a password manager. You won't see them again." />
-        </p>
+        </HelpText>
       </div>
       <MfaRecoveryCodesList
         data-element-id="mfa-recovery-codes-list"
@@ -294,13 +295,13 @@ export function MfaRecoveryCodesSetupPanel({
             <Trans id="Set up an authenticator app" />
           )}
         </DialogSectionHeading>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText>
           {setupStep === "proof" ? (
             <Trans id="Confirm it's you before you add an authenticator app." />
           ) : (
             <Trans id="Scan this QR code with an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or 1Password." />
           )}
-        </p>
+        </HelpText>
       </div>
       {setupStep === "proof" ? (
         <MfaProofFields

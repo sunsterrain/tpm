@@ -1,6 +1,6 @@
+import { InstallSelectionBar } from "../../shared/ui/InstallSelectionBar.tsx";
 import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
 
-import { PromptStoreBulkActions } from "./PromptStoreBulkActions.tsx";
 import { PromptStoreResults } from "./PromptStoreResults.tsx";
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.tsx";
 
@@ -50,12 +50,25 @@ export function PromptStore({ onSelected }: { onSelected: (event: string[]) => v
   return (
     <div className="space-y-6 min-h-[450px]">
       {isSelectingMultiple ? (
-        <PromptStoreBulkActions
-          selectedPromptIDs={selectedPromptIDs}
-          visiblePrompts={visiblePrompts}
-          setSelectedPromptIDs={setSelectedPromptIDs}
-          onSelected={onSelected}
-          setIsSelectingMultiple={setIsSelectingMultiple}
+        <InstallSelectionBar
+          elementIds={{
+            selectAll: "prompt-store-select-all-checkbox",
+            clear: "prompt-store-clear-selection-button",
+            install: "prompt-store-add-selected-button",
+            reset: "prompt-store-cancel-selection-button",
+          }}
+          itemIDs={visiblePrompts.map((prompt) => prompt.id)}
+          selectedIDs={selectedPromptIDs}
+          onSelectionChange={setSelectedPromptIDs}
+          installLabel={
+            <>
+              <Trans id="Install selected " />
+              {" ("}
+              {selectedPromptIDs.length})
+            </>
+          }
+          onInstall={onSelected}
+          onClose={() => setIsSelectingMultiple(false)}
         />
       ) : (
         <div className="flex flex-col gap-3 sm:gap-2 sm:flex-row sm:items-center sm:justify-between">

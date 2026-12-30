@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react";
 import { TextLinkButton } from "../../shared/ui/TextLinkButton.tsx";
 
 import type { MouseEvent } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface LicenseKeyActivationProps {
   recoverLink: string;
@@ -24,7 +25,7 @@ export function LicenseKeyActivation({
 }: LicenseKeyActivationProps) {
   return (
     <>
-      <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+      <HelpText className="mt-4">
         <Trans
           id="Don't have one? <0>Buy a license key</0>"
           components={{
@@ -38,8 +39,8 @@ export function LicenseKeyActivation({
             ),
           }}
         />
-      </p>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+      </HelpText>
+      <HelpText className="mt-1">
         <Trans id="Lost your license key?" />{" "}
         <a
           data-element-id="settings-license-recover-link"
@@ -50,7 +51,7 @@ export function LicenseKeyActivation({
         >
           <Trans id="Recover license key" />
         </a>
-      </p>
+      </HelpText>
       <div className="flex mt-6 justify-center">
         <ThemedButton
           icon={

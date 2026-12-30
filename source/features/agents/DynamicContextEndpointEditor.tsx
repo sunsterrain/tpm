@@ -13,6 +13,7 @@ import { EndpointList } from "./EndpointList.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
 import type { DynamicContextEndpoint } from "../../shared/types";
 import type { Dispatch, SetStateAction } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface DynamicContextEndpointEditorProps {
   dynamicContextEndpoints: DynamicContextEndpoint[];
@@ -65,7 +66,7 @@ export function DynamicContextEndpointEditor({
   return (
     <div>
       {readOnly || !showTips ? null : (
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans id="Create dynamic context with variables or retrieve from an API and inject into the system prompt. This can be used to add live information to the AI or implement Retrieval-Augmented Generation (RAG) from your own data sources (e.g., vector store database)." />{" "}
           <InlineLink
             data-element-id="dynamic-context-docs-link"
@@ -78,7 +79,7 @@ export function DynamicContextEndpointEditor({
           >
             <Trans id="(Learn more)" />
           </InlineLink>
-        </div>
+        </HelpText>
       )}
       <div className="space-y-4">
         {dynamicContextEndpoints.map((dynamicContextEndpoint) => (
@@ -139,9 +140,9 @@ export function DynamicContextEndpointEditor({
               <Trans id="Add context" />
             </Button>
           ) : (
-            <div className="text-sm text-slate-600 dark:text-slate-400">
+            <HelpText as="div">
               <Trans id="You have reached the maximum number of dynamic context endpoints." />
-            </div>
+            </HelpText>
           )}
         </div>
       </div>

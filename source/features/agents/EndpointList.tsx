@@ -19,6 +19,9 @@ import { GrowingTextColumn } from "../../shared/ui/text/GrowingTextColumn.tsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.tsx";
 import { DynamicContextEndpointEditButton } from "./DynamicContextEndpointEditButton.tsx";
 import type { DynamicContextEndpoint } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
+import { CodePill } from "../plugins/ui/CodePill.tsx";
+import { OutlinedFormGroup } from "../plugins/ui/OutlinedFormGroup.tsx";
 
 interface EndpointListProps {
   onDelete: () => void;
@@ -78,7 +81,7 @@ export function EndpointList({
     setIsTesting(false);
   };
   const variablesHint = (
-    <div className="text-sm text-slate-600 dark:text-slate-400">
+    <HelpText as="div">
       <Trans id="Available variables" />
       {":"}{" "}
       {[
@@ -88,18 +91,14 @@ export function EndpointList({
         ...(isOrgAdmin ? ["userID"] : []),
         ...(additionalVariables || []),
       ].map((item) => (
-        <code
-          className="rounded bg-slate-900/10 dark:bg-white/10 px-1 py-0.5 text-xs mx-0.5"
-          key={item}
-        >{`{${item}}`}</code>
+        <CodePill key={item}>{`{${item}}`}</CodePill>
       ))}
-    </div>
+    </HelpText>
   );
   return isEditing ? (
-    <div
+    <OutlinedFormGroup
       data-element-id="dynamic-context-endpoint-item"
       data-element-key={endpoint.id}
-      className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10"
     >
       <EndpointHeader
         endpoint={endpoint}
@@ -169,7 +168,7 @@ export function EndpointList({
           errorMessage={errorMessage}
         />
       )}
-    </div>
+    </OutlinedFormGroup>
   ) : (
     <DynamicContextEndpointEditButton
       data-element-id="dynamic-context-endpoint-edit-button"

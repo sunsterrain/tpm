@@ -1,13 +1,11 @@
 import { ExclamationIcon } from "../../shared/icons/ExclamationIcon.tsx";
 
 import { Trans } from "@lingui/react";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 function SuspendedOrganizationNotice({ forAdmin = false }: { forAdmin?: boolean }) {
   return (
-    <div
-      role="alert"
-      className="flex items-start gap-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-    >
+    <Notice tone="error" role="alert" className="flex items-start gap-2">
       <ExclamationIcon className="w-4 h-4 shrink-0 mt-0.5" />
       <span>
         {forAdmin ? (
@@ -16,7 +14,7 @@ function SuspendedOrganizationNotice({ forAdmin = false }: { forAdmin?: boolean 
           <Trans id="This workspace has been suspended. Please contact your admin for more information." />
         )}
       </span>
-    </div>
+    </Notice>
   );
 }
 

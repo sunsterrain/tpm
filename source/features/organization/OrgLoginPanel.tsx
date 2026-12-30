@@ -12,6 +12,8 @@ import { Button } from "../../shared/ui/Button.tsx";
 import { OrgLoginEmailStep } from "./OrgLoginEmailStep.tsx";
 import { OrgLoginSsoSwitch } from "./OrgLoginSsoSwitch.tsx";
 import type { HostConfig } from "../../shared/types";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface OrgLoginPanelProps {
   hostConfig: HostConfig;
@@ -84,9 +86,10 @@ export function OrgLoginPanel({ hostConfig, allowChangeEmail, signIn }: OrgLogin
         />
       ) : null}
       {isOwnerEmailLinkVisible ? (
-        <div
+        <HelpText
+          as="div"
           data-element-id="org-login-owner-email-link-container"
-          className="text-center mt-6 text-slate-600 dark:text-slate-400 text-sm"
+          className="text-center mt-6"
         >
           <Button
             type="button"
@@ -99,16 +102,16 @@ export function OrgLoginPanel({ hostConfig, allowChangeEmail, signIn }: OrgLogin
           >
             <Trans id="Workspace owner? Sign in with email" />
           </Button>
-        </div>
+        </HelpText>
       ) : null}
       {hostConfig.allowSSOLogin ||
       emailLoginRequested ||
       hostConfig.allowLoginWithEmail ||
       hostConfig.allowGoogleLogin ||
       hostConfig.oauthConnections?.length ? null : (
-        <div className="text-center mt-4 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400">
+        <Notice tone="error" className="text-center mt-4">
           <Trans id="There are no login options available. Please contact the admin of this instance for more information." />
-        </div>
+        </Notice>
       )}
     </div>
   );

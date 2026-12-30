@@ -5,11 +5,13 @@ import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 import { InlineLink } from "../../shared/ui/InlineLink.tsx";
 
-import { WarningNotice } from "../../shared/ui/WarningNotice.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useMemo, useState } from "react";
 
 import { OAuthClientFields } from "./editor/OAuthClientFields.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
+import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.tsx";
 
 interface PluginOAuthConfigurationProps {
   oauthConfig: Record<string, any> | null;
@@ -59,19 +61,19 @@ export function PluginOAuthConfiguration({
     }
   }, [sharedConnection, oauthConfig]);
   return (
-    <div className="space-y-4 p-4 rounded-xl border border-slate-200 dark:border-white/10">
+    <OutlinedFormGroup>
       {sharedOAuthConnections?.length > 0 ? (
-        <WarningNotice>
+        <Notice tone="warning">
           <Trans
             id="Using a shared OAuth connection allows multiple plugins to use a centrally managed OAuth configuration. To configure this plugin independently, select <0>Manual Configuration</0>."
             components={{
               0: <b />,
             }}
           />
-        </WarningNotice>
+        </Notice>
       ) : null}
       {usesOwnOAuthClient ? (
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans
             id="Please provide the configuration for your OAuth connection. The <0>Client ID</0> and <1>Client Secret</1> will be required when this plugin is installed by the user. <2>Read OAuth for Plugins documents</2>"
             components={{
@@ -90,7 +92,7 @@ export function PluginOAuthConfiguration({
               ),
             }}
           />
-        </div>
+        </HelpText>
       ) : null}
       {sharedOAuthConnections?.length > 0 ? (
         <div className="space-y-2">
@@ -181,6 +183,6 @@ export function PluginOAuthConfiguration({
           </ThemedButton>
         </div>
       ) : null}
-    </div>
+    </OutlinedFormGroup>
   );
 }

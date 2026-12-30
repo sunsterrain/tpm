@@ -13,6 +13,8 @@ import { Trans } from "@lingui/react";
 
 import { WarningAlert } from "../../shared/ui/blocks/WarningAlert.tsx";
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface MfaProofFieldsProps {
   submitLabel: string | undefined;
@@ -142,9 +144,9 @@ export function MfaProofFields({
   return (
     <div data-element-id={elementID} className="flex flex-col gap-2">
       {showHelp ? (
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText>
           <Trans id="Confirm it's you with your passkey. Your browser will ask for your fingerprint, face, screen lock or a security key." />
-        </p>
+        </HelpText>
       ) : null}
       {showCodeField ? (
         <div className="flex flex-col items-start">
@@ -164,16 +166,10 @@ export function MfaProofFields({
         </div>
       ) : null}
       {displayedError ? (
-        <div
-          role="alert"
-          className="flex items-start gap-2 mt-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-        >
-          <InlineWarningIcon />
-          <div className="min-w-0 flex-1">
-            <div>{displayedError}</div>
-            {errorAction && !errorMessage ? <div className="mt-2">{errorAction}</div> : null}
-          </div>
-        </div>
+        <Notice tone="error" icon={<InlineWarningIcon />} role="alert" className="mt-2">
+          <div>{displayedError}</div>
+          {errorAction && !errorMessage ? <div className="mt-2">{errorAction}</div> : null}
+        </Notice>
       ) : null}
       <SubmitButtonRow fullWidth={fullWidthSubmit}>
         {onCancel && !fullWidthSubmit ? (

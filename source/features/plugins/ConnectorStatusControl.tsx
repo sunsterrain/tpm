@@ -1,3 +1,4 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 import { IconButton } from "../../shared/ui/IconButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 
@@ -56,7 +57,8 @@ export function ConnectorStatusControl({
   recheckConnector,
   checkingByConnectorID,
 }: ConnectorStatusControlProps) {
-  if (statusByConnectorID[availableConnector.id] === "checking")
+  const status = statusByConnectorID[availableConnector.id];
+  if (status === "checking")
     return (
       <>
         <LoadingSpinner className="w-3 h-3 text-gray-400" />
@@ -65,31 +67,25 @@ export function ConnectorStatusControl({
         </span>
       </>
     );
-  if (statusByConnectorID[availableConnector.id] === "ready")
-    return (
-      <>
-        <RefreshConnectorButton
-          isChecking={checkingByConnectorID[availableConnector.id]}
-          onClick={(event) => recheckConnector(event, availableConnector)}
-        />
-        <div className="h-3 w-3 rounded-full bg-green-500" />
-        <span className="text-xs text-green-600 dark:text-green-400 font-medium">
-          <Trans id="Online" />
-        </span>
-      </>
-    );
-  if (statusByConnectorID[availableConnector.id] === "not-ready")
-    return (
-      <>
-        <RefreshConnectorButton
-          isChecking={checkingByConnectorID[availableConnector.id]}
-          onClick={(event) => recheckConnector(event, availableConnector)}
-        />
-        <div className="h-3 w-3 rounded-full bg-gray-400" />
-        <span className="text-xs text-yellow-600 dark:text-yellow-400 font-medium">
-          <Trans id="Setup Required" />
-        </span>
-      </>
-    );
-  return null;
+  if (status !== "ready" && status !== "not-ready") return null;
+  const isReady = status === "ready";
+  return (
+    <>
+      <RefreshConnectorButton
+        isChecking={checkingByConnectorID[availableConnector.id]}
+        onClick={(event) => recheckConnector(event, availableConnector)}
+      />
+      <div
+        className={joinClassNames("h-3 w-3 rounded-full", isReady ? "bg-green-500" : "bg-gray-400")}
+      />
+      <span
+        className={joinClassNames(
+          "text-xs font-medium",
+          isReady ? "text-green-600 dark:text-green-400" : "text-yellow-600 dark:text-yellow-400",
+        )}
+      >
+        {isReady ? <Trans id="Online" /> : <Trans id="Setup Required" />}
+      </span>
+    </>
+  );
 }

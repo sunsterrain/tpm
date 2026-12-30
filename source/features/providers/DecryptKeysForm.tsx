@@ -4,11 +4,12 @@ import { Trans } from "@lingui/react";
 
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { i18n } from "@lingui/core";
-import { ErrorNotice } from "../../shared/ui/ErrorNotice.tsx";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { UnlockIcon } from "../../shared/icons/UnlockIcon.tsx";
 
 import type { Dispatch, RefObject, SetStateAction } from "react";
+import { Notice } from "../../shared/ui/Notice.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface DecryptKeysFormProps {
   handleForEach: () => void;
@@ -40,9 +41,9 @@ export function DecryptKeysForm({
       <h2 id={id} className="text-center text-xl font-semibold text-slate-900 dark:text-white">
         <Trans id="Enter password" />
       </h2>
-      <div className="text-center mt-1 text-slate-600 dark:text-slate-400 text-sm">
+      <HelpText as="div" className="text-center mt-1">
         <Trans id="To unlock your API Key" />
-      </div>
+      </HelpText>
       <div className="mt-4 space-y-4">
         <StyledTextInput
           data-element-id="api-keys-decrypt-password-input"
@@ -54,7 +55,11 @@ export function DecryptKeysForm({
           onChange={(event) => setPassword(event.target.value)}
           ref={passwordInputRef}
         />
-        {errorMessage ? <ErrorNotice role="alert">{errorMessage}</ErrorNotice> : null}
+        {errorMessage ? (
+          <Notice tone="error" role="alert">
+            {errorMessage}
+          </Notice>
+        ) : null}
         <ThemedButton
           icon={<UnlockIcon className="w-4 h-4" />}
           data-element-id="api-keys-decrypt-unlock-button"
@@ -64,9 +69,9 @@ export function DecryptKeysForm({
         >
           <Trans id="Unlock" />
         </ThemedButton>
-        <div className="text-center text-slate-600 dark:text-slate-400 text-sm">
+        <HelpText as="div" className="text-center">
           <Trans id="If you forgot your password, you can clear your API Key and password, then enter your API Key again." />
-        </div>
+        </HelpText>
         <div className="flex justify-center">
           <DangerConfirmationButton
             data-element-id="api-keys-decrypt-reset-button"

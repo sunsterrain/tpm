@@ -5,6 +5,7 @@ import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 
 import { SmallWarningIcon } from "./ui/SmallWarningIcon.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 function getGoogleSignInErrorMessage(errorCode: string) {
   switch (errorCode) {
@@ -93,13 +94,10 @@ export function OrgLoginGoogleButton() {
         <Trans id="Continue with Google" />
       </ThemedButton>
       {errorMessage ? (
-        <div
-          role="alert"
-          className="flex items-center gap-2 mt-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-        >
+        <Notice tone="error" role="alert" className="flex items-center gap-2 mt-3">
           <SmallWarningIcon />
           {errorMessage}
-        </div>
+        </Notice>
       ) : null}
     </div>
   );

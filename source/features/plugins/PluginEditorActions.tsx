@@ -1,4 +1,3 @@
-import { ErrorNotice } from "../../shared/ui/ErrorNotice.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
@@ -6,6 +5,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { PlusIcon } from "../../shared/icons/PlusIcon.tsx";
 import type { Plugin } from "../../shared/types";
 import type { MouseEvent, ReactNode } from "react";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 interface PluginEditorActionsProps {
   error: ReactNode;
@@ -29,7 +29,7 @@ export function PluginEditorActions({
   const { _: translate } = useLingui();
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {error ? <ErrorNotice>{error}</ErrorNotice> : null}
+      {error ? <Notice tone="error">{error}</Notice> : null}
       <div className="flex flex-wrap items-center gap-2">
         {plugin.system ? (
           <span className="text-amber-700 dark:text-amber-400 text-sm rounded-lg px-3 py-2 bg-amber-50 dark:bg-amber-500/10">

@@ -1,4 +1,4 @@
-import { McpStoreBulkActions } from "./McpStoreBulkActions.tsx";
+import { StoreSelectionBar } from "./ui/StoreSelectionBar.tsx";
 import { McpStoreItem } from "./McpStoreItem.tsx";
 import { StoreSearchInput, SelectMultipleButton } from "./StoreToolbar.tsx";
 
@@ -32,7 +32,7 @@ interface McpStoreProps {
           createdAt: Date;
         }[]
       | any[][],
-    addOptions: { openSettings: boolean } | undefined,
+    addOptions?: { openSettings: boolean },
   ) => void;
   oauthCallbackURL: string;
   hideTitle?: boolean;
@@ -86,7 +86,7 @@ export function McpStore({
   }, [selectedServer]);
   const handleAddConnections = async (
     servers: McpStoreServer[] | Record<string, any>[],
-    addOptions: { openSettings: boolean } | undefined,
+    addOptions?: { openSettings: boolean },
   ) => {
     setIsAddingConnection(true);
     try {
@@ -169,6 +169,16 @@ export function McpStore({
     );
   }
   const selectedToolCount = selectedTools.length;
+  const stopSelecting = () => {
+    setSelectedTools([]);
+    setIsSelectingMultiple(false);
+  };
+  const toggleAllVisible = () => {
+    setSelectedTools((previousURLs: any) => {
+      const otherURLs = previousURLs.filter((url: any) => !visibleServerURLs.includes(url));
+      return areAllVisibleSelected ? otherURLs : [...otherURLs, ...visibleServerURLs];
+    });
+  };
   return (
     <div className={`flex flex-col ${!embedded ? "h-full" : ""} ${!embedded ? "min-h-0" : ""}`}>
       <StoreSectionHeader
@@ -200,14 +210,30 @@ export function McpStore({
       </StoreSectionHeader>
       <div className="flex flex-col flex-1 overflow-y-auto min-h-0 custom-scrollbar gap-4">
         {isSelectingMultiple ? (
-          <McpStoreBulkActions
-            isChecked={areAllVisibleSelected}
-            setSelectedTools={setSelectedTools}
-            visibleServerURLs={visibleServerURLs}
-            handleAddConnections={handleAddConnections}
-            selectedTools={selectedTools}
-            setIsSelectingMultiple={setIsSelectingMultiple}
-            selectedToolCount={selectedToolCount}
+          <StoreSelectionBar
+            elementIds={{
+              selectAll: "mcps-store-select-all-checkbox",
+              install: "mcps-store-install-selected-button",
+              cancel: "mcps-store-cancel-select-button",
+            }}
+            areAllSelected={areAllVisibleSelected}
+            onToggleAll={toggleAllVisible}
+            installLabel={
+              <span>
+                <Trans
+                  id="Install ({selectedCount})"
+                  values={{ selectedCount: selectedToolCount }}
+                />
+              </span>
+            }
+            canInstall={selectedTools.length > 0}
+            onInstall={() => {
+              handleAddConnections(
+                McpIntegrationCatalog.filter((item) => selectedTools.includes(item.url)),
+              );
+              stopSelecting();
+            }}
+            onCancel={stopSelecting}
           />
         ) : null}
         <div className="@container overflow-auto">

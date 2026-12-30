@@ -8,6 +8,7 @@ import { RoundedIconSlot } from "../../shared/ui/text/RoundedIconSlot.tsx";
 import { ShieldIcon } from "../../shared/icons/ShieldIcon.tsx";
 
 import type { ComponentProps } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 function ToolboxIconTile(props: ComponentProps<"div">) {
   return (
@@ -52,14 +53,14 @@ export function PluginOAuthCredentialsFormView() {
           </p>
         </div>
       </div>
-      <p className="m-0 text-sm leading-6 text-slate-600 dark:text-slate-400">
+      <HelpText className="m-0 leading-6">
         <Trans id="Toolbox gives your AI the tools to work with files, analyze data, and create documents, media, and visualizations." />{" "}
         {managed ? (
           <Trans id="Included in TypingMind. Runs in your organization's server sandbox." />
         ) : (
           <Trans id="Runs privately in your browser. No server required. Free with TypingMind." />
         )}
-      </p>
+      </HelpText>
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 m-0 list-none p-0">
         {documentFormatFeatures.map(({ title, icon: Icon, badges }: LocalInput) => (
           <ToolboxFeatureItem key={title.id}>

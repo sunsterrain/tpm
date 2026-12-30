@@ -1,6 +1,7 @@
 import {
   type ComponentProps,
   type Dispatch,
+  type ReactNode,
   type SetStateAction,
   useEffect,
   useRef,
@@ -25,6 +26,40 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { PaddleThankYouCopyLicenseKeyButton } from "./ui/PaddleThankYouCopyLicenseKeyButton.tsx";
 import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.tsx";
 import { ActionButton } from "../../shared/ui/ActionButton.tsx";
+
+function LicenseKeyBox({ licenseKey }: { licenseKey: string }) {
+  return (
+    <div className="my-4">
+      <div className="my-2">
+        <Trans
+          id="Here is your <0>License Key</0>:"
+          components={{
+            0: <b />,
+          }}
+        />
+      </div>
+      <PaddleThankYouCopyLicenseKeyButton onClick={() => navigator.clipboard.writeText(licenseKey)}>
+        {licenseKey}
+      </PaddleThankYouCopyLicenseKeyButton>
+    </div>
+  );
+}
+
+function ContinueButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  return (
+    <div className="mt-4 text-center">
+      <ActionButton
+        data-element-id="paddle-thank-you-continue-button"
+        onClick={onClick}
+        type="submit"
+        className="gap-2"
+      >
+        <span>→</span>
+        <span>{children}</span>
+      </ActionButton>
+    </div>
+  );
+}
 
 interface PurchaseActivationStatusProps {
   isLicenseActivated: boolean;
@@ -53,6 +88,10 @@ function PurchaseActivationStatus({
   errorMessage,
   isLoading,
 }: PurchaseActivationStatusProps) {
+  const continueToApp = () => {
+    setIsOpen(false);
+    onActivated();
+  };
   if (isLicenseActivated)
     return (
       <div>
@@ -68,21 +107,7 @@ function PurchaseActivationStatus({
           </div>
         </div>
         {isLicenseKeyShown && responseData?.licenseKey ? (
-          <div className="my-4">
-            <div className="my-2">
-              <Trans
-                id="Here is your <0>License Key</0>:"
-                components={{
-                  0: <b />,
-                }}
-              />
-            </div>
-            <PaddleThankYouCopyLicenseKeyButton
-              onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
-            >
-              {responseData?.licenseKey}
-            </PaddleThankYouCopyLicenseKeyButton>
-          </div>
+          <LicenseKeyBox licenseKey={responseData.licenseKey} />
         ) : (
           <div className="text-center">
             <UnderlineButton
@@ -93,22 +118,9 @@ function PurchaseActivationStatus({
             </UnderlineButton>
           </div>
         )}
-        <div className="mt-4 text-center">
-          <ActionButton
-            data-element-id="paddle-thank-you-continue-button"
-            onClick={() => {
-              setIsOpen(false);
-              onActivated();
-            }}
-            type="submit"
-            className="gap-2"
-          >
-            <span>→</span>
-            <span>
-              <Trans id="Get Started" />
-            </span>
-          </ActionButton>
-        </div>
+        <ContinueButton onClick={continueToApp}>
+          <Trans id="Get Started" />
+        </ContinueButton>
       </div>
     );
   if (isLicenseNotFound) return <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />;
@@ -121,37 +133,10 @@ function PurchaseActivationStatus({
   if (isLoading || !responseData) return null;
   return (
     <div>
-      <div className="my-4">
-        <div className="my-2">
-          <Trans
-            id="Here is your <0>License Key</0>:"
-            components={{
-              0: <b />,
-            }}
-          />
-        </div>
-        <PaddleThankYouCopyLicenseKeyButton
-          onClick={() => navigator.clipboard.writeText(responseData?.licenseKey)}
-        >
-          {responseData?.licenseKey}
-        </PaddleThankYouCopyLicenseKeyButton>
-      </div>
-      <div className="mt-4 text-center">
-        <ActionButton
-          data-element-id="paddle-thank-you-continue-button"
-          onClick={() => {
-            setIsOpen(false);
-            onActivated();
-          }}
-          type="submit"
-          className="gap-2"
-        >
-          <span>→</span>
-          <span>
-            <Trans id="Continue" />
-          </span>
-        </ActionButton>
-      </div>
+      <LicenseKeyBox licenseKey={responseData.licenseKey} />
+      <ContinueButton onClick={continueToApp}>
+        <Trans id="Continue" />
+      </ContinueButton>
     </div>
   );
 }

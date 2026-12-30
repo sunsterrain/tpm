@@ -8,6 +8,8 @@ import { PrefixedSelect } from "../../../../shared/ui/PrefixedSelect.tsx";
 import { PluginOAuthConfiguration } from "../../PluginOAuthConfiguration.tsx";
 import { InlineLink } from "../../../../shared/ui/InlineLink.tsx";
 import type { Dispatch, SetStateAction } from "react";
+import { Notice } from "../../../../shared/ui/Notice.tsx";
+import { HelpText } from "../../../../shared/ui/HelpText.tsx";
 
 interface PluginAuthenticationSectionProps {
   authenticationTypeOptions: { label: string; value: string }[];
@@ -61,9 +63,9 @@ export function PluginAuthenticationSection({
           <div className="border-slate-200 dark:border-white/10 ps-4 ms-1.5 border-s">
             {authenticationType === "AUTH_TYPE_OAUTH" ? (
               <div className="space-y-2">
-                <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+                <HelpText as="div" className="mt-1">
                   <Trans id="Set up your OAuth connection for this plugin. The user will need to authenticate before using the plugin." />
-                </div>
+                </HelpText>
                 <PluginOAuthConfiguration
                   links={links}
                   oauthConfig={oauthConfig}
@@ -77,7 +79,7 @@ export function PluginAuthenticationSection({
                 />
               </div>
             ) : authenticationType === "AUTH_TYPE_API_KEY" ? (
-              <div className="space-y-2 rounded-lg bg-amber-50 dark:bg-amber-500/10 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
+              <Notice tone="warning" className="space-y-2">
                 <div className="font-semibold">
                   <Trans id="API Key Authentication" />
                 </div>
@@ -123,7 +125,7 @@ export function PluginAuthenticationSection({
                     </span>
                   ) : null}
                 </div>
-              </div>
+              </Notice>
             ) : null}
           </div>
         )}

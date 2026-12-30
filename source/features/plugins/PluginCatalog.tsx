@@ -1,14 +1,13 @@
+import { StoreSelectionBar } from "./ui/StoreSelectionBar.tsx";
 import { PluginCatalogResults } from "./PluginCatalogResults.tsx";
 import { PluginCatalogDetailHeader } from "./PluginCatalogDetailHeader.tsx";
 import { StoreSearchInput, SelectMultipleButton } from "./StoreToolbar.tsx";
 
-import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.tsx";
-import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { ImportIcon } from "../../shared/icons/ImportIcon.tsx";
 import { StoreSectionHeader } from "./PluginStoreElements.tsx";
 import { pluginCatalog } from "./pluginsHelpers.ts";
 
-import { useLingui, Trans } from "@lingui/react";
+import { Trans } from "@lingui/react";
 import {
   useMemo,
   useState,
@@ -56,7 +55,6 @@ export function PluginCatalog({
   onAddNew,
   locked = false,
 }: PluginCatalogProps) {
-  const { i18n, _: translate } = useLingui();
   const [plugin, setPlugin] = useState<Plugin | null>(null);
   const [selectedUUIDs, setSelectedUUIDs] = useState<string[]>([]);
   const [inputText, setInputText] = useState("");
@@ -89,29 +87,12 @@ export function PluginCatalog({
         },
       ]
     : [];
-  const selectMultipleButton = (
-    <SelectMultipleButton
-      elementId="plugins-store-select-multiple-button"
-      onClick={() => setIsSelectingMultiple(true)}
-    />
-  );
-  const createPluginButton = onCreatePlugin ? (
-    <SplitButtonMenuButton
-      data-element-id="plugins-store-create-plugin-button"
-      onClick={() => onCreatePlugin()}
-      items={options}
-      className="sm:w-fit w-full max-w-sm whitespace-nowrap"
-    >
-      <SmallPlusIcon />
-      <span>
-        <Trans id="Create plugin" />
-      </span>
-    </SplitButtonMenuButton>
-  ) : null;
+  const stopSelecting = () => {
+    setSelectedUUIDs([]);
+    setIsSelectingMultiple(false);
+  };
   return (
-    <div
-      className={`flex flex-col ${!(embedded && !plugin) ? "h-full" : ""} ${!(embedded && !plugin) ? "min-h-0" : ""}`}
-    >
+    <div className={`flex flex-col ${embedded && !plugin ? "" : "h-full min-h-0"}`}>
       <StoreSectionHeader
         hidden={embedded}
         title={hideTitle || plugin ? null : <Trans id="Plugins" />}
@@ -125,8 +106,23 @@ export function PluginCatalog({
               onSearchTextChange={setInputText}
               hideTitle={hideTitle}
             />
-            {selectMultipleButton}
-            {createPluginButton}
+            <SelectMultipleButton
+              elementId="plugins-store-select-multiple-button"
+              onClick={() => setIsSelectingMultiple(true)}
+            />
+            {onCreatePlugin ? (
+              <SplitButtonMenuButton
+                data-element-id="plugins-store-create-plugin-button"
+                onClick={() => onCreatePlugin()}
+                items={options}
+                className="sm:w-fit w-full max-w-sm whitespace-nowrap"
+              >
+                <SmallPlusIcon />
+                <span>
+                  <Trans id="Create plugin" />
+                </span>
+              </SplitButtonMenuButton>
+            ) : null}
           </>
         )}
       </StoreSectionHeader>
@@ -141,52 +137,35 @@ export function PluginCatalog({
       ) : (
         <div className="flex flex-col flex-1 overflow-y-auto min-h-0 custom-scrollbar gap-4">
           {isSelectingMultiple ? (
-            <div className="flex items-center gap-8">
-              <LabeledCheckbox
-                data-element-id="plugins-store-select-all-checkbox"
-                checked={selectedUUIDs?.length === catalogItems.length}
-                onChange={() => {
-                  if (selectedUUIDs?.length === catalogItems.length) {
-                    setSelectedUUIDs([]);
-                  } else {
-                    setSelectedUUIDs(catalogItems.map((item) => item.uuid));
-                  }
-                }}
-                label={translate("Select all")}
-              />
-              <div className="flex items-center justify-center gap-2 whitespace-nowrap">
-                <ThemedButton
-                  data-element-id="plugins-store-install-selected-button"
-                  onClick={() => {
-                    onSelected(selectedUUIDs);
-                    setSelectedUUIDs([]);
-                    setIsSelectingMultiple(false);
-                  }}
-                  type="submit"
-                  disabled={selectedUUIDs.length === 0}
-                  theme="green"
-                >
-                  <span>
-                    <Trans id="Install" />
-                    {" ("}
-                    {selectedUUIDs.length})
-                  </span>
-                </ThemedButton>
-                <ThemedButton
-                  data-element-id="plugins-store-cancel-selection-button"
-                  onClick={() => {
-                    setSelectedUUIDs([]);
-                    setIsSelectingMultiple(false);
-                  }}
-                  type="submit"
-                  theme="white"
-                >
-                  <span>
-                    <Trans id="Cancel" />
-                  </span>
-                </ThemedButton>
-              </div>
-            </div>
+            <StoreSelectionBar
+              elementIds={{
+                selectAll: "plugins-store-select-all-checkbox",
+                install: "plugins-store-install-selected-button",
+                cancel: "plugins-store-cancel-selection-button",
+              }}
+              areAllSelected={selectedUUIDs.length === catalogItems.length}
+              onToggleAll={() =>
+                setSelectedUUIDs(
+                  selectedUUIDs.length === catalogItems.length
+                    ? []
+                    : catalogItems.map((item) => item.uuid),
+                )
+              }
+              installLabel={
+                <span>
+                  <Trans id="Install" />
+                  {" ("}
+                  {selectedUUIDs.length})
+                </span>
+              }
+              canInstall={selectedUUIDs.length > 0}
+              onInstall={() => {
+                onSelected(selectedUUIDs);
+                stopSelecting();
+              }}
+              onCancel={stopSelecting}
+              buttonType="submit"
+            />
           ) : null}
           <PluginCatalogResults
             activeQuery={activeQuery}

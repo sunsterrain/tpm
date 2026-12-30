@@ -3,8 +3,8 @@ import { ProjectFieldHeading } from "./ProjectFieldHeading.tsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { ConfigurableToggleSwitch } from "../../../shared/ui/ConfigurableToggleSwitch.tsx";
-import { AmberNotice } from "../../../shared/ui/common/AmberNotice.tsx";
 import type { Dispatch, SetStateAction } from "react";
+import { Notice } from "../../../shared/ui/Notice.tsx";
 
 interface ProjectMemoryFieldProps {
   memoryEnabled: boolean;
@@ -41,9 +41,9 @@ export function ProjectMemoryField({
         locked={locked}
       />
       {enableProject ? null : (
-        <AmberNotice>
+        <Notice tone="warning">
           <Trans id="Project scoped memory is not enabled. Go to Memory > Settings and enable it to use this feature." />
-        </AmberNotice>
+        </Notice>
       )}
     </div>
   );

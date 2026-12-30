@@ -11,6 +11,7 @@ import { SmallIconSlot } from "../../../../shared/ui/text/SmallIconSlot.tsx";
 import { nameToHexColor } from "../../../../shared/utils/colors.ts";
 
 import type { Dispatch, SetStateAction } from "react";
+import { HelpText } from "../../../../shared/ui/HelpText.tsx";
 
 interface ChatFilterOptionsProps {
   searchText: string;
@@ -95,9 +96,9 @@ export function ChatFilterOptions({
           />
         ) : null}
         {hasFilterOptions ? null : (
-          <p className="text-sm text-center text-slate-600 dark:text-slate-400 py-4">
+          <HelpText className="py-4 text-center">
             <Trans id="No results found" />
-          </p>
+          </HelpText>
         )}
       </div>
     </div>

@@ -29,7 +29,7 @@ export function AuthenticationTypeField({
         as="select"
         data-element-id="custom-model-auth-type-select"
         variant="inset"
-        className="rounded-xl px-4 w-full text-sm border-none h-11 focus:ring-2 disabled:cursor-default placeholder:opacity-50"
+        scale="rounded"
         value={authType}
         onChange={(event) => {
           const inputValue = event.target.value;

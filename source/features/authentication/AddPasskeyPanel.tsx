@@ -10,6 +10,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import { UserSecurityPasskeyNameForm } from "../account/UserSecurityPasskeyNameForm.tsx";
 import { detectBrowserName } from "./MfaVerificationForm.tsx";
 import type { MouseEvent, ReactNode } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface MfaProofStepTitleProps {
   proofStep: string;
@@ -74,9 +75,9 @@ export function AddPasskeyPanel({
             <Trans id="Add a passkey" />
           )}
         </DialogSectionHeading>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText>
           <MfaProofStepTitle proofStep={proofStep} isFirstFactor={isFirstFactor} domain={domain} />
-        </p>
+        </HelpText>
       </div>
       {proofStep === "code" ? (
         <MfaProofFields

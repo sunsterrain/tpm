@@ -4,7 +4,7 @@
 
 How it was recovered: [docs/history/RECOVERY.md](docs/history/RECOVERY.md). What changed after that: [docs/history/UPDATES.md](docs/history/UPDATES.md) and [worklogchat.md](worklogchat.md). Old and new names: [docs/RENAMES.md](docs/RENAMES.md).
 
-Current tree: update 34, 2026-12-30. Fingerprint of `source/` (`node scripts/digest.mjs source`): `2d12cb3b6ab74a6411242359b4072cecac4a1eac7dd9629dcee601e3e38c9662`.
+Current tree: update 36, 2026-12-30. Fingerprint of `source/` (`node scripts/digest.mjs source`): `666780f791f2a0d0095a9c084ac30f5a4e0839196331779675927e7f83f679a0`.
 
 ## Run
 
@@ -75,7 +75,8 @@ Headless UI's `Listbox`, `Menu` and `Transition` render no element of their own 
 
 ## Conventions
 
-- **Styling: write Tailwind classes in `className`.** The props that stood for classes (`gap="2"`, `layout="rowCenter"`) are gone. What is left is a small `variant` on `Button`, `Field` and panels (`buttonLooks.ts`, `fieldLooks.ts`, `panelLooks.ts`). A shared component that sets classes itself merges the caller's with `joinClassNames(own, className)`.
+- **Styling: write Tailwind classes in `className`.** The props that stood for classes (`gap="2"`, `layout="rowCenter"`) are gone. What is left is a small `variant` on `Button`, `Field` and panels (`buttonLooks.ts`, `fieldLooks.ts`, `panelLooks.ts`). A shared component that sets classes itself merges the caller's with `joinClassNames(own, className)`; `npm run check-props` fails when a caller's `className` would replace them.
+- **Small shared pieces, use these before writing the classes again:** `shared/ui/Notice.tsx` (error, warning, info), `shared/ui/HelpText.tsx` (grey explaining text, `as` sets the tag), `shared/ui/ListMenuItem.tsx`, `StyledTextInput`, and `scale="rounded"` on `Field` for the model and plugin forms.
 - **A component used once lives where it is used.** Do not make a file for a wrapper with one user.
 - **Texts are their own id:** `<Trans id="Copy Content" />`. Ten texts with two meanings carry a suffix such as ` (tab)`. New text: write the English sentence as id and add it to the catalogs in `i18n/`.
 - **Icons:** Most are made with `shared/icons/createIcon.tsx`.
@@ -109,11 +110,24 @@ The styles of `katex` and `react-tooltip` come from their packages. `source/page
 
 - `public/sw.js` reads `url.pathname` from something that already is a pathname, so its offline cache never works. Fixing it changes behaviour.
 
-Fixed, unlike the original: a menu clicked while it was still fading in could stay on the page, invisible and still catching clicks (Headless UI). Menus now pop in with an animation instead of a transition (`shared/ui/PopTransition.tsx`). The tests still wait with `menuReady` (`scripts/menu.mjs`), because the original has the fault.
+Fixed, unlike the original: a menu clicked while it was still fading in could stay on the page, invisible and still catching clicks (Headless UI). Menus now pop in with an animation instead of a transition (`shared/ui/PopTransition.tsx`). The tests still wait with `menuReady` (`scripts/menu.mjs`), because the original has the fault. The scripts that compare the page line by line leave out its class, `animate-pop-in`.
+
+- The code field on "trust this connection" (`TrustConnection.tsx`) has no styling, as in the original: its own attributes wiped out the shared field's classes there. `StyledTextInput` would fix it.
 
 ## Remaining work
 
-Plan of 2026-12-30, one update per step or less: (1) render functions and stored markup become components: done in update 34; (2) one shared set of basics (notices, labelled rows, filter chips, menu items, text fields), and `className` merges instead of overwriting; (3) merge near copies (share panels, stores, tables, repeated forms); (4) fewer files (one-use files, `XxxApi` wrappers, wrong names); (5) split components and hooks over 150 lines; (6) clean up minified habits; (7) real types, chat first.
+Plan of 2026-12-30, one update per step or less: (1) render functions and stored markup become components: done in update 34; (2) one shared set of basics (notices, labelled rows, filter chips, menu items, text fields), and `className` merges instead of overwriting: done in update 35; (3) merge near copies (share panels, stores, tables, repeated forms): first part done in update 36, what is left is listed below; (4) fewer files (one-use files, `XxxApi` wrappers, wrong names); (5) split components and hooks over 150 lines; (6) clean up minified habits; (7) real types, chat first.
+
+Left of step 3 (pairs that look alike; compare tags and attributes before joining):
+
+- Account: `CloudFileRowActions`, `CloudFilesBulkActions`, `CloudFilesToolbar` and `SharedLinksSelectionBar` (confirm buttons); the two license reminder dialogs; `CustomLicenseBuyDialog`, `LinkedDeviceManagement`, `PurchasedLicensePanel`.
+- Agents and prompts: `AgentVisibilityFields` and `PromptOrganizationFields` (visibility choice); `AgentMemoriesPopover`, `ProjectInfoSummary`, `MemoryResults`.
+- Settings: `ContextSummarySettings` and `TitleGenerationSettings`; the file pickers in `EmbeddedChatInput`, `TrainingDataFileUploader`, `UploadDocumentButtonView`; `MfaSessionExpiredPanel` and `TrustConnection`.
+- Logic: `applyResponsesStreamEvent`; `addModelResponse`, `combineResponses`, `replyToResponse`; `useComposerGuards` and `useMessageSubmission`; `getWorkspaceTabs`; `syncChanges`; `useDocumentPreview`.
+- Marketing: `AlternatingArrows`, `DeepResearchDemo`, `WebSearchDemo`, `pricingSections`.
+- For step 4: `SelectableTableRow`, `DividedTableBody`, `MutedTableCell`, `SemiboldHeaderCell`, `SortIndicator` in `account/ui/` are now used by the cloud files table only.
+
+Looked at and left apart: the error readers of OpenAI, Responses and Claude (other order and texts), `AgentCombobox` and `PromptCombobox`, `EndpointCacheAndHeaderOptions` and `PluginHttpRequestFields`. Model lists, icon shapes and reviews are data.
 
 | Step | State |
 |---|---|

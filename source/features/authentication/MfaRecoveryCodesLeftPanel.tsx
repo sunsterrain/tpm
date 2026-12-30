@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react";
 
 import { DialogTitle } from "@headlessui/react";
 import type { MouseEvent } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface MfaRecoveryCodesLeftPanelProps {
   remainingCodes: any;
@@ -35,9 +36,9 @@ export function MfaRecoveryCodesLeftPanel({
         )}
       </DialogTitle>
       {remainingCodes <= LOW_RECOVERY_CODES_THRESHOLD ? (
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <HelpText className="mt-1">
           <Trans id="Get new codes in Account, under Security, so that you always have a way to log in." />
-        </p>
+        </HelpText>
       ) : null}
       <ThemedButton
         data-element-id="mfa-required-continue-button"

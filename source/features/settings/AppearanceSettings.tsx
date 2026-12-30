@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   useSidebarColorHue,
   useCompactSidebarLine,
@@ -33,9 +34,9 @@ export function AppearanceSettings({
   return (
     <div>
       <TwoColumnSetting>
-        <div className="text-sm text-slate-900 dark:text-white font-semibold">
+        <SettingName>
           <Trans id="App theme" />
-        </div>
+        </SettingName>
         <InsetSelectField
           data-element-id="settings-appearance-theme-select"
           value={themeMode}
@@ -55,9 +56,9 @@ export function AppearanceSettings({
         </InsetSelectField>
         {isOrg ? null : (
           <>
-            <div className="text-sm text-slate-900 dark:text-white font-semibold">
+            <SettingName>
               <Trans id="Sidebar theme" />
-            </div>
+            </SettingName>
             <div className="flex items-center gap-3">
               <InsetSelectField
                 data-element-id="settings-appearance-sidebar-theme-select"
@@ -93,9 +94,9 @@ export function AppearanceSettings({
             </div>
           </>
         )}
-        <div className="text-sm text-slate-900 dark:text-white font-semibold">
+        <SettingName>
           <Trans id="Sidebar style" />
-        </div>
+        </SettingName>
         <InsetSelectField
           data-element-id="settings-appearance-sidebar-density-select"
           value={compactSidebarLine ? "1" : ""}
@@ -110,9 +111,9 @@ export function AppearanceSettings({
             <Trans id="Compact" />
           </option>
         </InsetSelectField>
-        <div className="text-sm text-slate-900 dark:text-white font-semibold">
+        <SettingName>
           <Trans id="Font size" />
-        </div>
+        </SettingName>
         <InsetSelectField
           data-element-id="settings-appearance-font-size-select"
           value={fontSize}
@@ -136,9 +137,9 @@ export function AppearanceSettings({
             <Trans id="Extra Extra Large" />
           </option>
         </InsetSelectField>
-        <div className="text-sm text-slate-900 dark:text-white font-semibold">
+        <SettingName>
           <Trans id="Chat content width" />
-        </div>
+        </SettingName>
         <InsetSelectField
           data-element-id="settings-appearance-content-width-select"
           value={contentWidth}
@@ -159,4 +160,8 @@ export function AppearanceSettings({
       </TwoColumnSetting>
     </div>
   );
+}
+
+function SettingName({ children }: { children: ReactNode }) {
+  return <div className="text-sm text-slate-900 dark:text-white font-semibold">{children}</div>;
 }

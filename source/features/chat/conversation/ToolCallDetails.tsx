@@ -1,5 +1,6 @@
-import type { ComponentProps, Key } from "react";
+import type { ComponentProps, Key, ReactNode } from "react";
 
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import { tooltip } from "../../../shared/ui/tooltip.ts";
 import { CopyContentButton } from "../../../shared/ui/CopyContentButton.tsx";
 import { CheckIcon } from "../../../shared/icons/CheckIcon.tsx";
@@ -29,7 +30,6 @@ interface ToolCallResultContentProps {
   hasFiles: boolean;
   outputFiles: any[];
   messageText: string;
-  codeClassName: string;
   getJson: (messageText: string) => string;
 }
 
@@ -39,7 +39,6 @@ function ToolCallResultContent({
   hasFiles,
   outputFiles,
   messageText,
-  codeClassName,
   getJson,
 }: ToolCallResultContentProps) {
   if (hasError || !toolResultMessage)
@@ -68,7 +67,7 @@ function ToolCallResultContent({
         ))}
       </ToolResultScrollArea>
     );
-  if (messageText) return <pre className={codeClassName}>{getJson(messageText)}</pre>;
+  if (messageText) return <CodeText>{getJson(messageText)}</CodeText>;
   return (
     <p className="p-4 text-xs text-gray-500">
       <Trans id="No output returned." />
@@ -139,11 +138,6 @@ export function ToolCallDetails({
     : "";
   const hasTextOutput = !hasError && !isPluginOutput && !!messageText;
   const title = toolCall.annotations?.title || pluginFunction?.name || toolCall.function?.name;
-  const sectionClassName = "overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700";
-  const containerClassName =
-    "flex items-center justify-between gap-3 px-4 py-2 border-b border-gray-200 dark:border-gray-700";
-  const codeClassName =
-    "p-4 text-xs leading-relaxed font-mono whitespace-pre-wrap break-words max-h-64 overflow-auto bg-gray-50 dark:bg-gray-900/50";
   return (
     <div className="space-y-5 min-w-0">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -196,50 +190,37 @@ export function ToolCallDetails({
           ) : null}
         </span>
       </header>
-      <section
-        className="border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden border"
-        aria-label={translate("Input")}
+      <ToolCallSection
+        title={translate("Input")}
+        action={<CopyContentButton data-element-id="tool-call-input-copy-button" content={json} />}
       >
-        <div className="flex items-center border-gray-200 dark:border-gray-700 justify-between gap-3 px-4 py-2 border-b">
-          <h4 className="text-sm font-medium">
-            <Trans id="Input" />
-          </h4>
-          <CopyContentButton data-element-id="tool-call-input-copy-button" content={json} />
-        </div>
         {language && typeof input?.code == "string" ? (
           <ToolboxInputDetails input={input} language={language} />
         ) : (
-          <pre className="whitespace-pre-wrap break-words text-xs p-4 bg-gray-50 leading-relaxed font-mono overflow-auto max-h-64 dark:bg-gray-900/50">
-            {json}
-          </pre>
+          <CodeText>{json}</CodeText>
         )}
-      </section>
+      </ToolCallSection>
       {!isPluginOutput || hasFiles ? (
-        <section
-          className="border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden border"
-          aria-label={translate("Output")}
-        >
-          <div className="flex items-center border-gray-200 dark:border-gray-700 justify-between gap-3 px-4 py-2 border-b">
-            <h4 className="text-sm font-medium">
-              <Trans id="Output" />
-            </h4>
-            {hasTextOutput ? (
+        <ToolCallSection
+          title={translate("Output")}
+          action={
+            hasTextOutput ? (
               <CopyContentButton
                 data-element-id="tool-call-output-copy-button"
                 content={messageText}
               />
-            ) : null}
-          </div>
+            ) : null
+          }
+        >
           <ToolCallResultContent
             hasError={hasError}
             toolResultMessage={toolResultMessage}
             hasFiles={hasFiles}
             outputFiles={outputFiles}
             messageText={messageText}
-            codeClassName={codeClassName}
             getJson={getJson}
           />
-        </section>
+        </ToolCallSection>
       ) : null}
       {hasError && !isPluginOutput ? (
         <section
@@ -253,9 +234,7 @@ export function ToolCallDetails({
             </h4>
             <CopyContentButton data-element-id="tool-call-error-copy-button" content={resultText} />
           </ErrorRow>
-          <pre className="text-red-700 dark:text-red-300 whitespace-pre-wrap break-words text-xs p-4 bg-gray-50 leading-relaxed font-mono overflow-auto max-h-64 dark:bg-gray-900/50">
-            {resultText}
-          </pre>
+          <CodeText className="text-red-700 dark:text-red-300">{resultText}</CodeText>
         </section>
       ) : null}
     </div>
@@ -266,6 +245,39 @@ function ErrorRow(props: ComponentProps<"div">) {
   return (
     <div
       className="flex justify-between items-center gap-3 px-4 py-2 border-b border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/30"
+      {...props}
+    />
+  );
+}
+
+interface ToolCallSectionProps {
+  title: string;
+  action: ReactNode;
+  children: ReactNode;
+}
+
+function ToolCallSection({ title, action, children }: ToolCallSectionProps) {
+  return (
+    <section
+      className="border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden border"
+      aria-label={title}
+    >
+      <div className="flex items-center border-gray-200 dark:border-gray-700 justify-between gap-3 px-4 py-2 border-b">
+        <h4 className="text-sm font-medium">{title}</h4>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function CodeText({ className, ...props }: ComponentProps<"pre">) {
+  return (
+    <pre
+      className={joinClassNames(
+        "whitespace-pre-wrap break-words text-xs p-4 bg-gray-50 leading-relaxed font-mono overflow-auto max-h-64 dark:bg-gray-900/50",
+        className,
+      )}
       {...props}
     />
   );

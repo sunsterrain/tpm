@@ -1,5 +1,8 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 
-export function MethodFieldColumn(props: ComponentProps<"div">) {
-  return <div className="shrink-0 w-full sm:w-40 space-y-2" {...props} />;
+export function MethodFieldColumn({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div className={joinClassNames("shrink-0 w-full sm:w-40 space-y-2", className)} {...props} />
+  );
 }

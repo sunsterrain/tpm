@@ -3,6 +3,7 @@ import { Field, Label } from "@headlessui/react";
 
 import { ToggleSwitchControl } from "./ToggleSwitchControl.tsx";
 import type { ComponentProps, Dispatch, ReactNode, SetStateAction } from "react";
+import { HelpText } from "./HelpText.tsx";
 
 type ConfigurableToggleSwitchProps = Omit<
   ComponentProps<typeof Field>,
@@ -69,13 +70,13 @@ export function ConfigurableToggleSwitch({
           {typeof label == "string" ? <span>{label}</span> : label}
           {description ? (
             typeof description == "string" ? (
-              <span className="text-slate-600 dark:text-slate-400 text-sm font-normal">
+              <HelpText as="span" className="font-normal">
                 {description}
-              </span>
+              </HelpText>
             ) : (
-              <div className="text-slate-600 dark:text-slate-400 text-sm font-normal">
+              <HelpText as="div" className="font-normal">
                 {description}
-              </div>
+              </HelpText>
             )
           ) : null}
         </Label>

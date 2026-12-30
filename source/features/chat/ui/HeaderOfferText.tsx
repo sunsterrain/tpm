@@ -1,9 +1,13 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function HeaderOfferText(props: ComponentProps<"span">) {
+export function HeaderOfferText({ className, ...props }: ComponentProps<"span">) {
   return (
     <span
-      className="flex flex-col relative leading-none text-start justify-center items-start"
+      className={joinClassNames(
+        "flex flex-col relative leading-none text-start justify-center items-start",
+        className,
+      )}
       {...props}
     />
   );

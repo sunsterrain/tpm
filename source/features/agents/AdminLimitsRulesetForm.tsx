@@ -22,6 +22,7 @@ import { AdminLimitRules } from "./AdminLimitRules.tsx";
 
 import { LIMIT_RULE_TYPE, normalizeRuleNumbers } from "../account/UsageLimitUtilities.ts";
 import { DialogTitle } from "@headlessui/react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 function AdminLimitsRulesetFormSection({
   as: Tag = "div",
@@ -147,7 +148,7 @@ export const AdminLimitsRulesetForm = ({
       </label>
       {usedByLimits.length > 0 ? (
         <div className="space-y-2">
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <HelpText>
             {translate(
               "{usedByLimitsCount, plural, one {Used by # limit. Changes apply to it.} other {Used by # limits. Changes apply to all of them.}}",
               {
@@ -164,7 +165,7 @@ export const AdminLimitsRulesetForm = ({
             >
               {showUsedByLimits ? translate("Hide limits") : translate("Show limits")}
             </TextLinkButton>
-          </p>
+          </HelpText>
           {showUsedByLimits ? <UsedByLimitsNote usedByLimits={usedByLimits} /> : null}
         </div>
       ) : null}

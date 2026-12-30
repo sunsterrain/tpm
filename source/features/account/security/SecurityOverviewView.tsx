@@ -17,6 +17,8 @@ import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { InlineWarningIcon } from "../../../shared/ui/icons/InlineWarningIcon.tsx";
 import { EnabledBadge } from "./EnabledBadge.tsx";
+import { Notice } from "../../../shared/ui/Notice.tsx";
+import { HelpText } from "../../../shared/ui/HelpText.tsx";
 
 function SecurityActionsRow({
   isMfaEnabled,
@@ -65,33 +67,24 @@ function SecurityOverviewContent({
 }: SecurityOverviewContentProps) {
   if (errorMessage)
     return (
-      <div
-        role="alert"
-        className="flex items-start gap-2 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-      >
-        <InlineWarningIcon />
-        <div className="min-w-0 flex-1">
-          <div>{errorMessage}</div>
-          <ThemedButton
-            data-element-id="user-security-retry-button"
-            className="mt-2"
-            size="compact"
-            theme="light-slate"
-            onClick={onRetry}
-          >
-            <Trans id="Try again" />
-          </ThemedButton>
-        </div>
-      </div>
+      <Notice tone="error" icon={<InlineWarningIcon />} role="alert">
+        <div>{errorMessage}</div>
+        <ThemedButton
+          data-element-id="user-security-retry-button"
+          className="mt-2"
+          size="compact"
+          theme="light-slate"
+          onClick={onRetry}
+        >
+          <Trans id="Try again" />
+        </ThemedButton>
+      </Notice>
     );
   if (isLoaded && !isMfaAvailable)
     return (
-      <p
-        className="text-sm text-slate-600 dark:text-slate-400"
-        data-element-id="account-security-unavailable-note"
-      >
+      <HelpText data-element-id="account-security-unavailable-note">
         <Trans id="Two-factor authentication isn't available in this workspace." />
-      </p>
+      </HelpText>
     );
   if (isLoaded)
     return (
@@ -113,22 +106,19 @@ function SecurityOverviewContent({
             {recoveryCodes}
           </dl>
         ) : (
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <HelpText className="mt-1">
             {canAddPasskeyHere ? (
               <Trans id="Add a second step when you log in: a passkey or a code from an authenticator app." />
             ) : (
               <Trans id="Add a second step when you log in: a code from an authenticator app." />
             )}
-          </p>
+          </HelpText>
         )}
         <SecurityActionsRow isMfaEnabled={isMfaEnabled}>
           {isMfaEnabled && isMfaSatisfied ? (
-            <p
-              className="text-sm text-slate-600 dark:text-slate-400"
-              data-element-id="user-security-required-note"
-            >
+            <HelpText data-element-id="user-security-required-note">
               <Trans id="Your workspace requires 2FA, so it can't be turned off." />
-            </p>
+            </HelpText>
           ) : isMfaEnabled ? (
             <Button
               type="button"

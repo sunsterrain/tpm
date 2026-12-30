@@ -10,8 +10,6 @@ import { v4 as uuidv4 } from "uuid";
 
 import { Trans } from "@lingui/react";
 
-import { AmberNotice } from "../../../shared/ui/common/AmberNotice.tsx";
-
 import { LinkButton } from "../../../shared/ui/LinkButton.tsx";
 
 import { FormGroupCaption } from "../ui/FormGroupCaption.tsx";
@@ -24,6 +22,7 @@ import type {
 import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { EditorBadgeLabel } from "../ui/EditorBadgeLabel.tsx";
 import { AgentEditorSection } from "./AgentEditorSection.tsx";
+import { Notice } from "../../../shared/ui/Notice.tsx";
 
 function getTrainingDataAccessLabel(trainingDataAcessibility: string | undefined, _: Translate) {
   if (trainingDataAcessibility === "NONE")
@@ -123,9 +122,9 @@ export function AgentMemory({
               setEnabled={setMemoryEnabled}
             />
             {showMemoryDisabledWarning ? (
-              <AmberNotice>
+              <Notice tone="warning">
                 <Trans id="Agent scoped memory is not enabled. Go to Memory > Settings and enable it to use this feature." />
-              </AmberNotice>
+              </Notice>
             ) : null}
           </div>
         </AgentEditorSection>

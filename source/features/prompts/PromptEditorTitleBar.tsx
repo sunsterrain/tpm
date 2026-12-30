@@ -1,3 +1,4 @@
+import { InUseStatus } from "../../shared/ui/InUseStatus.tsx";
 import type { ComponentProps, MouseEvent } from "react";
 
 import { StarFilledIcon } from "../../shared/icons/StarFilledIcon.tsx";
@@ -6,7 +7,6 @@ import { StarOutlineIcon } from "../../shared/icons/StarOutlineIcon.tsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
 import { IconButton } from "../../shared/ui/IconButton.tsx";
-import { StatusDot } from "../../shared/ui/StatusDot.tsx";
 import { Trans, useLingui } from "@lingui/react";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -64,19 +64,7 @@ export function PromptEditorTitleBar({
             </IconButton>
           ) : null}
         </div>
-        <span className="flex items-center sm:mt-0 -mt-1 gap-1 text-xs text-gray-600 dark:text-gray-400">
-          {hasPromptItem ? (
-            <>
-              <StatusDot tone="success" />
-              <Trans id="In-use" />
-            </>
-          ) : (
-            <>
-              <StatusDot tone="idle" />
-              <Trans id="Draft" />
-            </>
-          )}
-        </span>
+        <InUseStatus isInUse={!!hasPromptItem} className="sm:mt-0 -mt-1" />
       </div>
       <div className="flex items-center gap-x-2 justify-end text-center">
         {hasPromptItem ? (

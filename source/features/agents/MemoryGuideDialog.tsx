@@ -12,7 +12,53 @@ import { FeatureBlurb } from "./ui/FeatureBlurb.tsx";
 import { UserFilledIcon } from "../../shared/icons/UserFilledIcon.tsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
+
+function MemoryScopeCard({
+  image,
+  title,
+  children,
+}: {
+  image: string;
+  title: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <ResponsiveInfoCard>
+      <ContainedCardImage src={image} alt="" aria-hidden="true" />
+      <FeatureBlurb title={title}>{children}</FeatureBlurb>
+    </ResponsiveInfoCard>
+  );
+}
+
+function MemoryExplanation({
+  badgeClassName,
+  icon,
+  title,
+  textClassName,
+  children,
+}: {
+  badgeClassName: string;
+  icon: ReactNode;
+  title: ReactNode;
+  textClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <MemoryExplanationCard>
+      <div className="flex items-start gap-3">
+        <MemoryScopeBadge className={badgeClassName}>{icon}</MemoryScopeBadge>
+        <div className="min-w-0 space-y-1.5">
+          <p className="text-lg font-semibold">{title}</p>
+          <p className={joinClassNames("text-slate-600 dark:text-slate-400", textClassName)}>
+            {children}
+          </p>
+        </div>
+      </div>
+    </MemoryExplanationCard>
+  );
+}
 
 interface MemoryGuideDialogProps {
   isOpen: boolean;
@@ -39,73 +85,46 @@ export function MemoryGuideDialog({
         <div className="text-center font-semibold text-2xl">
           <Trans id="How memory works" />
         </div>
-        <MemoryExplanationCard>
-          <div className="flex items-start gap-3">
-            <MemoryScopeBadge className="bg-blue-600">
-              <BookmarkRibbonIcon className="w-4 h-4" />
-            </MemoryScopeBadge>
-            <div className="min-w-0 space-y-1.5">
-              <p className="text-lg font-semibold">
-                <Trans id="AI remembers useful details" />
-              </p>
-              <p className="max-w-4xl text-slate-600 dark:text-slate-400">
-                <Trans id="AI models identify relevant facts and notes throughout your conversations and save them for future chats. You can also ask the model to remember or forget specific information at any time." />
-              </p>
-            </div>
-          </div>
-        </MemoryExplanationCard>
+        <MemoryExplanation
+          badgeClassName="bg-blue-600"
+          icon={<BookmarkRibbonIcon className="w-4 h-4" />}
+          title={<Trans id="AI remembers useful details" />}
+          textClassName="max-w-4xl"
+        >
+          <Trans id="AI models identify relevant facts and notes throughout your conversations and save them for future chats. You can also ask the model to remember or forget specific information at any time." />
+        </MemoryExplanation>
         <div className="space-y-3 text-base @[600px]:space-y-4">
           <p className="text-lg font-semibold">
             <Trans id="Choose where memories are available" />
           </p>
           <div className="grid grid-cols-1 @[600px]:grid-cols-3 gap-3 @[600px]:gap-4">
-            <ResponsiveInfoCard>
-              <ContainedCardImage
-                src="/assets/memory/global-memory.svg"
-                alt={""}
-                aria-hidden="true"
-              />
-              <FeatureBlurb title={<Trans id="Global memory" />}>
-                <Trans id="Shared across all chats, agents, and projects." />
-              </FeatureBlurb>
-            </ResponsiveInfoCard>
-            <ResponsiveInfoCard>
-              <ContainedCardImage
-                src="/assets/memory/agent-memory.svg"
-                alt={""}
-                aria-hidden="true"
-              />
-              <FeatureBlurb title={<Trans id="Agent scoped memory" />}>
-                <Trans id="Private to each agent for separate work histories." />
-              </FeatureBlurb>
-            </ResponsiveInfoCard>
-            <ResponsiveInfoCard>
-              <ContainedCardImage
-                src="/assets/memory/project-memory.svg"
-                alt={""}
-                aria-hidden="true"
-              />
-              <FeatureBlurb title={<Trans id="Project scoped memory" />}>
-                <Trans id="Shared by every chat within the same project folder." />
-              </FeatureBlurb>
-            </ResponsiveInfoCard>
+            <MemoryScopeCard
+              image="/assets/memory/global-memory.svg"
+              title={<Trans id="Global memory" />}
+            >
+              <Trans id="Shared across all chats, agents, and projects." />
+            </MemoryScopeCard>
+            <MemoryScopeCard
+              image="/assets/memory/agent-memory.svg"
+              title={<Trans id="Agent scoped memory" />}
+            >
+              <Trans id="Private to each agent for separate work histories." />
+            </MemoryScopeCard>
+            <MemoryScopeCard
+              image="/assets/memory/project-memory.svg"
+              title={<Trans id="Project scoped memory" />}
+            >
+              <Trans id="Shared by every chat within the same project folder." />
+            </MemoryScopeCard>
           </div>
         </div>
-        <MemoryExplanationCard>
-          <div className="flex items-start gap-3">
-            <MemoryScopeBadge className="bg-emerald-600">
-              <UserFilledIcon className="w-4 h-4" aria-hidden="true" />
-            </MemoryScopeBadge>
-            <div className="min-w-0 space-y-1.5">
-              <p className="text-lg font-semibold">
-                <Trans id="You stay in control" />
-              </p>
-              <p className="text-slate-600 dark:text-slate-400">
-                <Trans id="Review and delete saved memories at any time. Agent and project memory can also be disabled individually from their detail pages." />
-              </p>
-            </div>
-          </div>
-        </MemoryExplanationCard>
+        <MemoryExplanation
+          badgeClassName="bg-emerald-600"
+          icon={<UserFilledIcon className="w-4 h-4" aria-hidden="true" />}
+          title={<Trans id="You stay in control" />}
+        >
+          <Trans id="Review and delete saved memories at any time. Agent and project memory can also be disabled individually from their detail pages." />
+        </MemoryExplanation>
         {enableGlobal ? null : (
           <div className="border-slate-200 dark:border-slate-700 text-center pt-5 border-t @[600px]:pt-6">
             <ThemedButton

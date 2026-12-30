@@ -2,11 +2,11 @@ import { RequiredNameField } from "./RequiredNameField.tsx";
 import { Trans, useLingui } from "@lingui/react";
 import { FormLabel } from "../../shared/ui/FormLabel.tsx";
 import { StyledTextarea } from "../../shared/ui/StyledTextarea.tsx";
-import { ErrorNotice } from "../../shared/ui/ErrorNotice.tsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.tsx";
 import type { ChangeEventHandler, Dispatch, SetStateAction, SubmitEvent } from "react";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 interface ProfileDetailsFormProps {
   handleSubmit: (event: SubmitEvent<any>) => void;
@@ -87,7 +87,11 @@ export function ProfileDetailsForm({
           disabled={isFormDisabled}
         />
       </label>
-      {userMessage ? <ErrorNotice role="alert">{userMessage}</ErrorNotice> : null}
+      {userMessage ? (
+        <Notice tone="error" role="alert">
+          {userMessage}
+        </Notice>
+      ) : null}
       <div className="flex flex-wrap justify-end gap-2">
         {hasUnsavedChanges ? (
           <ThemedButton

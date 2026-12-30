@@ -1,3 +1,4 @@
+import { SharedLinksTable } from "./SharedLinksTable.tsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
 import type { ComponentProps, Dispatch, SetStateAction } from "react";
@@ -5,8 +6,6 @@ import { type ButtonProps, Button } from "../../../shared/ui/Button.tsx";
 
 import { sharedLinkTypes, useSharedLinks } from "./useSharedLinks.tsx";
 import { ManageSharedLinksSelectionBar } from "./ManageSharedLinksSelectionBar.tsx";
-import { ManageSharedLinksTableHeader } from "./ManageSharedLinksTableHeader.tsx";
-import { ManageSharedLinkRow } from "./ManageSharedLinkRow.tsx";
 
 import { LoadingSpinner } from "../../../shared/icons/LoadingSpinner.tsx";
 
@@ -25,6 +24,7 @@ interface ManageSharedLinksProps {
 
 export function ManageSharedLinks({ open, setOpen, initialType }: ManageSharedLinksProps) {
   const { i18n } = useLingui();
+  const sharedLinks = useSharedLinks({ open, initialType: initialType || undefined });
   const {
     isLoading,
     isUpdating,
@@ -32,16 +32,12 @@ export function ManageSharedLinks({ open, setOpen, initialType }: ManageSharedLi
     shareType,
     setShareType,
     links,
-    sort,
-    changeSort,
     selectedIDs,
     selectedCount,
     selectAll,
-    toggleSelected,
     deletingItemID,
-    setDeletingItemID,
     deleteSharedLinks,
-  } = useSharedLinks({ open, initialType: initialType || undefined });
+  } = sharedLinks;
   return (
     <AppDialog
       data-element-id="manage-shared-links-dialog"
@@ -87,22 +83,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }: ManageSharedLi
           />
           <div className="overflow-auto mt-3">
             <table className="w-full min-w-[540px] divide-y divide-gray-300 dark:divide-gray-600">
-              <ManageSharedLinksTableHeader
-                selectedCount={selectedCount}
-                links={links}
-                selectAll={selectAll}
-                changeSort={changeSort}
-                sort={sort}
-              />
-              <ManageSharedLinkRow
-                links={links}
-                selectedIDs={selectedIDs}
-                toggleSelected={toggleSelected}
-                shareType={shareType}
-                deletingItemID={deletingItemID}
-                setDeletingItemID={setDeletingItemID}
-                deleteSharedLinks={deleteSharedLinks}
-              />
+              <SharedLinksTable look="dialog" sharedLinks={sharedLinks} />
             </table>
           </div>
         </div>

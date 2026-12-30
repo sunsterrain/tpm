@@ -13,8 +13,6 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { AccountDialog } from "../account/AccountDialog.tsx";
 
-import { BlueNoticeRow } from "../../shared/ui/layout/BlueNoticeRow.tsx";
-
 function isBannerDismissed(storageKey: string) {
   try {
     return window.localStorage.getItem(storageKey) === "1";
@@ -74,10 +72,10 @@ export function MfaRequiredBanner({
   return (
     <>
       <MfaBannerFrame fullWidth={fullWidth}>
-        <BlueNoticeRow
+        <div
           data-element-id="mfa-required-banner"
           role="status"
-          className={`text-blue-700 dark:text-blue-400 ${fullWidth ? "w-full" : ""} ${fullWidth ? "" : "rounded-lg"}`}
+          className={`flex items-start gap-2 text-sm px-3 py-2 bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 ${fullWidth ? "w-full" : "rounded-lg"}`}
         >
           <ShieldIcon aria-hidden="true" className="w-4 h-4 shrink-0 mt-2" />
           <div className="flex items-center min-w-0 flex-1 flex-wrap gap-x-3 gap-y-1">
@@ -132,7 +130,7 @@ export function MfaRequiredBanner({
           >
             <CloseIcon aria-hidden="true" className="w-4 h-4" />
           </Button>
-        </BlueNoticeRow>
+        </div>
       </MfaBannerFrame>
       {accountDialog}
     </>

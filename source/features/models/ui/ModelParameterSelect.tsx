@@ -1,13 +1,14 @@
 import { SelectField } from "../../../shared/ui/SelectField.tsx";
 import type { FieldProps } from "../../../shared/ui/Field.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function ModelParameterSelect(props: FieldProps) {
+export function ModelParameterSelect({ className, ...props }: FieldProps) {
   return (
     <SelectField
       variant="ringSlate"
       scale="selectRoomy"
       layout="borderless"
-      className="rounded-lg"
+      className={joinClassNames("rounded-lg", className)}
       {...props}
     />
   );

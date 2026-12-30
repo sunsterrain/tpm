@@ -11,6 +11,7 @@ import { PluginsGithubImportForm } from "./PluginsGithubImportForm.tsx";
 import { PluginHttpActionEditor } from "./PluginHttpActionEditor.tsx";
 
 import type { HttpAction } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface PluginJsonEditorProps {
   json: string;
@@ -57,7 +58,7 @@ export function PluginJsonEditor({
   return (
     <div className="w-full">
       <div>
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans
             id="For quick development and testing of a new plugin. You can also import a plugin from GitHub and modify it before saving it to use. For additional information on the plugin data format and instructions for sharing via GitHub, please refer to <0>this guide</0>."
             components={{
@@ -74,7 +75,7 @@ export function PluginJsonEditor({
               ),
             }}
           />
-        </div>
+        </HelpText>
       </div>
       <div className="mt-4">
         <ThemedButton

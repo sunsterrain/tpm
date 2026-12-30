@@ -6,15 +6,13 @@ import { type MenuPanelProps, MenuPanel } from "../../shared/ui/MenuPanel.tsx";
 
 import { TagIcon } from "../../shared/icons/TagIcon.tsx";
 import { ChevronDownIcon } from "../../shared/icons/ChevronDownIcon.tsx";
-import { LayoutSwitchButton } from "../../shared/ui/buttons/LayoutSwitchButton.tsx";
+import { LayoutButtons } from "../../shared/ui/buttons/LayoutButtons.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
 import { LibrarySortSelect } from "../../shared/ui/fields/LibrarySortSelect.tsx";
 
 import { Trans } from "@lingui/react";
 import { BlueCheckbox } from "./ui/BlueCheckbox.tsx";
 import { TagsEmptyNote } from "./ui/TagsEmptyNote.tsx";
-import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.tsx";
-import { GridIcon } from "../../shared/icons/GridIcon.tsx";
 
 interface PromptLibraryToolbarProps {
   searchInput: ReactNode;
@@ -103,27 +101,12 @@ export function PromptLibraryToolbar({
             onSortChange={setPromptLibrarySortBy}
           />
           <PromptViewSwitch>
-            {[
-              {
-                id: "list",
-                icon: ListLayoutIcon,
-              },
-              {
-                id: "grid",
-                icon: GridIcon,
-              },
-            ].map((item) => (
-              <LayoutSwitchButton
-                className="rounded-md px-2 py-2 border border-transparent"
-                data-element-id="prompt-library-layout-button"
-                data-element-key={item.id}
-                onClick={() => setPromptListLayout(item.id)}
-                selected={promptListLayout === item.id}
-                key={item.id}
-              >
-                <item.icon className="h-4 w-4 shrink-0" />
-              </LayoutSwitchButton>
-            ))}
+            <LayoutButtons
+              elementID="prompt-library-layout-button"
+              className="rounded-md px-2 py-2 border border-transparent"
+              layout={promptListLayout}
+              onChangeLayout={setPromptListLayout}
+            />
           </PromptViewSwitch>
         </div>
       </div>

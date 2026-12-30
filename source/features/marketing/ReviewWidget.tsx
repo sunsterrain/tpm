@@ -1,4 +1,4 @@
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 
 import { joinClassNames } from "../../shared/utils/joinClassNames.ts";
 
@@ -183,34 +183,24 @@ export const ReviewWidget = ({
                 <Trans id="How's TypingMind working for you?" />
               </h3>
               <div className="flex justify-center gap-4 mt-4">
-                <div className="flex flex-col items-center gap-1">
-                  <ExperienceRatingButton
-                    data-element-id="review-widget-good-experience-button"
-                    onClick={() => {
-                      setShowHeading(true);
-                      trackVercelEvent("good-experience-feedback");
-                    }}
-                  >
-                    <SmileIcon size={32} />
-                  </ExperienceRatingButton>
-                  <span className="text-sm">
-                    <Trans id="Good" />
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <ExperienceRatingButton
-                    data-element-id="review-widget-bad-experience-button"
-                    onClick={() => {
-                      setHasBadExperience(true);
-                      trackVercelEvent("bad-experience-feedback");
-                    }}
-                  >
-                    <FrownIcon size={32} />
-                  </ExperienceRatingButton>
-                  <span className="text-sm">
-                    <Trans id="Bad" />
-                  </span>
-                </div>
+                <ExperienceChoice
+                  data-element-id="review-widget-good-experience-button"
+                  onClick={() => {
+                    setShowHeading(true);
+                    trackVercelEvent("good-experience-feedback");
+                  }}
+                  icon={<SmileIcon size={32} />}
+                  label={<Trans id="Good" />}
+                />
+                <ExperienceChoice
+                  data-element-id="review-widget-bad-experience-button"
+                  onClick={() => {
+                    setHasBadExperience(true);
+                    trackVercelEvent("bad-experience-feedback");
+                  }}
+                  icon={<FrownIcon size={32} />}
+                  label={<Trans id="Bad" />}
+                />
               </div>
             </div>
           )}
@@ -264,5 +254,19 @@ function ReviewWidgetIdeasLink(props: ComponentProps<"a">) {
       className="flex items-center text-white text-sm font-medium gap-2 truncate rounded-md mt-4 px-3 py-2 w-full transition-colors justify-center sm:justify-normal sm:w-fit bg-black/80 hover:bg-black focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:bg-gray-400"
       {...props}
     />
+  );
+}
+
+interface ExperienceChoiceProps extends ComponentProps<typeof ExperienceRatingButton> {
+  icon: ReactNode;
+  label: ReactNode;
+}
+
+function ExperienceChoice({ icon, label, ...props }: ExperienceChoiceProps) {
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <ExperienceRatingButton {...props}>{icon}</ExperienceRatingButton>
+      <span className="text-sm">{label}</span>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { type ComponentProps, type MouseEventHandler, useRef, useState } from "react";
+import { type ComponentProps, type MouseEventHandler } from "react";
 
 import { type ButtonProps, Button } from "../../shared/ui/Button.tsx";
 import { type FieldProps, Field } from "../../shared/ui/Field.tsx";
@@ -9,7 +9,7 @@ import { CopyIcon } from "../../shared/icons/CopyIcon.tsx";
 import { CloseIcon } from "../../shared/icons/CloseIcon.tsx";
 import { GiftIcon } from "../../shared/icons/GiftIcon.tsx";
 
-import { trackVercelEvent } from "./accountHelpers.ts";
+import { useReferralLink } from "./useReferralLink.ts";
 import { i18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";
@@ -29,36 +29,8 @@ export function ReferralDialog({
   onSnooze,
   onDismissForever,
 }: ReferralDialogProps) {
-  const [isLinkCopied, setIsLinkCopied] = useState(false);
-  const inputRef = useRef<HTMLInputElement | null>(null);
   const { link, friendsPurchased, totalGBEarned } = referral;
-  const encodedMessage = encodeURIComponent(
-    i18n._(
-      "Try TypingMind — a BYOK chat app for AI power users. Use my invite link and we both get 0.5 GB of free cloud storage:",
-    ),
-  );
-  const encodedLink = encodeURIComponent(link);
-  const encodedTitle = encodeURIComponent(i18n._("Try TypingMind"));
-  const shareLinks = {
-    email: `mailto:?subject=${encodedTitle}&body=${encodedMessage}%20${encodedLink}`,
-    x: `https://twitter.com/intent/tweet?text=${encodedMessage}&url=${encodedLink}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedLink}`,
-  };
-  const copyReferralLink = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      setIsLinkCopied(true);
-      trackVercelEvent("referral-link-copied", {
-        source: "modal",
-      });
-      setTimeout(() => setIsLinkCopied(false), 2000);
-    } catch (error) {
-      console.error("clipboard write failed", error);
-      if (inputRef.current) {
-        inputRef.current.select();
-      }
-    }
-  };
+  const { isCopied, inputRef, shareLinks, copyReferralLink } = useReferralLink(link, "modal");
   const buttonClassName =
     "inline-flex items-center justify-center gap-1.5 h-9 rounded-lg text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:bg-slate-200 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600";
   return (
@@ -118,7 +90,7 @@ export function ReferralDialog({
             >
               <CopyIcon className="w-3.5 h-3.5" />
               <span className="ms-1.5 text-xs font-semibold">
-                {isLinkCopied ? i18n._("Copied!") : i18n._("Copy")}
+                {isCopied ? i18n._("Copied!") : i18n._("Copy")}
               </span>
             </ReferralPopupCopyLink>
           </div>

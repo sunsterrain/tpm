@@ -1,12 +1,13 @@
 import { Field, type FieldProps } from "../../../shared/ui/Field.tsx";
+import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 
-export function TallInsetField(props: FieldProps) {
+export function TallInsetField({ className, ...props }: FieldProps) {
   return (
     <Field
       variant="insetSelect"
       scale="selectTall"
       layout="plain"
-      className="rounded-lg"
+      className={joinClassNames("rounded-lg", className)}
       {...props}
     />
   );

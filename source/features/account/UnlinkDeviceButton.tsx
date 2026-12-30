@@ -10,6 +10,7 @@ import { getIndividualAppBaseUrl } from "../../services/browser/RuntimeEnvironme
 import { useLingui, Trans } from "@lingui/react";
 
 import { RedFieldError } from "./ui/RedFieldError.tsx";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 export function UnlinkDeviceButton() {
   const [isConfirming, setIsConfirming] = useState(false);
@@ -58,9 +59,9 @@ export function UnlinkDeviceButton() {
         </div>
         {isConfirming ? (
           <div className="mt-2">
-            <div className="text-sm text-slate-600 dark:text-slate-400">
+            <HelpText as="div">
               <Trans id="This will remove your license key from this device and you will not be able to use the premium features on this device. Are you sure?" />
-            </div>
+            </HelpText>
             {errorMessage ? <RedFieldError role="alert">{errorMessage}</RedFieldError> : null}
             <div className="flex flex-col mt-3 sm:flex-row sm:justify-center gap-2">
               <NeutralButton

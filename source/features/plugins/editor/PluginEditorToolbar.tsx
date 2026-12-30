@@ -7,6 +7,7 @@ import { BuiltInPluginActions } from "../BuiltInPluginActions.tsx";
 import type { Plugin } from "../../../shared/types";
 import type { usePluginDraft } from "../usePluginDraft.ts";
 import type { MouseEvent } from "react";
+import { Notice } from "../../../shared/ui/Notice.tsx";
 
 interface PluginEditorToolbarProps {
   isAdmin: boolean | undefined;
@@ -66,9 +67,9 @@ export function PluginEditorToolbar({
             onSave={saveBuiltPlugin}
           />
           {error ? (
-            <div className="w-full rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400">
+            <Notice tone="error" className="w-full">
               {error}
-            </div>
+            </Notice>
           ) : null}
         </>
       )}

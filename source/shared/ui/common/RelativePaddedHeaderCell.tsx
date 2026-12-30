@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
+import { joinClassNames } from "../../utils/joinClassNames.ts";
 
-export function RelativePaddedHeaderCell(props: ComponentProps<"th">) {
-  return <th className="relative px-7" {...props} />;
+export function RelativePaddedHeaderCell({ className, ...props }: ComponentProps<"th">) {
+  return <th className={joinClassNames("relative px-7", className)} {...props} />;
 }

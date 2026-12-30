@@ -1,4 +1,5 @@
-import { AgentStoreBulkActions } from "./AgentStoreBulkActions.tsx";
+import { addToCategoryGroup } from "./addToCategoryGroup.ts";
+import { InstallSelectionBar } from "../../shared/ui/InstallSelectionBar.tsx";
 import { AgentStoreResults } from "./AgentStoreResults.tsx";
 
 import { ChecklistIcon } from "../../shared/icons/ChecklistIcon.tsx";
@@ -32,16 +33,7 @@ export function AgentStore({ onSelected, installedIDs }: AgentStoreProps) {
   const agentsByCategory = useMemo(() => {
     const countsByCategory = matchingAgents.reduce((accumulator: any, item) => {
       (item.categories || []).forEach((category: any) => {
-        let categoryGroup = accumulator.find((group: any) => group.id === category);
-        if (!categoryGroup) {
-          categoryGroup = {
-            id: category,
-            title: category,
-            data: [],
-          };
-          accumulator.push(categoryGroup);
-        }
-        categoryGroup.data.push(item);
+        addToCategoryGroup(accumulator, category, item);
       });
       return accumulator;
     }, []);
@@ -51,7 +43,6 @@ export function AgentStore({ onSelected, installedIDs }: AgentStoreProps) {
   }, [matchingAgents]);
   const [selectedAgentIDs, setSelectedAgentIDs] = useState<string[]>([]);
   const [isSelectingMultiple, setIsSelectingMultiple] = useState(false);
-  const selectedAgentCount = selectedAgentIDs.length;
   const matchingBuiltInAgents = builtInAgents.filter(
     (builtInAgent) => !installedIDs.includes(builtInAgent.id),
   );
@@ -60,13 +51,25 @@ export function AgentStore({ onSelected, installedIDs }: AgentStoreProps) {
     <div>
       <div>
         {isSelectingMultiple ? (
-          <AgentStoreBulkActions
-            selectedAgentIDs={selectedAgentIDs}
-            matchingBuiltInAgents={matchingBuiltInAgents}
-            setSelectedAgentIDs={setSelectedAgentIDs}
-            onSelected={onSelected}
-            setIsSelectingMultiple={setIsSelectingMultiple}
-            selectedAgentCount={selectedAgentCount}
+          <InstallSelectionBar
+            elementIds={{
+              selectAll: "agents-store-select-all-checkbox",
+              clear: "agents-store-clear-selection-button",
+              install: "agents-store-install-selected-button",
+              reset: "agents-store-cancel-selection-button",
+            }}
+            itemIDs={matchingBuiltInAgents.map((agent) => agent.id)}
+            selectedIDs={selectedAgentIDs}
+            onSelectionChange={setSelectedAgentIDs}
+            installLabel={
+              <Trans
+                id="Install selected ({selectedCount})"
+                values={{ selectedCount: selectedAgentIDs.length }}
+              />
+            }
+            onInstall={onSelected}
+            onClose={() => setIsSelectingMultiple(false)}
+            buttonType="submit"
           />
         ) : (
           <div className="flex justify-between items-center gap-2 flex-wrap">

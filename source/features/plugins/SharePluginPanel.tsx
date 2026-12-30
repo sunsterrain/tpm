@@ -1,3 +1,4 @@
+import { ShareOption } from "../../shared/ui/ShareOption.tsx";
 import { fetchAsCloudUser } from "../../services/api/fetchAsCloudUser.ts";
 import { getResponseError } from "../../services/api/responseError.ts";
 import { useState, type MouseEventHandler } from "react";
@@ -10,7 +11,6 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.tsx";
 import { useLingui, Trans } from "@lingui/react";
 import { JsonExportView } from "../chat/conversation/JsonExportView.tsx";
 
-import { ActionButton } from "../../shared/ui/ActionButton.tsx";
 import { BoldCenteredError } from "../../shared/ui/layout/BoldCenteredError.tsx";
 import type { Plugin } from "../../shared/types";
 
@@ -117,34 +117,24 @@ export function SharePluginPanel({
           )}
           <div className="my-4">
             <div className="grid grid-cols-2 gap-4 items-center">
-              <div className="flex items-center justify-end">
-                <ActionButton
-                  icon={<CloudIcon className="h-5 w-5" />}
-                  data-element-id="plugins-share-link-button"
-                  disabled={isSharingLink || needsUpgrade}
-                  onClick={createShareLink}
-                  className="space-x-1"
-                >
-                  <Trans id="Secret Link" />
-                </ActionButton>
-              </div>
-              <div>
+              <ShareOption
+                icon={<CloudIcon className="h-5 w-5" />}
+                elementID="plugins-share-link-button"
+                disabled={isSharingLink || needsUpgrade}
+                onClick={createShareLink}
+                label={<Trans id="Secret Link" />}
+              >
                 <Trans id="This plugin can be installed by anyone who has the link." />
-              </div>
-              <div className="flex items-center justify-end">
-                <ActionButton
-                  icon={<JsonFileIcon className="h-5 w-5" />}
-                  data-element-id="plugins-share-json-button"
-                  disabled={isSharingLink || needsUpgrade}
-                  onClick={() => setIsSharingJSON(true)}
-                  className="space-x-1"
-                >
-                  <Trans id="JSON" />
-                </ActionButton>
-              </div>
-              <div>
+              </ShareOption>
+              <ShareOption
+                icon={<JsonFileIcon className="h-5 w-5" />}
+                elementID="plugins-share-json-button"
+                disabled={isSharingLink || needsUpgrade}
+                onClick={() => setIsSharingJSON(true)}
+                label={<Trans id="JSON" />}
+              >
                 <Trans id={"Share & download as a JSON file"} />
-              </div>
+              </ShareOption>
             </div>
           </div>
         </div>

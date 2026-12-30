@@ -1,3 +1,4 @@
+import { SearchActionPinButton } from "./SearchActionPinButton.tsx";
 import { Field, Label, Switch } from "@headlessui/react";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.ts";
 import type { ComponentProps } from "react";
@@ -8,10 +9,6 @@ import { HoverInfoIcon } from "../ui/HoverInfoIcon.tsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.tsx";
 import { i18n as CoreI18n, type I18n } from "@lingui/core";
 import { ToggleKnob } from "../../../shared/ui/text/ToggleKnob.tsx";
-
-import { PinActionButton } from "../ui/PinActionButton.tsx";
-import { UnpinnedIcon } from "../ui/UnpinnedIcon.tsx";
-import { PinnedIcon } from "../ui/PinnedIcon.tsx";
 
 function SearchOptionSwitch({
   on,
@@ -99,31 +96,13 @@ export function SearchToggleActions({
             </SearchOptionSwitch>
           </DisableField>
           <div className="px-1 py-1 w-fit">
-            <PinActionButton
+            <SearchActionPinButton
               data-element-id="search-toggle-action-pin-button"
-              aria-label={
-                hiddenInputActions.includes(toggleItem.id)
-                  ? CoreI18n._("Pin this action")
-                  : CoreI18n._("Unpin this action")
-              }
-              onPointerDown={(event) => {
-                event.stopPropagation();
-                event.preventDefault();
-                setHiddenInputActions((previousHiddenInputActions) =>
-                  previousHiddenInputActions.includes(toggleItem.id)
-                    ? previousHiddenInputActions.filter(
-                        (previousHiddenInputAction) => previousHiddenInputAction !== toggleItem.id,
-                      )
-                    : [...previousHiddenInputActions, toggleItem.id],
-                );
-              }}
-              onClick={(event) => {
-                event.stopPropagation();
-              }}
+              actionID={toggleItem.id}
+              hiddenInputActions={hiddenInputActions}
+              setHiddenInputActions={setHiddenInputActions}
               className="w-fit"
-            >
-              {hiddenInputActions.includes(toggleItem.id) ? <UnpinnedIcon /> : <PinnedIcon />}
-            </PinActionButton>
+            />
           </div>
         </SearchToggleActionItem>
       ))}

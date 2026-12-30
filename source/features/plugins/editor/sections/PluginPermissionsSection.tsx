@@ -10,6 +10,7 @@ import { Trans } from "@lingui/react";
 import { IndentedFormSection } from "../../ui/IndentedFormSection.tsx";
 
 import type { Dispatch, SetStateAction } from "react";
+import { HelpText } from "../../../../shared/ui/HelpText.tsx";
 
 interface PluginPermissionsSectionProps {
   permissions: string[];
@@ -42,9 +43,9 @@ export function PluginPermissionsSection({
         )}
       </SettingsSectionSummary>
       <IndentedFormSection>
-        <div className="text-sm text-slate-600 dark:text-slate-400">
+        <HelpText as="div">
           <Trans id="Allow plugin code to access some user data during the conversation. You can use this to read user messages or attachments to enhance your plugin functionality. Users will be asked to grant permission when the plugin is first used." />
-        </div>
+        </HelpText>
         <PluginsPermissionCheckboxView
           permissions={permissions}
           setPermissions={setPermissions}

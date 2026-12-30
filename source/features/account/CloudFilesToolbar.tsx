@@ -10,8 +10,7 @@ import { i18n } from "@lingui/core";
 
 import { TrailingMutedText } from "./ui/TrailingMutedText.tsx";
 
-import { ChipIconButton } from "./ui/ChipIconButton.tsx";
-import { CompactCloseIcon } from "./ui/CompactCloseIcon.tsx";
+import { SelectedCount } from "./ui/SelectedCount.tsx";
 
 import { DestructiveConfirmButton } from "./ui/DestructiveConfirmButton.tsx";
 import { MistPanel } from "./ui/MistPanel.tsx";
@@ -91,17 +90,12 @@ export function CloudFilesToolbar({
       )}
       {selectedFileCount > 0 ? (
         <div className="flex items-center gap-3 me-auto @[600px]:flex-row flex-row-reverse @[600px]:me-0">
-          <div className="text-slate-600 dark:text-slate-300 flex items-center gap-2 whitespace-nowrap">
-            <ChipIconButton
-              data-element-id="cloud-files-clear-selection-button"
-              onClick={() => updateSelectedFiles(false)}
-            >
-              <CompactCloseIcon />
-            </ChipIconButton>
-            <span>
-              {selectedFileCount} <Trans id="selected" />
-            </span>
-          </div>
+          <SelectedCount
+            className="whitespace-nowrap"
+            count={selectedFileCount}
+            clearButtonElementID="cloud-files-clear-selection-button"
+            onClear={() => updateSelectedFiles(false)}
+          />
           {showsDeletedFiles ? (
             <>
               <ConfirmationButton

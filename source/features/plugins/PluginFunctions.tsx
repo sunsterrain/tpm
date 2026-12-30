@@ -10,7 +10,6 @@ import { PrefixedSelect } from "../../shared/ui/PrefixedSelect.tsx";
 import { StyledTextInput } from "../../shared/ui/StyledTextInput.tsx";
 import { pluginFunctionTypeOptions } from "./pluginsHelpers.ts";
 
-import { WarningNotice } from "../../shared/ui/WarningNotice.tsx";
 import { McpConnectorSettings } from "./McpConnectorSettings.tsx";
 import PluginImportAndValidation from "./PluginImportAndValidation.ts";
 
@@ -28,6 +27,7 @@ import { OutlinedFormGroup } from "./ui/OutlinedFormGroup.tsx";
 import { TruncatedTitle } from "../../shared/ui/text/TruncatedTitle.tsx";
 
 import type { HttpAction } from "../../shared/types";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 interface PluginFunctionsProps {
   pluginFunction: any;
@@ -210,9 +210,9 @@ export function PluginFunctions({
         )}
       </div>
       {hasUnsavedChanges ? (
-        <WarningNotice>
+        <Notice tone="warning">
           <Trans id="You have unsaved changes!" />
-        </WarningNotice>
+        </Notice>
       ) : null}
     </OutlinedFormGroup>
   );

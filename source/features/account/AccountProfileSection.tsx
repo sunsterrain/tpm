@@ -10,6 +10,7 @@ import { toast } from "react-hot-toast";
 import { FormTitle } from "../../shared/ui/FormTitle.tsx";
 
 import { InlineWarningIcon } from "../../shared/ui/icons/InlineWarningIcon.tsx";
+import { Notice } from "../../shared/ui/Notice.tsx";
 
 const couldntSaveProfileMessage = {
   id: "Couldn't save your profile. Try again.",
@@ -115,28 +116,22 @@ export function AccountProfileSection() {
         <Trans id="Profile" />
       </FormTitle>
       {!user && hasLoadFailed ? (
-        <div
-          role="alert"
-          className="flex items-start gap-2 mt-3 rounded-lg bg-red-50 dark:bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-400"
-        >
-          <InlineWarningIcon />
-          <div className="min-w-0 flex-1">
-            <div>
-              <Trans id="Couldn't load your profile." />
-            </div>
-            <ThemedButton
-              data-element-id="account-profile-retry-button"
-              className="mt-2"
-              size="compact"
-              theme="light-slate"
-              disabled={isRetrying}
-              onClick={retryLoadingUser}
-            >
-              {isRetrying ? <LoadingSpinner /> : null}
-              <Trans id="Try again" />
-            </ThemedButton>
+        <Notice tone="error" icon={<InlineWarningIcon />} role="alert" className="mt-3">
+          <div>
+            <Trans id="Couldn't load your profile." />
           </div>
-        </div>
+          <ThemedButton
+            data-element-id="account-profile-retry-button"
+            className="mt-2"
+            size="compact"
+            theme="light-slate"
+            disabled={isRetrying}
+            onClick={retryLoadingUser}
+          >
+            {isRetrying ? <LoadingSpinner /> : null}
+            <Trans id="Try again" />
+          </ThemedButton>
+        </Notice>
       ) : null}
       <ProfileDetailsForm
         handleSubmit={handleSubmit}

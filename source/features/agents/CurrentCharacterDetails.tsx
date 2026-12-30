@@ -17,6 +17,7 @@ import { DialogTitle } from "@headlessui/react";
 
 import type { Agent } from "../../shared/types";
 import type { ReactNode } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 interface CurrentCharacterDetailsProps {
   character: Agent;
@@ -170,12 +171,13 @@ export function CurrentCharacterDetails({
             {character.title}
           </DialogTitle>
           {character.description ? (
-            <div
-              className="text-slate-600 dark:text-slate-400 text-sm mt-1 whitespace-pre-line"
+            <HelpText
+              as="div"
+              className="mt-1 whitespace-pre-line"
               data-element-id="current-character-description"
             >
               {character.description}
-            </div>
+            </HelpText>
           ) : null}
         </div>
       </div>

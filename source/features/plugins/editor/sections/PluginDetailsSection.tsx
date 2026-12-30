@@ -15,7 +15,8 @@ import { PluginIcon } from "../../PluginIcon.tsx";
 
 import { ImageUploader } from "../../../attachments/ImageUploader.tsx";
 import { StyledTextarea } from "../../../../shared/ui/StyledTextarea.tsx";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction, ReactNode } from "react";
+import { HelpText } from "../../../../shared/ui/HelpText.tsx";
 
 interface PluginDetailsSectionProps {
   loading: boolean;
@@ -51,15 +52,20 @@ export function PluginDetailsSection({
       </PluginsEditorSectionToggleButton>
       <IndentedFormSection>
         <div className="space-y-2">
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <FormLabel htmlFor="plugin-name">
-              <Trans id="Plugin name" />
-              {" *"}
-            </FormLabel>
-            <span className="text-sm text-slate-600 dark:text-slate-400">
-              (<Trans id="4 words or less recommended" />)
-            </span>
-          </div>
+          <LabelWithHint
+            htmlFor="plugin-name"
+            label={
+              <>
+                <Trans id="Plugin name" />
+                {" *"}
+              </>
+            }
+            hint={
+              <>
+                (<Trans id="4 words or less recommended" />)
+              </>
+            }
+          />
           <StyledTextInput
             data-element-id="plugins-editor-name-input"
             id="plugin-name"
@@ -79,14 +85,11 @@ export function PluginDetailsSection({
             )}
           </LargeAvatarTile>
           <div className="min-w-0 flex-1 space-y-2">
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <FormLabel htmlFor="plugin-icon-url">
-                <Trans id="Icon URL" />
-              </FormLabel>
-              <span className="text-sm text-slate-600 dark:text-slate-400">
-                <Trans id="(128x128 recommended)" />
-              </span>
-            </div>
+            <LabelWithHint
+              htmlFor="plugin-icon-url"
+              label={<Trans id="Icon URL" />}
+              hint={<Trans id="(128x128 recommended)" />}
+            />
             <div className="flex flex-col sm:flex-row sm:items-center gap-2">
               <StyledTextInput
                 data-element-id="plugins-editor-icon-url-input"
@@ -103,17 +106,14 @@ export function PluginDetailsSection({
         </div>
         <div className="space-y-2">
           <div>
-            <div className="flex flex-wrap items-baseline gap-x-2">
-              <FormLabel htmlFor="plugin-overview">
-                <Trans id="Overview" />
-              </FormLabel>
-              <span className="text-sm text-slate-600 dark:text-slate-400">
-                <Trans id="(Markdown supported)" />
-              </span>
-            </div>
-            <div className="mt-1 text-slate-600 dark:text-slate-400 text-sm">
+            <LabelWithHint
+              htmlFor="plugin-overview"
+              label={<Trans id="Overview" />}
+              hint={<Trans id="(Markdown supported)" />}
+            />
+            <HelpText as="div" className="mt-1">
               <Trans id="Describe to the users what your plugin does and how to use it with examples." />
-            </div>
+            </HelpText>
           </div>
           <StyledTextarea
             data-element-id="plugins-editor-overview-textarea"
@@ -128,5 +128,20 @@ export function PluginDetailsSection({
         </div>
       </IndentedFormSection>
     </PluginsEditorSectionItem>
+  );
+}
+
+interface LabelWithHintProps {
+  htmlFor: string;
+  label: ReactNode;
+  hint: ReactNode;
+}
+
+function LabelWithHint({ htmlFor, label, hint }: LabelWithHintProps) {
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-2">
+      <FormLabel htmlFor={htmlFor}>{label}</FormLabel>
+      <HelpText as="span">{hint}</HelpText>
+    </div>
   );
 }

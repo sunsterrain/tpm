@@ -1,6 +1,6 @@
+import { StoreSelectionBar } from "./ui/StoreSelectionBar.tsx";
 import type { Plugin } from "../../shared/types";
 import { SkillStoreResults } from "./SkillStoreResults.tsx";
-import { SkillStoreBulkActions } from "./SkillStoreBulkActions.tsx";
 import { StoreSearchInput, SelectMultipleButton } from "./StoreToolbar.tsx";
 
 import { ThemedButton } from "../../shared/ui/ThemedButton.tsx";
@@ -8,7 +8,7 @@ import { StoreSectionHeader } from "./PluginStoreElements.tsx";
 import { skillCatalog } from "./pluginsHelpers.ts";
 import { SkillResourcesTree } from "../agents/SkillResourcesTree.tsx";
 import { PluginIcon } from "./PluginIcon.tsx";
-import { useLingui, Trans } from "@lingui/react";
+import { Trans } from "@lingui/react";
 import {
   useEffect,
   useMemo,
@@ -61,7 +61,6 @@ export function SkillStore({
   onAddNew,
   locked = false,
 }: SkillStoreProps) {
-  const { _: translate } = useLingui();
   const [openedSkill, setOpenedSkill] = useState<any>(null);
   const [selectedUUIDs, setSelectedUUIDs] = useState<string[]>([]);
   const [inputText, setInputText] = useState("");
@@ -75,10 +74,7 @@ export function SkillStore({
       isMountedRef.current = false;
     };
   }, []);
-  const installSkills = async (
-    items: string[],
-    selectOptions: { openSettings: boolean } | undefined,
-  ) => {
+  const installSkills = async (items: string[], selectOptions?: { openSettings: boolean }) => {
     if (!items || items.length === 0) return false;
     setInstallingIDs((previousState) => {
       const previousStateSet = new Set(previousState);
@@ -116,26 +112,12 @@ export function SkillStore({
         (item.skill?.description || "").toLowerCase().includes(lowerCased),
     );
   }, [activeQuery, multiSelectMode, availableSkills]);
-  const selectMultipleButton = (
-    <SelectMultipleButton
-      elementId="skills-store-select-multiple-button"
-      onClick={() => setMultiSelectMode(true)}
-    />
-  );
-  const addSkillButton = onAddSkill ? (
-    <ThemedButton
-      icon={<SmallPlusIcon />}
-      data-element-id="skills-store-add-button"
-      onClick={() => onAddSkill()}
-      className="w-full whitespace-nowrap sm:w-fit max-w-sm"
-    >
-      <Trans id="Add skill" />
-    </ThemedButton>
-  ) : null;
+  const stopSelecting = () => {
+    setSelectedUUIDs([]);
+    setMultiSelectMode(false);
+  };
   return (
-    <div
-      className={`flex flex-col ${!(embedded && !openedSkill) ? "h-full" : ""} ${!(embedded && !openedSkill) ? "min-h-0" : ""}`}
-    >
+    <div className={`flex flex-col ${embedded && !openedSkill ? "" : "h-full min-h-0"}`}>
       <StoreSectionHeader
         hidden={embedded}
         title={hideTitle || openedSkill ? null : <Trans id="Skills" />}
@@ -149,8 +131,20 @@ export function SkillStore({
               onSearchTextChange={setInputText}
               hideTitle={hideTitle}
             />
-            {selectMultipleButton}
-            {addSkillButton}
+            <SelectMultipleButton
+              elementId="skills-store-select-multiple-button"
+              onClick={() => setMultiSelectMode(true)}
+            />
+            {onAddSkill ? (
+              <ThemedButton
+                icon={<SmallPlusIcon />}
+                data-element-id="skills-store-add-button"
+                onClick={() => onAddSkill()}
+                className="w-full whitespace-nowrap sm:w-fit max-w-sm"
+              >
+                <Trans id="Add skill" />
+              </ThemedButton>
+            ) : null}
           </>
         )}
       </StoreSectionHeader>
@@ -194,14 +188,35 @@ export function SkillStore({
       ) : (
         <div className="flex flex-col flex-1 overflow-y-auto min-h-0 custom-scrollbar gap-4">
           {multiSelectMode ? (
-            <SkillStoreBulkActions
-              selectedUUIDs={selectedUUIDs}
-              visibleSkills={visibleSkills}
-              setSelectedUUIDs={setSelectedUUIDs}
-              isDisabled={isDisabled}
-              installSkills={installSkills}
-              isMountedRef={isMountedRef}
-              setMultiSelectMode={setMultiSelectMode}
+            <StoreSelectionBar
+              elementIds={{
+                selectAll: "skills-store-select-all-checkbox",
+                install: "skills-store-install-selected-button",
+                cancel: "skills-store-cancel-select-button",
+              }}
+              areAllSelected={selectedUUIDs.length === visibleSkills.length}
+              onToggleAll={() =>
+                setSelectedUUIDs(
+                  selectedUUIDs.length === visibleSkills.length
+                    ? []
+                    : visibleSkills.map((skill) => skill.uuid),
+                )
+              }
+              installLabel={
+                <>
+                  <Trans id="Install" />
+                  {" ("}
+                  {selectedUUIDs.length})
+                </>
+              }
+              canInstall={selectedUUIDs.length > 0}
+              onInstall={async () => {
+                if ((await installSkills(selectedUUIDs)) && isMountedRef.current) {
+                  stopSelecting();
+                }
+              }}
+              onCancel={stopSelecting}
+              isInstalling={isDisabled}
             />
           ) : null}
           <div className="@container overflow-auto">

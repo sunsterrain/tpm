@@ -1023,3 +1023,21 @@ Render functions and stored markup became components:
 - `providers/ProviderFormField.tsx` is now `ProviderSettingsForm.tsx`; `ProviderSettingFields.tsx` is now `ProviderSettingField.tsx`.
 - `plugins/PluginMenuSection.tsx` and `plugins/ui/PluginDisclosurePanel.tsx` are now `plugins/PluginSection.tsx`.
 - `marketing/PlansRenderBuyButton.tsx` is now `PlanComparisonTable.tsx`.
+
+## Update 35
+
+Copies joined into one component:
+
+- `shared/ui/ErrorNotice.tsx`, `shared/ui/WarningNotice.tsx`, `shared/ui/common/AmberNotice.tsx` and `shared/ui/layout/BlueNoticeRow.tsx` are now `shared/ui/Notice.tsx`.
+- `ListActionMenuItem` is now `shared/ui/ListMenuItem.tsx`; `ConversationMenuButton` is now `chat/ui/ConversationMenuItem.tsx`; `AdminMenuButton` is now `organization/ui/AdminMenuItem.tsx`.
+- `LandingSectionSpacer` is now `LandingSpacer`.
+- New: `shared/ui/HelpText.tsx`, `plugins/ui/CodePill.tsx`.
+
+## Update 36
+
+Copies joined into one component:
+
+- `account/SharedLinkRow.tsx`, `account/SharedLinksTableHeader.tsx`, `chat/sharing/ManageSharedLinkRow.tsx` and `chat/sharing/ManageSharedLinksTableHeader.tsx` are now `chat/sharing/SharedLinksTable.tsx`.
+- `agents/AgentStoreBulkActions.tsx` and `prompts/PromptStoreBulkActions.tsx` are now `shared/ui/InstallSelectionBar.tsx`.
+- `plugins/McpStoreBulkActions.tsx` and `plugins/SkillStoreBulkActions.tsx` are now `plugins/ui/StoreSelectionBar.tsx`.
+- New: `shared/ui/ShareOption.tsx`, `AccountIdentity.tsx`, `InUseStatus.tsx`, `buttons/ConfirmedRemoveButton.tsx`, `buttons/LayoutButtons.tsx`; `account/useReferralLink.ts`, `account/ui/SelectedCount.tsx`; `agents/addToCategoryGroup.ts`; `chat/search/SearchActionPinButton.tsx`; `plugins/McpServerCommand.tsx`; `providers/openai/toImageUrlPart.ts`.

@@ -26,6 +26,7 @@ import { DisclosureGroup } from "../../shared/ui/common/DisclosureGroup.tsx";
 import { ChevronRightIcon } from "../../shared/icons/ChevronRightIcon.tsx";
 
 import type { ComponentProps } from "react";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 function SettingsPanelChevron(props: ComponentProps<typeof ChevronRightIcon>) {
   return (
@@ -138,11 +139,11 @@ export function SettingsPanelView() {
                 <span className="text-sm font-medium">
                   {i18n._("Finalize multi-model responses")}
                 </span>
-                <span className="text-sm font-normal text-slate-600 dark:text-slate-400">
+                <HelpText as="span" className="font-normal">
                   {i18n._(
                     "The default instruction used when combining all responses of a multi-model chat into a single final response. You can also adjust it each time you finalize.",
                   )}
-                </span>
+                </HelpText>
               </div>
             </div>
           </summary>

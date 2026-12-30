@@ -1,14 +1,6 @@
 import type { ComponentProps } from "react";
 
-import { LayoutSwitchButton } from "../../shared/ui/buttons/LayoutSwitchButton.tsx";
-
-import { GridIcon } from "../../shared/icons/GridIcon.tsx";
-import { ListLayoutIcon } from "../../shared/icons/ListLayoutIcon.tsx";
-
-const AGENT_LAYOUTS = [
-  { id: "list", icon: ListLayoutIcon },
-  { id: "grid", icon: GridIcon },
-];
+import { LayoutButtons } from "../../shared/ui/buttons/LayoutButtons.tsx";
 
 interface AgentLayoutSwitchProps {
   characterListLayout: string;
@@ -22,18 +14,12 @@ export function AgentLayoutSwitch({
 }: AgentLayoutSwitchProps) {
   return (
     <ViewModeSwitch>
-      {AGENT_LAYOUTS.map((item) => (
-        <LayoutSwitchButton
-          className="px-2 py-1.5 rounded"
-          data-element-id="agents-layout-button"
-          data-element-key={item.id}
-          onClick={() => setCharacterListLayout(item.id)}
-          selected={characterListLayout === item.id}
-          key={item.id}
-        >
-          <item.icon className="h-4 w-4 shrink-0" />
-        </LayoutSwitchButton>
-      ))}
+      <LayoutButtons
+        elementID="agents-layout-button"
+        className="px-2 py-1.5 rounded"
+        layout={characterListLayout}
+        onChangeLayout={setCharacterListLayout}
+      />
     </ViewModeSwitch>
   );
 }

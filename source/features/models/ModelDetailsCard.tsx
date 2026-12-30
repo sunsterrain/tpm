@@ -18,6 +18,7 @@ import { TabBar } from "../../shared/ui/TabBar.tsx";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.tsx";
 
 import type { Model, Translate } from "../../shared/types";
+import { HelpText } from "../../shared/ui/HelpText.tsx";
 
 function DefaultModelBadge() {
   return (
@@ -133,9 +134,7 @@ export function ModelDetailsCard({
       <div className="px-4 pb-6 flex-1 overflow-y-auto custom-scrollbar">
         {selectedTab?.id === "overview" ? (
           <div className="flex flex-col gap-4">
-            {modelInfo.details ? (
-              <div className="text-sm text-slate-600 dark:text-slate-400">{modelInfo.details}</div>
-            ) : null}
+            {modelInfo.details ? <HelpText as="div">{modelInfo.details}</HelpText> : null}
             <div className="text-sm">
               <ModelSpecifications
                 translate={translate}

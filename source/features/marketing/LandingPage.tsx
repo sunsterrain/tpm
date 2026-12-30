@@ -16,7 +16,7 @@ import { LandingBuyLicenseButton } from "./LandingBuyLicenseButton.tsx";
 import { LandingReviewsSection } from "./LandingReviewsSection.tsx";
 import { featureGroups } from "./featureGroups.ts";
 
-import { LandingSectionSpacer } from "./LandingSectionSpacer.tsx";
+import { LandingSpacer } from "./LandingSpacer.tsx";
 
 import { landingCustomerLogos } from "./landingCustomerLogos.ts";
 
@@ -135,7 +135,7 @@ function LandingPageContent({
             showTryFreeButton={showTryFreeButton}
             onTryNow={onTryNow}
           />
-          <LandingSectionSpacer />
+          <LandingSpacer />
         </>
       ) : null}
       <LandingWhyTypingMindSection
@@ -143,7 +143,7 @@ function LandingPageContent({
         ctaText={ctaText}
         translate={translate}
       />
-      <LandingSectionSpacer />
+      <LandingSpacer />
       <TrustedBySection as="section">
         <div className="flex flex-col space-y-3 mx-auto max-w-2xl gap-1">
           <h3 className="text-2xl sm:text-3xl font-semibold text-center">
@@ -174,19 +174,19 @@ function LandingPageContent({
         />
       </TrustedBySection>
       <LandingPowerfulFeatures ctaText={ctaText} onBuyClick={openBuyDialog} />
-      <LandingSectionSpacer />
+      <LandingSpacer />
       <LandingReviewsSection
         translate={translate}
         openBuyDialog={openBuyDialog}
         ctaText={ctaText}
       />
-      <LandingSectionSpacer />
+      <LandingSpacer />
       <LandingHighlightsPanel ctaText={ctaText} openBuyDialog={openBuyDialog} />
-      <LandingSectionSpacer />
+      <LandingSpacer />
       <LandingPluginsSection ctaText={ctaText} onBuyClick={openBuyDialog} />
-      <LandingSectionSpacer />
+      <LandingSpacer />
       <LandingPrivacySection ctaText={ctaText} onBuyClick={openBuyDialog} />
-      <LandingSectionSpacer />
+      <LandingSpacer />
       <LandingSection id="home-customers-reviews" className="max-w-6xl">
         <div className="flex flex-col text-start gap-4">
           <GradientDotBadge>
@@ -212,7 +212,7 @@ function LandingPageContent({
           className="mx-auto"
         />
       </LandingSection>
-      <LandingSectionSpacer />
+      <LandingSpacer />
       <LandingFeatureListSection ctaText={ctaText} onBuyClick={openBuyDialog} />
       {showFooter ? (
         <MarketingFooter handleBuyLicenseKey={openBuyDialog} handleTryForFree={onClose} />
